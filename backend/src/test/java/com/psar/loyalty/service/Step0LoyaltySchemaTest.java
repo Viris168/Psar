@@ -3,6 +3,7 @@ package com.psar.loyalty.service;
 import com.psar.catalog.entity.Product;
 import com.psar.common.exception.ConflictException;
 import com.psar.common.exception.ErrorCode;
+import com.psar.loyalty.dto.response.VoucherCheck;
 import com.psar.loyalty.entity.PointRule;
 import com.psar.loyalty.entity.RedemptionStatus;
 import com.psar.loyalty.entity.Reward;
@@ -73,6 +74,9 @@ class Step0LoyaltySchemaTest extends IntegrationTest {
 
     @Autowired
     private PointsLedger ledger;
+
+    @Autowired
+    private VoucherService voucherService;
 
     @Autowired
     private PlatformTransactionManager transactionManager;
@@ -239,11 +243,15 @@ class Step0LoyaltySchemaTest extends IntegrationTest {
         assertThat(loyalty.reload(one).getName()).isEqualTo("Renamed");
     }
 
-    /** Until Agent A: no points earned. (The voucher / pricing half is Agent C's, now covered by its own tests.) */
+    /**
+     * An unknown code comes back normalised, with no voucher. (Earning: PointsLedgerTest; vouchers at checkout:
+     * CheckoutVoucherControllerTest; pricing: PricingCalculatorVoucherTest.)
+     */
     @Test
-    void firstVersions_nothingEarned() {
-        assertThat(inTx(() -> ledger.earnForOrder(1L, 1L, new BigDecimal("500.00"), false, clock.instant())))
-                .isZero();
+    void forCheckout_unknownCode_normalisedNoVoucher() {
+        VoucherCheck check = voucherService.forCheckout(1L, " test-abc ", clock.instant());
+        assertThat(check.offer()).isNull();
+        assertThat(check.code()).isEqualTo("TEST-ABC");
     }
 
     private int markUsed(RewardRedemption voucher, Order order) {
