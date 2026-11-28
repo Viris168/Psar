@@ -28,8 +28,8 @@ in-process now), Telegram, frontend screens, the AI tool `getMySubscription` (Ph
 | Builds | plans admin + public list, buy (PENDING + KHQR), cancel unpaid, unpaid-expiry job, my subscription / history / detail | activation (stacking periods, late payments), expiry job + 3-day reminder, admin list / detail / cancel with refund flag | free city delivery in pricing, members-only promotions (checkout, public list, broadcast), member points end to end, member info on orders |
 
 **Step 0** (lead, on `main`) adds the tables, entities, the payment-module changes and the contracts below, so
-no agent waits. Step 0's `SubscriptionActivation.activate` already works in the simple case (period starts now)
-and `MembershipService.membership` is the real query, so A can test buying end to end and C can test benefits
+no agent waits. Step 0's `SubscriptionActivation.activate` already works for a PENDING period (stacked after
+the current one) and `MembershipService.membership` is the real query, so A can test buying end to end and C can test benefits
 before B lands.
 
 ---
@@ -92,9 +92,33 @@ members-only promos  automatic: apply to members only; coupon: members only, els
 
 ---
 
-## Step 0 — shared contract (lead, on `main`)
+## Step 0 — shared contract ✅ done (on `main`)
 
-Every agent builds on these files and **must not change them**.
+Already built and tested. Every agent builds on these files and **must not change them**.
+
+**Things to know before you start:**
+- **Activation already stacks** (Step 0): a PENDING period starts at max(paidAt, the customer's last ACTIVE
+  end), so renewals never hit the no-overlap constraint. B adds `lockAllForUser`, CANCELLED-as-unpaid and the
+  event. To activate a CANCELLED row, clear `cancelled_at` (CHECK: only CANCELLED rows have it).
+- **Subscription payments are never LATE**: `PaymentProcessor` applies them even when the payment is
+  CANCELLED (unpaid expiry) and publishes `SubscriptionPaymentSucceededEvent`; the order path is unchanged.
+- **Membership is by dates**: `MembershipService.membership / isMember / memberIds`. An ACTIVE period whose
+  `end_date` passed is not a member even before the expiry job runs. `memberUntil` = the last ACTIVE end.
+- **`PromotionService.offersFor`** now takes `member`; the old 4-argument overload stays (= not a member) for
+  existing tests. Step 0 still skips members-only promotions.
+- **`PricingInput`** gains `memberFreeDelivery` (old constructors = false); `PricingResult` gains
+  `memberDeliverySaving` (Step 0: always 0) and `CouponStatus.NO_BENEFIT` (never returned yet;
+  `couponProblem` has a placeholder message C may improve). `PricedCart.membership()`; checkout sets
+  `is_member_order`.
+- **`SubscriptionPurchaseService`**: signatures only; Agent A may change them (nobody else calls them).
+- **Admin payments** list / detail now have `paymentType` and `subscriptionPublicId`.
+- **Shared test state:** `IntegrationTest` resets the two seeded plans (fixed public ids
+  `SubscriptionFixtures.MONTHLY` / `YEARLY`) and deactivates every other plan after each test.
+- **Fixtures** (`SubscriptionFixtures`): `monthly()`, `yearly()`, `plan(months, price[, freeCityDelivery])`,
+  `member(customer[, plan[, start, end]])` (ACTIVE + SUCCESS payment; default started a day ago),
+  `period(customer, plan, status, start, end)` (no payment), `pending(customer[, plan])` (real KHQR payment),
+  `payment(period)`, `payAtBakong(period)`, `reload(period)`. Times are truncated to microseconds (what
+  PostgreSQL keeps).
 
 ### 1. `V8__subscriptions.sql`
 - `CREATE EXTENSION IF NOT EXISTS btree_gist` (for the exclusion constraint; ships with the pgvector image).
@@ -128,7 +152,7 @@ Every agent builds on these files and **must not change them**.
   (`SubscriptionLookupService.lockForPayment`), then the payment (same order as cancel / expiry), is never LATE,
   and publishes `payment.event.SubscriptionPaymentSucceededEvent(paymentId, subscriptionId, paidAt)` instead of
   `PaymentSucceededEvent`. Simulation (`/api/payments/{id}/simulate`) works for my subscription payments; the
-  admin payment list / detail show the type and the subscription's public id (order fields null).
+  admin payment list / detail show `paymentType` and `subscriptionPublicId` (order fields null).
 - **Order module:** `PricingInput.memberFreeDelivery` (boolean), `PricingResult.memberDeliverySaving`,
   `PricingResult.CouponStatus.NO_BENEFIT` (Step 0 pricing ignores the flag; nothing returns NO_BENEFIT yet).
   `CheckoutQuoteService.price` calls `MembershipService.membership(userId, now)`, keeps it in
@@ -147,8 +171,8 @@ Every agent builds on these files and **must not change them**.
   false)`. `memberIds(Pageable, now)` for the broadcast (Agent C uses it).
 - **Activation (Agent B)** — `subscription.service.SubscriptionActivation.activate(subscriptionId, paymentId,
   paidAt)`, `Propagation.MANDATORY`, called by Step 0's `SubscriptionPaymentListener` (plain `@EventListener`,
-  same transaction). Step 0 version: PENDING → ACTIVE starting now; B adds stacking, CANCELLED-as-unpaid,
-  `lockAllForUser`, and the event `SubscriptionActivatedEvent(userId, subscriptionId)`.
+  same transaction). Step 0 version: PENDING → ACTIVE, stacked after the last ACTIVE period; B adds
+  `lockAllForUser`, CANCELLED-as-unpaid, and the event `SubscriptionActivatedEvent(userId, subscriptionId)`.
 - **Buying (Agent A)** — `subscription.service.SubscriptionPurchaseService.buy(userId, planPublicId, now)`,
   `cancelUnpaid(userId, publicId, now)`, `expireUnpaid(subscriptionId, now)` (locks the subscription, then
   `cancelPendingForSubscription`). Step 0: signatures only (throw `UnsupportedOperationException`); fixtures
@@ -163,7 +187,8 @@ Every agent builds on these files and **must not change them**.
 - `IntegrationTest` puts the two seeded plans back after every test (as for point rules). Rows you create stay:
   **use your own customers** — a customer you make a member stays one for every later test.
 - `subscription/service/Step0SubscriptionSchemaTest` (constraints: one PENDING, no overlap, exactly-one payment
-  link, a confirmed subscription payment activates the row).
+  link; a confirmed payment activates and stacks; late payment never LATE; refund flag; membership by dates;
+  checkout snapshots `is_member_order`; admin payment shows the subscription).
 
 ---
 
@@ -289,7 +314,7 @@ with `-Dsurefire.runOrder=reversealphabetical`); endpoints look right in Swagger
 
 ## Done when
 
-- [ ] Step 0 merged
+- [x] Step 0 merged
 - [ ] Agent A merged
 - [ ] Agent B merged
 - [ ] Agent C merged

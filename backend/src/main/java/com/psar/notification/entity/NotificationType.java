@@ -16,5 +16,9 @@ public enum NotificationType {
     /** Customers: a promotion was announced (by a manager, or when it started). */
     PROMOTION,
     /** Customer: a delivered order earned points. */
-    POINTS_EARNED
+    POINTS_EARNED,
+    /** Customer: their subscription was paid and is active (until when). */
+    SUBSCRIPTION_ACTIVATED,
+    /** Customer: their membership ends in 3 days or less, and nothing is bought after it. */
+    SUBSCRIPTION_EXPIRING
 }

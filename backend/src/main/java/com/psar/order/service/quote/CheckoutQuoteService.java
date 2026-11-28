@@ -22,6 +22,8 @@ import com.psar.promotion.dto.request.PromotionCartLine;
 import com.psar.promotion.dto.response.OfferSet;
 import com.psar.promotion.dto.response.PromotionOffer;
 import com.psar.promotion.service.PromotionService;
+import com.psar.subscription.dto.response.Membership;
+import com.psar.subscription.service.MembershipService;
 import com.psar.user.dto.response.AddressSnapshot;
 import com.psar.user.service.AddressLookupService;
 import lombok.RequiredArgsConstructor;
@@ -39,7 +41,8 @@ import java.util.stream.Collectors;
 /**
  * What the current cart would cost, without placing an order. It runs the same steps as checkout
  * (architecture.md §5.1, steps 1–4): purchasable products with current DB prices, DeliveryQuoteService for the
- * delivery rules and fee, PromotionService for the promotions that can apply, PricingCalculator for the totals. Checkout can call {@link #price} with its locked
+ * delivery rules and fee, MembershipService for member benefits, PromotionService for the promotions that can
+ * apply, PricingCalculator for the totals. Checkout can call {@link #price} with its locked
  * cart's lines so the numbers always match.
  */
 @Service
@@ -53,6 +56,7 @@ public class CheckoutQuoteService {
     private final PricingCalculator pricingCalculator;
     private final PromotionService promotionService;
     private final VoucherService voucherService;
+    private final MembershipService membershipService;
     private final Clock clock;
 
     /**
@@ -98,12 +102,15 @@ public class CheckoutQuoteService {
             return new PromotionCartLine(product.id(), product.categoryId(), product.parentCategoryId());
         }).toList();
         Instant now = clock.instant();
-        OfferSet offers = promotionService.offersFor(userId, promotionLines, couponCode, now);
+        Membership membership = membershipService.membership(userId, now);
+        OfferSet offers = promotionService.offersFor(userId, promotionLines, couponCode, membership.member(), now);
         VoucherCheck voucher = voucherService.forCheckout(userId, voucherCode, now);
+        boolean memberFreeDelivery = membership.freeCityDelivery()
+                && DeliveryType.CITY.name().equals(address.deliveryType());
         PricingResult pricing = pricingCalculator.price(new PricingInput(lines, delivery.fee(),
                 offers.offers().stream().map(CheckoutQuoteService::toPricing).toList(),
-                voucher.offer() == null ? null : toPricing(voucher.offer())));
-        return new PricedCart(address, method, delivery, products, offers, voucher, pricing);
+                voucher.offer() == null ? null : toPricing(voucher.offer()), memberFreeDelivery));
+        return new PricedCart(address, method, delivery, products, offers, voucher, membership, pricing);
     }
 
     /** Loyalty module record → pricing's own (the type travels as its name). */
@@ -145,6 +152,7 @@ public class CheckoutQuoteService {
                     + PricingCalculator.money(coupon.minOrderAmount()).toPlainString();
             case NOT_BETTER -> "Coupon " + code + " gives no more off the products in your cart than their "
                     + "current promotion";
+            case NO_BENEFIT -> "Coupon " + code + " gives nothing off this order";
             case NONE -> throw new IllegalStateException("handled above");
         };
     }

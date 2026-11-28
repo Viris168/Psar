@@ -21,12 +21,19 @@ public interface PaymentRepository extends JpaRepository<Payment, Long>, JpaSpec
 
     Optional<Payment> findByPublicId(UUID publicId);
 
-    /** SELECT … FOR UPDATE: confirmation locks the payment first, so two sources can't both apply it. */
+    Optional<Payment> findByUserSubscriptionId(Long userSubscriptionId);
+
     /** Which order a charge belongs to, without locking (confirmation locks the order first, then the payment). */
     @Query("select p.orderId from Payment p where p.provider = :provider and p.providerRef = :providerRef")
     Optional<Long> findOrderIdByProviderRef(@Param("provider") PaymentProvider provider,
                                             @Param("providerRef") String providerRef);
 
+    /** Which subscription a charge belongs to (confirmation locks the subscription first, then the payment). */
+    @Query("select p.userSubscriptionId from Payment p where p.provider = :provider and p.providerRef = :providerRef")
+    Optional<Long> findSubscriptionIdByProviderRef(@Param("provider") PaymentProvider provider,
+                                                   @Param("providerRef") String providerRef);
+
+    /** SELECT … FOR UPDATE: confirmation locks the payment, so two sources can't both apply it. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from Payment p where p.provider = :provider and p.providerRef = :providerRef")
     Optional<Payment> lockByProviderRef(@Param("provider") PaymentProvider provider,
@@ -35,6 +42,10 @@ public interface PaymentRepository extends JpaRepository<Payment, Long>, JpaSpec
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from Payment p where p.orderId = :orderId")
     Optional<Payment> lockByOrderId(@Param("orderId") Long orderId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from Payment p where p.userSubscriptionId = :subscriptionId")
+    Optional<Payment> lockByUserSubscriptionId(@Param("subscriptionId") Long subscriptionId);
 
     /**
      * The check job's work: pending gateway payments created before {@code createdBefore} and not checked since

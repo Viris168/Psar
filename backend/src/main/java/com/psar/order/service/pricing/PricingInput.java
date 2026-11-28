@@ -10,10 +10,12 @@ import java.util.Set;
  * What {@link PricingCalculator#price} needs. Prices come from the database, never from the client.
  * {@code offers} are the promotions that can apply (automatic ones and at most one coupon), already filtered by
  * dates, limits and targets; pricing picks which ones are used. {@code voucher} is the customer's reward voucher
- * (null = none), already checked as theirs and usable; pricing decides what it takes off. Phase 8 adds the member
- * flag.
+ * (null = none), already checked as theirs and usable; pricing decides what it takes off.
+ * {@code memberFreeDelivery}: the customer is a member whose plan gives free city delivery and this is a CITY
+ * order — the delivery fee is waived before the order slot (task/task8.md "Benefit rules").
  */
-public record PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer> offers, Voucher voucher) {
+public record PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer> offers, Voucher voucher,
+                           boolean memberFreeDelivery) {
 
     public PricingInput {
         lines = List.copyOf(lines);
@@ -23,14 +25,19 @@ public record PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer>
         }
     }
 
-    /** No promotions, no voucher. */
+    /** No promotions, no voucher, not a member. */
     public PricingInput(List<Line> lines, BigDecimal deliveryFee) {
-        this(lines, deliveryFee, List.of(), null);
+        this(lines, deliveryFee, List.of(), null, false);
     }
 
-    /** No voucher. */
+    /** No voucher, not a member. */
     public PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer> offers) {
-        this(lines, deliveryFee, offers, null);
+        this(lines, deliveryFee, offers, null, false);
+    }
+
+    /** Not a member (or no free member delivery). */
+    public PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer> offers, Voucher voucher) {
+        this(lines, deliveryFee, offers, voucher, false);
     }
 
     public enum VoucherType {

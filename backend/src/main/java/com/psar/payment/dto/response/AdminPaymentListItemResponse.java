@@ -7,8 +7,10 @@ import java.util.UUID;
 /** A row of the admin payments list. Enum values as names. */
 public record AdminPaymentListItemResponse(
         UUID publicId,
+        String paymentType,
         UUID orderPublicId,
         String orderNo,
+        UUID subscriptionPublicId,
         String method,
         String status,
         String provider,

@@ -124,7 +124,7 @@ public class Order extends BaseEntity {
     @Column(name = "reward_redemption_id")
     private Long rewardRedemptionId;
 
-    /** The customer was a member at checkout (Phase 8; always false until then). */
+    /** The customer was a member at checkout (snapshot: decides member points at DELIVERED). */
     @Column(name = "is_member_order", nullable = false)
     private boolean memberOrder;
 

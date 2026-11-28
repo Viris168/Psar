@@ -13,6 +13,8 @@ import com.psar.payment.entity.PaymentStatus;
 import com.psar.payment.mapper.AdminPaymentMapper;
 import com.psar.payment.repository.PaymentEventRepository;
 import com.psar.payment.repository.PaymentRepository;
+import com.psar.subscription.dto.response.SubscriptionSummary;
+import com.psar.subscription.service.SubscriptionLookupService;
 import com.psar.user.dto.response.UserSummary;
 import com.psar.user.service.UserLookupService;
 import lombok.RequiredArgsConstructor;
@@ -41,6 +43,7 @@ public class AdminPaymentService {
     private final PaymentRepository paymentRepository;
     private final PaymentEventRepository paymentEventRepository;
     private final OrderLookupService orderLookupService;
+    private final SubscriptionLookupService subscriptionLookupService;
     private final UserLookupService userLookupService;
     private final AdminPaymentMapper mapper;
     private final PaymentSettlementService settlementService;
@@ -69,8 +72,9 @@ public class AdminPaymentService {
             spec = spec.and((root, query, cb) -> cb.lessThan(root.get("createdAt"), filter.to()));
         }
         Page<Payment> page = paymentRepository.findAll(spec, safePage(pageable));
-        // at most one page (≤ 100 rows) of order lookups
-        return PageResponse.from(page.map(payment -> mapper.toListItem(payment, order(payment))));
+        // at most one page (≤ 100 rows) of order / subscription lookups
+        return PageResponse.from(page.map(payment ->
+                mapper.toListItem(payment, order(payment), subscription(payment))));
     }
 
     @Transactional(readOnly = true)
@@ -81,7 +85,7 @@ public class AdminPaymentService {
                 .stream().map(mapper::toEvent).toList();
         UserSummary refundedBy = payment.getRefundedBy() == null ? null
                 : userLookupService.summaries(List.of(payment.getRefundedBy())).get(payment.getRefundedBy());
-        return mapper.toDetail(payment, order(payment), refundedBy, events);
+        return mapper.toDetail(payment, order(payment), subscription(payment), refundedBy, events);
     }
 
     /** A late payment was returned by hand (see {@link PaymentSettlementService#markRefundedByHand}). */
@@ -93,6 +97,11 @@ public class AdminPaymentService {
 
     private OrderSummary order(Payment payment) {
         return payment.getOrderId() == null ? null : orderLookupService.summary(payment.getOrderId());
+    }
+
+    private SubscriptionSummary subscription(Payment payment) {
+        return payment.getUserSubscriptionId() == null ? null
+                : subscriptionLookupService.summary(payment.getUserSubscriptionId());
     }
 
     private static Pageable safePage(Pageable pageable) {

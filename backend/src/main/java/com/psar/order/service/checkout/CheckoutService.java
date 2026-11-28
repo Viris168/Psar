@@ -113,6 +113,7 @@ public class CheckoutService {
         Instant now = clock.instant();
         boolean khqr = request.paymentMethod() == PaymentMethod.KHQR;
         Order order = newOrder(userId, request, address, quote, price, now, khqr);
+        order.setMemberOrder(priced.membership().member()); // member points at DELIVERED, whatever happens after
         for (PricingResult.Line line : price.lines()) {
             order.addItem(newItem(line, products.get(line.productId())));
         }

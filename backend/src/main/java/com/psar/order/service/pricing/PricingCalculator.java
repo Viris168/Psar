@@ -23,7 +23,8 @@ import java.util.Optional;
  *       the best automatic one; FREE_DELIVERY takes the slot by making the delivery fee 0</li>
  *   <li>{@code rewardDiscount}: one reward voucher on what is left of the products (FREE_DELIVERY instead
  *       makes the delivery fee 0; task/task7.md "Voucher rules")</li>
- *   <li>+ delivery fee (from DeliveryQuoteService; Phase 8 makes it 0 for members)</li>
+ *   <li>+ delivery fee (from DeliveryQuoteService; 0 for members with free city delivery, see
+ *       {@link PricingInput#memberFreeDelivery})</li>
  *   <li>total = subtotal − discounts + delivery fee, never below 0</li>
  * </ol>
  * The exact rules are in task/task6.md "Pricing rules". Details decided here:
@@ -174,8 +175,9 @@ public final class PricingCalculator {
                 .map(e -> new PricingResult.AppliedOffer(e.getKey(), e.getValue().level, money(e.getValue().sum)))
                 .toList();
         BigDecimal discounts = productDiscount.add(orderDiscount).add(rewardDiscount);
+        // Phase 8 Step 0: memberFreeDelivery is not used yet (Agent C), so nothing is waived for members
         return new PricingResult(lines, subtotal, productDiscount, orderDiscount, rewardDiscount, deliveryFee,
-                total(subtotal, discounts, deliveryFee), appliedOffers, couponStatus, voucherStatus);
+                total(subtotal, discounts, deliveryFee), appliedOffers, couponStatus, voucherStatus, ZERO);
     }
 
     /** total = subtotal - discounts + deliveryFee, never below zero. */

@@ -3,6 +3,7 @@ package com.psar.payment.service.simulate;
 import com.psar.common.exception.NotFoundException;
 import com.psar.common.security.AuthenticatedUser;
 import com.psar.order.service.OrderLookupService;
+import com.psar.subscription.service.SubscriptionLookupService;
 import com.psar.payment.config.PaymentProperties;
 import com.psar.payment.repository.PaymentRepository;
 import com.psar.payment.service.confirm.PaymentProcessor;
@@ -26,7 +27,7 @@ class PaymentSimulationServiceTest {
         PaymentProcessor processor = mock(PaymentProcessor.class);
         PaymentSimulationService service = new PaymentSimulationService(
                 new PaymentProperties(null, null, null, new PaymentProperties.Simulate(false), null), repository,
-                mock(OrderLookupService.class), processor, mock(ObjectProvider.class), Clock.systemUTC());
+                mock(OrderLookupService.class), mock(SubscriptionLookupService.class), processor, mock(ObjectProvider.class), Clock.systemUTC());
         AuthenticatedUser admin = new AuthenticatedUser(1L, UUID.randomUUID(), "admin@test.local", "ADMIN");
 
         assertThatThrownBy(() -> service.simulate(admin, UUID.randomUUID())).isInstanceOf(NotFoundException.class);

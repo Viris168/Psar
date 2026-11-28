@@ -13,6 +13,8 @@ import java.util.List;
  * @param rewardDiscount the voucher (DISCOUNT_VOUCHER / FREE_PRODUCT); FREE_DELIVERY instead makes
  *                       {@code deliveryFee} 0
  * @param voucherStatus  what happened to the voucher, if there was one
+ * @param memberDeliverySaving the delivery fee waived because the customer is a member (0 if none); then
+ *                       {@code deliveryFee} is 0
  */
 public record PricingResult(
         List<Line> lines,
@@ -24,7 +26,8 @@ public record PricingResult(
         BigDecimal total,
         List<AppliedOffer> appliedOffers,
         CouponStatus couponStatus,
-        VoucherStatus voucherStatus
+        VoucherStatus voucherStatus,
+        BigDecimal memberDeliverySaving
 ) {
     public PricingResult {
         lines = List.copyOf(lines);
@@ -50,7 +53,9 @@ public record PricingResult(
         /** Below the coupon's minimum order amount (see {@link PricingInput.Offer#minOrderAmount}). */
         BELOW_MINIMUM,
         /** Item coupon: on none of its lines does it beat the automatic promotion already there. */
-        NOT_BETTER
+        NOT_BETTER,
+        /** It would take nothing off (a FREE_DELIVERY coupon when delivery is already free for a member). */
+        NO_BENEFIT
     }
 
     public enum VoucherStatus {

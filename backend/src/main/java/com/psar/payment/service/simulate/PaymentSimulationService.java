@@ -14,6 +14,7 @@ import com.psar.payment.repository.PaymentRepository;
 import com.psar.payment.service.bakong.FakeBakongClient;
 import com.psar.payment.service.confirm.PaymentConfirmation;
 import com.psar.payment.service.confirm.PaymentProcessor;
+import com.psar.subscription.service.SubscriptionLookupService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
@@ -26,7 +27,7 @@ import java.util.UUID;
 /**
  * Dev / demo only ({@code app.payment.simulate.enabled=true}): "the customer paid". Marks the QR paid at the
  * fake Bakong and confirms it straight away, exactly as the check job would. Disabled → 404, as if the endpoint
- * didn't exist. Customers may only simulate their own order (someone else's → 404); admins any.
+ * didn't exist. Customers may only simulate their own order or subscription (someone else's → 404); admins any.
  */
 @Slf4j
 @Service
@@ -36,6 +37,7 @@ public class PaymentSimulationService {
     private final PaymentProperties properties;
     private final PaymentRepository paymentRepository;
     private final OrderLookupService orderLookupService;
+    private final SubscriptionLookupService subscriptionLookupService;
     private final PaymentProcessor processor;
     private final ObjectProvider<FakeBakongClient> fakeBakong;
     private final Clock clock;
@@ -61,6 +63,9 @@ public class PaymentSimulationService {
     }
 
     private boolean ownedBy(Payment payment, Long userId) {
+        if (payment.getUserSubscriptionId() != null) {
+            return userId.equals(subscriptionLookupService.summary(payment.getUserSubscriptionId()).userId());
+        }
         return payment.getOrderId() != null
                 && userId.equals(orderLookupService.summary(payment.getOrderId()).userId());
     }

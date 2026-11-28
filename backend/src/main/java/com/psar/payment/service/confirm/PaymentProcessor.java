@@ -7,10 +7,13 @@ import com.psar.payment.entity.PaymentEvent;
 import com.psar.payment.entity.PaymentEventSource;
 import com.psar.payment.entity.PaymentOutcome;
 import com.psar.payment.entity.PaymentStatus;
+import com.psar.payment.entity.PaymentType;
 import com.psar.payment.event.LatePaymentEvent;
 import com.psar.payment.event.PaymentSucceededEvent;
+import com.psar.payment.event.SubscriptionPaymentSucceededEvent;
 import com.psar.payment.repository.PaymentEventRepository;
 import com.psar.payment.repository.PaymentRepository;
+import com.psar.subscription.service.SubscriptionLookupService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
@@ -34,9 +37,12 @@ import java.util.Optional;
  *       {@link LatePaymentEvent}; the order stays as it is</li>
  *   <li>otherwise → APPLIED: payment SUCCESS, {@link PaymentSucceededEvent} (the order module moves the order
  *       to PAID in this same transaction)</li>
+ *   <li>a SUBSCRIPTION payment: the subscription is locked first (instead of an order) and it is never LATE —
+ *       nothing was reserved, so even a payment after its 15 minutes (payment CANCELLED) is APPLIED and
+ *       {@link SubscriptionPaymentSucceededEvent} activates the period in this same transaction</li>
  * </ul>
- * Uses the order module only through {@link OrderLookupService} (to tell LATE); never calls order services that
- * write.
+ * Uses the order and subscription modules only through {@link OrderLookupService} /
+ * {@link SubscriptionLookupService} (locks, and to tell LATE); never calls their services that write.
  */
 @Slf4j
 @Service
@@ -48,6 +54,7 @@ public class PaymentProcessor {
     private final PaymentRepository paymentRepository;
     private final PaymentEventRepository paymentEventRepository;
     private final OrderLookupService orderLookupService;
+    private final SubscriptionLookupService subscriptionLookupService;
     private final ApplicationEventPublisher events;
     private final Clock clock;
 
@@ -57,10 +64,15 @@ public class PaymentProcessor {
                 || isBlank(confirmation.providerRef())) {
             return record(confirmation, null, PaymentOutcome.REJECTED);
         }
-        // lock order, then payment: the same order as cancel / expiry / refund, so they never deadlock
+        // lock order (or subscription), then payment: the same order as cancel / expiry / refund, so they never
+        // deadlock
         Optional<Long> orderId = paymentRepository.findOrderIdByProviderRef(confirmation.provider(),
                 confirmation.providerRef());
         OrderSummary order = orderId.map(orderLookupService::lockForPayment).orElse(null);
+        if (orderId.isEmpty()) {
+            paymentRepository.findSubscriptionIdByProviderRef(confirmation.provider(), confirmation.providerRef())
+                    .ifPresent(subscriptionLookupService::lockForPayment);
+        }
         Optional<Payment> locked = paymentRepository.lockByProviderRef(confirmation.provider(),
                 confirmation.providerRef());
         if (locked.isEmpty()) {
@@ -91,8 +103,9 @@ public class PaymentProcessor {
             return record(confirmation, payment, PaymentOutcome.REJECTED);
         }
 
-        boolean late = payment.getStatus() != PaymentStatus.PENDING
-                || (order != null && !AWAITING_PAYMENT.equals(order.status()));
+        boolean subscription = payment.getPaymentType() == PaymentType.SUBSCRIPTION;
+        boolean late = !subscription && (payment.getStatus() != PaymentStatus.PENDING
+                || (order != null && !AWAITING_PAYMENT.equals(order.status())));
         Instant paidAt = confirmation.paidAt() != null ? confirmation.paidAt() : clock.instant();
         payment.setStatus(PaymentStatus.SUCCESS);
         payment.setTransactionRef(confirmation.transactionRef());
@@ -109,7 +122,12 @@ public class PaymentProcessor {
             events.publishEvent(new LatePaymentEvent(payment.getId(), payment.getOrderId()));
             return record(confirmation, payment, PaymentOutcome.LATE);
         }
-        events.publishEvent(new PaymentSucceededEvent(payment.getId(), payment.getOrderId(), paidAt));
+        if (subscription) {
+            events.publishEvent(new SubscriptionPaymentSucceededEvent(payment.getId(),
+                    payment.getUserSubscriptionId(), paidAt));
+        } else {
+            events.publishEvent(new PaymentSucceededEvent(payment.getId(), payment.getOrderId(), paidAt));
+        }
         log.info("Payment {} confirmed by {}", payment.getPublicId(), confirmation.source());
         return record(confirmation, payment, PaymentOutcome.APPLIED);
     }

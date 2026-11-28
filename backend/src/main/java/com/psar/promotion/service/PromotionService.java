@@ -42,7 +42,8 @@ public class PromotionService {
      *   <li>automatic ones that are active, in their dates, with uses left (usage limit and this user's
      *       per-user limit, counting only uses that were not given back) and matching at least one line;
      *       ITEM offers list exactly the matching product ids (CATEGORIES: the category or its parent)</li>
-     *   <li>members-only promotions are skipped (Phase 8 has members)</li>
+     *   <li>members-only promotions: <b>Step 0</b> still skips them whatever {@code member} says (Agent C of
+     *       Phase 8 includes them for members)</li>
      *   <li>the coupon, looked up case-insensitively, if it passes the same checks; otherwise
      *       {@link OfferSet#couponProblem} says why (unknown, not started, ended, used up, already used by
      *       you, members only, nothing in the cart it applies to)</li>
@@ -51,9 +52,11 @@ public class PromotionService {
      * only a first filter: {@link PromotionUsageService#claim} is what makes it hold under concurrent checkouts.
      *
      * @param couponCode as the customer typed it; null / blank = none
+     * @param member     the customer is a member at {@code now} ({@code MembershipService})
      */
     @Transactional(readOnly = true)
-    public OfferSet offersFor(Long userId, List<PromotionCartLine> lines, String couponCode, Instant now) {
+    public OfferSet offersFor(Long userId, List<PromotionCartLine> lines, String couponCode, boolean member,
+                              Instant now) {
         String code = Promotion.normaliseCode(couponCode);
         List<Promotion> automatic = promotionRepository.findRunningAutomatic(now);
         Optional<Promotion> coupon = code == null ? Optional.empty() : promotionRepository.findByCouponCode(code);
@@ -82,6 +85,12 @@ public class PromotionService {
             }
         }
         return new OfferSet(offers, code, problem);
+    }
+
+    /** {@link #offersFor(Long, List, String, boolean, Instant)} for a customer who is not a member. */
+    @Transactional(readOnly = true)
+    public OfferSet offersFor(Long userId, List<PromotionCartLine> lines, String couponCode, Instant now) {
+        return offersFor(userId, lines, couponCode, false, now);
     }
 
     /** promotion id → this user's uses not given back, for the promotions that have a per-user limit. */

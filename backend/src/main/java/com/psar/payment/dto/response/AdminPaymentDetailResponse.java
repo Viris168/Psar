@@ -10,8 +10,10 @@ import java.util.UUID;
 /** A payment for admins / managers, with every confirmation attempt (oldest first). */
 public record AdminPaymentDetailResponse(
         UUID publicId,
+        String paymentType,
         UUID orderPublicId,
         String orderNo,
+        UUID subscriptionPublicId,
         String orderStatus,
         String method,
         String status,

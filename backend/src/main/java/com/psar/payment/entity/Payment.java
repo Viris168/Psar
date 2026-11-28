@@ -18,7 +18,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The payment of an order. KHQR payments have a {@link #provider} (the gateway) and a {@link #providerRef}
+ * The payment of an order or of a subscription period ({@link #paymentType}; exactly one of {@link #orderId} /
+ * {@link #userSubscriptionId}, enforced by the database). KHQR payments have a {@link #provider} (the gateway) and a {@link #providerRef}
  * (Bakong: the QR's md5); cash on delivery has neither and becomes SUCCESS when the order is delivered.
  * Only {@code PaymentProcessor} marks a gateway payment SUCCESS.
  */
@@ -39,6 +40,10 @@ public class Payment extends BaseEntity {
     /** The order module's orders.id. */
     @Column(name = "order_id", updatable = false)
     private Long orderId;
+
+    /** The subscription module's user_subscriptions.id (payment_type SUBSCRIPTION). */
+    @Column(name = "user_subscription_id", updatable = false)
+    private Long userSubscriptionId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "method", nullable = false, length = 20, updatable = false)

@@ -46,6 +46,10 @@ public enum ErrorCode {
     REWARD_OUT_OF_STOCK(HttpStatus.CONFLICT),
     /** The voucher was used (or expired) while checking out (the whole checkout rolls back). */
     VOUCHER_USED(HttpStatus.CONFLICT),
+    /** The customer already has an unpaid subscription purchase: pay it or cancel it first. */
+    SUBSCRIPTION_PENDING(HttpStatus.CONFLICT),
+    /** This subscription period can't be cancelled (customer: only unpaid ones; admin: only the latest paid one). */
+    SUBSCRIPTION_NOT_CANCELLABLE(HttpStatus.CONFLICT),
 
     // 413
     PAYLOAD_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE),
@@ -56,6 +60,8 @@ public enum ErrorCode {
     COUPON_INVALID(HttpStatus.UNPROCESSABLE_ENTITY),
     /** Checkout with a voucher that can't be used (unknown, used, expired, gives nothing off). */
     VOUCHER_INVALID(HttpStatus.UNPROCESSABLE_ENTITY),
+    /** Buying a subscription plan that is no longer offered. */
+    PLAN_INACTIVE(HttpStatus.UNPROCESSABLE_ENTITY),
 
     // 500
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR);
