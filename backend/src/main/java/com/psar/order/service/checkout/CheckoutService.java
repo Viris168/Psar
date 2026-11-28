@@ -25,6 +25,7 @@ import com.psar.order.service.quote.CheckoutQuoteService;
 import com.psar.order.service.quote.PricedCart;
 import com.psar.payment.dto.response.CustomerPaymentResponse;
 import com.psar.payment.dto.response.PaymentView;
+import com.psar.loyalty.service.VoucherUsageService;
 import com.psar.payment.service.PaymentService;
 import com.psar.promotion.dto.request.UsedPromotion;
 import com.psar.promotion.service.PromotionUsageService;
@@ -60,6 +61,7 @@ public class CheckoutService {
     private final CheckoutQuoteService checkoutQuoteService;
     private final StockService stockService;
     private final PromotionUsageService promotionUsageService;
+    private final VoucherUsageService voucherUsageService;
     private final ApplicationEventPublisher events;
     private final Clock clock;
     private final Duration paymentTimeout;
@@ -69,7 +71,7 @@ public class CheckoutService {
                            OrderStatusHistoryRepository historyRepository, PaymentService paymentService,
                            AddressLookupService addressLookupService, CheckoutQuoteService checkoutQuoteService,
                            StockService stockService, PromotionUsageService promotionUsageService,
-                           ApplicationEventPublisher events, Clock clock,
+                           VoucherUsageService voucherUsageService, ApplicationEventPublisher events, Clock clock,
                            @Value("${app.order.payment-timeout:PT15M}") Duration paymentTimeout) {
         this.cartRepository = cartRepository;
         this.orderRepository = orderRepository;
@@ -79,6 +81,7 @@ public class CheckoutService {
         this.checkoutQuoteService = checkoutQuoteService;
         this.stockService = stockService;
         this.promotionUsageService = promotionUsageService;
+        this.voucherUsageService = voucherUsageService;
         this.events = events;
         this.clock = clock;
         this.paymentTimeout = paymentTimeout;
@@ -98,7 +101,8 @@ public class CheckoutService {
         // 2–4. current prices from the database, delivery rules and fee (422), promotions, pricing: the same code
         // the quote uses, so what the customer was quoted is what they pay
         PricedCart priced = checkoutQuoteService.price(userId,
-                CheckoutQuoteService.quantities(cartItems), address, request.paymentMethod(), request.couponCode());
+                CheckoutQuoteService.quantities(cartItems), address, request.paymentMethod(), request.couponCode(),
+                request.voucherCode());
         CheckoutQuoteService.requireCouponApplies(priced); // 422 COUPON_INVALID: never silently dropped
         Map<Long, SellableProduct> products = priced.products();
         DeliveryQuote quote = priced.delivery();
@@ -118,6 +122,11 @@ public class CheckoutService {
         // (409 PROMOTION_EXHAUSTED rolls it back too) and snapshot them in order_promotions
         reserve(order, products, userId);
         promotionUsageService.claim(order.getId(), userId, used(price));
+        // and the voucher, if pricing used it (409 VOUCHER_USED rolls it back)
+        if (price.voucherStatus() == PricingResult.VoucherStatus.APPLIED) {
+            voucherUsageService.claim(priced.voucher().offer().redemptionId(), order.getId(), now);
+            order.setRewardRedemptionId(priced.voucher().offer().redemptionId());
+        }
 
         // 7. the payment, PENDING; KHQR gets its code here (generated locally, no network in this transaction)
         PaymentView payment = paymentService.createForOrder(order.getId(), order.getOrderNo(), request.paymentMethod().name(),

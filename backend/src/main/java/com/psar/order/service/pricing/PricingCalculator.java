@@ -21,7 +21,8 @@ import java.util.Optional;
  *       and its value goes in the line's {@code discountAmount}, as does a percentage / fixed promotion)</li>
  *   <li>{@code orderDiscount}: one order-level promotion on what is left: the coupon if there is one, otherwise
  *       the best automatic one; FREE_DELIVERY takes the slot by making the delivery fee 0</li>
- *   <li>{@code rewardDiscount}: one reward voucher from points (Phase 7)</li>
+ *   <li>{@code rewardDiscount}: one reward voucher on what is left of the products (FREE_DELIVERY instead
+ *       makes the delivery fee 0; task/task7.md "Voucher rules")</li>
  *   <li>+ delivery fee (from DeliveryQuoteService; Phase 8 makes it 0 for members)</li>
  *   <li>total = subtotal − discounts + delivery fee, never below 0</li>
  * </ol>
@@ -143,6 +144,7 @@ public final class PricingCalculator {
             applied.computeIfAbsent(orderPick.offer().id(), id -> new AppliedTotal(PricingInput.OfferLevel.ORDER))
                     .add(orderPick.discount());
         }
+        // Agent C (Phase 7): the voucher slot. Step 0: the voucher is ignored.
         BigDecimal rewardDiscount = ZERO;
 
         List<PricingResult.AppliedOffer> appliedOffers = applied.entrySet().stream()
@@ -150,7 +152,8 @@ public final class PricingCalculator {
                 .toList();
         BigDecimal discounts = productDiscount.add(orderDiscount).add(rewardDiscount);
         return new PricingResult(lines, subtotal, productDiscount, orderDiscount, rewardDiscount, deliveryFee,
-                total(subtotal, discounts, deliveryFee), appliedOffers, couponStatus);
+                total(subtotal, discounts, deliveryFee), appliedOffers, couponStatus,
+                PricingResult.VoucherStatus.NONE);
     }
 
     /** total = subtotal - discounts + deliveryFee, never below zero. */

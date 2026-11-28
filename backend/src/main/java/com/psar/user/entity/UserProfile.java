@@ -54,6 +54,7 @@ public class UserProfile extends BaseEntity {
     @Column(name = "language", nullable = false, length = 5)
     private Language language = Language.EN;
 
-    @Column(name = "points_balance", nullable = false)
+    /** Read-only here: only UserPointsService changes it (atomic UPDATE), so saving a profile never overwrites it. */
+    @Column(name = "points_balance", nullable = false, updatable = false)
     private int pointsBalance = 0;
 }

@@ -14,6 +14,9 @@ public final class AuditEntity {
     public static final String ORDER = "ORDER";
     public static final String PAYMENT = "PAYMENT";
     public static final String PROMOTION = "PROMOTION";
+    public static final String POINT_RULE = "POINT_RULE";
+    public static final String REWARD = "REWARD";
+    public static final String POINTS_ADJUSTMENT = "POINTS_ADJUSTMENT";
 
     private AuditEntity() {
     }

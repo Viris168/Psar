@@ -13,6 +13,8 @@ import com.psar.order.entity.OrderStatusHistory;
 import com.psar.order.event.OrderStatusChangedEvent;
 import com.psar.order.repository.OrderRepository;
 import com.psar.order.repository.OrderStatusHistoryRepository;
+import com.psar.loyalty.service.PointsLedger;
+import com.psar.loyalty.service.VoucherUsageService;
 import com.psar.payment.service.PaymentService;
 import com.psar.promotion.service.PromotionUsageService;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +25,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
@@ -34,7 +37,8 @@ import java.util.stream.Collectors;
  * later). Callers lock the order row first ({@link #lock}); {@link #move} then checks
  * {@link OrderStatus#canMoveTo}, writes the history row and publishes {@link OrderStatusChangedEvent}, and on
  * CANCELLED releases every item's stock and cancels the pending payment. CANCELLED and REFUNDED both give the
- * order's promotion uses back.
+ * order's promotion uses and voucher back. DELIVERED earns points (in this transaction, so they can't be lost)
+ * and REFUNDED takes them back.
  */
 @Slf4j
 @Service
@@ -48,6 +52,8 @@ public class OrderWorkflow {
     private final PaymentService paymentService;
     private final StockService stockService;
     private final PromotionUsageService promotionUsageService;
+    private final VoucherUsageService voucherUsageService;
+    private final PointsLedger pointsLedger;
     private final ApplicationEventPublisher events;
     private final Clock clock;
 
@@ -84,6 +90,14 @@ public class OrderWorkflow {
         }
         if (next == OrderStatus.CANCELLED || next == OrderStatus.REFUNDED) {
             promotionUsageService.release(order.getId());
+            voucherUsageService.release(order.getId(), now);
+        }
+        if (next == OrderStatus.DELIVERED) {
+            order.setPointsEarned(pointsLedger.earnForOrder(order.getId(), order.getUserId(),
+                    amountForPoints(order), order.isMemberOrder(), now));
+        }
+        if (next == OrderStatus.REFUNDED) {
+            pointsLedger.reverseForOrder(order.getId(), now);
         }
         orderRepository.save(order);
         historyRepository.save(OrderStatusHistory.of(order.getId(), next, actorId, cleanNote, now));
@@ -105,6 +119,11 @@ public class OrderWorkflow {
         move(order, OrderStatus.CANCELLED, null, EXPIRED_NOTE);
         log.info("Order {} cancelled: not paid by {}", order.getOrderNo(), order.getExpiresAt());
         return true;
+    }
+
+    /** What the customer paid for products: total − delivery fee (never below 0). */
+    static BigDecimal amountForPoints(Order order) {
+        return order.getTotalAmount().subtract(order.getDeliveryFee()).max(BigDecimal.ZERO);
     }
 
     /** Driver / tracking number can't change once the order is finished. */

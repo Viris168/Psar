@@ -1,6 +1,6 @@
 package com.psar.notification.entity;
 
-/** Points and subscription types come with their phases. */
+/** Subscription types come with Phase 8. */
 public enum NotificationType {
     LOW_STOCK,
     /** Staff: a new order to prepare (COD now; paid KHQR orders from Phase 5). */
@@ -14,5 +14,7 @@ public enum NotificationType {
     /** Admins / managers: money arrived for a cancelled order, refund it by hand. */
     PAYMENT_LATE,
     /** Customers: a promotion was announced (by a manager, or when it started). */
-    PROMOTION
+    PROMOTION,
+    /** Customer: a delivered order earned points. */
+    POINTS_EARNED
 }

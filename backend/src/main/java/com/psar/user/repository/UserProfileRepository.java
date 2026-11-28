@@ -2,6 +2,7 @@ package com.psar.user.repository;
 
 import com.psar.user.entity.UserProfile;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -26,4 +27,17 @@ public interface UserProfileRepository extends JpaRepository<UserProfile, Long> 
             where u.active = true and u.role = com.psar.user.entity.Role.STAFF and lower(p.position) = 'driver'
             order by u.id""")
     List<Long> findActiveDriverIds();
+
+    // ---- points balance (only UserPointsService; see its comment) -------------------------------------
+
+    /** Adds {@code delta} (±) unless the balance would go below 0: 1 = changed, 0 = not enough / no profile. */
+    @Modifying(flushAutomatically = true)
+    @Query(value = """
+            UPDATE user_profiles SET points_balance = points_balance + :delta, updated_at = NOW()
+            WHERE user_id = :userId AND points_balance + :delta >= 0
+            """, nativeQuery = true)
+    int changePoints(@Param("userId") Long userId, @Param("delta") int delta);
+
+    @Query("select p.pointsBalance from UserProfile p where p.user.id = :userId")
+    Optional<Integer> findPointsBalance(@Param("userId") Long userId);
 }

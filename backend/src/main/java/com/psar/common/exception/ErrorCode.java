@@ -40,6 +40,12 @@ public enum ErrorCode {
     INVALID_STATUS(HttpStatus.CONFLICT),
     /** A promotion's usage limit was reached while checking out (the whole checkout rolls back). */
     PROMOTION_EXHAUSTED(HttpStatus.CONFLICT),
+    /** The customer's points balance can't cover this (redeem, admin adjustment). */
+    INSUFFICIENT_POINTS(HttpStatus.CONFLICT),
+    /** The reward's last item was taken while redeeming. */
+    REWARD_OUT_OF_STOCK(HttpStatus.CONFLICT),
+    /** The voucher was used (or expired) while checking out (the whole checkout rolls back). */
+    VOUCHER_USED(HttpStatus.CONFLICT),
 
     // 413
     PAYLOAD_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE),
@@ -48,6 +54,8 @@ public enum ErrorCode {
     BUSINESS_RULE(HttpStatus.UNPROCESSABLE_ENTITY),
     /** Checkout with a coupon that can't be used (unknown, ended, used up, below its minimum, …). */
     COUPON_INVALID(HttpStatus.UNPROCESSABLE_ENTITY),
+    /** Checkout with a voucher that can't be used (unknown, used, expired, gives nothing off). */
+    VOUCHER_INVALID(HttpStatus.UNPROCESSABLE_ENTITY),
 
     // 500
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR);

@@ -9,10 +9,11 @@ import java.util.Set;
 /**
  * What {@link PricingCalculator#price} needs. Prices come from the database, never from the client.
  * {@code offers} are the promotions that can apply (automatic ones and at most one coupon), already filtered by
- * dates, limits and targets; pricing picks which ones are used. Phase 7 adds the reward voucher, Phase 8 the
- * member flag.
+ * dates, limits and targets; pricing picks which ones are used. {@code voucher} is the customer's reward voucher
+ * (null = none), already checked as theirs and usable; pricing decides what it takes off. Phase 8 adds the member
+ * flag.
  */
-public record PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer> offers) {
+public record PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer> offers, Voucher voucher) {
 
     public PricingInput {
         lines = List.copyOf(lines);
@@ -22,9 +23,33 @@ public record PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer>
         }
     }
 
-    /** No promotions. */
+    /** No promotions, no voucher. */
     public PricingInput(List<Line> lines, BigDecimal deliveryFee) {
-        this(lines, deliveryFee, List.of());
+        this(lines, deliveryFee, List.of(), null);
+    }
+
+    /** No voucher. */
+    public PricingInput(List<Line> lines, BigDecimal deliveryFee, List<Offer> offers) {
+        this(lines, deliveryFee, offers, null);
+    }
+
+    public enum VoucherType {
+        DISCOUNT_VOUCHER,
+        FREE_PRODUCT,
+        FREE_DELIVERY
+    }
+
+    /**
+     * One reward voucher (the third discount slot, after the order slot). Rules: task/task7.md "Voucher rules".
+     *
+     * @param discountAmount DISCOUNT_VOUCHER: dollars off the products; null otherwise
+     * @param productId      FREE_PRODUCT: one unit of this line free; null otherwise
+     */
+    public record Voucher(Long id, VoucherType type, BigDecimal discountAmount, Long productId) {
+        public Voucher {
+            Objects.requireNonNull(id, "id");
+            Objects.requireNonNull(type, "type");
+        }
     }
 
     public record Line(Long productId, int quantity, BigDecimal unitPrice) {

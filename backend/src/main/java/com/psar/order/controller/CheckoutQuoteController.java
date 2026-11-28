@@ -32,7 +32,8 @@ public class CheckoutQuoteController {
     public CheckoutQuoteResponse quote(@AuthenticationPrincipal AuthenticatedUser me,
                                        @RequestParam UUID addressPublicId,
                                        @RequestParam PaymentMethod paymentMethod,
-                                       @RequestParam(required = false) String couponCode) {
-        return checkoutQuoteService.quote(me.userId(), addressPublicId, paymentMethod, couponCode);
+                                       @RequestParam(required = false) String couponCode,
+                                       @RequestParam(required = false) String voucherCode) {
+        return checkoutQuoteService.quote(me.userId(), addressPublicId, paymentMethod, couponCode, voucherCode);
     }
 }

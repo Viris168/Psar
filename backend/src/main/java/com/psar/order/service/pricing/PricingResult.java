@@ -10,6 +10,9 @@ import java.util.List;
  *                       {@code deliveryFee} 0 (and is listed in {@code appliedOffers} with the waived fee)
  * @param appliedOffers  every offer that took something off, one entry per offer (an ITEM offer's lines summed)
  * @param couponStatus   what happened to the coupon offer, if there was one
+ * @param rewardDiscount the voucher (DISCOUNT_VOUCHER / FREE_PRODUCT); FREE_DELIVERY instead makes
+ *                       {@code deliveryFee} 0
+ * @param voucherStatus  what happened to the voucher, if there was one
  */
 public record PricingResult(
         List<Line> lines,
@@ -20,7 +23,8 @@ public record PricingResult(
         BigDecimal deliveryFee,
         BigDecimal total,
         List<AppliedOffer> appliedOffers,
-        CouponStatus couponStatus
+        CouponStatus couponStatus,
+        VoucherStatus voucherStatus
 ) {
     public PricingResult {
         lines = List.copyOf(lines);
@@ -47,5 +51,13 @@ public record PricingResult(
         BELOW_MINIMUM,
         /** Item coupon: on none of its lines does it beat the automatic promotion already there. */
         NOT_BETTER
+    }
+
+    public enum VoucherStatus {
+        /** No voucher in the input. */
+        NONE,
+        APPLIED,
+        /** It would take nothing off (product not in the cart, fee already 0, nothing left to discount). */
+        NO_BENEFIT
     }
 }

@@ -119,6 +119,19 @@ public class Order extends BaseEntity {
     @Column(name = "delivery_fee", nullable = false, precision = 12, scale = 2)
     private BigDecimal deliveryFee;
 
+    // loyalty
+    /** The reward voucher this order used (kept after a cancel gives it back, for history). */
+    @Column(name = "reward_redemption_id")
+    private Long rewardRedemptionId;
+
+    /** The customer was a member at checkout (Phase 8; always false until then). */
+    @Column(name = "is_member_order", nullable = false)
+    private boolean memberOrder;
+
+    /** Set when the order is delivered. */
+    @Column(name = "points_earned", nullable = false)
+    private int pointsEarned;
+
     @Column(name = "total_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount;
 

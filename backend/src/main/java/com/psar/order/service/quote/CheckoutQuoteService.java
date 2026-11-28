@@ -4,6 +4,9 @@ import com.psar.catalog.dto.response.SellableProduct;
 import com.psar.catalog.service.ProductCatalogService;
 import com.psar.common.exception.BusinessRuleException;
 import com.psar.common.exception.ErrorCode;
+import com.psar.loyalty.dto.response.VoucherCheck;
+import com.psar.loyalty.dto.response.VoucherOffer;
+import com.psar.loyalty.service.VoucherService;
 import com.psar.order.dto.response.CheckoutQuoteResponse;
 import com.psar.order.entity.Cart;
 import com.psar.order.entity.CartItem;
@@ -26,6 +29,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
+import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -48,6 +52,7 @@ public class CheckoutQuoteService {
     private final DeliveryQuoteService deliveryQuoteService;
     private final PricingCalculator pricingCalculator;
     private final PromotionService promotionService;
+    private final VoucherService voucherService;
     private final Clock clock;
 
     /**
@@ -56,11 +61,12 @@ public class CheckoutQuoteService {
      * @param couponCode optional
      */
     @Transactional(readOnly = true)
-    public CheckoutQuoteResponse quote(Long userId, UUID addressPublicId, PaymentMethod method, String couponCode) {
+    public CheckoutQuoteResponse quote(Long userId, UUID addressPublicId, PaymentMethod method, String couponCode,
+                                       String voucherCode) {
         Map<Long, Integer> quantities = quantities(
                 cartRepository.findByUserId(userId).map(Cart::getItems).orElse(List.of()));
         AddressSnapshot address = addressLookupService.requireOwned(userId, addressPublicId);
-        return toResponse(price(userId, quantities, address, method, couponCode));
+        return toResponse(price(userId, quantities, address, method, couponCode, voucherCode));
     }
 
     /**
@@ -71,7 +77,7 @@ public class CheckoutQuoteService {
      */
     @Transactional(readOnly = true)
     public PricedCart price(Long userId, Map<Long, Integer> quantities, AddressSnapshot address,
-                            PaymentMethod method, String couponCode) {
+                            PaymentMethod method, String couponCode, String voucherCode) {
         if (quantities.isEmpty()) {
             throw new BusinessRuleException("Your cart is empty");
         }
@@ -90,10 +96,19 @@ public class CheckoutQuoteService {
             SellableProduct product = products.get(line.productId());
             return new PromotionCartLine(product.id(), product.categoryId(), product.parentCategoryId());
         }).toList();
-        OfferSet offers = promotionService.offersFor(userId, promotionLines, couponCode, clock.instant());
+        Instant now = clock.instant();
+        OfferSet offers = promotionService.offersFor(userId, promotionLines, couponCode, now);
+        VoucherCheck voucher = voucherService.forCheckout(userId, voucherCode, now);
         PricingResult pricing = pricingCalculator.price(new PricingInput(lines, delivery.fee(),
-                offers.offers().stream().map(CheckoutQuoteService::toPricing).toList()));
-        return new PricedCart(address, method, delivery, products, offers, pricing);
+                offers.offers().stream().map(CheckoutQuoteService::toPricing).toList(),
+                voucher.offer() == null ? null : toPricing(voucher.offer())));
+        return new PricedCart(address, method, delivery, products, offers, voucher, pricing);
+    }
+
+    /** Loyalty module record → pricing's own (the type travels as its name). */
+    private static PricingInput.Voucher toPricing(VoucherOffer voucher) {
+        return new PricingInput.Voucher(voucher.redemptionId(), PricingInput.VoucherType.valueOf(voucher.type()),
+                voucher.discountAmount(), voucher.productId());
     }
 
     /** Promotion module record → pricing's own (enum names travel as strings between modules). */
