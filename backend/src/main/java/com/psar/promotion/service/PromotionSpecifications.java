@@ -53,11 +53,9 @@ final class PromotionSpecifications {
                 cb.like(cb.lower(root.get("couponCode")), pattern, ESCAPE));
     }
 
-    /** Storefront: active, in its dates, automatic, not members-only. */
+    /** Storefront: active, in its dates, automatic (members-only ones included, flagged in the response). */
     static Specification<Promotion> shownInStore(Instant now) {
-        return hasStatus(PromotionStatus.ACTIVE, now)
-                .and(isCoupon(false))
-                .and((root, query, cb) -> cb.isFalse(root.get("membersOnly")));
+        return hasStatus(PromotionStatus.ACTIVE, now).and(isCoupon(false));
     }
 
     private static String escapeLike(String value) {

@@ -42,8 +42,8 @@ public class PromotionService {
      *   <li>automatic ones that are active, in their dates, with uses left (usage limit and this user's
      *       per-user limit, counting only uses that were not given back) and matching at least one line;
      *       ITEM offers list exactly the matching product ids (CATEGORIES: the category or its parent)</li>
-     *   <li>members-only promotions: <b>Step 0</b> still skips them whatever {@code member} says (Agent C of
-     *       Phase 8 includes them for members)</li>
+     *   <li>members-only promotions (automatic or coupon) only when {@code member} is true; a non-member's
+     *       members-only coupon is "for members only"</li>
      *   <li>the coupon, looked up case-insensitively, if it passes the same checks; otherwise
      *       {@link OfferSet#couponProblem} says why (unknown, not started, ended, used up, already used by
      *       you, members only, nothing in the cart it applies to)</li>
@@ -58,7 +58,9 @@ public class PromotionService {
     public OfferSet offersFor(Long userId, List<PromotionCartLine> lines, String couponCode, boolean member,
                               Instant now) {
         String code = Promotion.normaliseCode(couponCode);
-        List<Promotion> automatic = promotionRepository.findRunningAutomatic(now);
+        List<Promotion> automatic = member
+                ? promotionRepository.findRunningAutomaticForMember(now)
+                : promotionRepository.findRunningAutomatic(now);
         Optional<Promotion> coupon = code == null ? Optional.empty() : promotionRepository.findByCouponCode(code);
 
         List<Promotion> considered = new ArrayList<>(automatic);
@@ -74,7 +76,7 @@ public class PromotionService {
 
         String problem = null;
         if (code != null) {
-            problem = coupon.isEmpty() ? unknown(code) : couponProblem(coupon.get(), code, now, myUses);
+            problem = coupon.isEmpty() ? unknown(code) : couponProblem(coupon.get(), code, member, now, myUses);
             if (problem == null) {
                 Optional<PromotionOffer> offer = toOffer(coupon.get(), lines);
                 if (offer.isPresent()) {
@@ -115,7 +117,8 @@ public class PromotionService {
     }
 
     /** Why this coupon can't be used now, for the customer; null if it can (its targets are checked after). */
-    private static String couponProblem(Promotion coupon, String code, Instant now, Map<Long, Long> myUses) {
+    private static String couponProblem(Promotion coupon, String code, boolean member, Instant now,
+                                        Map<Long, Long> myUses) {
         if (!coupon.isActive()) {
             return unknown(code);
         }
@@ -125,7 +128,7 @@ public class PromotionService {
         if (!coupon.isRunningAt(now)) {
             return "Coupon " + code + " has expired";
         }
-        if (coupon.isMembersOnly()) {
+        if (coupon.isMembersOnly() && !member) {
             return "Coupon " + code + " is for members only";
         }
         if (coupon.getUsageLimit() != null && coupon.getUsedCount() >= coupon.getUsageLimit()) {

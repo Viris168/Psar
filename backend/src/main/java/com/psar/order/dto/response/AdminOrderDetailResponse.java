@@ -7,7 +7,10 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-/** The staff order page: the customer's view plus the customer, the assigned driver and who changed what. */
+/**
+ * The staff order page: the customer's view plus the customer, the assigned driver and who changed what.
+ * {@code memberOrder} / {@code freeMemberDelivery} as in {@link OrderDetailResponse}.
+ */
 public record AdminOrderDetailResponse(
         UUID publicId,
         String orderNo,
@@ -24,6 +27,8 @@ public record AdminOrderDetailResponse(
         OrderMoneyResponse money,
         List<OrderPromotionView> promotions,
         OrderVoucherResponse voucher,
+        boolean memberOrder,
+        boolean freeMemberDelivery,
         OrderDeliveryResponse delivery,
         List<AdminOrderTimelineEntryResponse> timeline
 ) {

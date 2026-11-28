@@ -38,8 +38,14 @@ import java.util.Optional;
  *       automatic ORDER offer applies; if it wins on none it is {@code NOT_BETTER}.</li>
  *   <li><b>Order coupon.</b> Takes the slot whenever its minimum is met (checked against the subtotal after item
  *       discounts), even when an automatic ORDER offer would give more (customer's choice).</li>
- *   <li>A coupon that does not apply ({@code BELOW_MINIMUM} / {@code NOT_BETTER}) is priced as if it had not been
- *       entered: the best automatic ORDER offer takes the slot. The quote shows that price; checkout rejects it.</li>
+ *   <li><b>Free member delivery</b> (task/task8.md "Benefit rules"). With {@link PricingInput#memberFreeDelivery}
+ *       the delivery fee is 0 from the start and {@code memberDeliverySaving} is the fee waived. An automatic
+ *       FREE_DELIVERY promotion then takes nothing off, so it is not applied and another ORDER offer can take the
+ *       slot; a FREE_DELIVERY coupon is {@code NO_BENEFIT} (checked before its minimum) and priced as if not
+ *       entered; a FREE_DELIVERY voucher is {@code NO_BENEFIT} (fee already 0).</li>
+ *   <li>A coupon that does not apply ({@code BELOW_MINIMUM} / {@code NOT_BETTER} / {@code NO_BENEFIT}) is priced
+ *       as if it had not been entered: the best automatic ORDER offer takes the slot. The quote shows that price;
+ *       checkout rejects it.</li>
  *   <li><b>Order discount</b> is taken from the subtotal after item discounts and never exceeds it (a fixed amount
  *       larger than what is left takes it to 0). PERCENTAGE is capped by {@code maxDiscount}. FREE_DELIVERY's
  *       discount is the delivery fee it waives. Automatic ORDER offers are compared by that amount (ties as for
@@ -80,7 +86,10 @@ public final class PricingCalculator {
     public PricingResult price(PricingInput input) {
         Objects.requireNonNull(input, "input");
         input.offers().forEach(PricingCalculator::validate);
-        BigDecimal fee = money(nonNegative(input.deliveryFee(), "deliveryFee"));
+        BigDecimal quotedFee = money(nonNegative(input.deliveryFee(), "deliveryFee"));
+        // 0. Free member delivery: the fee is waived before the order slot, so nothing later can waive it again.
+        BigDecimal memberDeliverySaving = input.memberFreeDelivery() ? quotedFee : ZERO;
+        BigDecimal fee = quotedFee.subtract(memberDeliverySaving);
         List<BaseLine> baseLines = input.lines().stream().map(PricingCalculator::baseLine).toList();
         BigDecimal subtotal = money(baseLines.stream().map(BaseLine::lineTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add));
@@ -125,7 +134,9 @@ public final class PricingCalculator {
         Candidate orderPick = null;
         boolean couponHoldsSlot = couponStatus == PricingResult.CouponStatus.APPLIED;
         if (coupon.isPresent() && coupon.get().level() == PricingInput.OfferLevel.ORDER) {
-            if (meetsMinimum(coupon.get(), afterItems)) {
+            if (input.memberFreeDelivery() && coupon.get().type() == PricingInput.OfferType.FREE_DELIVERY) {
+                couponStatus = PricingResult.CouponStatus.NO_BENEFIT;
+            } else if (meetsMinimum(coupon.get(), afterItems)) {
                 orderPick = orderCandidate(coupon.get(), afterItems, fee);
                 couponStatus = PricingResult.CouponStatus.APPLIED;
                 couponHoldsSlot = true;
@@ -175,9 +186,9 @@ public final class PricingCalculator {
                 .map(e -> new PricingResult.AppliedOffer(e.getKey(), e.getValue().level, money(e.getValue().sum)))
                 .toList();
         BigDecimal discounts = productDiscount.add(orderDiscount).add(rewardDiscount);
-        // Phase 8 Step 0: memberFreeDelivery is not used yet (Agent C), so nothing is waived for members
         return new PricingResult(lines, subtotal, productDiscount, orderDiscount, rewardDiscount, deliveryFee,
-                total(subtotal, discounts, deliveryFee), appliedOffers, couponStatus, voucherStatus, ZERO);
+                total(subtotal, discounts, deliveryFee), appliedOffers, couponStatus, voucherStatus,
+                memberDeliverySaving);
     }
 
     /** total = subtotal - discounts + deliveryFee, never below zero. */

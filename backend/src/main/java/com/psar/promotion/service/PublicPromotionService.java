@@ -37,8 +37,8 @@ public class PublicPromotionService {
     private final Clock clock;
 
     /**
-     * Active, in their dates, automatic (no coupon) and not members-only (nobody is a member before Phase 8).
-     * Ending soonest first by default.
+     * Active, in their dates and automatic (no coupon). Members-only ones are listed too, flagged
+     * {@code membersOnly}, so non-members see what membership would give them. Ending soonest first by default.
      */
     @Transactional(readOnly = true)
     public PageResponse<PublicPromotionResponse> listRunning(Pageable pageable) {

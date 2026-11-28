@@ -105,12 +105,16 @@ public class CheckoutQuoteService {
         Membership membership = membershipService.membership(userId, now);
         OfferSet offers = promotionService.offersFor(userId, promotionLines, couponCode, membership.member(), now);
         VoucherCheck voucher = voucherService.forCheckout(userId, voucherCode, now);
-        boolean memberFreeDelivery = membership.freeCityDelivery()
-                && DeliveryType.CITY.name().equals(address.deliveryType());
+        boolean memberFreeDelivery = memberFreeDelivery(membership, address);
         PricingResult pricing = pricingCalculator.price(new PricingInput(lines, delivery.fee(),
                 offers.offers().stream().map(CheckoutQuoteService::toPricing).toList(),
                 voucher.offer() == null ? null : toPricing(voucher.offer()), memberFreeDelivery));
         return new PricedCart(address, method, delivery, products, offers, voucher, membership, pricing);
+    }
+
+    /** Free member delivery: a member whose current plan gives free city delivery, on a CITY order. */
+    private static boolean memberFreeDelivery(Membership membership, AddressSnapshot address) {
+        return membership.freeCityDelivery() && DeliveryType.CITY.name().equals(address.deliveryType());
     }
 
     /** Loyalty module record → pricing's own (the type travels as its name). */
@@ -152,7 +156,9 @@ public class CheckoutQuoteService {
                     + PricingCalculator.money(coupon.minOrderAmount()).toPlainString();
             case NOT_BETTER -> "Coupon " + code + " gives no more off the products in your cart than their "
                     + "current promotion";
-            case NO_BENEFIT -> "Coupon " + code + " gives nothing off this order";
+            case NO_BENEFIT -> memberFreeDelivery(cart.membership(), cart.address())
+                    ? "Coupon " + code + " gives nothing off: delivery on this order is already free for members"
+                    : "Coupon " + code + " gives nothing off this order";
             case NONE -> throw new IllegalStateException("handled above");
         };
     }
@@ -183,7 +189,9 @@ public class CheckoutQuoteService {
 
     private static String noBenefitReason(PricedCart cart, VoucherOffer voucher) {
         return switch (PricingInput.VoucherType.valueOf(voucher.type())) {
-            case FREE_DELIVERY -> "gives nothing off: delivery on this order is already free";
+            case FREE_DELIVERY -> memberFreeDelivery(cart.membership(), cart.address())
+                    ? "gives nothing off: delivery on this order is already free for members"
+                    : "gives nothing off: delivery on this order is already free";
             case FREE_PRODUCT -> cart.products().containsKey(voucher.productId())
                     ? "gives nothing off: that product is already free in your cart"
                     : "(" + voucher.rewardName() + ") needs its product in your cart";
@@ -231,11 +239,15 @@ public class CheckoutQuoteService {
         CheckoutQuoteResponse.Voucher voucher = check.code() == null ? null
                 : new CheckoutQuoteResponse.Voucher(check.code(),
                 check.offer() == null ? null : check.offer().rewardName(), voucherProblem == null, voucherProblem);
+        Membership membership = cart.membership();
+        CheckoutQuoteResponse.Member member = new CheckoutQuoteResponse.Member(membership.member(),
+                membership.planName(), membership.memberUntil(), memberFreeDelivery(membership, cart.address()),
+                pricing.memberDeliverySaving());
         return new CheckoutQuoteResponse(lines, pricing.subtotal(), pricing.productDiscount(),
                 pricing.orderDiscount(), pricing.rewardDiscount(), pricing.deliveryFee(), pricing.total(),
                 DeliveryType.valueOf(cart.address().deliveryType()),
                 cart.delivery().company() == null ? null : cart.delivery().company().name(),
-                cart.paymentMethod(), promotions, coupon, voucher);
+                cart.paymentMethod(), promotions, coupon, voucher, member);
     }
 
     /** Cart item quantities in cart order (for callers that already hold the cart, e.g. checkout). */

@@ -11,6 +11,7 @@ import com.psar.order.dto.response.OrderListItemResponse;
 import com.psar.order.dto.response.OrderMoneyResponse;
 import com.psar.order.dto.response.OrderTimelineEntryResponse;
 import com.psar.order.dto.response.OrderVoucherResponse;
+import com.psar.order.entity.DeliveryType;
 import com.psar.order.entity.Order;
 import com.psar.order.entity.OrderItem;
 import com.psar.order.entity.OrderStatusHistory;
@@ -63,7 +64,8 @@ public interface OrderMapper {
         return new OrderDetailResponse(order.getPublicId(), order.getOrderNo(), order.getStatus().name(),
                 order.getPaymentMethod().name(), paymentStatus, order.getExpiresAt(), order.getNote(),
                 order.getCreatedAt(), toItems(order.getItems()), toMoney(order), promotions,
-                toVoucher(order, voucher), toDelivery(order, trackingUrl), toTimeline(history));
+                toVoucher(order, voucher), order.isMemberOrder(), freeMemberDelivery(order, promotions, voucher),
+                toDelivery(order, trackingUrl), toTimeline(history));
     }
 
     default AdminOrderDetailResponse toAdminDetail(Order order, String paymentStatus, String trackingUrl,
@@ -74,7 +76,26 @@ public interface OrderMapper {
         return new AdminOrderDetailResponse(order.getPublicId(), order.getOrderNo(), order.getStatus().name(),
                 order.getPaymentMethod().name(), paymentStatus, order.getExpiresAt(), order.getNote(),
                 order.getCreatedAt(), customer, assignedDriver, order.getAssignedAt(), toItems(order.getItems()),
-                toMoney(order), promotions, toVoucher(order, voucher), toDelivery(order, trackingUrl), timeline);
+                toMoney(order), promotions, toVoucher(order, voucher), order.isMemberOrder(),
+                freeMemberDelivery(order, promotions, voucher), toDelivery(order, trackingUrl), timeline);
+    }
+
+    /**
+     * The fee was waived for the member (task/task8.md "Benefit rules"; nothing extra is stored): a member CITY
+     * order with fee 0, unless a FREE_DELIVERY voucher or promotion is what made it 0 (possible only with a plan
+     * without free city delivery). A FREE_DELIVERY promotion is the ORDER one that took something off while the
+     * order discount stayed 0 (its snapshot is the fee it waived).
+     */
+    default boolean freeMemberDelivery(Order order, List<OrderPromotionView> promotions, OrderVoucherView voucher) {
+        if (!order.isMemberOrder() || order.getDeliveryType() != DeliveryType.CITY
+                || order.getDeliveryFee().signum() != 0) {
+            return false;
+        }
+        if (voucher != null && "FREE_DELIVERY".equals(voucher.rewardType())) {
+            return false;
+        }
+        return order.getOrderDiscount().signum() != 0 || promotions.stream()
+                .noneMatch(p -> "ORDER".equals(p.level()) && p.discountAmount().signum() > 0);
     }
 
     /** The voucher with the discount the order snapshotted ({@code rewardDiscount}); null if none was used. */
