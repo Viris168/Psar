@@ -49,8 +49,9 @@ Swagger UI: `http://localhost:8080/swagger-ui.html` · RabbitMQ UI: `http://loca
 
 > Update this line as work progresses.
 
-**Phase 6 — Promotions & coupons: done.** Next: Phase 7 (points & reward vouchers — the third discount slot). ABA PayWay / cards plug into `PaymentGateway` (own phase, needs a PayWay merchant account).
-Phase 6 notes: members-only promotions are saved but never apply until Phase 8; the promotion broadcast is in-process until Phase 9 (RabbitMQ batches); integration tests deactivate every promotion after each test (`IntegrationTest`), so create the ones a test needs inside it.
+**Phase 7 — Points & rewards: done.** Next: Phase 8 (subscriptions: members get free city delivery, member points and members-only promotions). ABA PayWay / cards plug into `PaymentGateway` (own phase, needs a PayWay merchant account).
+Notes: points are earned in the DELIVERED transaction itself (not an after-commit listener, so they can't be lost before RabbitMQ / the outbox in Phase 9); `points_balance`, reward `stock` and voucher `status` are read-only in JPA and change only through their atomic UPDATEs; members-only promotions and `member_points` apply from Phase 8 (`is_member_order` is always false until then); promotion broadcasts are in-process until Phase 9. Integration tests deactivate every promotion and put the two seeded point rules back after each test (`IntegrationTest`).
+Known gap: refunding an order whose own points already expired takes the same number from the customer's other points (only matters for refunds more than a year after delivery).
 Open: delivery companies still expose the internal `id` (no `public_id` in V1); not yet tried against real accounts: Cloudinary uploads, Bakong (`BAKONG_MODE=bakong` + token) — tests use in-memory / fake stand-ins.
 
 Phases: 0 Setup → 1 Users → 2 Catalog & inventory → 3 Audit & notifications → 4 Orders & checkout → 5 Payments (MVP) → 6 Promotions → 7 Points → 8 Subscription → 9 RabbitMQ & jobs → 10 Dashboard → 11 AI chatbot → 12 Tests → 13 Launch.
