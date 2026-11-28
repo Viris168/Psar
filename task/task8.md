@@ -170,7 +170,9 @@ Already built and tested. Every agent builds on these files and **must not chang
   end of the last ACTIVE period of the unbroken chain that covers `now`; not a member → `(false, null, null,
   false)`. `memberIds(Pageable, now)` for the broadcast (Agent C uses it).
 - **Activation (Agent B)** — `subscription.service.SubscriptionActivation.activate(subscriptionId, paymentId,
-  paidAt)`, `Propagation.MANDATORY`, called by Step 0's `SubscriptionPaymentListener` (plain `@EventListener`,
+  paidAt)`, `Propagation.MANDATORY` (as built: a per-customer advisory lock, `lockActivationsOf`, instead of
+  `lockAllForUser` — confirmation already holds the paid row, so locking all rows would deadlock two payments of
+  one customer), called by Step 0's `SubscriptionPaymentListener` (plain `@EventListener`,
   same transaction). Step 0 version: PENDING → ACTIVE, stacked after the last ACTIVE period; B adds
   `lockAllForUser`, CANCELLED-as-unpaid, and the event `SubscriptionActivatedEvent(userId, subscriptionId)`.
 - **Buying (Agent A)** — `subscription.service.SubscriptionPurchaseService.buy(userId, planPublicId, now)`,
@@ -209,7 +211,7 @@ Already built and tested. Every agent builds on these files and **must not chang
 ### Build
 - **Plans** `/api/admin/subscription-plans` (ADMIN): list, create, update, deactivate; name unique (409),
   `duration_months` 1 or 12, price > 0 (scale 2); audit rows. Editing a plan never changes bought periods.
-  Public `GET /api/subscription-plans`: active plans with price per month (yearly ÷ 12, HALF_UP), never internal ids.
+  Public `GET /api/public/subscription-plans` (anonymous requests are only allowed on `/api/public/**`): active plans with price per month (yearly ÷ 12, HALF_UP), never internal ids.
 - **Buy** `POST /api/subscriptions` `{planId}` (CUSTOMER): inactive / unknown plan → 422 `PLAN_INACTIVE` / 404;
   one transaction: PENDING row with snapshots, `expires_at = now + 15 min`,
   `PaymentService.createForSubscription`; returns the subscription with its payment (KHQR string, expiry).
@@ -315,7 +317,7 @@ with `-Dsurefire.runOrder=reversealphabetical`); endpoints look right in Swagger
 ## Done when
 
 - [x] Step 0 merged
-- [ ] Agent A merged
-- [ ] Agent B merged
-- [ ] Agent C merged
-- [ ] End-to-end test passes (`SubscriptionEndToEndTest`); `CLAUDE.md` "Current phase" → Phase 8 done
+- [x] Agent A merged
+- [x] Agent B merged
+- [x] Agent C merged
+- [x] End-to-end test passes (`SubscriptionEndToEndTest`); `CLAUDE.md` "Current phase" → Phase 8 done

@@ -49,8 +49,8 @@ Swagger UI: `http://localhost:8080/swagger-ui.html` · RabbitMQ UI: `http://loca
 
 > Update this line as work progresses.
 
-**Phase 7 — Points & rewards: done.** Next: Phase 8 (subscriptions: members get free city delivery, member points and members-only promotions). ABA PayWay / cards plug into `PaymentGateway` (own phase, needs a PayWay merchant account).
-Notes: points are earned in the DELIVERED transaction itself (not an after-commit listener, so they can't be lost before RabbitMQ / the outbox in Phase 9); `points_balance`, reward `stock` and voucher `status` are read-only in JPA and change only through their atomic UPDATEs; members-only promotions and `member_points` apply from Phase 8 (`is_member_order` is always false until then); promotion broadcasts are in-process until Phase 9. Integration tests deactivate every promotion and put the two seeded point rules back after each test (`IntegrationTest`).
+**Phase 8 — Subscriptions: done.** Next: Phase 9 (RabbitMQ, outbox and background jobs). ABA PayWay / cards plug into `PaymentGateway` (own phase, needs a PayWay merchant account).
+Notes: one `user_subscriptions` row per purchase; renewals stack (a new period starts when the last ACTIVE one ends) and ACTIVE periods of one customer never overlap (exclusion constraint); a customer is a member ⇔ an ACTIVE period covers now (`MembershipService`, by dates, not the expiry job). Subscription payments are never LATE: a payment after the 15 minutes still activates the period. Activation serializes per customer with an advisory lock (confirmation already holds the paid row). Members get free CITY delivery (fee waived before the order slot), member points (`is_member_order` snapshot at checkout) and members-only promotions (broadcast to members only). Points are earned in the DELIVERED transaction itself; `points_balance`, reward `stock` and voucher `status` change only through their atomic UPDATEs; promotion broadcasts and subscription notifications are in-process until Phase 9. Integration tests deactivate every promotion, put the two seeded point rules and the two seeded plans back after each test (`IntegrationTest`); a customer made a member stays one, so tests use their own customers.
 Known gap: refunding an order whose own points already expired takes the same number from the customer's other points (only matters for refunds more than a year after delivery).
 Open: delivery companies still expose the internal `id` (no `public_id` in V1); not yet tried against real accounts: Cloudinary uploads, Bakong (`BAKONG_MODE=bakong` + token) — tests use in-memory / fake stand-ins.
 
@@ -152,4 +152,4 @@ Only build what the current phase needs. Do not add tables or features from late
 | Khan / Sangkat | District / commune in Phnom Penh |
 | Snapshot | Value copied into the order at checkout so history never changes |
 | Outbox | Table of events written in the same transaction, published to RabbitMQ afterwards |
-| Member | User with an ACTIVE subscription |
+| Member | User with an ACTIVE subscription period covering now (start ≤ now < end) |

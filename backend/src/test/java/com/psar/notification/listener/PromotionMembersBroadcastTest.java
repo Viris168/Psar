@@ -63,7 +63,7 @@ class PromotionMembersBroadcastTest extends IntegrationTest {
                 .andExpect(status().isOk());
 
         assertThat(notes(member, promotion)).hasSize(1);
-        assertThat(notes(member, promotion).getFirst().getMessage()).contains("$3.00 off", code);
+        assertThat(notes(member, promotion).getFirst().getMessage()).contains("$3.00 off", code, "For members only.");
         assertThat(notes(yearlyMember, promotion)).hasSize(1);
         assertThat(notes(notMember, promotion)).isEmpty();
         assertThat(notes(formerMember, promotion)).isEmpty();
@@ -84,6 +84,7 @@ class PromotionMembersBroadcastTest extends IntegrationTest {
 
         assertThat(notes(member, promotion)).hasSize(1);
         assertThat(notes(notMember, promotion)).hasSize(1);
+        assertThat(notes(notMember, promotion).getFirst().getMessage()).doesNotContain("members only");
     }
 
     private List<Notification> notes(User user, Promotion promotion) {

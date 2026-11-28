@@ -113,7 +113,7 @@ public class PromotionNotificationListener {
         return sent;
     }
 
-    /** e.g. "Big sale. 20% off — until 31 Dec 2026. Use code WELCOME5 at checkout." */
+    /** e.g. "Big sale. 20% off — until 31 Dec 2026. Use code WELCOME5 at checkout." (+ " For members only.") */
     static String message(PromotionAnnouncement p) {
         StringBuilder text = new StringBuilder();
         if (p.description() != null && !p.description().isBlank()) {
@@ -126,6 +126,9 @@ public class PromotionNotificationListener {
         text.append(" — until ").append(DATE.format(p.endsAt().atZone(SHOP_ZONE))).append('.');
         if (p.couponCode() != null) {
             text.append(" Use code ").append(p.couponCode()).append(" at checkout.");
+        }
+        if (p.membersOnly()) {
+            text.append(" For members only.");
         }
         return text.toString();
     }
