@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 public interface PointRuleRepository extends JpaRepository<PointRule, Long> {
 
@@ -12,4 +13,9 @@ public interface PointRuleRepository extends JpaRepository<PointRule, Long> {
     List<PointRule> findAllByActiveTrueOrderByMinAmountDesc();
 
     boolean existsByMinAmount(BigDecimal minAmount);
+
+    /** NUMERIC equality, so 50 and 50.00 are the same rule. */
+    Optional<PointRule> findByMinAmount(BigDecimal minAmount);
+
+    boolean existsByMinAmountAndIdNot(BigDecimal minAmount, Long id);
 }
