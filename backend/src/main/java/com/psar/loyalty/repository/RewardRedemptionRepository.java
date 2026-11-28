@@ -47,4 +47,38 @@ public interface RewardRedemptionRepository extends JpaRepository<RewardRedempti
             WHERE used_order_id = :orderId AND status = 'USED'
             """, nativeQuery = true)
     int giveBack(@Param("orderId") Long orderId, @Param("now") Instant now);
+
+    // ---- Agent B: my vouchers, voucher expiry ---------------------------------------------------------
+
+    /** The user's vouchers that can still be used: AVAILABLE and not past {@code expires_at}; newest first. */
+    @Query("""
+            SELECT r FROM RewardRedemption r
+            WHERE r.userId = :userId AND r.status = com.psar.loyalty.entity.RedemptionStatus.AVAILABLE
+              AND r.expiresAt > :now
+            ORDER BY r.createdAt DESC, r.id DESC
+            """)
+    Page<RewardRedemption> findUsableByUserId(@Param("userId") Long userId, @Param("now") Instant now,
+                                              Pageable pageable);
+
+    /** EXPIRED ones, and AVAILABLE ones past {@code expires_at} the expiry job hasn't reached yet; newest first. */
+    @Query("""
+            SELECT r FROM RewardRedemption r
+            WHERE r.userId = :userId
+              AND (r.status = com.psar.loyalty.entity.RedemptionStatus.EXPIRED
+                   OR (r.status = com.psar.loyalty.entity.RedemptionStatus.AVAILABLE AND r.expiresAt <= :now))
+            ORDER BY r.createdAt DESC, r.id DESC
+            """)
+    Page<RewardRedemption> findExpiredByUserId(@Param("userId") Long userId, @Param("now") Instant now,
+                                               Pageable pageable);
+
+    /**
+     * VoucherExpiryJob: every AVAILABLE voucher whose {@code expires_at} has passed → EXPIRED (USED ones are left
+     * alone; a used voucher given back after its date becomes EXPIRED in {@link #giveBack}). Idempotent.
+     */
+    @Modifying(flushAutomatically = true)
+    @Query(value = """
+            UPDATE reward_redemptions SET status = 'EXPIRED', updated_at = NOW()
+            WHERE status = 'AVAILABLE' AND expires_at <= :now
+            """, nativeQuery = true)
+    int expireOverdue(@Param("now") Instant now);
 }
