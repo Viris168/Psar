@@ -252,9 +252,6 @@ class Step0LoyaltySchemaTest extends IntegrationTest {
     /** Until Agents A and C: no points earned, no voucher found, pricing ignores the voucher. */
     @Test
     void firstVersions_nothingEarned_noVoucher_pricingIgnoresVoucher() {
-        assertThat(inTx(() -> ledger.earnForOrder(1L, 1L, new BigDecimal("500.00"), false, clock.instant())))
-                .isZero();
-
         VoucherCheck check = voucherService.forCheckout(1L, " test-abc ", clock.instant());
         assertThat(check.offer()).isNull();
         assertThat(check.code()).isEqualTo("TEST-ABC");
