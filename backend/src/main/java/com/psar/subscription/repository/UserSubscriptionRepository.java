@@ -58,4 +58,40 @@ public interface UserSubscriptionRepository extends JpaRepository<UserSubscripti
             select count(distinct s.userId) from UserSubscription s
             where s.status = com.psar.subscription.entity.SubscriptionStatus.ACTIVE and s.startDate <= :now and s.endDate > :now""")
     Page<Long> findMemberIds(@Param("now") Instant now, Pageable pageable);
+
+    // ---- Agent B: activation, expiry job, admin ---------------------------------------------------
+
+    /**
+     * Serializes every activation of one customer (a transaction-scoped PostgreSQL advisory lock, released at
+     * commit / rollback). Activation can't use {@link #lockAllForUser}: payment confirmation already holds the
+     * row lock of the period being paid, so two activations of one customer would each wait for the other's
+     * row (a deadlock).
+     */
+    @Query(value = "select count(*) from (select pg_advisory_xact_lock(8, cast(:userId as integer))) l",
+            nativeQuery = true)
+    long lockActivationsOf(@Param("userId") Long userId);
+
+    /** For locking: whose period this is, without loading the row into the persistence context. */
+    @Query("select s.userId from UserSubscription s where s.publicId = :publicId")
+    Optional<Long> findUserIdByPublicId(@Param("publicId") UUID publicId);
+
+    /** Customers with an ACTIVE period that has ended ({@code end_date <= now}): the expiry job's work. */
+    @Query("""
+            select distinct s.userId from UserSubscription s
+            where s.status = com.psar.subscription.entity.SubscriptionStatus.ACTIVE and s.endDate <= :now""")
+    List<Long> findUserIdsWithEndedPeriods(@Param("now") Instant now);
+
+    /**
+     * Customers whose membership ends in {@code (now, until]} and who haven't been reminded: their last ACTIVE
+     * period ends then (no later ACTIVE period) and its {@code reminder_sent_at} is empty.
+     */
+    @Query("""
+            select distinct s.userId from UserSubscription s
+            where s.status = com.psar.subscription.entity.SubscriptionStatus.ACTIVE
+              and s.reminderSentAt is null and s.endDate > :now and s.endDate <= :until
+              and not exists (select t.id from UserSubscription t
+                              where t.userId = s.userId
+                                and t.status = com.psar.subscription.entity.SubscriptionStatus.ACTIVE
+                                and t.endDate > s.endDate)""")
+    List<Long> findUserIdsDueReminder(@Param("now") Instant now, @Param("until") Instant until);
 }
