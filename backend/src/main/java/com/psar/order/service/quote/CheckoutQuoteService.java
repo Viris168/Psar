@@ -72,8 +72,9 @@ public class CheckoutQuoteService {
     /**
      * Prices cart lines (product id → quantity, in cart order) for this customer, an address, a payment method and
      * an optional coupon. Empty → 422; a product that can't be bought any more → 422 naming it. Prices come from
-     * the database only. A coupon that can't be used is not an error here: {@link PricedCart#offers} and
-     * {@link PricingResult#couponStatus} say why, and the caller decides (quote: show it; checkout: 422).
+     * the database only. A coupon or voucher that can't be used is not an error here: {@link PricedCart#offers} /
+     * {@link PricedCart#voucher} and {@link PricingResult#couponStatus} / {@link PricingResult#voucherStatus} say
+     * why, and the caller decides (quote: show it; checkout: 422).
      */
     @Transactional(readOnly = true)
     public PricedCart price(Long userId, Map<Long, Integer> quantities, AddressSnapshot address,
@@ -148,6 +149,48 @@ public class CheckoutQuoteService {
         };
     }
 
+    /**
+     * Why the entered voucher is not used in this priced cart, for the customer: what {@code VoucherService} found
+     * (not found, used, expired) or that it would take nothing off this order. Null if no code was entered or it
+     * applies.
+     */
+    public static String voucherProblem(PricedCart cart) {
+        VoucherCheck check = cart.voucher();
+        if (check.code() == null) {
+            return null;
+        }
+        if (check.problem() != null) {
+            return check.problem();
+        }
+        VoucherOffer voucher = check.offer();
+        if (voucher == null) {
+            return "Voucher " + check.code() + " can't be used on this order";
+        }
+        return switch (cart.pricing().voucherStatus()) {
+            case APPLIED -> null;
+            case NONE -> "Voucher " + check.code() + " can't be used on this order";
+            case NO_BENEFIT -> "Voucher " + check.code() + " " + noBenefitReason(cart, voucher);
+        };
+    }
+
+    private static String noBenefitReason(PricedCart cart, VoucherOffer voucher) {
+        return switch (PricingInput.VoucherType.valueOf(voucher.type())) {
+            case FREE_DELIVERY -> "gives nothing off: delivery on this order is already free";
+            case FREE_PRODUCT -> cart.products().containsKey(voucher.productId())
+                    ? "gives nothing off: that product is already free in your cart"
+                    : "(" + voucher.rewardName() + ") needs its product in your cart";
+            case DISCOUNT_VOUCHER -> "gives nothing off: nothing is left to discount on this order";
+        };
+    }
+
+    /** Checkout: an entered voucher that doesn't apply is never silently dropped → 422 VOUCHER_INVALID. */
+    public static void requireVoucherApplies(PricedCart cart) {
+        String problem = voucherProblem(cart);
+        if (problem != null) {
+            throw new BusinessRuleException(ErrorCode.VOUCHER_INVALID, problem);
+        }
+    }
+
     /** Checkout: an entered coupon that doesn't apply is never silently dropped → 422 COUPON_INVALID. */
     public static void requireCouponApplies(PricedCart cart) {
         String problem = couponProblem(cart);
@@ -175,11 +218,16 @@ public class CheckoutQuoteService {
         String problem = couponProblem(cart);
         CheckoutQuoteResponse.Coupon coupon = code == null ? null
                 : new CheckoutQuoteResponse.Coupon(code, problem == null, problem);
+        VoucherCheck check = cart.voucher();
+        String voucherProblem = voucherProblem(cart);
+        CheckoutQuoteResponse.Voucher voucher = check.code() == null ? null
+                : new CheckoutQuoteResponse.Voucher(check.code(),
+                check.offer() == null ? null : check.offer().rewardName(), voucherProblem == null, voucherProblem);
         return new CheckoutQuoteResponse(lines, pricing.subtotal(), pricing.productDiscount(),
                 pricing.orderDiscount(), pricing.rewardDiscount(), pricing.deliveryFee(), pricing.total(),
                 DeliveryType.valueOf(cart.address().deliveryType()),
                 cart.delivery().company() == null ? null : cart.delivery().company().name(),
-                cart.paymentMethod(), promotions, coupon);
+                cart.paymentMethod(), promotions, coupon, voucher);
     }
 
     /** Cart item quantities in cart order (for callers that already hold the cart, e.g. checkout). */

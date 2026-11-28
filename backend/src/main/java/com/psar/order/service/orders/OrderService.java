@@ -13,6 +13,7 @@ import com.psar.order.repository.OrderRepository;
 import com.psar.order.repository.OrderStatusHistoryRepository;
 import com.psar.payment.dto.response.PaymentView;
 import com.psar.payment.service.PaymentService;
+import com.psar.loyalty.service.VoucherUsageService;
 import com.psar.promotion.service.PromotionUsageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
@@ -42,6 +43,7 @@ public class OrderService {
     private final OrderTracking tracking;
     private final OrderMapper orderMapper;
     private final PromotionUsageService promotionUsageService;
+    private final VoucherUsageService voucherUsageService;
 
     /** My orders, newest first, optionally of one status. */
     @Transactional(readOnly = true)
@@ -92,6 +94,7 @@ public class OrderService {
                 .map(PaymentView::status).orElse(null);
         return orderMapper.toDetail(order, paymentStatus, tracking.url(order),
                 historyRepository.findAllByOrderIdOrderByIdAsc(order.getId()),
-                promotionUsageService.forOrder(order.getId()));
+                promotionUsageService.forOrder(order.getId()),
+                voucherUsageService.forOrder(order.getId(), order.getRewardRedemptionId()).orElse(null));
     }
 }

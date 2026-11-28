@@ -3,7 +3,6 @@ package com.psar.loyalty.service;
 import com.psar.catalog.entity.Product;
 import com.psar.common.exception.ConflictException;
 import com.psar.common.exception.ErrorCode;
-import com.psar.loyalty.dto.response.VoucherCheck;
 import com.psar.loyalty.entity.PointRule;
 import com.psar.loyalty.entity.RedemptionStatus;
 import com.psar.loyalty.entity.Reward;
@@ -16,9 +15,6 @@ import com.psar.order.entity.Order;
 import com.psar.order.entity.OrderStatus;
 import com.psar.order.entity.PaymentMethod;
 import com.psar.order.repository.OrderRepository;
-import com.psar.order.service.pricing.PricingCalculator;
-import com.psar.order.service.pricing.PricingInput;
-import com.psar.order.service.pricing.PricingResult;
 import com.psar.support.CatalogFixtures;
 import com.psar.support.IntegrationTest;
 import com.psar.support.LoyaltyFixtures;
@@ -77,12 +73,6 @@ class Step0LoyaltySchemaTest extends IntegrationTest {
 
     @Autowired
     private PointsLedger ledger;
-
-    @Autowired
-    private VoucherService voucherService;
-
-    @Autowired
-    private PricingCalculator pricingCalculator;
 
     @Autowired
     private PlatformTransactionManager transactionManager;
@@ -249,23 +239,11 @@ class Step0LoyaltySchemaTest extends IntegrationTest {
         assertThat(loyalty.reload(one).getName()).isEqualTo("Renamed");
     }
 
-    /** Until Agents A and C: no points earned, no voucher found, pricing ignores the voucher. */
+    /** Until Agent A: no points earned. (The voucher / pricing half is Agent C's, now covered by its own tests.) */
     @Test
-    void firstVersions_nothingEarned_noVoucher_pricingIgnoresVoucher() {
+    void firstVersions_nothingEarned() {
         assertThat(inTx(() -> ledger.earnForOrder(1L, 1L, new BigDecimal("500.00"), false, clock.instant())))
                 .isZero();
-
-        VoucherCheck check = voucherService.forCheckout(1L, " test-abc ", clock.instant());
-        assertThat(check.offer()).isNull();
-        assertThat(check.code()).isEqualTo("TEST-ABC");
-
-        PricingResult result = pricingCalculator.price(new PricingInput(
-                List.of(new PricingInput.Line(1L, 2, new BigDecimal("5.00"))), new BigDecimal("1.00"), List.of(),
-                new PricingInput.Voucher(9L, PricingInput.VoucherType.DISCOUNT_VOUCHER, new BigDecimal("3.00"),
-                        null)));
-        assertThat(result.rewardDiscount()).isEqualByComparingTo("0.00");
-        assertThat(result.total()).isEqualByComparingTo("11.00");
-        assertThat(result.voucherStatus()).isEqualTo(PricingResult.VoucherStatus.NONE);
     }
 
     private int markUsed(RewardRedemption voucher, Order order) {

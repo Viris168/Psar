@@ -46,6 +46,12 @@ import java.util.Optional;
  *   <li>{@code appliedOffers}: item offers in the order of the first line they apply to (lines summed), then the
  *       order offer. An applied coupon is always listed, even when it took 0 off (e.g. free delivery on a free
  *       delivery), so its use is counted.</li>
+ *   <li><b>Reward voucher</b> (task/task7.md "Voucher rules"). Never more than what is left of the products
+ *       (subtotal − item discounts − order discount), so it never eats into the delivery fee. DISCOUNT_VOUCHER:
+ *       its amount. FREE_PRODUCT: one unit's price off the first line of its product, never more than that line
+ *       has left after its item promotion. FREE_DELIVERY: the delivery fee still due after the order slot becomes
+ *       0 ({@code rewardDiscount} stays 0). A voucher that would take nothing off is {@code NO_BENEFIT} and
+ *       changes nothing; otherwise {@code APPLIED}.</li>
  * </ul>
  * Every amount is scale 2, {@link RoundingMode#HALF_UP}; a line total is rounded once, after unit price × quantity
  * (prices from the database are already scale 2, so this only matters for odd input), and each line's discount is
@@ -144,16 +150,32 @@ public final class PricingCalculator {
             applied.computeIfAbsent(orderPick.offer().id(), id -> new AppliedTotal(PricingInput.OfferLevel.ORDER))
                     .add(orderPick.discount());
         }
-        // Agent C (Phase 7): the voucher slot. Step 0: the voucher is ignored.
+        // 3. The reward slot: one voucher on what is left of the products (FREE_DELIVERY: the fee still left).
+        PricingResult.VoucherStatus voucherStatus = PricingResult.VoucherStatus.NONE;
         BigDecimal rewardDiscount = ZERO;
+        PricingInput.Voucher voucher = input.voucher();
+        if (voucher != null) {
+            validate(voucher);
+            BigDecimal productsLeft = afterItems.subtract(orderDiscount);
+            boolean benefit;
+            if (voucher.type() == PricingInput.VoucherType.FREE_DELIVERY) {
+                benefit = deliveryFee.signum() > 0;
+                if (benefit) {
+                    deliveryFee = ZERO;
+                }
+            } else {
+                rewardDiscount = rewardDiscount(voucher, lines).min(productsLeft).max(ZERO);
+                benefit = rewardDiscount.signum() > 0;
+            }
+            voucherStatus = benefit ? PricingResult.VoucherStatus.APPLIED : PricingResult.VoucherStatus.NO_BENEFIT;
+        }
 
         List<PricingResult.AppliedOffer> appliedOffers = applied.entrySet().stream()
                 .map(e -> new PricingResult.AppliedOffer(e.getKey(), e.getValue().level, money(e.getValue().sum)))
                 .toList();
         BigDecimal discounts = productDiscount.add(orderDiscount).add(rewardDiscount);
         return new PricingResult(lines, subtotal, productDiscount, orderDiscount, rewardDiscount, deliveryFee,
-                total(subtotal, discounts, deliveryFee), appliedOffers, couponStatus,
-                PricingResult.VoucherStatus.NONE);
+                total(subtotal, discounts, deliveryFee), appliedOffers, couponStatus, voucherStatus);
     }
 
     /** total = subtotal - discounts + deliveryFee, never below zero. */
@@ -235,6 +257,43 @@ public final class PricingCalculator {
 
     private static BigDecimal capped(BigDecimal discount, BigDecimal maxDiscount) {
         return maxDiscount == null ? discount : discount.min(money(maxDiscount));
+    }
+
+    /**
+     * What a DISCOUNT_VOUCHER / FREE_PRODUCT voucher would take off, before the cap on what is left of the
+     * products: the amount, or one unit of the product's line but never more than that line has left after its
+     * item promotion (0 if the product is not in the cart).
+     */
+    private static BigDecimal rewardDiscount(PricingInput.Voucher voucher, List<PricingResult.Line> lines) {
+        return switch (voucher.type()) {
+            case DISCOUNT_VOUCHER -> money(voucher.discountAmount());
+            case FREE_PRODUCT -> lines.stream()
+                    .filter(line -> line.productId().equals(voucher.productId()))
+                    .findFirst()
+                    .map(line -> line.unitPrice().min(line.lineTotal().subtract(line.discountAmount())))
+                    .orElse(ZERO);
+            case FREE_DELIVERY -> throw new IllegalStateException("handled by the caller");
+        };
+    }
+
+    /** The database enforces the same rules (V7 CHECKs on reward_redemptions' snapshots). */
+    private static void validate(PricingInput.Voucher voucher) {
+        String id = "voucher " + voucher.id() + ": ";
+        switch (voucher.type()) {
+            case DISCOUNT_VOUCHER -> {
+                if (voucher.discountAmount() == null || voucher.discountAmount().signum() <= 0) {
+                    throw new IllegalArgumentException(id + "DISCOUNT_VOUCHER needs a positive discountAmount");
+                }
+            }
+            case FREE_PRODUCT -> {
+                if (voucher.productId() == null) {
+                    throw new IllegalArgumentException(id + "FREE_PRODUCT needs a productId");
+                }
+            }
+            case FREE_DELIVERY -> {
+                // nothing to check
+            }
+        }
     }
 
     /** The database enforces the same rules (V6 CHECKs); anything else is a programming error. */
