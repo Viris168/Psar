@@ -104,6 +104,7 @@ public class CheckoutService {
                 CheckoutQuoteService.quantities(cartItems), address, request.paymentMethod(), request.couponCode(),
                 request.voucherCode());
         CheckoutQuoteService.requireCouponApplies(priced); // 422 COUPON_INVALID: never silently dropped
+        CheckoutQuoteService.requireVoucherApplies(priced); // 422 VOUCHER_INVALID: never wasted on $0
         Map<Long, SellableProduct> products = priced.products();
         DeliveryQuote quote = priced.delivery();
         PricingResult price = priced.pricing();

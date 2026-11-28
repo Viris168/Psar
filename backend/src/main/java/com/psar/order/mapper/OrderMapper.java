@@ -10,9 +10,11 @@ import com.psar.order.dto.response.OrderItemResponse;
 import com.psar.order.dto.response.OrderListItemResponse;
 import com.psar.order.dto.response.OrderMoneyResponse;
 import com.psar.order.dto.response.OrderTimelineEntryResponse;
+import com.psar.order.dto.response.OrderVoucherResponse;
 import com.psar.order.entity.Order;
 import com.psar.order.entity.OrderItem;
 import com.psar.order.entity.OrderStatusHistory;
+import com.psar.loyalty.dto.response.OrderVoucherView;
 import com.psar.promotion.dto.response.OrderPromotionView;
 import com.psar.user.dto.response.UserSummary;
 import org.mapstruct.Mapper;
@@ -56,20 +58,28 @@ public interface OrderMapper {
     AdminOrderListItemResponse toAdminListItem(Order order, UserSummary assignedDriver);
 
     default OrderDetailResponse toDetail(Order order, String paymentStatus, String trackingUrl,
-                                         List<OrderStatusHistory> history, List<OrderPromotionView> promotions) {
+                                         List<OrderStatusHistory> history, List<OrderPromotionView> promotions,
+                                         OrderVoucherView voucher) {
         return new OrderDetailResponse(order.getPublicId(), order.getOrderNo(), order.getStatus().name(),
                 order.getPaymentMethod().name(), paymentStatus, order.getExpiresAt(), order.getNote(),
                 order.getCreatedAt(), toItems(order.getItems()), toMoney(order), promotions,
-                toDelivery(order, trackingUrl), toTimeline(history));
+                toVoucher(order, voucher), toDelivery(order, trackingUrl), toTimeline(history));
     }
 
     default AdminOrderDetailResponse toAdminDetail(Order order, String paymentStatus, String trackingUrl,
                                                    UserSummary customer, UserSummary assignedDriver,
                                                    List<AdminOrderTimelineEntryResponse> timeline,
-                                                   List<OrderPromotionView> promotions) {
+                                                   List<OrderPromotionView> promotions,
+                                                   OrderVoucherView voucher) {
         return new AdminOrderDetailResponse(order.getPublicId(), order.getOrderNo(), order.getStatus().name(),
                 order.getPaymentMethod().name(), paymentStatus, order.getExpiresAt(), order.getNote(),
                 order.getCreatedAt(), customer, assignedDriver, order.getAssignedAt(), toItems(order.getItems()),
-                toMoney(order), promotions, toDelivery(order, trackingUrl), timeline);
+                toMoney(order), promotions, toVoucher(order, voucher), toDelivery(order, trackingUrl), timeline);
+    }
+
+    /** The voucher with the discount the order snapshotted ({@code rewardDiscount}); null if none was used. */
+    default OrderVoucherResponse toVoucher(Order order, OrderVoucherView voucher) {
+        return voucher == null ? null : new OrderVoucherResponse(voucher.code(), voucher.rewardName(),
+                voucher.rewardType(), order.getRewardDiscount(), voucher.released());
     }
 }

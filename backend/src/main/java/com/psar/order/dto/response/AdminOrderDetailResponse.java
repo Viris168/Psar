@@ -23,6 +23,7 @@ public record AdminOrderDetailResponse(
         List<OrderItemResponse> items,
         OrderMoneyResponse money,
         List<OrderPromotionView> promotions,
+        OrderVoucherResponse voucher,
         OrderDeliveryResponse delivery,
         List<AdminOrderTimelineEntryResponse> timeline
 ) {

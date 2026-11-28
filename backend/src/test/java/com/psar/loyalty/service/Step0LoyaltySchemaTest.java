@@ -16,9 +16,6 @@ import com.psar.order.entity.Order;
 import com.psar.order.entity.OrderStatus;
 import com.psar.order.entity.PaymentMethod;
 import com.psar.order.repository.OrderRepository;
-import com.psar.order.service.pricing.PricingCalculator;
-import com.psar.order.service.pricing.PricingInput;
-import com.psar.order.service.pricing.PricingResult;
 import com.psar.support.CatalogFixtures;
 import com.psar.support.IntegrationTest;
 import com.psar.support.LoyaltyFixtures;
@@ -80,9 +77,6 @@ class Step0LoyaltySchemaTest extends IntegrationTest {
 
     @Autowired
     private VoucherService voucherService;
-
-    @Autowired
-    private PricingCalculator pricingCalculator;
 
     @Autowired
     private PlatformTransactionManager transactionManager;
@@ -249,20 +243,15 @@ class Step0LoyaltySchemaTest extends IntegrationTest {
         assertThat(loyalty.reload(one).getName()).isEqualTo("Renamed");
     }
 
-    /** Until Agents A and C: no points earned, no voucher found, pricing ignores the voucher. */
+    /**
+     * An unknown code comes back normalised, with no voucher. (Earning: PointsLedgerTest; vouchers at checkout:
+     * CheckoutVoucherControllerTest; pricing: PricingCalculatorVoucherTest.)
+     */
     @Test
-    void firstVersions_nothingEarned_noVoucher_pricingIgnoresVoucher() {
+    void forCheckout_unknownCode_normalisedNoVoucher() {
         VoucherCheck check = voucherService.forCheckout(1L, " test-abc ", clock.instant());
         assertThat(check.offer()).isNull();
         assertThat(check.code()).isEqualTo("TEST-ABC");
-
-        PricingResult result = pricingCalculator.price(new PricingInput(
-                List.of(new PricingInput.Line(1L, 2, new BigDecimal("5.00"))), new BigDecimal("1.00"), List.of(),
-                new PricingInput.Voucher(9L, PricingInput.VoucherType.DISCOUNT_VOUCHER, new BigDecimal("3.00"),
-                        null)));
-        assertThat(result.rewardDiscount()).isEqualByComparingTo("0.00");
-        assertThat(result.total()).isEqualByComparingTo("11.00");
-        assertThat(result.voucherStatus()).isEqualTo(PricingResult.VoucherStatus.NONE);
     }
 
     private int markUsed(RewardRedemption voucher, Order order) {

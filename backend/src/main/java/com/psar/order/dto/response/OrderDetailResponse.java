@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The customer's order page: items, money, the promotions it used (as snapshotted at checkout), delivery snapshot,
- * tracking link and timeline (oldest first).
+ * The customer's order page: items, money, the promotions it used (as snapshotted at checkout), the reward voucher
+ * it used (null if none), delivery snapshot, tracking link and timeline (oldest first).
  */
 public record OrderDetailResponse(
         UUID publicId,
@@ -22,6 +22,7 @@ public record OrderDetailResponse(
         List<OrderItemResponse> items,
         OrderMoneyResponse money,
         List<OrderPromotionView> promotions,
+        OrderVoucherResponse voucher,
         OrderDeliveryResponse delivery,
         List<OrderTimelineEntryResponse> timeline
 ) {

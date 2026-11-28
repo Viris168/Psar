@@ -62,7 +62,7 @@ public class AdminOrderController {
                 pageable);
     }
 
-    @Operation(summary = "Order detail with customer, driver and full status history")
+    @Operation(summary = "Order detail with customer, driver, promotions and reward voucher used, and full status history")
     @GetMapping("/{publicId}")
     public AdminOrderDetailResponse get(@PathVariable UUID publicId) {
         return adminOrderService.get(publicId);
