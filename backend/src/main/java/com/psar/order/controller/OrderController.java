@@ -44,7 +44,7 @@ public class OrderController {
         return orderService.listMine(me.userId(), status, pageable);
     }
 
-    @Operation(summary = "My order: items, money, delivery, tracking link and timeline")
+    @Operation(summary = "My order: items, money, promotions and reward voucher used, delivery, tracking link and timeline")
     @GetMapping("/{publicId}")
     public OrderDetailResponse get(@AuthenticationPrincipal AuthenticatedUser me, @PathVariable UUID publicId) {
         return orderService.getMine(me.userId(), publicId);

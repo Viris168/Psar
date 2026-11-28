@@ -29,7 +29,9 @@ public class CheckoutController {
 
     @Operation(summary = "Check out my cart: reserves stock and creates the order in one transaction "
             + "(KHQR → PENDING_PAYMENT, pay within 15 minutes; COD → CONFIRMED). "
-            + "422 empty cart / unavailable product / delivery rule, 409 INSUFFICIENT_STOCK, 404 address")
+            + "422 empty cart / unavailable product / delivery rule, 422 COUPON_INVALID / VOUCHER_INVALID "
+            + "(a coupon or voucher that can't be used or gives nothing off), 409 INSUFFICIENT_STOCK / "
+            + "PROMOTION_EXHAUSTED / VOUCHER_USED, 404 address")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CheckoutResponse checkout(@AuthenticationPrincipal AuthenticatedUser me,
