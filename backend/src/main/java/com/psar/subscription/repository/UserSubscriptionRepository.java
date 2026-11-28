@@ -84,9 +84,10 @@ public interface UserSubscriptionRepository extends JpaRepository<UserSubscripti
      * Serializes every activation of one customer (a transaction-scoped PostgreSQL advisory lock, released at
      * commit / rollback). Activation can't use {@link #lockAllForUser}: payment confirmation already holds the
      * row lock of the period being paid, so two activations of one customer would each wait for the other's
-     * row (a deadlock).
+     * row (a deadlock). Key (8, hashint8(user id)): any user id fits; two customers sharing a hash only wait for
+     * each other, which is harmless.
      */
-    @Query(value = "select count(*) from (select pg_advisory_xact_lock(8, cast(:userId as integer))) l",
+    @Query(value = "select count(*) from (select pg_advisory_xact_lock(8, hashint8(:userId))) l",
             nativeQuery = true)
     long lockActivationsOf(@Param("userId") Long userId);
 
