@@ -11,6 +11,7 @@ import java.util.UUID;
 /**
  * A running automatic promotion for the storefront. Never a coupon code, usage limit or usage count.
  * Targets by slug (the storefront links to /products/{slug} and /categories/{slug}).
+ * {@code membersOnly}: applies only to members (shown to everyone so non-members see what they'd get).
  */
 public record PublicPromotionResponse(
         UUID publicId,
@@ -26,6 +27,7 @@ public record PublicPromotionResponse(
         BigDecimal minOrderAmount,
         List<String> productSlugs,
         List<String> categorySlugs,
-        Instant endsAt
+        Instant endsAt,
+        boolean membersOnly
 ) {
 }

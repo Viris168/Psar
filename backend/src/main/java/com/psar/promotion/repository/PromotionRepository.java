@@ -41,6 +41,19 @@ public interface PromotionRepository extends JpaRepository<Promotion, Long>, Jpa
     List<Promotion> findRunningAutomatic(@Param("now") Instant now);
 
     /**
+     * As {@link #findRunningAutomatic} but members-only promotions included: for a customer who is a member at
+     * {@code now} (task/task8.md "Benefit rules").
+     */
+    @EntityGraph(attributePaths = "targets")
+    @Query("""
+            SELECT DISTINCT p FROM Promotion p
+            WHERE p.couponCode IS NULL AND p.active = true
+              AND p.startDate <= :now AND p.endDate > :now
+              AND (p.usageLimit IS NULL OR p.usedCount < p.usageLimit)
+            """)
+    List<Promotion> findRunningAutomaticForMember(@Param("now") Instant now);
+
+    /**
      * Takes one use if any are left (like the stock update): 1 = claimed, 0 = used up. The only way
      * {@code used_count} goes up. The row lock is held until the checkout transaction ends.
      * Doesn't clear the persistence context (checkout still holds its cart and order), so a loaded

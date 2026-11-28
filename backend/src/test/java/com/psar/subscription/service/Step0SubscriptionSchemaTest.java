@@ -272,8 +272,9 @@ class Step0SubscriptionSchemaTest extends IntegrationTest {
 
         assertThat(memberOrder.isMemberOrder()).isTrue();
         assertThat(otherOrder.isMemberOrder()).isFalse();
-        // Step 0 pricing doesn't waive the fee yet (Agent C): both pay the same
-        assertThat(memberOrder.getDeliveryFee()).isEqualByComparingTo(otherOrder.getDeliveryFee());
+        // Agent C: the member's CITY fee is waived, the other customer pays it
+        assertThat(memberOrder.getDeliveryFee()).isEqualByComparingTo("0");
+        assertThat(otherOrder.getDeliveryFee()).isPositive();
     }
 
     @Test

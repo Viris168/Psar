@@ -59,7 +59,8 @@ class PublicPromotionControllerTest extends IntegrationTest {
             p.setUsageLimit(5);
         });
         save(PromotionType.FREE_DELIVERY, PromotionScope.ORDER, tag + " inactive", soon, p -> p.setActive(false));
-        save(PromotionType.FREE_DELIVERY, PromotionScope.ORDER, tag + " members", soon, p -> p.setMembersOnly(true));
+        Promotion members = save(PromotionType.FREE_DELIVERY, PromotionScope.ORDER, tag + " members", soon,
+                p -> p.setMembersOnly(true));
         save(PromotionType.FREE_DELIVERY, PromotionScope.ORDER, tag + " scheduled", soon,
                 p -> p.setStartDate(clock.instant().plus(Duration.ofHours(1))));
         save(PromotionType.FREE_DELIVERY, PromotionScope.ORDER, tag + " ended", soon, p -> {
@@ -78,7 +79,7 @@ class PublicPromotionControllerTest extends IntegrationTest {
             }
         });
         assertThat(mine).extracting(n -> n.get("name").asText())
-                .containsExactlyInAnyOrder(shown.getName(), onCategory.getName());
+                .containsExactlyInAnyOrder(shown.getName(), onCategory.getName(), members.getName());
 
         JsonNode bxgy = mine.stream().filter(n -> n.get("name").asText().equals(shown.getName())).findFirst()
                 .orElseThrow();
@@ -93,6 +94,37 @@ class PublicPromotionControllerTest extends IntegrationTest {
         content.forEach(node -> assertThat(node.has("couponCode") || node.has("usageLimit")
                 || node.has("perUserLimit") || node.has("usedCount") || node.has("id")).isFalse());
         assertThat(objectMapper.convertValue(bxgy, Map.class)).containsKey("publicId");
+    }
+
+    @Test
+    void publicPromotions_membersOnlyFlagged() throws Exception {
+        String tag = "pubm-" + UUID.randomUUID().toString().substring(0, 8);
+        Instant soon = clock.instant().plus(Duration.ofHours(2));
+        Promotion forMembers = save(PromotionType.PERCENTAGE, PromotionScope.ORDER, tag + " members", soon, p -> {
+            p.setDiscountValue(new BigDecimal("15"));
+            p.setMembersOnly(true);
+        });
+        Promotion forEveryone = save(PromotionType.PERCENTAGE, PromotionScope.ORDER, tag + " everyone", soon,
+                p -> p.setDiscountValue(new BigDecimal("5")));
+        save(PromotionType.FIXED_AMOUNT, PromotionScope.ORDER, tag + " members coupon", soon, p -> {
+            p.setDiscountValue(BigDecimal.ONE);
+            p.setCouponCode(promotions.uniqueCode("PUBM"));
+            p.setMembersOnly(true);
+        });
+
+        JsonNode content = objectMapper.readTree(mockMvc.perform(get(PUBLIC).param("size", "100"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString()).get("content");
+
+        Map<String, Boolean> mine = new java.util.HashMap<>();
+        content.forEach(node -> {
+            if (node.get("name").asText().startsWith(tag)) {
+                mine.put(node.get("name").asText(), node.get("membersOnly").asBoolean());
+            }
+        });
+        assertThat(mine).as("members-only coupons stay hidden like every coupon")
+                .containsExactlyInAnyOrderEntriesOf(Map.of(forMembers.getName(), true,
+                        forEveryone.getName(), false));
     }
 
     private Promotion save(PromotionType type, PromotionScope scope, String name, Instant end,

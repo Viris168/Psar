@@ -22,6 +22,8 @@ import com.psar.support.CatalogFixtures;
 import com.psar.support.IntegrationTest;
 import com.psar.support.OrderFixtures;
 import com.psar.support.PromotionFixtures;
+import com.psar.support.SubscriptionFixtures;
+import com.psar.subscription.service.MembershipService;
 import com.psar.user.entity.User;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,6 +68,12 @@ class PromotionServiceTest extends IntegrationTest {
 
     @Autowired
     private PromotionRepository promotionRepository;
+
+    @Autowired
+    private SubscriptionFixtures subscriptions;
+
+    @Autowired
+    private MembershipService membershipService;
 
     @Autowired
     private ProductCatalogService productCatalogService;
@@ -132,6 +140,47 @@ class PromotionServiceTest extends IntegrationTest {
                 .contains(running.getId())
                 .doesNotContain(inactive.getId(), scheduled.getId(), ended.getId(), usedUp.getId(),
                         membersOnly.getId());
+    }
+
+    @Test
+    void offers_membersOnlyAutomatic_memberOnly() {
+        Product product = catalog.product(catalog.category("Offers members"), "Member rice", "5.00", 10, 0);
+        Promotion membersOnly = productPromotion(product, p -> p.setMembersOnly(true));
+        Promotion everyone = productPromotion(product, p -> { });
+        User member = orders.customer();
+        subscriptions.member(member);
+        User notMember = orders.customer();
+
+        assertThat(offersFor(member, null, product).offers()).extracting(PromotionOffer::id)
+                .contains(membersOnly.getId(), everyone.getId());
+        assertThat(offersFor(notMember, null, product).offers()).extracting(PromotionOffer::id)
+                .contains(everyone.getId())
+                .doesNotContain(membersOnly.getId());
+    }
+
+    @Test
+    void offersFor_membersOnlyCoupon_memberGetsOffer() {
+        Product product = catalog.product(catalog.category("Coupon members"), "Member oil", "4.00", 10, 0);
+        String code = couponCode(p -> p.setMembersOnly(true));
+        User member = orders.customer();
+        subscriptions.member(member);
+
+        OfferSet offers = offersFor(member, code, product);
+
+        assertThat(offers.couponProblem()).isNull();
+        assertThat(offers.coupon()).hasValueSatisfying(o -> assertThat(o.couponCode()).isEqualTo(code));
+        assertProblem(orders.customer(), code, product, "is for members only");
+    }
+
+    @Test
+    void offersFor_membershipEnded_membersOnlySkipped() {
+        Product product = catalog.product(catalog.category("Offers ex-members"), "Ex-member rice", "5.00", 10, 0);
+        Promotion membersOnly = productPromotion(product, p -> p.setMembersOnly(true));
+        User former = orders.customer();
+        subscriptions.member(former, subscriptions.monthly(), clock.instant().minus(Duration.ofDays(40)),
+                clock.instant().minus(Duration.ofDays(10)));
+
+        assertThat(offer(offersFor(former, null, product), membersOnly)).isEmpty();
     }
 
     @Test
@@ -301,7 +350,9 @@ class PromotionServiceTest extends IntegrationTest {
         List<PromotionCartLine> lines = ids.stream().map(sellable::get)
                 .map(p -> new PromotionCartLine(p.id(), p.categoryId(), p.parentCategoryId()))
                 .toList();
-        return promotionService.offersFor(customer.getId(), lines, code, clock.instant());
+        // the customer's real membership, as the checkout quote passes it
+        return promotionService.offersFor(customer.getId(), lines, code,
+                membershipService.isMember(customer.getId(), clock.instant()), clock.instant());
     }
 
     private static Optional<PromotionOffer> offer(OfferSet offers, Promotion promotion) {

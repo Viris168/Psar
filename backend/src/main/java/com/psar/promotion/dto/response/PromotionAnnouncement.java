@@ -16,6 +16,7 @@ public record PromotionAnnouncement(
         BigDecimal minOrderAmount,
         String couponCode,
         Instant endsAt,
-        boolean active
+        boolean active,
+        boolean membersOnly
 ) {
 }
