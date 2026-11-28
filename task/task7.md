@@ -289,7 +289,7 @@ scale 2. No `Co-Authored-By` lines. Don't touch Flyway — ask the lead. Before 
 ## Done when
 
 - [x] Step 0 merged
-- [ ] Agent A merged
-- [ ] Agent B merged
-- [ ] Agent C merged
-- [ ] End-to-end test passes; `CLAUDE.md` "Current phase" → Phase 7 done
+- [x] Agent A merged
+- [x] Agent B merged
+- [x] Agent C merged
+- [x] End-to-end test passes (`LoyaltyEndToEndTest`); `CLAUDE.md` "Current phase" → Phase 7 done
