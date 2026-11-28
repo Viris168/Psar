@@ -81,9 +81,46 @@ checkout: AVAILABLE → USED (atomic, used_order_id); cancel / expiry / refund �
 
 ---
 
-## Step 0 — shared contract (lead, on `main`)
+## Step 0 — shared contract ✅ done (on `main`)
 
-Every agent builds on these files and **must not change them**.
+Already built and tested. Every agent builds on these files and **must not change them**.
+
+**Things to know before you start:**
+- **Read-only columns in JPA** (like `promotions.used_count`): `user_profiles.points_balance`, `rewards.stock`,
+  `reward_redemptions.status` / `used_order_id`. Saving a stale entity never overwrites them. They change only
+  through the atomic queries: `UserProfileRepository.changePoints` (via `UserPointsService.change`),
+  `RewardRepository.takeOne` / `setStock`, `RewardRedemptionRepository.markUsed(id, orderId, now)` /
+  `giveBack(orderId, now)`. Agents may **add** queries (e.g. B's voucher expiry, A's lot queries); don't change
+  these. Reload an entity to see the new value. None of them clears the persistence context.
+- **`UserPointsService.change(userId, delta)`** is `Propagation.MANDATORY` (always inside the ledger's
+  transaction). Its UPDATE locks the customer's profile row, so two spends of one customer run one after the
+  other: do the balance change **first**, then touch the lots.
+- **Ledger rows** are built with `PointTransaction.lot(...)` (EARN / ADJUST +: `remaining` = points, an
+  `expiresAt`) and `PointTransaction.debit(...)` (pass the positive number taken; stored negative).
+  `lot.take(n)` lowers `remaining` and returns what it took. `PointsLedger.lotExpiry(now)` = one calendar year
+  (UTC). A REFUND row may be 0 points (nothing left to take back; say why in the note).
+- **`PointsLedger.spend` and `adjust` already work** (balance + one row) but don't touch the lots yet: Agent A
+  adds FIFO. `earnForOrder` / `reverseForOrder` return 0 until Agent A. `earnForOrder` (A) publishes
+  `loyalty.event.PointsEarnedEvent(userId, orderId, points)` when > 0.
+- **Wiring done in Step 0:** `OrderWorkflow.move` — DELIVERED: `orders.points_earned = earnForOrder(orderId,
+  userId, total − delivery fee (≥ 0), is_member_order, now)`; REFUNDED: `reverseForOrder`; CANCELLED and
+  REFUNDED: `VoucherUsageService.release(orderId, now)` (next to the promotions' release).
+  `CheckoutQuoteService.price(..., couponCode, voucherCode)` calls `VoucherService.forCheckout` and passes
+  `PricingInput.Voucher`; `PricedCart.voucher()` keeps the `VoucherCheck`. Checkout calls
+  `VoucherUsageService.claim(redemptionId, orderId, now)` and sets `orders.reward_redemption_id` **only when
+  `pricing.voucherStatus() == APPLIED`**. The quote takes `?voucherCode=`, `CheckoutRequest.voucherCode` (max 30).
+- **Not wired yet (Agent C):** checkout throwing 422 `VOUCHER_INVALID` for a `problem` or `NO_BENEFIT`, the
+  quote response's voucher section, the voucher in order detail.
+- **Voucher codes:** `RewardRedemption.normaliseCode` trims + upper-cases; the DB enforces `^[A-Z0-9-]{4,30}$`
+  and UNIQUE. Fixture codes are `TEST-xxxxxxxx`; Agent B's real ones `PSAR-xxxxxxxx`.
+- **Shared test state:** `IntegrationTest` puts the two seeded point rules back after every test (and still
+  deactivates promotions), so a test may add or change rules. Everything else you create stays: use your own
+  customers and rewards.
+- **Fixtures:** `LoyaltyFixtures` (bean in every `IntegrationTest`): `rule(min, points, memberPoints)` (not
+  50.00 / 100.00), `givePoints(customer, points[, expiresAt])` (a real lot + balance), `balance`, `ledgerSum`,
+  `transactions` (newest first), `discountReward(cost, amount, stock)`, `freeProductReward(cost, product)`,
+  `freeDeliveryReward(cost)`, `reward(type, cost, customize)`, `voucher(customer, reward[, expiresAt])`
+  (AVAILABLE; points not taken), `markUsed(voucher, order)`, `markExpired(voucher)`, `reload`, `uniqueCode()`.
 
 ### 1. `V7__points_and_rewards.sql`
 - `point_rules`: `id`, `min_amount` NUMERIC (≥ 0, UNIQUE), `points` INT ≥ 0, `member_points` INT ≥ 0,
@@ -125,22 +162,22 @@ Every agent builds on these files and **must not change them**.
   `reverseForOrder(orderId, now)`, `spend(userId, points, redemptionId, now)` (409 `INSUFFICIENT_POINTS`),
   `adjust(userId, delta, note, actorId, now)`. Step 0 versions: earn / reverse do nothing (return 0);
   **spend works** (atomic balance + one REDEEM row, no FIFO yet); adjust works the same simple way.
-- **Workflow hooks (lead wires them)** — `OrderWorkflow.move`: DELIVERED → `PointsLedger.earnForOrder` (in the
+- **Workflow hooks (wired in Step 0)** — `OrderWorkflow.move`: DELIVERED → `PointsLedger.earnForOrder` (in the
   same transaction, so points can't be lost) and `orders.points_earned` set; REFUNDED → `reverseForOrder`;
-  CANCELLED and REFUNDED → `VoucherUsageService.release`. Then `PointsEarnedEvent(userId, orderId, points)`
-  after commit → notification (Agent A's listener).
+  CANCELLED and REFUNDED → `VoucherUsageService.release`. `earnForOrder` publishes
+  `PointsEarnedEvent(userId, orderId, points)`; after commit → notification (Agent A's listener).
 - **Vouchers (Agent C)** — `loyalty.service.VoucherService.forCheckout(userId, code, now)` →
-  `VoucherCheck(VoucherOffer offer, String problem)` (unknown / not yours / used / expired → problem).
-  `VoucherUsageService.claim(redemptionId, orderId)` (atomic `UPDATE … SET status = 'USED' WHERE id = :id AND
-  status = 'AVAILABLE'`; 0 rows → 409 `VOUCHER_USED`, checkout rolls back) and `release(orderId)`.
-  Step 0 versions: no voucher found; claim / release no-ops. Checkout already calls them.
+  `VoucherCheck(VoucherOffer offer, String code, String problem)` (unknown / not yours / used / expired →
+  problem); `VoucherOffer(redemptionId, code, rewardName, type, discountAmount, productId)`.
+  `VoucherUsageService.claim(redemptionId, orderId, now)` (`markUsed`: AVAILABLE and not expired; 0 rows → 409
+  `VOUCHER_USED`, checkout rolls back) and `release(orderId, now)` (`giveBack`). Step 0 versions: no voucher
+  found; claim / release no-ops. Checkout and the workflow already call them.
 - New `ErrorCode`s: `INSUFFICIENT_POINTS` (409), `REWARD_OUT_OF_STOCK` (409), `VOUCHER_USED` (409),
   `VOUCHER_INVALID` (422). `NotificationType.POINTS_EARNED`; `AuditEntity.POINT_RULE`, `REWARD`,
   `POINTS_ADJUSTMENT`.
 
 ### 4. Test support
-`LoyaltyFixtures` (rules, give a customer points with an expiry, rewards of each type, a voucher in any status)
-and `Step0LoyaltySchemaTest`.
+`LoyaltyFixtures` (see above) and `loyalty/service/Step0LoyaltySchemaTest`.
 
 ---
 
@@ -251,7 +288,7 @@ scale 2. No `Co-Authored-By` lines. Don't touch Flyway — ask the lead. Before 
 
 ## Done when
 
-- [ ] Step 0 merged
+- [x] Step 0 merged
 - [ ] Agent A merged
 - [ ] Agent B merged
 - [ ] Agent C merged
