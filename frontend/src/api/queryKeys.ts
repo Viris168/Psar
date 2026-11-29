@@ -19,4 +19,8 @@ export const queryKeys = {
   // ---- Agent B: account ------------------------------------------------------------------------
 
   // ---- Agent C: staff --------------------------------------------------------------------------
+  adminOrdersAll: ['admin', 'orders'] as const,
+  adminOrders: (query: object) => ['admin', 'orders', 'list', query] as const,
+  adminOrder: (publicId: string) => ['admin', 'orders', 'detail', publicId] as const,
+  drivers: ['admin', 'drivers'] as const,
 }
