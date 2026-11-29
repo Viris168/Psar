@@ -4,5 +4,6 @@
   "home": { "title": "Welcome to Psar", "subtitle": "Shop online with delivery in Phnom Penh and to every province." },
   "auth": { "loginTitle": "Log in", "comingSoon": "Login arrives in Phase 1." },
   "admin": { "dashboard": "Dashboard", "comingSoon": "Admin pages arrive from Phase 2." },
-  "common": { "notFound": "Page not found", "backHome": "Back to home" }
+  "common": { "notFound": "Page not found", "backHome": "Back to home", "loading": "Loading…", "loadError": "Couldn't load products. Please try again." },
+  "catalog": { "products": "Products", "all": "All", "outOfStock": "Out of stock", "empty": "No products here yet." }
 }

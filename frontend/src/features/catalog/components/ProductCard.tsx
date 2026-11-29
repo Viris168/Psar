@@ -1,0 +1,36 @@
+import { useTranslation } from 'react-i18next'
+import type { ProductCard as Product } from '@/types/api'
+import { formatUsd } from '@/lib/money'
+import { localizedName } from '@/lib/localized'
+
+export function ProductCard({ product }: { product: Product }) {
+  const { t, i18n } = useTranslation()
+  const name = localizedName(product, i18n.language)
+
+  return (
+    <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md">
+      <div className="relative aspect-square bg-emerald-50">
+        {product.mainImageUrl ? (
+          <img src={product.mainImageUrl} alt={name} loading="lazy" className="h-full w-full object-cover" />
+        ) : (
+          <div aria-hidden className="flex h-full items-center justify-center text-5xl font-bold text-emerald-200">
+            {product.name.charAt(0)}
+          </div>
+        )}
+        {!product.inStock && (
+          <span className="absolute left-2 top-2 rounded bg-gray-900/80 px-2 py-0.5 text-xs text-white">
+            {t('catalog.outOfStock')}
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col gap-1 p-3">
+        <p className="text-xs text-gray-500">{localizedName(product.category, i18n.language)}</p>
+        <h3 className="line-clamp-2 font-medium">{name}</h3>
+        <p className="mt-auto pt-2 text-lg font-semibold text-emerald-700">
+          {formatUsd(product.sellPrice)}
+          {product.unit && <span className="text-sm font-normal text-gray-500"> / {product.unit}</span>}
+        </p>
+      </div>
+    </article>
+  )
+}
