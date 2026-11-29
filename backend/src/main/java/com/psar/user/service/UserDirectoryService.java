@@ -1,5 +1,6 @@
 package com.psar.user.service;
 
+import com.psar.user.dto.response.DriverSummary;
 import com.psar.user.entity.Role;
 import com.psar.user.repository.UserProfileRepository;
 import com.psar.user.repository.UserRepository;
@@ -37,6 +38,12 @@ public class UserDirectoryService {
     @Transactional(readOnly = true)
     public List<Long> driverIds() {
         return userProfileRepository.findActiveDriverIds();
+    }
+
+    /** The same drivers with name and phone, by name. */
+    @Transactional(readOnly = true)
+    public List<DriverSummary> drivers() {
+        return userProfileRepository.findActiveDrivers();
     }
 
     @Transactional(readOnly = true)

@@ -1,5 +1,6 @@
 package com.psar.user.repository;
 
+import com.psar.user.dto.response.DriverSummary;
 import com.psar.user.entity.UserProfile;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -27,6 +28,14 @@ public interface UserProfileRepository extends JpaRepository<UserProfile, Long> 
             where u.active = true and u.role = com.psar.user.entity.Role.STAFF and lower(p.position) = 'driver'
             order by u.id""")
     List<Long> findActiveDriverIds();
+
+    /** The same drivers with name and phone, by name. */
+    @Query("""
+            select new com.psar.user.dto.response.DriverSummary(u.id, u.publicId, p.fullName, p.phone)
+            from UserProfile p join p.user u
+            where u.active = true and u.role = com.psar.user.entity.Role.STAFF and lower(p.position) = 'driver'
+            order by p.fullName, u.id""")
+    List<DriverSummary> findActiveDrivers();
 
     // ---- points balance (only UserPointsService; see its comment) -------------------------------------
 

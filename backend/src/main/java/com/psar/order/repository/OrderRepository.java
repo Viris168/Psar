@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -33,4 +34,17 @@ public interface OrderRepository extends JpaRepository<Order, Long>, JpaSpecific
     /** Ids only: the expiry job locks and re-checks each order in its own transaction. */
     @Query("select o.id from Order o where o.status = :status and o.expiresAt < :now order by o.expiresAt")
     List<Long> findIdsByStatusAndExpiresAtBefore(@Param("status") OrderStatus status, @Param("now") Instant now);
+
+    /** Orders per driver in one status, for the drivers list: rows of (assignedStaffId, count). */
+    @Query("""
+            select o.assignedStaffId as driverId, count(o) as orders from Order o
+            where o.status = :status and o.assignedStaffId in :driverIds group by o.assignedStaffId""")
+    List<DriverOrderCount> countByDriverInStatus(@Param("driverIds") Collection<Long> driverIds,
+                                                 @Param("status") OrderStatus status);
+
+    interface DriverOrderCount {
+        Long getDriverId();
+
+        long getOrders();
+    }
 }

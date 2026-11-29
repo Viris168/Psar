@@ -77,45 +77,41 @@ ids           URLs and API calls use publicId / slug only, never internal ids
 
 ---
 
-## Step 0 — shared foundation (lead, on `main`)
+## Step 0 — shared foundation (lead, on `main`) — done
 
 Every agent builds on these files and **must not change them** (except adding keys to the i18n files and
-adding query keys — append only, in your own section).
+adding query keys — append only, in your own section). If one of them blocks you, say so in the PR.
 
-### 1. Auth
-- `lib/auth.ts` → an auth store: access token **in memory**, refresh token in `localStorage`, the current user
-  (`GET /api/me`: publicId, fullName, role). `useAuth()` hook: `user`, `login(email, password)`,
-  `register(…)`, `logout()` (`POST /api/auth/logout`).
-- `api/client.ts`: on 401, **one** `POST /api/auth/refresh` (shared by concurrent requests), retry the request;
-  refresh fails → clear and go to `/login?next=`.
-- Pages: `/login`, `/register` (field errors from the backend), header account menu (my account / admin / log
-  out), `RequireAuth` (logged in) and `RequireRole` (roles) guards.
+### What Step 0 gives you (use these, don't rebuild them)
 
-### 2. Layout, routes, building blocks
-- Storefront header: logo, search box (→ `/?q=`), cart button with item count (`GET /api/cart`), notification
-  bell with unread count (`GET /api/notifications/unread-count`), account menu, language switch. Admin layout:
-  side nav filtered by role.
-- `app/router.tsx`: every route in "Who sees what" with a placeholder page per agent, already guarded.
-- `components/ui/`: Button, Input, Label, Select, Textarea, Card, Badge, Dialog (confirm), Spinner, EmptyState,
-  ErrorState, Pagination, Toast (`useToast`), StatusBadge (order / payment / subscription status → colour +
-  translated label), Money.
-- `lib/apiError.ts`: `ErrorResponse` → message + field errors; `api/queryKeys.ts`.
-- **`components/payment/KhqrPaymentPanel`**: given a payment (`CustomerPaymentResponse`) and a `refetch`
-  function: shows the QR (from `qrString`, `qrcode.react`), amount, a countdown to `expiresAt`, polls every 3 s
-  until SUCCESS / expired / cancelled (aria-live status), and — only when `import.meta.env.DEV` — a
-  "Simulate payment" button (`POST /api/payments/{publicId}/simulate`).
-- The home page with product cards and the category filter (already built on `storefront/home-products`).
+| Need | Use |
+|---|---|
+| current user, login state | `useAuthState()` from `lib/auth.ts` (`status`: loading / authenticated / anonymous, `user`: `Me`); `useAuth()` from `hooks/useAuth.ts` adds `login`, `register`, `logout` |
+| API calls | `api` from `api/client.ts` (adds the token; on 401 one shared `POST /auth/refresh`, retry once; refresh fails → logged out, guards send to `/login?next=`) |
+| query keys | `queryKeys` in `api/queryKeys.ts` (`cart`, `unreadCount`, `notifications`, `me`, `orderPayment(id)`, …) — after a mutation invalidate e.g. `queryKeys.cart` so the header count updates |
+| errors | `parseApiError(error)` → `{ status, code, message, fieldErrors }`, `apiErrorMessage(error, fallback)` in `lib/apiError.ts`; `<ErrorState error onRetry>` for failed queries |
+| UI | `components/ui` (`import { Button, Field, Input, … } from '@/components/ui'`): Button (`loading`), Input / Select / Textarea, Field (label + error + hint, wires aria), Label, Card, Badge, StatusBadge (`kind` order / payment / subscription), Money, Dialog, ConfirmDialog (`pending`, `tone="danger"`), Spinner, LoadingState, EmptyState, ErrorState, Pagination (0-based), `useToast()` |
+| KHQR | `<KhqrPaymentPanel payment refetch onPaid?>` in `components/payment/` (QR, amount, countdown, polls `refetch` every 3 s while PENDING, stops on SUCCESS / closed / expired, dev-only "Simulate payment"); `fetchOrderPayment(orderId)` in `api/payments.ts` |
+| guards | `RequireRole` (roles optional = any logged-in user) and `GuestOnly` in `components/RequireRole.tsx`; routes in `app/router.tsx` are already guarded |
+| redirects | `safeNext(next)` in `lib/safeRedirect.ts` (only in-app paths) |
+| language | `setLanguage('en' \| 'km')` from `i18n/index.ts`; `localizedName(item, i18n.language)` |
+| tests | `renderWithProviders(ui, { route })` and `signInAs(role)` in `src/test/render.tsx`; mock API modules with `vi.mock('@/api/…')` |
 
-### 3. Test setup
-Vitest + Testing Library + jsdom: `npm test`. Example tests for `apiError`, the refresh-once interceptor and
-`KhqrPaymentPanel` (countdown, polling stops on SUCCESS). `npm run build`, `npm run lint`, `npm test` must pass.
+Placeholder pages (`PlaceholderPage`, "being built (agent X)") are where you start: replace the whole file,
+keep the exported component name (the router imports it). `features/profile/components/AccountLayout.tsx` is a
+bare `<Outlet />` for Agent B to turn into the account navigation. `api/cart.ts` (`fetchCart`) and
+`api/notifications.ts` (`fetchUnreadCount`) were started by Step 0 for the header: A and B add to them, without
+changing those two functions.
 
-### 4. Backend gap (lead)
-- `GET /api/admin/drivers` (STAFF, MANAGER, ADMIN): active STAFF users with position "Driver" → `publicId`,
-  `fullName`, `phone`, and how many orders are out with them now. Staff need it to assign a driver; today only
-  ADMIN can list users. With an integration test.
+i18n: `en.json` / `km.json` have empty top-level `shop`, `account`, `staff` objects; put your keys inside yours.
+Shared texts already exist: `common.*` (loading, retry, cancel, confirm, previous / next, …), `status.*`
+(every order / payment / subscription status), `payment.*`, `nav.*`.
 
-### 5. Dev setup
+### Backend: `GET /api/admin/drivers` (STAFF, MANAGER, ADMIN)
+Active STAFF users with position "Driver", by name: `[{ publicId, fullName, phone, ordersOutForDelivery }]`
+(not paginated — a short list). Assign one with `PUT /api/admin/orders/{id}/driver { driverPublicId }`.
+
+### Dev setup
 - One backend + database for everyone (lead keeps it running from `main`): `localhost:8080`, Postgres on
   `localhost:5434`, test accounts in `~/Documents/Java/psar-skeleton/dev-accounts.md` (admin, manager, staff,
   driver, customer), seed products (2 categories, 5 products). Agents may create their own customers
@@ -128,7 +124,7 @@ Vitest + Testing Library + jsdom: `npm test`. Example tests for `apiError`, the 
 
 | File / area | Owner |
 |---|---|
-| Step 0 files (auth, client, layouts, router, `components/ui`, `components/payment`, `lib/*`, `api/queryKeys.ts` existing keys, test setup, `package.json` deps added in Step 0) | **lead only** |
+| Step 0 files (`lib/*`, `hooks/*`, `api/{client,auth,payments,queryKeys}.ts` existing parts, `app/router.tsx`, `components/**` incl. layouts, `ui`, `payment`, guards; `features/auth/**`, `src/test/**`, `vite.config.ts`, `package.json` deps added in Step 0) | **lead only** |
 | `features/catalog/**` (except HomePage's card grid from Step 0 — A may extend it with search), `features/cart/**`, `features/checkout/**`, `features/profile/components/Address*` + `pages/AddressesPage`, `api/{catalog,cart,addresses,checkout,deliveryCompanies}.ts` | Agent A |
 | `features/orders/**`, `features/profile/**` (except addresses), `features/loyalty/**`, `features/subscription/**`, `features/notifications/**`, `api/{orders,account,loyalty,subscriptions,notifications}.ts` | Agent B |
 | `features/admin/**`, `api/adminOrders.ts` (+ `api/drivers.ts`) | Agent C |
@@ -250,7 +246,7 @@ did in the PR, with a screenshot or two). No `Co-Authored-By` lines.
 
 ## Done when
 
-- [ ] Step 0 merged
+- [x] Step 0 merged
 - [ ] Agent A merged
 - [ ] Agent B merged
 - [ ] Agent C merged

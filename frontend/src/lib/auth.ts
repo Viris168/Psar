@@ -1,42 +1,84 @@
-import type { Role } from '@/types/api'
+import { useSyncExternalStore } from 'react'
+import type { AuthResponse, Me, Role } from '@/types/api'
 
 /**
- * Minimal auth storage for Phase 0. Phase 1 replaces this with a proper auth store
- * (access token in memory, refresh token flow).
+ * The auth store. The access token lives in memory only; the refresh token in localStorage so a reload keeps
+ * the user signed in (the app exchanges it on start). Components read it through useAuthState() / useAuth().
  */
-const TOKEN_KEY = 'psar.accessToken'
-const ROLE_KEY = 'psar.role'
+const REFRESH_KEY = 'psar.refreshToken'
 
-function safeGet(key: string): string | null {
+export type AuthStatus = 'loading' | 'authenticated' | 'anonymous'
+
+export interface AuthState {
+  status: AuthStatus
+  user: Me | null
+}
+
+let accessToken: string | null = null
+let state: AuthState = { status: readRefreshToken() ? 'loading' : 'anonymous', user: null }
+const listeners = new Set<() => void>()
+
+function readRefreshToken(): string | null {
   try {
-    return localStorage.getItem(key)
+    return localStorage.getItem(REFRESH_KEY)
   } catch {
     return null
   }
 }
 
+function setState(next: AuthState): void {
+  state = next
+  listeners.forEach((listener) => listener())
+}
+
 export function getAccessToken(): string | null {
-  return safeGet(TOKEN_KEY)
+  return accessToken
 }
 
-export function getRole(): Role | null {
-  return safeGet(ROLE_KEY) as Role | null
+export function getRefreshToken(): string | null {
+  return readRefreshToken()
 }
 
-export function saveAuth(token: string, role: Role): void {
+/** After login, register or refresh. */
+export function saveTokens(tokens: AuthResponse): void {
+  accessToken = tokens.accessToken
   try {
-    localStorage.setItem(TOKEN_KEY, token)
-    localStorage.setItem(ROLE_KEY, role)
+    localStorage.setItem(REFRESH_KEY, tokens.refreshToken)
   } catch {
-    /* storage unavailable */
+    /* storage unavailable: the session lasts until reload */
   }
 }
 
+export function setUser(user: Me): void {
+  setState({ status: 'authenticated', user })
+}
+
+/** Logged out, or the session can't be refreshed. Guards then send the user to /login. */
 export function clearAuth(): void {
+  accessToken = null
   try {
-    localStorage.removeItem(TOKEN_KEY)
-    localStorage.removeItem(ROLE_KEY)
+    localStorage.removeItem(REFRESH_KEY)
   } catch {
     /* storage unavailable */
   }
+  setState({ status: 'anonymous', user: null })
+}
+
+export function getAuthState(): AuthState {
+  return state
+}
+
+export function subscribeAuth(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function useAuthState(): AuthState {
+  return useSyncExternalStore(subscribeAuth, getAuthState)
+}
+
+export const STAFF_ROLES: Role[] = ['ADMIN', 'MANAGER', 'STAFF']
+
+export function isStaff(role: Role | undefined | null): boolean {
+  return role != null && STAFF_ROLES.includes(role)
 }

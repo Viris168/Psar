@@ -1,26 +1,73 @@
-import { createBrowserRouter } from 'react-router-dom'
-import { StorefrontLayout } from '@/components/layout/StorefrontLayout'
+import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
 import { AdminLayout } from '@/components/layout/AdminLayout'
-import { RequireRole } from '@/components/RequireRole'
-import { HomePage } from '@/features/catalog/pages/HomePage'
-import { LoginPage } from '@/features/auth/pages/LoginPage'
-import { AdminDashboardPage } from '@/features/admin/pages/AdminDashboardPage'
+import { StorefrontLayout } from '@/components/layout/StorefrontLayout'
 import { NotFoundPage } from '@/components/NotFoundPage'
+import { GuestOnly, RequireRole } from '@/components/RequireRole'
+import { AdminOrderDetailPage } from '@/features/admin/pages/AdminOrderDetailPage'
+import { AdminOrdersPage } from '@/features/admin/pages/AdminOrdersPage'
+import { LoginPage } from '@/features/auth/pages/LoginPage'
+import { RegisterPage } from '@/features/auth/pages/RegisterPage'
+import { CartPage } from '@/features/cart/pages/CartPage'
+import { HomePage } from '@/features/catalog/pages/HomePage'
+import { ProductPage } from '@/features/catalog/pages/ProductPage'
+import { CheckoutPage } from '@/features/checkout/pages/CheckoutPage'
+import { OrderPaymentPage } from '@/features/checkout/pages/OrderPaymentPage'
+import { PointsPage } from '@/features/loyalty/pages/PointsPage'
+import { RewardsPage } from '@/features/loyalty/pages/RewardsPage'
+import { VouchersPage } from '@/features/loyalty/pages/VouchersPage'
+import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage'
+import { MyOrderDetailPage } from '@/features/orders/pages/MyOrderDetailPage'
+import { MyOrdersPage } from '@/features/orders/pages/MyOrdersPage'
+import { AccountLayout } from '@/features/profile/components/AccountLayout'
+import { AccountHomePage } from '@/features/profile/pages/AccountHomePage'
+import { AddressesPage } from '@/features/profile/pages/AddressesPage'
+import { ProfilePage } from '@/features/profile/pages/ProfilePage'
+import { MembershipPage } from '@/features/subscription/pages/MembershipPage'
 
 /**
- * Storefront routes are public (checkout/orders will require CUSTOMER).
- * /admin routes require ADMIN, MANAGER or STAFF; pages inside check finer roles.
+ * Every route of the storefront phase (task/task-storefront.md "Who sees what"). Guards are UI convenience;
+ * the backend checks roles and ownership on every request.
  */
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <StorefrontLayout />,
     children: [
+      // everyone
       { index: true, element: <HomePage /> },
-      { path: 'login', element: <LoginPage /> },
-      // Phase 2: products/:slug, categories/:slug
-      // Phase 4: cart, checkout, orders, orders/:publicId
-      // Phase 7-8: rewards, membership
+      { path: 'products/:slug', element: <ProductPage /> },
+      // logged out
+      { path: 'login', element: <GuestOnly><LoginPage /></GuestOnly> },
+      { path: 'register', element: <GuestOnly><RegisterPage /></GuestOnly> },
+      // customers
+      {
+        element: (
+          <RequireRole roles={['CUSTOMER']}>
+            <Outlet />
+          </RequireRole>
+        ),
+        children: [
+          { path: 'cart', element: <CartPage /> },
+          { path: 'checkout', element: <CheckoutPage /> },
+          { path: 'orders/:publicId/pay', element: <OrderPaymentPage /> },
+          {
+            path: 'account',
+            element: <AccountLayout />,
+            children: [
+              { index: true, element: <AccountHomePage /> },
+              { path: 'orders', element: <MyOrdersPage /> },
+              { path: 'orders/:publicId', element: <MyOrderDetailPage /> },
+              { path: 'notifications', element: <NotificationsPage /> },
+              { path: 'profile', element: <ProfilePage /> },
+              { path: 'addresses', element: <AddressesPage /> },
+              { path: 'points', element: <PointsPage /> },
+              { path: 'rewards', element: <RewardsPage /> },
+              { path: 'vouchers', element: <VouchersPage /> },
+              { path: 'membership', element: <MembershipPage /> },
+            ],
+          },
+        ],
+      },
     ],
   },
   {
@@ -31,10 +78,9 @@ export const router = createBrowserRouter([
       </RequireRole>
     ),
     children: [
-      { index: true, element: <AdminDashboardPage /> },
-      // Phase 2: products, categories, suppliers, purchase-orders
-      // Phase 4: orders
-      // Phase 6+: promotions, rewards, plans, delivery-companies, users
+      { index: true, element: <Navigate to="/admin/orders" replace /> },
+      { path: 'orders', element: <AdminOrdersPage /> },
+      { path: 'orders/:publicId', element: <AdminOrderDetailPage /> },
     ],
   },
   { path: '*', element: <NotFoundPage /> },

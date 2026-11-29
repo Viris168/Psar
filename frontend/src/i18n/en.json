@@ -1,9 +1,133 @@
 {
-  "app": { "name": "Psar" },
-  "nav": { "home": "Home", "login": "Log in", "admin": "Admin", "cart": "Cart" },
-  "home": { "title": "Welcome to Psar", "subtitle": "Shop online with delivery in Phnom Penh and to every province." },
-  "auth": { "loginTitle": "Log in", "comingSoon": "Login arrives in Phase 1." },
-  "admin": { "dashboard": "Dashboard", "comingSoon": "Admin pages arrive from Phase 2." },
-  "common": { "notFound": "Page not found", "backHome": "Back to home", "loading": "Loading…", "loadError": "Couldn't load products. Please try again." },
-  "catalog": { "products": "Products", "all": "All", "outOfStock": "Out of stock", "empty": "No products here yet." }
+  "app": {
+    "name": "Psar",
+    "footer": "Psar · Phnom Penh delivery and every province"
+  },
+  "nav": {
+    "home": "Home",
+    "login": "Log in",
+    "register": "Sign up",
+    "admin": "Admin",
+    "cart": "Cart",
+    "cartWithCount": "Cart, {{n}} items",
+    "notificationsWithCount": "Notifications, {{n}} unread",
+    "accountMenu": "Account menu",
+    "myAccount": "My account",
+    "myOrders": "My orders",
+    "logout": "Log out",
+    "search": "Search products",
+    "searchPlaceholder": "Search rice, oil, soap…",
+    "skipToContent": "Skip to content",
+    "switchLanguage": "Change language"
+  },
+  "home": {
+    "title": "Welcome to Psar",
+    "subtitle": "Shop online with delivery in Phnom Penh and to every province."
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "loginToContinue": "Log in to continue.",
+    "email": "Email",
+    "password": "Password",
+    "loginButton": "Log in",
+    "noAccount": "New to Psar?",
+    "registerLink": "Create an account",
+    "registerTitle": "Create your account",
+    "fullName": "Full name",
+    "passwordHint": "At least 8 characters.",
+    "registerButton": "Create account",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Log in"
+  },
+  "admin": {
+    "nav": {
+      "orders": "Orders",
+      "storefront": "← Back to the shop"
+    }
+  },
+  "common": {
+    "notFound": "Page not found",
+    "backHome": "Back to home",
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorGeneric": "Couldn't reach the shop. Please try again.",
+    "retry": "Try again",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{total}}",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "comingSoon": "This page is being built (agent {{owner}})."
+  },
+  "catalog": {
+    "products": "Products",
+    "all": "All",
+    "outOfStock": "Out of stock",
+    "empty": "No products here yet."
+  },
+  "status": {
+    "order": {
+      "PENDING_PAYMENT": "Waiting for payment",
+      "CONFIRMED": "Confirmed",
+      "PAID": "Paid",
+      "PROCESSING": "Preparing",
+      "OUT_FOR_DELIVERY": "Out for delivery",
+      "HANDED_TO_COURIER": "With the courier",
+      "DELIVERED": "Delivered",
+      "CANCELLED": "Cancelled",
+      "REFUNDED": "Refunded"
+    },
+    "payment": {
+      "PENDING": "Pending",
+      "SUCCESS": "Paid",
+      "FAILED": "Failed",
+      "CANCELLED": "Cancelled",
+      "REFUNDED": "Refunded"
+    },
+    "subscription": {
+      "PENDING": "Waiting for payment",
+      "ACTIVE": "Active",
+      "EXPIRED": "Expired",
+      "CANCELLED": "Cancelled"
+    }
+  },
+  "payment": {
+    "scan": "Scan with any Bakong / KHQR banking app.",
+    "qrAlt": "KHQR code to pay",
+    "expiresIn": "QR expires in",
+    "waiting": "Waiting for your payment…",
+    "paid": "Payment received. Thank you!",
+    "expired": "This QR has expired.",
+    "closed": {
+      "FAILED": "The payment failed.",
+      "CANCELLED": "This payment was cancelled.",
+      "REFUNDED": "This payment was refunded.",
+      "SUCCESS": "Payment received. Thank you!",
+      "PENDING": "Waiting for your payment…"
+    },
+    "simulate": "Simulate payment",
+    "simulateHint": "Development only: pretends the QR was paid."
+  },
+  "placeholder": {
+    "product": "Product",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "orderPayment": "Pay for your order",
+    "addresses": "My addresses",
+    "account": "My account",
+    "profile": "My profile",
+    "myOrders": "My orders",
+    "myOrder": "Order",
+    "notifications": "Notifications",
+    "points": "My points",
+    "rewards": "Rewards",
+    "vouchers": "My vouchers",
+    "membership": "Membership",
+    "adminOrders": "Orders",
+    "adminOrder": "Order"
+  },
+  "shop": {},
+  "account": {},
+  "staff": {}
 }
