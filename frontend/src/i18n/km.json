@@ -519,5 +519,119 @@
       "boughtAt": "បានទិញ {{date}}"
     }
   },
-  "staff": {}
+  "staff": {
+    "deliveryType": {
+      "CITY": "ភ្នំពេញ",
+      "PROVINCE": "ខេត្ត"
+    },
+    "paymentMethod": {
+      "KHQR": "KHQR",
+      "CASH_ON_DELIVERY": "បង់ប្រាក់ពេលទទួល"
+    },
+    "filters": {
+      "search": "ស្វែងរក",
+      "searchPlaceholder": "លេខបញ្ជាទិញ ឬលេខទូរស័ព្ទ",
+      "status": "ស្ថានភាព",
+      "deliveryType": "ការដឹកជញ្ជូន",
+      "any": "ទាំងអស់",
+      "from": "ពី",
+      "to": "ដល់",
+      "apply": "ស្វែងរក",
+      "clear": "សម្អាតតម្រង"
+    },
+    "list": {
+      "title": "ការបញ្ជាទិញ",
+      "autoRefresh": "ធ្វើបច្ចុប្បន្នភាពរៀងរាល់ ៣០ វិនាទី",
+      "empty": "រកមិនឃើញការបញ្ជាទិញ",
+      "emptyHint": "សូមសាកល្បងតម្រងផ្សេង។",
+      "count_other": "ការបញ្ជាទិញ {{count}}",
+      "orderNo": "ការបញ្ជាទិញ",
+      "customer": "អតិថិជន",
+      "delivery": "ការដឹកជញ្ជូន",
+      "status": "ស្ថានភាព",
+      "payment": "ការបង់ប្រាក់",
+      "total": "សរុប",
+      "driverTracking": "អ្នកដឹក / លេខតាមដាន",
+      "created": "បានបង្កើត",
+      "noDriver": "មិនទាន់មានអ្នកដឹក",
+      "noTracking": "មិនទាន់មានលេខតាមដាន"
+    },
+    "detail": {
+      "back": "ការបញ្ជាទិញទាំងអស់",
+      "title": "ការបញ្ជាទិញ {{orderNo}}",
+      "items": "ទំនិញ",
+      "free_other": "ឥតគិតថ្លៃ {{count}}",
+      "discount": "បញ្ចុះតម្លៃ",
+      "promotion": "ប្រូម៉ូសិន",
+      "voucher": "ប័ណ្ណរង្វាន់",
+      "released": "បានប្រគល់វិញ",
+      "memberOrder": "ការបញ្ជាទិញសមាជិក",
+      "freeMemberDelivery": "ដឹកជញ្ជូនឥតគិតថ្លៃសម្រាប់សមាជិក",
+      "customer": "អតិថិជន",
+      "account": "គណនី",
+      "receiver": "អ្នកទទួល",
+      "delivery": "ការដឹកជញ្ជូន",
+      "deliveryType": "ប្រភេទ",
+      "province": "ខេត្ត",
+      "address": "អាសយដ្ឋាន",
+      "landmark": "ចំណុចសម្គាល់",
+      "map": "ផែនទី",
+      "openMap": "បើកទីតាំងក្នុង Google Maps",
+      "company": "ក្រុមហ៊ុនដឹកជញ្ជូន",
+      "driver": "អ្នកដឹក",
+      "tracking": "លេខតាមដាន",
+      "payment": "ការបង់ប្រាក់",
+      "paymentMethod": "វិធីបង់",
+      "paymentStatus": "ស្ថានភាព",
+      "noPayment": "គ្មានការបង់ប្រាក់",
+      "expiresAt": "QR ផុតកំណត់",
+      "customerNote": "កំណត់ចំណាំរបស់អតិថិជន",
+      "timeline": "ប្រវត្តិ",
+      "system": "ប្រព័ន្ធ"
+    },
+    "money": {
+      "subtotal": "សរុបរង",
+      "productDiscount": "បញ្ចុះតម្លៃទំនិញ",
+      "orderDiscount": "បញ្ចុះតម្លៃការបញ្ជាទិញ",
+      "rewardDiscount": "ប័ណ្ណរង្វាន់",
+      "deliveryFee": "ថ្លៃដឹកជញ្ជូន",
+      "total": "សរុប"
+    },
+    "actions": {
+      "title": "សកម្មភាព",
+      "none": "គ្មានអ្វីត្រូវធ្វើទៀតសម្រាប់ការបញ្ជាទិញនេះទេ។",
+      "waitingPayment": "កំពុងរង់ចាំអតិថិជនបង់ប្រាក់។ មិនទាន់មានអ្វីត្រូវធ្វើ។",
+      "moveTo": "ប្ដូរទៅ “{{status}}”",
+      "moveConfirm": "ប្ដូរការបញ្ជាទិញ {{orderNo}} ទៅ “{{status}}”? អតិថិជននឹងទទួលបានការជូនដំណឹង។",
+      "note": "កំណត់ចំណាំ (មិនចាំបាច់)",
+      "noteHint": "រក្សាទុកក្នុងប្រវត្តិ។",
+      "statusChanged": "បានប្ដូរស្ថានភាព",
+      "blocked": {
+        "needsDriver": "សូមកំណត់អ្នកដឹកជាមុនសិន។",
+        "needsTracking": "សូមបញ្ចូលលេខតាមដានជាមុនសិន។"
+      },
+      "assignDriver": "កំណត់អ្នកដឹក",
+      "changeDriver": "ប្ដូរអ្នកដឹក",
+      "pickDriver": "ជ្រើសរើសអ្នកដឹក…",
+      "driverOption_other": "{{name}} · {{phone}} · កំពុងដឹក {{count}}",
+      "noDrivers": "គ្មានអ្នកដឹកសកម្ម។ សូមស្នើអ្នកគ្រប់គ្រងបន្ថែម។",
+      "saveDriver": "រក្សាទុកអ្នកដឹក",
+      "driverAssigned": "បានកំណត់អ្នកដឹក",
+      "trackingNo": "លេខតាមដានរបស់ក្រុមហ៊ុនដឹក",
+      "saveTracking": "រក្សាទុកលេខតាមដាន",
+      "trackingSaved": "បានរក្សាទុកលេខតាមដាន",
+      "cancel": "បោះបង់ការបញ្ជាទិញ",
+      "cancelTitle": "បោះបង់ការបញ្ជាទិញ {{orderNo}}?",
+      "cancelConfirm": "ស្តុកនឹងត្រឡប់វិញ ហើយអតិថិជននឹងដឹងពីមូលហេតុ។",
+      "cancelDone": "បានបោះបង់ការបញ្ជាទិញ",
+      "refund": "សងប្រាក់វិញ",
+      "refundTitle": "សងប្រាក់ការបញ្ជាទិញ {{orderNo}}?",
+      "refundConfirm": "នេះគ្រាន់តែកត់ត្រាការសងប្រាក់៖ សូមប្រគល់ប្រាក់ឲ្យអតិថិជនដោយផ្ទាល់។ ពិន្ទុដែលទទួលបានពីការបញ្ជាទិញនេះនឹងត្រូវដកវិញ។",
+      "refundDone": "បានកត់ត្រាការសងប្រាក់",
+      "reason": "មូលហេតុ",
+      "reasonHint": "បង្ហាញដល់អតិថិជន។",
+      "restock": "ដាក់ទំនិញចូលស្តុកវិញ",
+      "restockHint": "តែក្នុងករណីទំនិញត្រឡប់មកវិញ ហើយអាចលក់បានទៀត។"
+    }
+  }
 }

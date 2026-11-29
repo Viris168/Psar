@@ -533,5 +533,122 @@
       "boughtAt": "Bought {{date}}"
     }
   },
-  "staff": {}
+  "staff": {
+    "deliveryType": {
+      "CITY": "Phnom Penh",
+      "PROVINCE": "Province"
+    },
+    "paymentMethod": {
+      "KHQR": "KHQR",
+      "CASH_ON_DELIVERY": "Cash on delivery"
+    },
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Order no. or phone",
+      "status": "Status",
+      "deliveryType": "Delivery",
+      "any": "All",
+      "from": "From",
+      "to": "To",
+      "apply": "Search",
+      "clear": "Clear filters"
+    },
+    "list": {
+      "title": "Orders",
+      "autoRefresh": "Refreshes every 30 s",
+      "empty": "No orders found",
+      "emptyHint": "Try other filters.",
+      "count_one": "{{count}} order",
+      "count_other": "{{count}} orders",
+      "orderNo": "Order",
+      "customer": "Customer",
+      "delivery": "Delivery",
+      "status": "Status",
+      "payment": "Payment",
+      "total": "Total",
+      "driverTracking": "Driver / tracking",
+      "created": "Created",
+      "noDriver": "No driver yet",
+      "noTracking": "No tracking no. yet"
+    },
+    "detail": {
+      "back": "All orders",
+      "title": "Order {{orderNo}}",
+      "items": "Items",
+      "free_one": "{{count}} free",
+      "free_other": "{{count}} free",
+      "discount": "discount",
+      "promotion": "Promotion",
+      "voucher": "Reward voucher",
+      "released": "Given back",
+      "memberOrder": "Member order",
+      "freeMemberDelivery": "Free member delivery",
+      "customer": "Customer",
+      "account": "Account",
+      "receiver": "Receiver",
+      "delivery": "Delivery",
+      "deliveryType": "Type",
+      "province": "Province",
+      "address": "Address",
+      "landmark": "Landmark",
+      "map": "Map",
+      "openMap": "Open the pin in Google Maps",
+      "company": "Delivery company",
+      "driver": "Driver",
+      "tracking": "Tracking no.",
+      "payment": "Payment",
+      "paymentMethod": "Method",
+      "paymentStatus": "Status",
+      "noPayment": "No payment",
+      "expiresAt": "QR expires",
+      "customerNote": "Customer's note",
+      "timeline": "History",
+      "system": "System"
+    },
+    "money": {
+      "subtotal": "Subtotal",
+      "productDiscount": "Product discounts",
+      "orderDiscount": "Order discount",
+      "rewardDiscount": "Reward voucher",
+      "deliveryFee": "Delivery fee",
+      "total": "Total"
+    },
+    "actions": {
+      "title": "Actions",
+      "none": "Nothing more to do for this order.",
+      "waitingPayment": "Waiting for the customer to pay. Nothing to do yet.",
+      "moveTo": "Mark as “{{status}}”",
+      "moveConfirm": "Move order {{orderNo}} to “{{status}}”? The customer is notified.",
+      "note": "Note (optional)",
+      "noteHint": "Saved in the history.",
+      "statusChanged": "Status updated",
+      "blocked": {
+        "needsDriver": "Assign a driver first.",
+        "needsTracking": "Enter the tracking number first."
+      },
+      "assignDriver": "Assign a driver",
+      "changeDriver": "Change the driver",
+      "pickDriver": "Choose a driver…",
+      "driverOption_one": "{{name}} · {{phone}} · {{count}} order out",
+      "driverOption_other": "{{name}} · {{phone}} · {{count}} orders out",
+      "noDrivers": "No active drivers. Ask an admin to add one.",
+      "saveDriver": "Save driver",
+      "driverAssigned": "Driver assigned",
+      "trackingNo": "Courier tracking number",
+      "saveTracking": "Save tracking number",
+      "trackingSaved": "Tracking number saved",
+      "cancel": "Cancel order",
+      "cancelTitle": "Cancel order {{orderNo}}?",
+      "cancelConfirm": "The stock goes back and the customer is told the reason.",
+      "cancelDone": "Order cancelled",
+      "refund": "Refund",
+      "refundTitle": "Refund order {{orderNo}}?",
+      "refundConfirm": "This records the refund: give the money back to the customer by hand. Points the order earned, if any, are taken back.",
+      "refundDone": "Refund recorded",
+      "reason": "Reason",
+      "reasonHint": "Shown to the customer.",
+      "restock": "Put the items back in stock",
+      "restockHint": "Only if the goods came back and can be sold again."
+    }
+  }
 }
