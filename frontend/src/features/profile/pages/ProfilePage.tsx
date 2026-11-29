@@ -1,8 +1,18 @@
 import { useTranslation } from 'react-i18next'
-import { PlaceholderPage } from '@/components/PlaceholderPage'
+import { LoadingState } from '@/components/ui'
+import { PasswordForm } from '@/features/profile/components/PasswordForm'
+import { ProfileForm } from '@/features/profile/components/ProfileForm'
+import { useAuthState } from '@/lib/auth'
 
-// Step 0 placeholder — Agent B replaces this page.
 export function ProfilePage() {
   const { t } = useTranslation()
-  return <PlaceholderPage title={t('placeholder.profile')} owner="B" />
+  const { user } = useAuthState()
+  if (!user) return <LoadingState />
+  return (
+    <section className="space-y-4">
+      <h1 className="text-2xl font-semibold">{t('account.profile.title')}</h1>
+      <ProfileForm key={user.publicId} me={user} />
+      <PasswordForm />
+    </section>
+  )
 }
