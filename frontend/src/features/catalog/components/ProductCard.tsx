@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import type { ProductCard as Product } from '@/types/api'
 import { formatUsd } from '@/lib/money'
 import { localizedName } from '@/lib/localized'
@@ -8,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
   const name = localizedName(product, i18n.language)
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md">
+    <article className="relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition focus-within:ring-2 focus-within:ring-emerald-600 hover:shadow-md">
       <div className="relative aspect-square bg-emerald-50">
         {product.mainImageUrl ? (
           <img src={product.mainImageUrl} alt={name} loading="lazy" className="h-full w-full object-cover" />
@@ -25,7 +26,12 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="flex flex-1 flex-col gap-1 p-3">
         <p className="text-xs text-gray-500">{localizedName(product.category, i18n.language)}</p>
-        <h3 className="line-clamp-2 font-medium">{name}</h3>
+        <h3 className="line-clamp-2 font-medium">
+          {/* the whole card is the link (stretched ::after) */}
+          <Link to={`/products/${product.slug}`} className="after:absolute after:inset-0 focus:outline-none">
+            {name}
+          </Link>
+        </h3>
         <p className="mt-auto pt-2 text-lg font-semibold text-emerald-700">
           {formatUsd(product.sellPrice)}
           {product.unit && <span className="text-sm font-normal text-gray-500"> / {product.unit}</span>}
