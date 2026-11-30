@@ -17,8 +17,12 @@ export function ProductFilters({ sort, inStock, onSort, onInStock }: Props) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <label className="flex items-center gap-2 text-sm">
-        <span className="text-gray-600">{t('shop.sortLabel')}</span>
-        <Select value={sort} onChange={(event) => onSort(event.target.value as ProductSort)} className="w-auto">
+        <span className="text-gray-500">{t('shop.sortLabel')}</span>
+        <Select
+          value={sort}
+          onChange={(event) => onSort(event.target.value as ProductSort)}
+          className="h-9! w-auto rounded-full! pl-4! font-medium shadow-sm"
+        >
           {SORTS.map((value) => (
             <option key={value} value={value}>
               {t(`shop.sort.${value}`)}
