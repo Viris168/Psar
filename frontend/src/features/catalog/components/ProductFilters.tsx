@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Select } from '@/components/ui'
+import { Listbox } from '@/components/ui'
 import type { ProductSort } from '@/types/shop'
 
 const SORTS: ProductSort[] = ['newest', 'price_asc', 'price_desc', 'name']
@@ -16,16 +16,16 @@ export function ProductFilters({ sort, inStock, onSort, onInStock }: Props) {
   const { t } = useTranslation()
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <label className="flex items-center gap-2 text-sm">
-        <span className="text-gray-600">{t('shop.sortLabel')}</span>
-        <Select value={sort} onChange={(event) => onSort(event.target.value as ProductSort)} className="w-auto">
-          {SORTS.map((value) => (
-            <option key={value} value={value}>
-              {t(`shop.sort.${value}`)}
-            </option>
-          ))}
-        </Select>
-      </label>
+      <div className="flex items-center gap-2 text-sm">
+        <span className="text-gray-500">{t('shop.sortLabel')}</span>
+        <Listbox
+          value={sort}
+          onChange={onSort}
+          aria-label={t('shop.sortLabel')}
+          options={SORTS.map((value) => ({ value, label: t(`shop.sort.${value}`) }))}
+          className="w-44"
+        />
+      </div>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={inStock} onChange={(event) => onInStock(event.target.checked)} className="h-4 w-4 accent-emerald-700" />
         {t('shop.inStockOnly')}
