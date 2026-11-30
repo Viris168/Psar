@@ -12,6 +12,7 @@ import { CodeField } from '@/features/checkout/components/CodeField'
 import { OrderPlaced } from '@/features/checkout/components/OrderPlaced'
 import { PaymentMethodPicker } from '@/features/checkout/components/PaymentMethodPicker'
 import { QuoteSummary } from '@/features/checkout/components/QuoteSummary'
+import { VoucherPicker } from '@/features/checkout/components/VoucherPicker'
 import { apiErrorMessage } from '@/lib/apiError'
 import type { PaymentMethod } from '@/types/api'
 import type { CheckoutRequest, CheckoutResponse, QuoteParams } from '@/types/shop'
@@ -35,6 +36,7 @@ export function CheckoutPage() {
   const [couponCode, setCouponCode] = useState('')
   const [voucherCode, setVoucherCode] = useState(() => params.get('voucherCode')?.trim().toUpperCase() ?? '')
   const [note, setNote] = useState('')
+  const [pickingVoucher, setPickingVoucher] = useState(false)
   const [placeError, setPlaceError] = useState<string | null>(null)
   const [placed, setPlaced] = useState<CheckoutResponse | null>(null)
 
@@ -126,7 +128,22 @@ export function CheckoutPage() {
           <Card className="space-y-4">
             <h2 className="text-lg font-semibold">{t('shop.checkout.codes')}</h2>
             <CodeField id="coupon" label={t('shop.checkout.coupon')} applied={couponCode} onApply={setCouponCode} status={quote.data?.coupon} />
-            <CodeField id="voucher" label={t('shop.checkout.voucher')} applied={voucherCode} onApply={setVoucherCode} status={quote.data?.voucher ? { ...quote.data.voucher, detail: voucherDetail } : null} />
+            <CodeField
+              id="voucher"
+              label={t('shop.checkout.voucher')}
+              applied={voucherCode}
+              onApply={setVoucherCode}
+              status={quote.data?.voucher ? { ...quote.data.voucher, detail: voucherDetail } : null}
+              onBrowse={() => setPickingVoucher(true)}
+            />
+            <VoucherPicker
+              open={pickingVoucher}
+              onClose={() => setPickingVoucher(false)}
+              onPick={(code) => {
+                setVoucherCode(code)
+                setPickingVoucher(false)
+              }}
+            />
             <Field label={t('shop.checkout.note')} hint={t('shop.checkout.noteHint')}>
               <Textarea maxLength={500} rows={2} value={note} onChange={(event) => setNote(event.target.value)} />
             </Field>
