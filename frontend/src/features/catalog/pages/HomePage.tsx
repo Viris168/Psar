@@ -68,7 +68,7 @@ export function HomePage() {
               {status !== 'loading' && !user && (
                 <Link
                   to="/register"
-                  className="mt-5 inline-block rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  className="mt-5 inline-flex h-9 items-center rounded-lg bg-emerald-700 px-7 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-emerald-800 hover:shadow-md active:translate-y-0 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 >
                   {t('nav.register')}
                 </Link>

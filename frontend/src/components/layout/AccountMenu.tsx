@@ -35,10 +35,16 @@ export function AccountMenu() {
   if (!user) {
     return (
       <div className="flex items-center gap-2 text-sm">
-        <Link to="/login" className="rounded-lg px-2 py-1 hover:bg-gray-100">
+        <Link
+          to="/login"
+          className="inline-flex h-9 items-center rounded-lg border border-gray-800 bg-white px-3.5 font-semibold text-gray-900 transition hover:bg-gray-900 hover:text-white"
+        >
           {t('nav.login')}
         </Link>
-        <Link to="/register" className="hidden rounded-lg bg-emerald-700 px-3 py-1.5 text-white hover:bg-emerald-800 sm:inline-block">
+        <Link
+          to="/register"
+          className="hidden h-9 items-center rounded-lg bg-emerald-700 px-7 font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-emerald-800 hover:shadow-md active:translate-y-0 motion-reduce:transform-none sm:inline-flex"
+        >
           {t('nav.register')}
         </Link>
       </div>
