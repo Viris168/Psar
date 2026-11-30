@@ -261,4 +261,15 @@ did in the PR, with a screenshot or two). No `Co-Authored-By` lines.
 - [x] Agent B merged
 - [x] Agent C merged
 - [x] Backend gaps fixed (or none)
-- [ ] Walkthrough passes; `CLAUDE.md` "Current phase" → Storefront done, next Phase 9
+- [x] Walkthrough passes; `CLAUDE.md` "Current phase" → Storefront done, next Phase 9
+
+### Walkthrough (2026-11-30, on `main` after #38)
+New customer registered → Jasmine Rice ×9 → checkout with an inline CITY address (map pin) → coupon `AGENTA10`
+−$10.80 → KHQR ORD-000015 $98.20, paid by simulate. Khmer UI at 375 px: Red Rice → cash on delivery ORD-000016
+$6.50 (summary in Khmer, no horizontal scroll). Staff UI: ORD-000016 Confirmed → Preparing → driver from
+`/api/admin/drivers` → Out for delivery → Delivered (payment Paid); ORD-000015 the same through the staff API.
+Customer: points history "Earned +1" for ORD-000015 (+100 admin adjustment to reach the only reward) → redeemed
+the 100-point reward → voucher → bought Monthly by KHQR (simulate) → member until 30 Dec 2026 → next order Red
+Rice ×2 with the voucher: −$2.00, delivery "Free (member) — you saved $1.00", ORD-000017 $9.00 paid, marked
+member order.
+
