@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/components/ui/cn'
-import { localizedName } from '@/lib/localized'
+import { CategoryMenu } from '@/features/catalog/components/CategoryMenu'
 import type { Category } from '@/types/api'
 import type { ProductSort } from '@/types/shop'
 
@@ -21,7 +21,7 @@ interface Props {
 
 /** Desktop filter panel: sort, category and quick filters; the page keeps it sticky. */
 export function ShopSidebar({ sort, inStock, categories, category, onSort, onInStock, onCategory, onClear }: Props) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const filtered = sort !== 'newest' || inStock || category !== undefined
 
   return (
@@ -44,16 +44,10 @@ export function ShopSidebar({ sort, inStock, categories, category, onSort, onInS
       </RadioGroup>
 
       {categories && categories.length > 0 && (
-        <RadioGroup legend={t('shop.category')}>
-          <Radio name="category" checked={!category} onChange={() => onCategory(undefined)}>
-            {t('catalog.all')}
-          </Radio>
-          {categories.map((item) => (
-            <Radio key={item.slug} name="category" checked={category === item.slug} onChange={() => onCategory(item.slug)}>
-              {localizedName(item, i18n.language)}
-            </Radio>
-          ))}
-        </RadioGroup>
+        <div className="mt-6">
+          <h3 className="mb-2 text-sm font-semibold">{t('shop.category')}</h3>
+          <CategoryMenu categories={categories} selected={category} onSelect={onCategory} />
+        </div>
       )}
 
       <div className="mt-6">

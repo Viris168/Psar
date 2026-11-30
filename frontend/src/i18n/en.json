@@ -152,6 +152,7 @@
     "sortLabel": "Sort",
     "filters": "Filters",
     "clearAll": "Clear all",
+    "allIn": "All {{name}}",
     "sortBy": "Sort by",
     "category": "Category",
     "quickFilters": "Quick filters",
