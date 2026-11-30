@@ -11,11 +11,15 @@ interface Props<T extends string> {
   options: ListboxOption<T>[]
   onChange: (value: T) => void
   'aria-label'?: string
+  /** id of a visible label for the dropdown (instead of aria-label) */
+  'aria-labelledby'?: string
   className?: string
+  /** pill: compact toolbar control (default). field: form-field size and corners, like <Input>. */
+  variant?: 'pill' | 'field'
 }
 
 /** Styled single-select dropdown; use instead of <Select> where the open list must match the design. */
-export function Listbox<T extends string>({ value, options, onChange, className, ...aria }: Props<T>) {
+export function Listbox<T extends string>({ value, options, onChange, className, variant = 'pill', ...aria }: Props<T>) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -94,10 +98,12 @@ export function Listbox<T extends string>({ value, options, onChange, className,
         aria-controls={listId}
         aria-activedescendant={open ? `${listId}-${active}` : undefined}
         aria-label={aria['aria-label']}
+        aria-labelledby={aria['aria-labelledby']}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onKeyDown}
         className={cn(
-          'flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-full border bg-white pr-3 pl-4 text-sm font-medium text-gray-900 shadow-sm',
+          'flex w-full cursor-pointer items-center justify-between gap-2 border bg-white pr-3 text-sm text-gray-900 shadow-sm',
+          variant === 'pill' ? 'h-9 rounded-full pl-4 font-medium' : 'h-10 rounded-lg pl-3',
           'hover:border-gray-400 focus:outline-2 focus:outline-offset-0 focus:outline-emerald-600',
           open ? 'border-emerald-600' : 'border-gray-300',
         )}
