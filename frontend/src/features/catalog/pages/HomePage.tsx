@@ -45,7 +45,8 @@ export function HomePage() {
 
   return (
     <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-8">
-      <div className="hidden lg:block lg:sticky lg:top-20">
+      {/* z-20: sticky makes a stacking context; the category panel inside must sit above the cards */}
+      <div className="hidden lg:sticky lg:top-20 lg:z-20 lg:block">
         <ShopSidebar
           sort={sort}
           inStock={inStock}
