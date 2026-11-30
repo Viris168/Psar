@@ -1,4 +1,4 @@
--- Dev-only: main image for each product added by seed-products.sql (run that first).
+-- Dev-only: main image for every demo product: the 5 original ones and the 20 from seed-products.sql (run that first).
 -- The files are already on Cloudinary (folder psar-dev/products); this only links them. Credits: product-image-credits.md
 -- Products that already have an image are skipped, so it is safe to run more than once.
 --   docker exec -i psar-db psql -U psar -d psar < scripts/seed-product-images.sql
@@ -25,7 +25,12 @@ FROM (VALUES
     ('dish-soap-lime-750ml', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796022606/psar-dev/products/0be9487c-b8dd-4127-bdaa-d48b37b4a7cd.jpg', 'psar-dev/products/0be9487c-b8dd-4127-bdaa-d48b37b4a7cd'),
     ('laundry-powder-1kg', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796022608/psar-dev/products/3b19d381-fa24-47a5-be2f-d3791b88f62f.webp', 'psar-dev/products/3b19d381-fa24-47a5-be2f-d3791b88f62f'),
     ('toothpaste-150g', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796022610/psar-dev/products/42898253-fb9a-47fc-8343-64d67d8464b7.jpg', 'psar-dev/products/42898253-fb9a-47fc-8343-64d67d8464b7'),
-    ('herbal-shampoo-400ml', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796022612/psar-dev/products/82c24ae8-6cd1-4215-a01b-3dfed12560e8.jpg', 'psar-dev/products/82c24ae8-6cd1-4215-a01b-3dfed12560e8')
+    ('herbal-shampoo-400ml', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796022612/psar-dev/products/82c24ae8-6cd1-4215-a01b-3dfed12560e8.jpg', 'psar-dev/products/82c24ae8-6cd1-4215-a01b-3dfed12560e8'),
+    ('red-rice-2kg', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796023445/psar-dev/products/7e584f1c-5e89-42c4-9bcf-c817b0fed5e1.jpg', 'psar-dev/products/7e584f1c-5e89-42c4-9bcf-c817b0fed5e1'),
+    ('mineral-water-1-5l', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796023448/psar-dev/products/97247ae8-1cd5-4c71-9aca-75527d42ba0b.jpg', 'psar-dev/products/97247ae8-1cd5-4c71-9aca-75527d42ba0b'),
+    ('iced-coffee-can-250ml', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796023449/psar-dev/products/25de1452-4d3e-406b-a942-c6cf8a88cb35.jpg', 'psar-dev/products/25de1452-4d3e-406b-a942-c6cf8a88cb35'),
+    ('jasmine-rice-5kg', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796023498/psar-dev/products/051ecee4-468b-4124-b19b-ac5ee806abb7.jpg', 'psar-dev/products/051ecee4-468b-4124-b19b-ac5ee806abb7'),
+    ('palm-sugar-juice-330ml', 'https://res.cloudinary.com/iur6xigi/image/upload/v1796023500/psar-dev/products/183feaf7-f6b4-483b-8d7d-7bc289b39ccd.jpg', 'psar-dev/products/183feaf7-f6b4-483b-8d7d-7bc289b39ccd')
 ) AS s (slug, image_url, storage_key)
 JOIN products p ON p.slug = s.slug
 WHERE NOT EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id);
