@@ -6,6 +6,7 @@ import { Route, Routes } from 'react-router-dom'
 import { fetchAddresses } from '@/api/addresses'
 import { fetchCart } from '@/api/cart'
 import { fetchQuote, placeOrder } from '@/api/checkout'
+import { fetchMyVouchers } from '@/api/loyalty'
 import { CheckoutPage } from '@/features/checkout/pages/CheckoutPage'
 import { clearAuth } from '@/lib/auth'
 import { renderWithProviders, signInAs } from '@/test/render'
@@ -15,6 +16,7 @@ import type { Address, CheckoutQuote, CheckoutResponse } from '@/types/shop'
 vi.mock('@/api/addresses', () => ({ fetchAddresses: vi.fn(), createAddress: vi.fn(), updateAddress: vi.fn() }))
 vi.mock('@/api/cart', () => ({ fetchCart: vi.fn() }))
 vi.mock('@/api/checkout', () => ({ fetchQuote: vi.fn(), placeOrder: vi.fn() }))
+vi.mock('@/api/loyalty', () => ({ fetchMyVouchers: vi.fn() }))
 vi.mock('@/api/deliveryCompanies', () => ({ fetchDeliveryCompanies: vi.fn().mockResolvedValue([{ id: 7, name: 'Vireak Buntham', logoUrl: null, phone: null, trackingUrl: null, baseFee: 1.5, active: true }]) }))
 vi.mock('@/features/profile/components/AddressMap', () => ({ AddressMap: () => <div>map</div> }))
 
@@ -79,6 +81,7 @@ describe('CheckoutPage', () => {
     vi.mocked(fetchCart).mockResolvedValue(CART)
     vi.mocked(fetchAddresses).mockResolvedValue([CITY, PROVINCE])
     vi.mocked(fetchQuote).mockResolvedValue(QUOTE)
+    vi.mocked(fetchMyVouchers).mockResolvedValue({ content: [], page: 0, size: 50, totalElements: 0, totalPages: 0 })
   })
 
   afterEach(() => clearAuth())
