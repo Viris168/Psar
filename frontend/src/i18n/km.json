@@ -149,6 +149,12 @@
     "productNotFound": "ទំនិញនេះមិនមានលក់ទេ។",
     "sku": "លេខកូដ {{sku}}",
     "sortLabel": "តម្រៀប",
+    "filters": "តម្រង",
+    "clearAll": "សម្អាតទាំងអស់",
+    "sortBy": "តម្រៀបតាម",
+    "category": "ប្រភេទ",
+    "quickFilters": "តម្រងរហ័ស",
+    "productsFound_other": "រកឃើញផលិតផល {{count}}",
     "sort": {
       "newest": "ថ្មីបំផុត",
       "price_asc": "តម្លៃ៖ ទាបទៅខ្ពស់",
