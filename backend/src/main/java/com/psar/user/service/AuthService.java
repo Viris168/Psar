@@ -135,7 +135,7 @@ public class AuthService {
 
     /** Wrong current password -> 422 (not 401, so clients don't treat it as an expired session). */
     @Transactional
-    public void changePassword(AuthenticatedUser me, ChangePasswordRequest request) {
+    public AuthResponse changePassword(AuthenticatedUser me, ChangePasswordRequest request) {
         User user = userRepository.findById(me.userId())
                 .orElseThrow(() -> new UnauthorizedException("Authentication required"));
         if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
@@ -145,6 +145,7 @@ public class AuthService {
         user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
         userRepository.save(user);
         refreshTokenRepository.revokeAllByUserId(user.getId());
+        return issueTokens(user);
     }
 
     private AuthResponse issueTokens(User user) {

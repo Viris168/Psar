@@ -225,6 +225,16 @@ Agents **do not change the backend**. If a screen needs something the API doesn'
 filter, a confusing error, a bug), write it in the PR's "Backend gaps" section with the endpoint and an
 example, and work around it if you can. The lead fixes them in one backend PR before the finish step.
 
+### Gaps the agents reported (storefront/backend-gaps)
+Fixed: dev proxy drops `Origin` (agents' ports 5174–5176 got 403 on writes); customer notification links are
+storefront paths (`/account/orders/{id}`, `/account/membership`, `/account/points`; promotions → `/`);
+`OrderDetailResponse.cancellable` / `payable`; `PUT /api/me/password` returns a new token pair (other devices
+logged out, this one stays); `GET /api/admin/orders?paymentMethod=`; staff can't cancel a paid order (409, refund
+instead); `nameKh` on cart and quote lines; Swagger `CheckoutLine` / `CheckoutQuoteLine`; tracking URL placeholder
+documented as `{tracking_no}`.
+Later: reward / voucher names in Khmer (needs a `name_kh` column + admin UI → Admin UI phase); address
+`@AssertTrue` errors keyed by method name (frontend maps them); delivery companies' internal `id` (known).
+
 ## Rules for every agent
 
 Follow `CLAUDE.md` and the **UI rules** above. TypeScript strict, no `any`. Components small; pages in
@@ -247,8 +257,8 @@ did in the PR, with a screenshot or two). No `Co-Authored-By` lines.
 ## Done when
 
 - [x] Step 0 merged
-- [ ] Agent A merged
-- [ ] Agent B merged
-- [ ] Agent C merged
-- [ ] Backend gaps fixed (or none)
+- [x] Agent A merged
+- [x] Agent B merged
+- [x] Agent C merged
+- [x] Backend gaps fixed (or none)
 - [ ] Walkthrough passes; `CLAUDE.md` "Current phase" → Storefront done, next Phase 9

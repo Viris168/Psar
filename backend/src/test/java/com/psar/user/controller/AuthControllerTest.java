@@ -303,18 +303,23 @@ class AuthControllerTest extends IntegrationTest {
     // ---------- change password ----------
 
     @Test
-    void changePassword_validRequest_returns204AndRevokesRefreshTokens() throws Exception {
+    void changePassword_validRequest_revokesOtherSessionsAndKeepsThisDeviceLoggedIn() throws Exception {
         String email = uniqueEmail();
         JsonNode tokens = body(register(email));
         String accessToken = tokens.get("accessToken").asText();
         String refreshToken = tokens.get("refreshToken").asText();
+        String otherDevice = body(login(email, PASSWORD)).get("refreshToken").asText();
 
-        mockMvc.perform(put("/api/me/password").contentType(MediaType.APPLICATION_JSON)
+        JsonNode fresh = body(mockMvc.perform(put("/api/me/password").contentType(MediaType.APPLICATION_JSON)
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken)
                         .content(json(new ChangePasswordRequest(PASSWORD, "NewPassword456!"))))
-                .andExpect(status().isNoContent());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").isNotEmpty())
+                .andExpect(jsonPath("$.tokenType").value("Bearer")));
 
         assertRevoked(refreshToken);
+        assertRevoked(otherDevice);
+        refresh(fresh.get("refreshToken").asText()).andExpect(status().isOk());
         login(email, PASSWORD).andExpect(status().isUnauthorized());
         login(email, "NewPassword456!").andExpect(status().isOk());
     }

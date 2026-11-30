@@ -1,20 +1,17 @@
 import { useMutation } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
 import { changePassword } from '@/api/account'
 import { Button, Card, Field, Input, useToast } from '@/components/ui'
-import { useAuth } from '@/hooks/useAuth'
 import { parseApiError } from '@/lib/apiError'
+import { saveTokens } from '@/lib/auth'
 
 const MIN_LENGTH = 8
 
-/** Changing the password ends every session (the backend revokes all refresh tokens), so we log in again. */
+/** Changing the password logs out other devices; this one keeps going with the new tokens the backend returns. */
 export function PasswordForm() {
   const { t } = useTranslation()
   const toast = useToast()
-  const navigate = useNavigate()
-  const { logout } = useAuth()
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -22,10 +19,12 @@ export function PasswordForm() {
 
   const change = useMutation({
     mutationFn: () => changePassword({ currentPassword, newPassword }),
-    onSuccess: async () => {
+    onSuccess: (tokens) => {
+      saveTokens(tokens)
+      setCurrentPassword('')
+      setNewPassword('')
+      setConfirm('')
       toast.success(t('account.password.changed'))
-      await logout()
-      navigate('/login?next=%2Faccount%2Fprofile', { replace: true })
     },
   })
 

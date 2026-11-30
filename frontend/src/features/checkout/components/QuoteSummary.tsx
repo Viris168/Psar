@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Money } from '@/components/ui'
+import { localizedName } from '@/lib/localized'
 import { formatUsd } from '@/lib/money'
 import type { CheckoutQuote } from '@/types/shop'
 
@@ -22,7 +23,7 @@ const Discount = ({ amount }: { amount: number }) => (
 
 /** The quote exactly as the backend priced it. Nothing here is computed in the browser. */
 export function QuoteSummary({ quote }: { quote: CheckoutQuote }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const member = quote.member
 
   return (
@@ -32,7 +33,7 @@ export function QuoteSummary({ quote }: { quote: CheckoutQuote }) {
           <li key={line.productPublicId} className="flex justify-between gap-3 py-2 text-sm">
             <div className="min-w-0">
               <Link to={`/products/${line.slug}`} className="font-medium hover:underline">
-                {line.name}
+                {localizedName(line, i18n.language)}
               </Link>
               <p className="text-gray-500">
                 {line.quantity} × <Money amount={line.unitPrice} />

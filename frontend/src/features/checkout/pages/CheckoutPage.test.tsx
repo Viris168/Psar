@@ -19,7 +19,7 @@ vi.mock('@/api/deliveryCompanies', () => ({ fetchDeliveryCompanies: vi.fn().mock
 vi.mock('@/features/profile/components/AddressMap', () => ({ AddressMap: () => <div>map</div> }))
 
 const CART: Cart = {
-  items: [{ productPublicId: 'rice-id', slug: 'rice', name: 'Jasmine rice', unit: 'bag', imageUrl: null, unitPrice: 7.5, quantity: 2, lineTotal: 15, available: true, inStock: true }],
+  items: [{ productPublicId: 'rice-id', slug: 'rice', name: 'Jasmine rice', nameKh: 'អង្ករម្លិះ', unit: 'bag', imageUrl: null, unitPrice: 7.5, quantity: 2, lineTotal: 15, available: true, inStock: true }],
   totalQuantity: 2,
   subtotal: 15,
 }
@@ -37,7 +37,7 @@ const PROVINCE = address({ publicId: 'addr-prov', label: 'Mum', deliveryType: 'P
 
 /** Numbers that don't add up on purpose: the page must show them, not recompute them. */
 const QUOTE: CheckoutQuote = {
-  lines: [{ productPublicId: 'rice-id', slug: 'rice', name: 'Jasmine rice', unit: 'bag', imageUrl: null, quantity: 2, freeQuantity: 1, unitPrice: 7.5, discountAmount: 1.11, lineTotal: 13.89, promotionName: 'Rice week' }],
+  lines: [{ productPublicId: 'rice-id', slug: 'rice', name: 'Jasmine rice', nameKh: 'អង្ករម្លិះ', unit: 'bag', imageUrl: null, quantity: 2, freeQuantity: 1, unitPrice: 7.5, discountAmount: 1.11, lineTotal: 13.89, promotionName: 'Rice week' }],
   subtotal: 15,
   productDiscount: 1.11,
   orderDiscount: 2.22,

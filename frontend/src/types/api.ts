@@ -76,6 +76,7 @@ export interface CartItem {
   productPublicId: string
   slug: string
   name: string
+  nameKh: string | null
   unit: string | null
   imageUrl: string | null
   unitPrice: number

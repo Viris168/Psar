@@ -86,6 +86,10 @@ export interface OrderDetail {
   voucher: OrderVoucher | null
   memberOrder: boolean
   freeMemberDelivery: boolean
+  /** The customer may cancel it now (from the backend) */
+  cancellable: boolean
+  /** A KHQR order with an open payment: "Pay now" has a QR (from the backend) */
+  payable: boolean
   delivery: OrderDelivery
   timeline: OrderTimelineEntry[]
 }

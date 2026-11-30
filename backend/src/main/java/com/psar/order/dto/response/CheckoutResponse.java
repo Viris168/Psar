@@ -5,6 +5,8 @@ import com.psar.order.entity.OrderStatus;
 import com.psar.order.entity.PaymentMethod;
 import com.psar.payment.dto.response.CustomerPaymentResponse;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -37,6 +39,7 @@ public record CheckoutResponse(
     }
 
     /** A snapshot line: name and price as they were at checkout. */
+    @Schema(name = "CheckoutLine")
     public record Line(UUID productPublicId, String productName, String sku, int quantity, int freeQuantity,
                        BigDecimal unitPrice, BigDecimal discountAmount, BigDecimal lineTotal) {
     }

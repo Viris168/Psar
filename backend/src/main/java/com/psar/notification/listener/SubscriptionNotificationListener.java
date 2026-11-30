@@ -33,7 +33,7 @@ import java.util.Locale;
 @Component
 public class SubscriptionNotificationListener {
 
-    static final String LINK = "/subscription";
+    static final String LINK = "/account/membership";
     /** Dates as the customer reads them: shop time, e.g. "28 Feb 2027". */
     static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
             .withZone(ZoneId.of("Asia/Phnom_Penh"));

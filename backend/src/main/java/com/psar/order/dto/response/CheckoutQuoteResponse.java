@@ -3,6 +3,8 @@ package com.psar.order.dto.response;
 import com.psar.order.entity.DeliveryType;
 import com.psar.order.entity.PaymentMethod;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -54,9 +56,10 @@ public record CheckoutQuoteResponse(
      * {@code lineTotal} is before the discount; {@code freeQuantity} (buy X get Y) is part of {@code quantity};
      * {@code promotionName} is the item promotion used on this line, null if none.
      */
-    public record Line(UUID productPublicId, String slug, String name, String unit, String imageUrl, int quantity,
-                       int freeQuantity, BigDecimal unitPrice, BigDecimal discountAmount, BigDecimal lineTotal,
-                       String promotionName) {
+    @Schema(name = "CheckoutQuoteLine")
+    public record Line(UUID productPublicId, String slug, String name, String nameKh, String unit, String imageUrl,
+                       int quantity, int freeQuantity, BigDecimal unitPrice, BigDecimal discountAmount,
+                       BigDecimal lineTotal, String promotionName) {
     }
 
     /** @param level "ITEM" or "ORDER" */

@@ -425,14 +425,14 @@
     },
     "password": {
       "title": "Change password",
-      "warning": "Changing your password logs you out everywhere — on this device too — so you'll log in again with the new one.",
+      "warning": "Changing your password logs you out on every other device. You stay logged in here.",
       "current": "Current password",
       "new": "New password",
       "confirm": "Repeat new password",
       "submit": "Change password",
       "tooShort": "The new password needs at least 8 characters.",
       "mismatch": "The two new passwords don't match.",
-      "changed": "Password changed. Please log in with your new password."
+      "changed": "Password changed. Other devices are logged out."
     },
     "points": {
       "title": "My points",
@@ -547,6 +547,7 @@
       "searchPlaceholder": "Order no. or phone",
       "status": "Status",
       "deliveryType": "Delivery",
+      "paymentMethod": "Payment",
       "any": "All",
       "from": "From",
       "to": "To",

@@ -24,6 +24,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 
 /** The customer's own orders. Every lookup is scoped to the current user: someone else's order is a 404. */
@@ -44,6 +47,7 @@ public class OrderService {
     private final OrderMapper orderMapper;
     private final PromotionUsageService promotionUsageService;
     private final VoucherUsageService voucherUsageService;
+    private final Clock clock;
 
     /** My orders, newest first, optionally of one status. */
     @Transactional(readOnly = true)
@@ -90,11 +94,21 @@ public class OrderService {
     }
 
     private OrderDetailResponse detail(Order order) {
-        String paymentStatus = paymentService.findForOrder(order.getId())
-                .map(PaymentView::status).orElse(null);
-        return orderMapper.toDetail(order, paymentStatus, tracking.url(order),
+        Optional<PaymentView> payment = paymentService.findForOrder(order.getId());
+        return orderMapper.toDetail(order, payment.map(PaymentView::status).orElse(null), tracking.url(order),
                 historyRepository.findAllByOrderIdOrderByIdAsc(order.getId()),
                 promotionUsageService.forOrder(order.getId()),
-                voucherUsageService.forOrder(order.getId(), order.getRewardRedemptionId()).orElse(null));
+                voucherUsageService.forOrder(order.getId(), order.getRewardRedemptionId()).orElse(null),
+                payable(order, payment));
+    }
+
+    /** A KHQR order still waiting for its payment, before the QR expires: "Pay now" has a QR to show. */
+    private boolean payable(Order order, Optional<PaymentView> payment) {
+        Instant now = clock.instant();
+        return order.getStatus() == OrderStatus.PENDING_PAYMENT
+                && (order.getExpiresAt() == null || now.isBefore(order.getExpiresAt()))
+                && payment.filter(p -> "PENDING".equals(p.status()))
+                .filter(p -> p.expiresAt() == null || now.isBefore(p.expiresAt()))
+                .isPresent();
     }
 }

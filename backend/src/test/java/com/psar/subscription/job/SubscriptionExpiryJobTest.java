@@ -110,7 +110,7 @@ class SubscriptionExpiryJobTest extends IntegrationTest {
         assertThat(sent).singleElement().satisfies(n -> {
             assertThat(n.getMessage()).contains("Monthly").contains("Buy again to keep your benefits");
             assertThat(n.getTitle()).contains(date(soonPeriod.getEndDate()));
-            assertThat(n.getLink()).isEqualTo("/subscription");
+            assertThat(n.getLink()).isEqualTo("/account/membership");
         });
         assertThat(subscriptions.reload(soonPeriod).getReminderSentAt()).isAfterOrEqualTo(now.truncatedTo(ChronoUnit.MICROS));
         assertThat(system.notifications(later, NotificationType.SUBSCRIPTION_EXPIRING)).isEmpty();

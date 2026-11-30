@@ -19,6 +19,7 @@ public record SellableProduct(
         String slug,
         String sku,
         String name,
+        String nameKh,
         BigDecimal sellPrice,
         String unit,
         String mainImageUrl,

@@ -15,8 +15,12 @@ export default defineConfig({
     // agents: npm run dev -- --port 5174 / 5175 / 5176
     port: 5173,
     proxy: {
-      // dev only: forward API calls to Spring Boot
-      '/api': 'http://localhost:8080',
+      // dev only: forward API calls to Spring Boot. The browser's Origin is dropped so the backend's CORS check
+      // (which allows only :5173) doesn't reject writes from the agents' ports 5174-5176; same-origin via the proxy.
+      '/api': {
+        target: 'http://localhost:8080',
+        configure: (proxy) => proxy.on('proxyReq', (request) => request.removeHeader('origin')),
+      },
     },
   },
   test: {

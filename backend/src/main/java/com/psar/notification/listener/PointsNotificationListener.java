@@ -23,7 +23,7 @@ import java.util.List;
 @Component
 public class PointsNotificationListener {
 
-    static final String LINK = "/points";
+    static final String LINK = "/account/points";
 
     private final OrderLookupService orderLookupService;
     private final NotificationService notificationService;

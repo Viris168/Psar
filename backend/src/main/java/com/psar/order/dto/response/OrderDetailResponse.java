@@ -12,6 +12,8 @@ import java.util.UUID;
  * {@code memberOrder}: the customer was a member at checkout (snapshot; member points at delivery).
  * {@code freeMemberDelivery}: the delivery fee was waived because of the membership (a member CITY order with
  * fee 0 that no FREE_DELIVERY promotion or voucher made free).
+ * {@code cancellable}: the customer may cancel it now (POST …/cancel); {@code payable}: a KHQR order waiting for a
+ * payment that hasn't expired, so "Pay now" (GET …/payment) shows a QR. The UI shows those buttons from these flags.
  */
 public record OrderDetailResponse(
         UUID publicId,
@@ -28,6 +30,8 @@ public record OrderDetailResponse(
         OrderVoucherResponse voucher,
         boolean memberOrder,
         boolean freeMemberDelivery,
+        boolean cancellable,
+        boolean payable,
         OrderDeliveryResponse delivery,
         List<OrderTimelineEntryResponse> timeline
 ) {
