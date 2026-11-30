@@ -119,9 +119,9 @@ public class CartService {
                 subtotal = subtotal.add(lineTotal);
             }
             totalQuantity += item.getQuantity();
-            lines.add(new CartItemResponse(product.publicId(), product.slug(), product.name(), product.unit(),
-                    product.mainImageUrl(), unitPrice, item.getQuantity(), lineTotal, product.purchasable(),
-                    product.inStock()));
+            lines.add(new CartItemResponse(product.publicId(), product.slug(), product.name(), product.nameKh(),
+                    product.unit(), product.mainImageUrl(), unitPrice, item.getQuantity(), lineTotal,
+                    product.purchasable(), product.inStock()));
         }
         return new CartResponse(lines, totalQuantity, PricingCalculator.money(subtotal));
     }

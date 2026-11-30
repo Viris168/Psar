@@ -222,7 +222,7 @@ public class CheckoutQuoteService {
         List<CheckoutQuoteResponse.Line> lines = pricing.lines().stream().map(line -> {
             SellableProduct product = cart.products().get(line.productId());
             return new CheckoutQuoteResponse.Line(product.publicId(), product.slug(), product.name(),
-                    product.unit(), product.mainImageUrl(), line.quantity(), line.freeQuantity(), line.unitPrice(),
+                    product.nameKh(), product.unit(), product.mainImageUrl(), line.quantity(), line.freeQuantity(), line.unitPrice(),
                     line.discountAmount(), line.lineTotal(),
                     line.appliedOfferId() == null ? null : names.get(line.appliedOfferId()));
         }).toList();

@@ -10,6 +10,7 @@ import com.psar.order.dto.response.AdminOrderDetailResponse;
 import com.psar.order.dto.response.AdminOrderListItemResponse;
 import com.psar.order.entity.DeliveryType;
 import com.psar.order.entity.OrderStatus;
+import com.psar.order.entity.PaymentMethod;
 import com.psar.order.service.orders.AdminOrderService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -49,6 +50,7 @@ public class AdminOrderController {
     public PageResponse<AdminOrderListItemResponse> list(
             @RequestParam(required = false) OrderStatus status,
             @RequestParam(required = false) DeliveryType deliveryType,
+            @RequestParam(required = false) PaymentMethod paymentMethod,
             @Parameter(description = "Created at, inclusive, ISO-8601 instant")
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant from,
             @Parameter(description = "Created at, exclusive, ISO-8601 instant")
@@ -58,8 +60,8 @@ public class AdminOrderController {
             @Parameter(description = "Driver's user publicId")
             @RequestParam(required = false) UUID assignedTo,
             @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
-        return adminOrderService.list(new AdminOrderService.Filter(status, deliveryType, from, to, q, assignedTo),
-                pageable);
+        return adminOrderService.list(
+                new AdminOrderService.Filter(status, deliveryType, paymentMethod, from, to, q, assignedTo), pageable);
     }
 
     @Operation(summary = "Order detail with customer, driver, promotions and reward voucher used, and full status history")

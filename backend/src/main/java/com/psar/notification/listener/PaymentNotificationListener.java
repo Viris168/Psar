@@ -76,7 +76,7 @@ public class PaymentNotificationListener {
                 "Payment received for " + order.orderNo(),
                 "We received your payment of %s for order %s. We are preparing it now.".formatted(
                         amount, order.orderNo()),
-                "/orders/" + order.publicId());
+                "/account/orders/" + order.publicId());
     }
 
     private void notifyLate(Long orderId) {

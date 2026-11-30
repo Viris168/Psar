@@ -57,11 +57,11 @@ public class AuthController {
         authService.logout(request);
     }
 
-    @Operation(summary = "Change my password (logs out all other sessions)")
+    @Operation(summary = "Change my password: every refresh token is revoked (other devices are logged out) and "
+            + "this device gets a new token pair")
     @PutMapping("/api/me/password")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void changePassword(@AuthenticationPrincipal AuthenticatedUser me,
-                               @Valid @RequestBody ChangePasswordRequest request) {
-        authService.changePassword(me, request);
+    public AuthResponse changePassword(@AuthenticationPrincipal AuthenticatedUser me,
+                                       @Valid @RequestBody ChangePasswordRequest request) {
+        return authService.changePassword(me, request);
     }
 }

@@ -60,12 +60,13 @@ public interface OrderMapper {
 
     default OrderDetailResponse toDetail(Order order, String paymentStatus, String trackingUrl,
                                          List<OrderStatusHistory> history, List<OrderPromotionView> promotions,
-                                         OrderVoucherView voucher) {
+                                         OrderVoucherView voucher, boolean payable) {
         return new OrderDetailResponse(order.getPublicId(), order.getOrderNo(), order.getStatus().name(),
                 order.getPaymentMethod().name(), paymentStatus, order.getExpiresAt(), order.getNote(),
                 order.getCreatedAt(), toItems(order.getItems()), toMoney(order), promotions,
                 toVoucher(order, voucher), order.isMemberOrder(), freeMemberDelivery(order, promotions, voucher),
-                toDelivery(order, trackingUrl), toTimeline(history));
+                order.getStatus().isCancellableByCustomer(), payable, toDelivery(order, trackingUrl),
+                toTimeline(history));
     }
 
     default AdminOrderDetailResponse toAdminDetail(Order order, String paymentStatus, String trackingUrl,

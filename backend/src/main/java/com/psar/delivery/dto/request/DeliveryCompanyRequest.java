@@ -17,7 +17,7 @@ public record DeliveryCompanyRequest(
         @NotBlank @Size(max = 100) String name,
         @URL @Size(max = 255) String logoUrl,
         @Size(max = 30) String phone,
-        // template, e.g. https://courier.example/track/{trackingNo}
+        // template with the placeholder {tracking_no}, e.g. https://courier.example/track/{tracking_no}
         @Size(max = 255) String trackingUrl,
         @NotNull @DecimalMin("0.00") @Digits(integer = 10, fraction = 2) BigDecimal baseFee,
         Boolean active

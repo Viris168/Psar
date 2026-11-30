@@ -16,6 +16,7 @@ export function AdminOrdersPage() {
   const values: OrderFilterValues = {
     status: params.get('status') ?? '',
     type: params.get('type') ?? '',
+    payment: params.get('payment') ?? '',
     from: params.get('from') ?? '',
     to: params.get('to') ?? '',
     q: params.get('q') ?? '',

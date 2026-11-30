@@ -4,6 +4,8 @@ import com.psar.audit.service.AuditEntity;
 import com.psar.audit.service.AuditFields;
 import com.psar.audit.service.AuditService;
 import com.psar.common.exception.BusinessRuleException;
+import com.psar.common.exception.ConflictException;
+import com.psar.common.exception.ErrorCode;
 import com.psar.common.exception.NotFoundException;
 import com.psar.common.web.PageResponse;
 import com.psar.order.dto.response.AdminOrderDetailResponse;
@@ -12,6 +14,7 @@ import com.psar.order.dto.response.AdminOrderTimelineEntryResponse;
 import com.psar.order.entity.DeliveryType;
 import com.psar.order.entity.Order;
 import com.psar.order.entity.OrderStatus;
+import com.psar.order.entity.PaymentMethod;
 import com.psar.order.entity.OrderStatusHistory;
 import com.psar.order.mapper.OrderMapper;
 import com.psar.order.repository.OrderRepository;
@@ -73,8 +76,8 @@ public class AdminOrderService {
     private final Clock clock;
 
     /** Filters for the staff list; all optional. */
-    public record Filter(OrderStatus status, DeliveryType deliveryType, Instant from, Instant to, String q,
-                         UUID assignedTo) {
+    public record Filter(OrderStatus status, DeliveryType deliveryType, PaymentMethod paymentMethod, Instant from,
+                         Instant to, String q, UUID assignedTo) {
     }
 
     /**
@@ -89,6 +92,9 @@ public class AdminOrderService {
         }
         if (filter.deliveryType() != null) {
             spec = spec.and((root, query, cb) -> cb.equal(root.get("deliveryType"), filter.deliveryType()));
+        }
+        if (filter.paymentMethod() != null) {
+            spec = spec.and((root, query, cb) -> cb.equal(root.get("paymentMethod"), filter.paymentMethod()));
         }
         if (filter.from() != null) {
             spec = spec.and((root, query, cb) -> cb.greaterThanOrEqualTo(root.get("createdAt"), filter.from()));
@@ -194,7 +200,8 @@ public class AdminOrderService {
 
     /**
      * ADMIN / MANAGER: cancel any order that hasn't left the shop (else 409 INVALID_STATUS, also when already
-     * cancelled). Stock back, payment cancelled; the reason is shown to the customer.
+     * cancelled). Stock back, payment cancelled; the reason is shown to the customer. A paid order is refunded
+     * instead (409 INVALID_STATUS): cancelling it would keep the customer's money with no refund recorded.
      */
     @Transactional
     public AdminOrderDetailResponse cancel(UUID publicId, String reason, Long actorId) {
@@ -202,6 +209,10 @@ public class AdminOrderService {
         OrderStatus from = order.getStatus();
         if (!from.isCancellable()) {
             throw OrderWorkflow.invalidStatus(order, OrderStatus.CANCELLED);
+        }
+        if (paymentService.findForOrder(order.getId()).filter(p -> "SUCCESS".equals(p.status())).isPresent()) {
+            throw new ConflictException(ErrorCode.INVALID_STATUS,
+                    "Order %s is already paid; refund it instead of cancelling".formatted(order.getOrderNo()));
         }
         workflow.move(order, OrderStatus.CANCELLED, actorId, reason);
         auditService.recordChanges(AuditEntity.ORDER, publicId.toString(),

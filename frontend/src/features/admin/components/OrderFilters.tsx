@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Field, Input, Select } from '@/components/ui'
-import { DELIVERY_TYPES, ORDER_STATUSES, type OrderFilterValues } from '@/features/admin/lib/filters'
+import { DELIVERY_TYPES, ORDER_STATUSES, PAYMENT_METHODS, type OrderFilterValues } from '@/features/admin/lib/filters'
 
 interface Props {
   values: OrderFilterValues
@@ -19,7 +19,7 @@ export function OrderFilters({ values, onChange }: Props) {
   }
   const clear = () => {
     setQ('')
-    onChange({ status: '', type: '', from: '', to: '', q: '' })
+    onChange({ status: '', type: '', payment: '', from: '', to: '', q: '' })
   }
   const active = Object.values(values).some(Boolean)
 
@@ -44,6 +44,16 @@ export function OrderFilters({ values, onChange }: Props) {
           {DELIVERY_TYPES.map((type) => (
             <option key={type} value={type}>
               {t(`staff.deliveryType.${type}`)}
+            </option>
+          ))}
+        </Select>
+      </Field>
+      <Field label={t('staff.filters.paymentMethod')}>
+        <Select value={values.payment} onChange={(event) => set({ payment: event.target.value })}>
+          <option value="">{t('staff.filters.any')}</option>
+          {PAYMENT_METHODS.map((method) => (
+            <option key={method} value={method}>
+              {t(`staff.paymentMethod.${method}`)}
             </option>
           ))}
         </Select>

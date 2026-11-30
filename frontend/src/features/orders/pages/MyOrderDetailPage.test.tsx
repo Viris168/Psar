@@ -28,6 +28,9 @@ function order(status: OrderStatus, paymentMethod: PaymentMethod = 'KHQR'): Orde
     voucher: null,
     memberOrder: false,
     freeMemberDelivery: false,
+    // as the backend computes them
+    cancellable: status === 'PENDING_PAYMENT' || status === 'CONFIRMED',
+    payable: status === 'PENDING_PAYMENT' && paymentMethod === 'KHQR',
     delivery: {
       deliveryType: 'CITY',
       receiverName: 'Dara',

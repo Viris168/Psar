@@ -315,7 +315,7 @@ class AdminPromotionControllerTest extends IntegrationTest {
         List<Notification> received = promotionNotes(customer, promotion);
         assertThat(received).hasSize(1);
         assertThat(received.getFirst().getMessage()).contains("$5.00 off", "$20.00", code);
-        assertThat(received.getFirst().getLink()).isEqualTo("/promotions");
+        assertThat(received.getFirst().getLink()).isEqualTo("/");
         assertThat(promotionNotes(inactiveCustomer, promotion)).isEmpty();
         assertThat(promotionNotes(staff, promotion)).isEmpty();
         assertThat(promotionNotes(manager, promotion)).isEmpty();

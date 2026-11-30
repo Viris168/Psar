@@ -38,7 +38,8 @@ import java.util.Set;
 public class PromotionNotificationListener {
 
     static final Set<String> RECIPIENT_ROLES = Set.of("CUSTOMER");
-    static final String LINK = "/promotions";
+    /** The shop home: there is no promotions page in the storefront yet. */
+    static final String LINK = "/";
     private static final int TITLE_MAX = 150;
     private static final int MESSAGE_MAX = 1000;
     static final int MEMBER_BATCH = 500;

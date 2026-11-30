@@ -102,7 +102,7 @@ class OrderNotificationListenerTest extends IntegrationTest {
                 .satisfies(n -> {
                     assertThat(n.getTitle()).isEqualTo("Order " + order.getOrderNo() + ": Processing");
                     assertThat(n.getMessage()).isEqualTo("Your order " + order.getOrderNo() + " is now processing.");
-                    assertThat(n.getLink()).isEqualTo("/orders/" + order.getPublicId());
+                    assertThat(n.getLink()).isEqualTo("/account/orders/" + order.getPublicId());
                 });
         assertThat(system.notifications(staff, NotificationType.ORDER_STATUS_CHANGED)).isEmpty();
     }

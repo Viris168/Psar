@@ -13,6 +13,7 @@ public record CartItemResponse(
         UUID productPublicId,
         String slug,
         String name,
+        String nameKh,
         String unit,
         String imageUrl,
         BigDecimal unitPrice,

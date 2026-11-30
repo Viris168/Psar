@@ -83,12 +83,13 @@ export interface DeliveryCompany {
 
 /**
  * Mirrors CheckoutQuoteResponse.Line. {@code lineTotal} is before the discount; {@code freeQuantity} (buy X get Y)
- * is part of {@code quantity}. (Swagger shows CheckoutResponse.Line for both: same record name.)
+ * is part of {@code quantity}. (Swagger: CheckoutQuoteLine.)
  */
 export interface QuoteLine {
   productPublicId: string
   slug: string
   name: string
+  nameKh: string | null
   unit: string | null
   imageUrl: string | null
   quantity: number

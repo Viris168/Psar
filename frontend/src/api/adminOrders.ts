@@ -1,11 +1,12 @@
 import { api } from '@/api/client'
 import type { AdminOrderDetail, AdminOrderListItem } from '@/types/adminOrders'
-import type { DeliveryType, OrderStatus, PageResponse } from '@/types/api'
+import type { DeliveryType, OrderStatus, PageResponse, PaymentMethod } from '@/types/api'
 
 /** Filters GET /api/admin/orders supports (all optional). */
 export interface AdminOrderQuery {
   status?: OrderStatus
   deliveryType?: DeliveryType
+  paymentMethod?: PaymentMethod
   /** Created at, inclusive, ISO-8601 instant */
   from?: string
   /** Created at, exclusive, ISO-8601 instant */
@@ -21,6 +22,7 @@ export async function fetchAdminOrders(query: AdminOrderQuery = {}): Promise<Pag
     params: {
       status: query.status,
       deliveryType: query.deliveryType,
+      paymentMethod: query.paymentMethod,
       from: query.from,
       to: query.to,
       q: query.q || undefined,

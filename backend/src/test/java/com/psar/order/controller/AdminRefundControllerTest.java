@@ -100,6 +100,21 @@ class AdminRefundControllerTest extends IntegrationTest {
     }
 
     @Test
+    void cancel_paidOrder_returns409AndKeepsThePayment() throws Exception {
+        Order order = paidKhqr(OrderStatus.PAID, 1);
+
+        mockMvc.perform(post("/api/admin/orders/" + order.getPublicId() + "/cancel").with(TestAuth.as(manager))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("reason", "Out of stock"))))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("INVALID_STATUS"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("refund")));
+
+        assertThat(orderRepository.findById(order.getId()).orElseThrow().getStatus()).isEqualTo(OrderStatus.PAID);
+        assertThat(payments.payment(order).getStatus()).isEqualTo(PaymentStatus.SUCCESS);
+    }
+
+    @Test
     void refund_processingOrder_cancelled() throws Exception {
         Order order = paidKhqr(OrderStatus.PROCESSING, 1);
 

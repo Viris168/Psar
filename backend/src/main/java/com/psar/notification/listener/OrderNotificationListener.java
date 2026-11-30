@@ -81,7 +81,7 @@ public class OrderNotificationListener {
 
     private void notifyCustomer(OrderStatusChangedEvent event) {
         OrderSummary order = orderLookupService.summary(event.orderId());
-        String link = "/orders/" + order.publicId();
+        String link = "/account/orders/" + order.publicId();
         if (CANCELLED.equals(event.to())) {
             String message = "Your order %s was cancelled".formatted(order.orderNo())
                     + (event.note() == null ? "." : ": " + event.note());

@@ -107,7 +107,7 @@ class OrderPaymentListenerTest extends IntegrationTest {
                 .extracting(Notification::getLink).containsExactly(adminLink);
         List<Notification> paid = system.notifications(customer, NotificationType.ORDER_PAID);
         assertThat(paid).hasSize(1);
-        assertThat(paid.getFirst().getLink()).isEqualTo("/orders/" + order.getPublicId());
+        assertThat(paid.getFirst().getLink()).isEqualTo("/account/orders/" + order.getPublicId());
         assertThat(paid.getFirst().getMessage()).contains(order.getOrderNo()).contains("$7.00");
     }
 
