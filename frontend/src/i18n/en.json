@@ -150,6 +150,13 @@
     "productNotFound": "This product isn't available.",
     "sku": "SKU {{sku}}",
     "sortLabel": "Sort",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "sortBy": "Sort by",
+    "category": "Category",
+    "quickFilters": "Quick filters",
+    "productsFound_one": "{{count}} product found",
+    "productsFound_other": "{{count}} products found",
     "sort": {
       "newest": "Newest",
       "price_asc": "Price: low to high",

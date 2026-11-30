@@ -9,24 +9,24 @@ export function ProductCard({ product }: { product: Product }) {
   const name = localizedName(product, i18n.language)
 
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition focus-within:ring-2 focus-within:ring-emerald-600 hover:shadow-md">
-      <div className="relative aspect-square bg-emerald-50">
+    <article className="relative flex flex-col overflow-hidden group rounded-2xl border border-gray-200 bg-white transition focus-within:ring-2 focus-within:ring-emerald-600 hover:-translate-y-0.5 hover:shadow-lg">
+      <div className="relative aspect-[4/3] overflow-hidden bg-emerald-50">
         {product.mainImageUrl ? (
-          <img src={product.mainImageUrl} alt={name} loading="lazy" className="h-full w-full object-cover" />
+          <img src={product.mainImageUrl} alt={name} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
         ) : (
           <div aria-hidden className="flex h-full items-center justify-center text-5xl font-bold text-emerald-200">
             {product.name.charAt(0)}
           </div>
         )}
         {!product.inStock && (
-          <span className="absolute left-2 top-2 rounded bg-gray-900/80 px-2 py-0.5 text-xs text-white">
+          <span className="absolute left-2 top-2 rounded-md bg-gray-900/80 px-2 py-0.5 text-xs font-medium text-white">
             {t('catalog.outOfStock')}
           </span>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-3">
         <p className="text-xs text-gray-500">{localizedName(product.category, i18n.language)}</p>
-        <h3 className="line-clamp-2 font-medium">
+        <h3 className="line-clamp-2 font-semibold">
           {/* the whole card is the link (stretched ::after) */}
           <Link to={`/products/${product.slug}`} className="after:absolute after:inset-0 focus:outline-none">
             {name}
