@@ -10,16 +10,26 @@ interface Props {
   /** What the quote said about the applied code */
   status?: { applied: boolean; reason: string | null; detail?: string | null } | null
   id: string
+  /** Apply with an empty box calls this instead (e.g. to choose from the customer's own codes) */
+  onBrowse?: () => void
 }
 
 /** A coupon / voucher input: Apply sends it to the quote, Remove takes it off. */
-export function CodeField({ label, applied, onApply, status, id }: Props) {
+export function CodeField({ label, applied, onApply, status, id, onBrowse }: Props) {
   const { t } = useTranslation()
   const [value, setValue] = useState(applied)
+  // A code applied from outside (e.g. picked in a dialog) shows in the box.
+  const [shown, setShown] = useState(applied)
+  if (applied !== shown) {
+    setShown(applied)
+    setValue(applied)
+  }
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    onApply(value.trim().toUpperCase())
+    const code = value.trim().toUpperCase()
+    if (code) onApply(code)
+    else onBrowse?.()
   }
 
   return (
@@ -38,8 +48,8 @@ export function CodeField({ label, applied, onApply, status, id }: Props) {
             {t('shop.checkout.removeCode')}
           </Button>
         ) : (
-          <Button type="submit" variant="secondary" disabled={!value.trim()}>
-            {t('shop.checkout.applyCode')}
+          <Button type="submit" variant="secondary" disabled={!value.trim() && !onBrowse}>
+            {!value.trim() && onBrowse ? t('shop.checkout.selectCode') : t('shop.checkout.applyCode')}
           </Button>
         )}
       </div>
