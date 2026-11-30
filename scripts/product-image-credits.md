@@ -24,3 +24,8 @@ Demo photos for the dev seed (`seed-product-images.sql`), found via Openverse. A
 | laundry-powder-1kg | [Detergent powder](https://www.rawpixel.com/image/6016480/detergent-powder-free-public-domain-cc0-photo) | unknown | CC0 1.0 |
 | toothpaste-150g | [Toothbrush with Toothpaste](https://www.flickr.com/photos/26782864@N00/11693757123) | wwarby | CC BY 2.0 |
 | herbal-shampoo-400ml | [Marking on a Japanese shampoo bottle](https://www.flickr.com/photos/51035566865@N01/275084788) | preetamrai | CC BY 2.0 |
+| red-rice-2kg | [A close-up photograph of reddish-brown rice grains, showing their natural color, shape, and texture. The close-up highlights a traditional rice variety commonly used in Kerala cuisine. Captured in Perumanna, Kozhikode, Kerala.](https://wordpress.org/photos/photo/7746afdf09/) | Bigul Malayi | CC0 1.0 |
+| mineral-water-1-5l | [water bottles](https://www.flickr.com/photos/11147789@N00/128127862) | shrff14 | CC BY 2.0 |
+| iced-coffee-can-250ml | [Vietnamese iced coffee, the best thing ever](https://www.flickr.com/photos/77442936@N00/14361531259) | lightwrite | CC BY-SA 2.0 |
+| jasmine-rice-5kg | [A pile of uncooked white rice on a green leaf with a small straw decoration in the center.](https://wordpress.org/photos/photo/4068cc0547/) | Manjil Aryal | CC0 1.0 |
+| palm-sugar-juice-330ml | [Raaveriya - The man who collects toddy holding Raa Bandhi on one hand and Raa Valhi on the Other Hand](https://www.flickr.com/photos/30961385@N05/5812290008) | Ibrahim Asad's PHotography | CC BY-ND 2.0 |
