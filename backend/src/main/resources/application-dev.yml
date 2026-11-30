@@ -1,5 +1,8 @@
 # Local development (docker compose up -d postgres rabbitmq)
 spring:
+  config:
+    # psar/.env (the IDE runs from backend/), so CLOUDINARY_URL etc. resolve without an env file plugin
+    import: optional:file:../.env[.properties]
   jpa:
     show-sql: false
     properties:
