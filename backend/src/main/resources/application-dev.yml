@@ -12,7 +12,7 @@ spring:
 app:
   payment:
     simulate:
-      enabled: true                         # demo the whole flow without a bank
+      enabled: ${PAYMENT_SIMULATE_ENABLED:true}   # demo without a bank; set false when using real Bakong
 
 logging:
   level:

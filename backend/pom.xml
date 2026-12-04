@@ -108,13 +108,14 @@
             <version>${shedlock.version}</version>
         </dependency>
 
-        <!-- KHQR codes: the National Bank of Cambodia's official SDK (generates and verifies locally, no network).
-             No SDK class uses OkHttp or commons-validator (the latter pulls a vulnerable commons-beanutils),
+        <!-- KHQR: the app builds codes by hand (KhqrService, as in the Booking-api project); tests verify them
+             with the National Bank of Cambodia's official SDK (offline). No SDK class uses OkHttp or commons-validator (the latter pulls a vulnerable commons-beanutils),
              so both are excluded; Gson's version comes from Spring Boot. -->
         <dependency>
             <groupId>kh.gov.nbc.bakong_khqr</groupId>
             <artifactId>sdk-java</artifactId>
             <version>${bakong-khqr.version}</version>
+            <scope>test</scope>
             <exclusions>
                 <exclusion>
                     <groupId>com.squareup.okhttp3</groupId>
@@ -197,6 +198,23 @@
 
     <build>
         <plugins>
+            <!-- Tests run with the dev profile, which imports ../.env: pin what .env may change, and never let
+                 tests use a real Bakong token (it would spend the 100 calls a day). System properties win over
+                 the .env import. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <app.payment.bakong.mode>fake</app.payment.bakong.mode>
+                        <app.payment.bakong.token></app.payment.bakong.token>
+                        <app.payment.khqr.currency>USD</app.payment.khqr.currency>
+                        <app.payment.check.min-age>PT1M</app.payment.check.min-age>
+                        <app.payment.check.interval>PT1M</app.payment.check.interval>
+                        <app.payment.check.late-window>PT30M</app.payment.check.late-window>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>

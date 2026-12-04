@@ -1,5 +1,6 @@
 package com.psar.payment.service;
 
+import com.psar.payment.config.PaymentProperties;
 import com.psar.payment.dto.response.PaymentView;
 import com.psar.payment.entity.Payment;
 import com.psar.payment.entity.PaymentMethod;
@@ -16,6 +17,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,10 +31,12 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PaymentService {
 
-    private static final String CURRENCY = "USD";
+    private static final String USD = "USD";
+    private static final String KHR = "KHR";
 
     private final PaymentRepository paymentRepository;
     private final PaymentGateways gateways;
+    private final PaymentProperties properties;
 
     /**
      * Checkout: the order's payment, PENDING. Gateway methods (KHQR) get their charge here — generated locally,
@@ -67,12 +71,17 @@ public class PaymentService {
                            Instant expiresAt) {
         payment.setMethod(method);
         payment.setAmount(amount);
-        payment.setCurrency(CURRENCY);
+        payment.setCurrency(USD);
         payment.setExpiresAt(expiresAt);
         Optional<PaymentGateway> gateway = gateways.forMethod(method.name());
         if (gateway.isPresent()) {
-            GatewayCharge charge = gateway.get().createCharge(new ChargeRequest(reference, amount, CURRENCY,
-                    expiresAt));
+            // the payment holds what the QR charges, so Bakong's answer is compared in the same currency
+            if (chargesKhr()) {
+                payment.setAmount(toKhr(amount));
+                payment.setCurrency(KHR);
+            }
+            GatewayCharge charge = gateway.get().createCharge(new ChargeRequest(reference, payment.getAmount(),
+                    payment.getCurrency(), expiresAt));
             payment.setProvider(gateway.get().provider());
             payment.setProviderRef(charge.providerRef());
             payment.setQrString(charge.qrString());
@@ -80,6 +89,19 @@ public class PaymentService {
             payment.setRedirectUrl(charge.redirectUrl());
         }
         return paymentRepository.save(payment);
+    }
+
+    private boolean chargesKhr() {
+        return properties.khqr() != null && KHR.equalsIgnoreCase(properties.khqr().currency());
+    }
+
+    /** USD total × riel per dollar, whole riel (HALF_UP), kept at the column's scale 2. */
+    private BigDecimal toKhr(BigDecimal usd) {
+        BigDecimal rate = properties.khqr().khrPerUsd();
+        if (rate == null || rate.signum() <= 0) {
+            throw new IllegalStateException("app.payment.khqr.khr-per-usd must be set to charge KHR (FX_KHR_PER_USD)");
+        }
+        return usd.multiply(rate).setScale(0, RoundingMode.HALF_UP).setScale(2);
     }
 
     /** Cancel / expiry: a still-PENDING payment becomes CANCELLED. Paid ones stay for the refund flow. */

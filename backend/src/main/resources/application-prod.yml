@@ -1,4 +1,9 @@
 # Production: every secret comes from environment variables. No defaults for secrets here.
+
+# Behind an HTTPS reverse proxy (TLS ends there): trust its X-Forwarded-Proto / -For, so the app knows requests
+# are HTTPS and Spring Security sends HSTS (browsers then refuse plain HTTP). Expose only the proxy, never :8080.
+server:
+  forward-headers-strategy: framework
 spring:
   datasource:
     url: ${DB_URL}
@@ -14,14 +19,18 @@ app:
     cloudinary-url: ${CLOUDINARY_URL}
   payment:
     khqr:
-      account-id: ${KHQR_MERCHANT_ID}
+      account-id: ${BAKONG_ACCOUNT_ID}
     bakong:
       mode: ${BAKONG_MODE:bakong}
       token: ${BAKONG_API_TOKEN}
+      daily-limit: ${BAKONG_DAILY_LIMIT:90}         # Bakong allows 100 calls per day; keep a few spare
     webhook:
       secret: ${PAYMENT_WEBHOOK_SECRET}
     simulate:
       enabled: ${PAYMENT_SIMULATE_ENABLED:false}   # true only for the public demo
+    check:                                         # ~8 Bakong calls per QR instead of ~45
+      interval: ${PAYMENT_CHECK_INTERVAL:PT3M}
+      late-window: ${PAYMENT_CHECK_LATE_WINDOW:PT10M}
     folder: ${STORAGE_FOLDER:psar}
 
 springdoc:
