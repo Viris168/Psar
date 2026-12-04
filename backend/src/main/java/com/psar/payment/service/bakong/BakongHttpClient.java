@@ -62,6 +62,8 @@ public class BakongHttpClient implements BakongClient {
     private static final ZoneId SHOP_ZONE = ZoneId.of("Asia/Phnom_Penh");
 
     private final RestClient restClient;
+    /** Our Bakong account; a payment Bakong reports to any other account is ignored. Null = not checked. */
+    private final String ourAccountId;
     private final int dailyLimit;
     private final Clock clock;
     private LocalDate budgetDay;
@@ -69,12 +71,18 @@ public class BakongHttpClient implements BakongClient {
 
     @Autowired
     public BakongHttpClient(RestClient.Builder builder, PaymentProperties properties, Clock clock) {
-        this(configure(builder, properties.bakong()), properties.bakong().dailyLimit(), clock);
+        this(configure(builder, properties.bakong()), properties.khqr() == null ? null : properties.khqr().accountId(),
+                properties.bakong().dailyLimit(), clock);
     }
 
     /** Tests: a RestClient already bound to a mock server (base URL + token set). */
     BakongHttpClient(RestClient restClient, int dailyLimit, Clock clock) {
+        this(restClient, null, dailyLimit, clock);
+    }
+
+    BakongHttpClient(RestClient restClient, String ourAccountId, int dailyLimit, Clock clock) {
         this.restClient = restClient;
+        this.ourAccountId = ourAccountId;
         this.dailyLimit = dailyLimit;
         this.clock = clock;
     }
@@ -82,6 +90,10 @@ public class BakongHttpClient implements BakongClient {
     private static RestClient configure(RestClient.Builder builder, PaymentProperties.Bakong bakong) {
         if (bakong.token() == null || bakong.token().isBlank()) {
             throw new IllegalStateException("app.payment.bakong.mode=bakong needs BAKONG_API_TOKEN");
+        }
+        // the token goes with every request: never over plain HTTP
+        if (bakong.baseUrl() == null || !bakong.baseUrl().toLowerCase().startsWith("https://")) {
+            throw new IllegalStateException("app.payment.bakong.base-url must be https:// (BAKONG_BASE_URL)");
         }
         Duration timeout = bakong.timeout() != null ? bakong.timeout() : DEFAULT_TIMEOUT;
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
@@ -120,7 +132,21 @@ public class BakongHttpClient implements BakongClient {
             log.warn("Bakong unreachable: {}", ex.getClass().getSimpleName());
             return Optional.empty();
         }
-        return toPayment(body);
+        Optional<GatewayPayment> paid = toPayment(body);
+        if (paid.isPresent() && !paidToUs(body)) {
+            log.error("Bakong reports md5 {} paid to another account; ignored", qrMd5);
+            return Optional.empty();
+        }
+        return paid;
+    }
+
+    /** {@code data.toAccountId} must be our account (when Bakong sends it and we know ours). */
+    private boolean paidToUs(Map<String, Object> body) {
+        if (ourAccountId == null || !(body.get("data") instanceof Map<?, ?> data)
+                || !(data.get("toAccountId") instanceof String to)) {
+            return true;
+        }
+        return to.trim().equalsIgnoreCase(ourAccountId.trim());
     }
 
     /** Counts this call against today's limit; false = the limit is used up, don't call Bakong. */

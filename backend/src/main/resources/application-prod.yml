@@ -1,4 +1,9 @@
 # Production: every secret comes from environment variables. No defaults for secrets here.
+
+# Behind an HTTPS reverse proxy (TLS ends there): trust its X-Forwarded-Proto / -For, so the app knows requests
+# are HTTPS and Spring Security sends HSTS (browsers then refuse plain HTTP). Expose only the proxy, never :8080.
+server:
+  forward-headers-strategy: framework
 spring:
   datasource:
     url: ${DB_URL}

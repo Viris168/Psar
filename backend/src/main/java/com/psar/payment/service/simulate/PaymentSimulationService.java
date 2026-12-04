@@ -20,14 +20,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 
-import java.time.Clock;
-import java.util.Map;
 import java.util.UUID;
 
 /**
  * Dev / demo only ({@code app.payment.simulate.enabled=true}): "the customer paid". Marks the QR paid at the
  * fake Bakong and confirms it straight away, exactly as the check job would. Disabled → 404, as if the endpoint
- * didn't exist. Customers may only simulate their own order or subscription (someone else's → 404); admins any.
+ * didn't exist; also 404 with the real Bakong (the app refuses to start that way anyway, see PaymentConfig). Customers may only simulate their own order or subscription (someone else's → 404); admins any.
  */
 @Slf4j
 @Service
@@ -40,10 +38,11 @@ public class PaymentSimulationService {
     private final SubscriptionLookupService subscriptionLookupService;
     private final PaymentProcessor processor;
     private final ObjectProvider<FakeBakongClient> fakeBakong;
-    private final Clock clock;
 
     public SimulatedPaymentResponse simulate(AuthenticatedUser me, UUID paymentPublicId) {
-        if (properties.simulate() == null || !properties.simulate().enabled()) {
+        FakeBakongClient fake = fakeBakong.getIfAvailable();
+        // never against the real Bakong: only Bakong itself may say money arrived
+        if (properties.simulate() == null || !properties.simulate().enabled() || fake == null) {
             throw new NotFoundException("Not found");
         }
         Payment payment = paymentRepository.findByPublicId(paymentPublicId)
@@ -53,7 +52,7 @@ public class PaymentSimulationService {
             throw new BusinessRuleException("Only QR payments can be simulated");
         }
 
-        GatewayPayment paid = paidAtBakong(payment);
+        GatewayPayment paid = paidAtFakeBakong(fake, payment);
         PaymentOutcome outcome = processor.confirm(new PaymentConfirmation(PaymentEventSource.SIMULATED,
                 payment.getProvider(), payment.getProviderRef(), paid.transactionRef(), paid.amount(),
                 paid.currency(), paid.paidAt(), paid.raw(), null));
@@ -70,17 +69,11 @@ public class PaymentSimulationService {
                 && userId.equals(orderLookupService.summary(payment.getOrderId()).userId());
     }
 
-    /** The fake Bakong in dev; a made-up transaction when a demo runs against the real one. */
-    private GatewayPayment paidAtBakong(Payment payment) {
-        FakeBakongClient fake = fakeBakong.getIfAvailable();
-        if (fake != null) {
-            if (fake.findPaid(payment.getProviderRef()).isEmpty()) {
-                fake.markPaid(payment.getProviderRef(), payment.getAmount(), payment.getCurrency());
-            }
-            return fake.findPaid(payment.getProviderRef()).orElseThrow();
+    /** Marks the QR paid at the fake Bakong (once) and returns what it now reports. */
+    private static GatewayPayment paidAtFakeBakong(FakeBakongClient fake, Payment payment) {
+        if (fake.findPaid(payment.getProviderRef()).isEmpty()) {
+            fake.markPaid(payment.getProviderRef(), payment.getAmount(), payment.getCurrency());
         }
-        String ref = "SIM-" + UUID.randomUUID();
-        return new GatewayPayment(ref, payment.getAmount(), payment.getCurrency(), clock.instant(),
-                Map.of("simulated", true, "hash", ref));
+        return fake.findPaid(payment.getProviderRef()).orElseThrow();
     }
 }

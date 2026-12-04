@@ -198,6 +198,23 @@
 
     <build>
         <plugins>
+            <!-- Tests run with the dev profile, which imports ../.env: pin what .env may change, and never let
+                 tests use a real Bakong token (it would spend the 100 calls a day). System properties win over
+                 the .env import. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <app.payment.bakong.mode>fake</app.payment.bakong.mode>
+                        <app.payment.bakong.token></app.payment.bakong.token>
+                        <app.payment.khqr.currency>USD</app.payment.khqr.currency>
+                        <app.payment.check.min-age>PT1M</app.payment.check.min-age>
+                        <app.payment.check.interval>PT1M</app.payment.check.interval>
+                        <app.payment.check.late-window>PT30M</app.payment.check.late-window>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>

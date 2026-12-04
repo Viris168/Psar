@@ -159,10 +159,38 @@ class BakongHttpClientTest {
         try (ServerSocket socket = new ServerSocket(0)) {
             closedPort = socket.getLocalPort();
         }
-        BakongHttpClient real = new BakongHttpClient(RestClient.builder(), properties("http://127.0.0.1:" + closedPort,
-                "token"), Clock.systemUTC());
+        BakongHttpClient real = new BakongHttpClient(RestClient.builder().baseUrl("http://127.0.0.1:" + closedPort)
+                .build(), 0, Clock.systemUTC());
 
         assertThat(real.findPaid(MD5)).isEmpty();
+    }
+
+    @Test
+    void constructor_plainHttpBaseUrl_failsFast() {
+        assertThatThrownBy(() -> new BakongHttpClient(RestClient.builder(), properties("http://api-bakong.nbc.gov.kh",
+                "token"), Clock.systemUTC()))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("https://");
+    }
+
+    @Test
+    void findPaid_paidToAnotherAccount_ignored() {
+        BakongHttpClient ours = new BakongHttpClient(restClient, "psar_shop@devb", 0, Clock.systemUTC());
+        server.expect(requestTo(BASE + "/v1/check_transaction_by_md5")).andRespond(withSuccess("""
+                {"responseCode": 0, "data": {"hash": "abc", "toAccountId": "someone_else@aclb",
+                                             "currency": "USD", "amount": 1.00}}""", MediaType.APPLICATION_JSON));
+
+        assertThat(ours.findPaid(MD5)).isEmpty();
+    }
+
+    @Test
+    void findPaid_paidToOurAccount_returned() {
+        BakongHttpClient ours = new BakongHttpClient(restClient, "psar_shop@devb", 0, Clock.systemUTC());
+        server.expect(requestTo(BASE + "/v1/check_transaction_by_md5")).andRespond(withSuccess("""
+                {"responseCode": 0, "data": {"hash": "abc", "toAccountId": "PSAR_SHOP@devb",
+                                             "currency": "USD", "amount": 1.00}}""", MediaType.APPLICATION_JSON));
+
+        assertThat(ours.findPaid(MD5)).get().satisfies(p -> assertThat(p.transactionRef()).isEqualTo("abc"));
     }
 
     @Test
