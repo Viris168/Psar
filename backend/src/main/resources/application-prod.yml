@@ -17,6 +17,7 @@ app:
     secret: ${JWT_SECRET}
   storage:
     cloudinary-url: ${CLOUDINARY_URL}
+    folder: ${STORAGE_FOLDER:psar}               # root folder in Cloudinary (dev uses psar-dev)
   payment:
     khqr:
       account-id: ${BAKONG_ACCOUNT_ID}
@@ -27,11 +28,10 @@ app:
     webhook:
       secret: ${PAYMENT_WEBHOOK_SECRET}
     simulate:
-      enabled: ${PAYMENT_SIMULATE_ENABLED:false}   # true only for the public demo
+      enabled: ${PAYMENT_SIMULATE_ENABLED:false}   # only with BAKONG_MODE=fake (a demo); refused with bakong
     check:                                         # ~8 Bakong calls per QR instead of ~45
       interval: ${PAYMENT_CHECK_INTERVAL:PT3M}
       late-window: ${PAYMENT_CHECK_LATE_WINDOW:PT10M}
-    folder: ${STORAGE_FOLDER:psar}
 
 springdoc:
   swagger-ui:
