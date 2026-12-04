@@ -21,7 +21,7 @@ public record AddressResponse(
         String houseNo,
         String street,
         String landmark,
-        Long deliveryCompanyId,
+        UUID deliveryCompanyPublicId,
         String courierBranch,
         String note,
         boolean isDefault,

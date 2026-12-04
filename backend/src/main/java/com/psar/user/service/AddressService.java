@@ -14,6 +14,7 @@ import com.psar.user.mapper.AddressMapper;
 import com.psar.user.repository.AddressRepository;
 import com.psar.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -22,6 +23,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Objects;
 import java.util.Map;
 import java.util.UUID;
 
@@ -56,18 +59,22 @@ public class AddressService {
     public PageResponse<AddressResponse> list(AuthenticatedUser me, Pageable pageable) {
         Pageable page = PageRequest.of(
                 pageable.getPageNumber(), Math.min(pageable.getPageSize(), MAX_PAGE_SIZE), LIST_SORT);
-        return PageResponse.from(addressRepository.findAllByUserId(me.userId(), page).map(addressMapper::toResponse));
+        Page<Address> addresses = addressRepository.findAllByUserId(me.userId(), page);
+        Map<Long, UUID> companyPublicIds = deliveryCompanyService.publicIds(addresses.stream()
+                .map(Address::getDeliveryCompanyId).filter(Objects::nonNull).distinct().toList());
+        return PageResponse.from(addresses.map(address -> addressMapper.toResponse(address,
+                address.getDeliveryCompanyId() == null ? null : companyPublicIds.get(address.getDeliveryCompanyId()))));
     }
 
     @Transactional(readOnly = true)
     public AddressResponse get(AuthenticatedUser me, UUID publicId) {
-        return addressMapper.toResponse(find(me, publicId));
+        return toResponse(find(me, publicId));
     }
 
     /** The first address is always the default; isDefault=true moves the default to the new one. */
     @Transactional
     public AddressResponse create(AuthenticatedUser me, AddressRequest request) {
-        validate(request);
+        Long companyId = validate(request);
         long count = addressRepository.countByUserId(me.userId());
         if (count >= MAX_ADDRESSES_PER_USER) {
             throw new BusinessRuleException("You can save at most " + MAX_ADDRESSES_PER_USER + " addresses");
@@ -77,9 +84,10 @@ public class AddressService {
             addressRepository.clearDefault(me.userId());
         }
         Address address = addressMapper.toEntity(request);
+        address.setDeliveryCompanyId(companyId);
         address.setUser(userRepository.getReferenceById(me.userId()));
         address.setDefaultAddress(makeDefault);
-        return addressMapper.toResponse(addressRepository.saveAndFlush(address));
+        return toResponse(addressRepository.saveAndFlush(address));
     }
 
     /**
@@ -89,15 +97,16 @@ public class AddressService {
     @Transactional
     public AddressResponse update(AuthenticatedUser me, UUID publicId, AddressRequest request) {
         Address address = find(me, publicId);
-        validate(request);
+        Long companyId = validate(request);
         boolean wasDefault = address.isDefaultAddress();
         if (request.isDefault() && !wasDefault) {
             addressRepository.clearDefault(me.userId()); // clears the persistence context
             address = find(me, publicId);
         }
         addressMapper.update(request, address);
+        address.setDeliveryCompanyId(companyId);
         address.setDefaultAddress(wasDefault || request.isDefault());
-        return addressMapper.toResponse(addressRepository.saveAndFlush(address));
+        return toResponse(addressRepository.saveAndFlush(address));
     }
 
     /** Deleting the default promotes the newest remaining address. */
@@ -123,7 +132,13 @@ public class AddressService {
             address.setDefaultAddress(true);
             address = addressRepository.saveAndFlush(address);
         }
-        return addressMapper.toResponse(address);
+        return toResponse(address);
+    }
+
+    private AddressResponse toResponse(Address address) {
+        Long companyId = address.getDeliveryCompanyId();
+        UUID companyPublicId = companyId == null ? null : deliveryCompanyService.publicIds(List.of(companyId)).get(companyId);
+        return addressMapper.toResponse(address, companyPublicId);
     }
 
     private Address find(AuthenticatedUser me, UUID publicId) {
@@ -131,8 +146,11 @@ public class AddressService {
                 .orElseThrow(() -> NotFoundException.of("Address"));
     }
 
-    /** Rules Bean Validation can't check: CITY pin inside Phnom Penh, PROVINCE company active. */
-    private void validate(AddressRequest request) {
+    /**
+     * Rules Bean Validation can't check: CITY pin inside Phnom Penh, PROVINCE company active.
+     * Returns the company's internal id for a PROVINCE address, null for CITY.
+     */
+    private Long validate(AddressRequest request) {
         if (request.deliveryType() == DeliveryType.CITY) {
             Map<String, String> details = new LinkedHashMap<>();
             if (!within(request.latitude(), PP_MIN_LAT, PP_MAX_LAT)) {
@@ -144,9 +162,9 @@ public class AddressService {
             if (!details.isEmpty()) {
                 throw new BadRequestException("City delivery is only available inside Phnom Penh", details);
             }
-        } else if (request.deliveryType() == DeliveryType.PROVINCE) {
-            deliveryCompanyService.assertActive(request.deliveryCompanyId());
+            return null;
         }
+        return deliveryCompanyService.requireActiveId(request.deliveryCompanyPublicId());
     }
 
     private static boolean within(BigDecimal value, BigDecimal min, BigDecimal max) {

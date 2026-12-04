@@ -230,10 +230,11 @@ class AddressControllerTest extends IntegrationTest {
         User user = saveCustomer();
         DeliveryCompany company = saveCompany(true);
 
-        create(user, provinceAddress(company.getId()))
+        create(user, provinceAddress(company.getPublicId()))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.deliveryType").value("PROVINCE"))
-                .andExpect(jsonPath("$.deliveryCompanyId").value(company.getId()))
+                .andExpect(jsonPath("$.deliveryCompanyPublicId").value(company.getPublicId().toString()))
+                .andExpect(jsonPath("$.deliveryCompanyId").doesNotExist())
                 .andExpect(jsonPath("$.latitude").doesNotExist());
     }
 
@@ -242,7 +243,7 @@ class AddressControllerTest extends IntegrationTest {
         User user = saveCustomer();
         DeliveryCompany company = saveCompany(false);
 
-        create(user, provinceAddress(company.getId()))
+        create(user, provinceAddress(company.getPublicId()))
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.code").value("BUSINESS_RULE"));
 
@@ -331,14 +332,14 @@ class AddressControllerTest extends IntegrationTest {
         return body;
     }
 
-    private static Map<String, Object> provinceAddress(Long deliveryCompanyId) {
+    private static Map<String, Object> provinceAddress(UUID deliveryCompanyPublicId) {
         Map<String, Object> body = new HashMap<>();
         body.put("label", "Parents");
         body.put("receiverName", "Sok Dara");
         body.put("phone", "012345678");
         body.put("deliveryType", "PROVINCE");
         body.put("province", "Siem Reap");
-        body.put("deliveryCompanyId", deliveryCompanyId);
+        body.put("deliveryCompanyPublicId", deliveryCompanyPublicId);
         body.put("courierBranch", "Siem Reap central branch");
         body.put("isDefault", false);
         return body;

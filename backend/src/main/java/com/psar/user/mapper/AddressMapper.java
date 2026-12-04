@@ -10,20 +10,25 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
+import java.util.UUID;
+
 @Mapper(config = CentralMapperConfig.class)
 public interface AddressMapper {
 
-    @Mapping(target = "isDefault", source = "defaultAddress")
-    AddressResponse toResponse(Address address);
+    /** {@code deliveryCompanyPublicId} comes from the delivery module (the address stores the internal id). */
+    @Mapping(target = "isDefault", source = "address.defaultAddress")
+    AddressResponse toResponse(Address address, UUID deliveryCompanyPublicId);
 
-    /** The service sets the owner (user) and handles the one-default-per-user rule. */
+    /** The service sets the owner (user), the delivery company id and handles the one-default-per-user rule. */
     @Mapping(target = "publicId", ignore = true)
+    @Mapping(target = "deliveryCompanyId", ignore = true)
     @Mapping(target = "user", ignore = true)
     @Mapping(target = "defaultAddress", source = "isDefault")
     Address toEntity(AddressRequest request);
 
-    /** Full replace (PUT): fields missing from the request become null. */
+    /** Full replace (PUT): fields missing from the request become null (the service sets the delivery company). */
     @Mapping(target = "publicId", ignore = true)
+    @Mapping(target = "deliveryCompanyId", ignore = true)
     @Mapping(target = "user", ignore = true)
     @Mapping(target = "defaultAddress", source = "isDefault")
     void update(AddressRequest request, @MappingTarget Address address);

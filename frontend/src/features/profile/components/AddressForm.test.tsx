@@ -10,7 +10,7 @@ import type { Address } from '@/types/shop'
 
 vi.mock('@/api/addresses', () => ({ createAddress: vi.fn(), updateAddress: vi.fn() }))
 vi.mock('@/api/deliveryCompanies', () => ({
-  fetchDeliveryCompanies: vi.fn().mockResolvedValue([{ id: 7, name: 'Vireak Buntham', logoUrl: null, phone: null, trackingUrl: null, baseFee: 1.5, active: true }]),
+  fetchDeliveryCompanies: vi.fn().mockResolvedValue([{ publicId: 'company-7', name: 'Vireak Buntham', logoUrl: null, phone: null, trackingUrl: null, baseFee: 1.5, active: true }]),
 }))
 // Leaflet doesn't run in jsdom: a stand-in map that drops a pin when clicked.
 vi.mock('@/features/profile/components/AddressMap', () => ({
@@ -66,7 +66,7 @@ describe('AddressForm', () => {
 
     await waitFor(() => expect(createAddress).toHaveBeenCalledTimes(1))
     expect(vi.mocked(createAddress).mock.calls[0][0]).toMatchObject({
-      deliveryType: 'CITY', province: 'Phnom Penh', latitude: 11.5564, longitude: 104.9282, houseNo: '12', deliveryCompanyId: null,
+      deliveryType: 'CITY', province: 'Phnom Penh', latitude: 11.5564, longitude: 104.9282, houseNo: '12', deliveryCompanyPublicId: null,
     })
     await waitFor(() => expect(onSaved).toHaveBeenCalled())
   })
@@ -122,6 +122,6 @@ describe('AddressForm', () => {
     await user.click(screen.getByRole('button', { name: 'Save address' }))
 
     await waitFor(() => expect(createAddress).toHaveBeenCalledTimes(1))
-    expect(vi.mocked(createAddress).mock.calls[0][0]).toMatchObject({ deliveryType: 'PROVINCE', province: 'Siem Reap', deliveryCompanyId: 7, courierBranch: 'Sivatha Rd', latitude: null })
+    expect(vi.mocked(createAddress).mock.calls[0][0]).toMatchObject({ deliveryType: 'PROVINCE', province: 'Siem Reap', deliveryCompanyPublicId: 'company-7', courierBranch: 'Sivatha Rd', latitude: null })
   })
 })

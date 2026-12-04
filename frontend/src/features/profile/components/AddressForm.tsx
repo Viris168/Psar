@@ -34,7 +34,7 @@ interface FormState {
   district: string
   landmark: string
   province: string
-  deliveryCompanyId: string
+  deliveryCompanyPublicId: string
   courierBranch: string
   note: string
   isDefault: boolean
@@ -53,7 +53,7 @@ function initialState(address?: Address): FormState {
     district: address?.district ?? '',
     landmark: address?.landmark ?? '',
     province: address?.deliveryType === 'PROVINCE' ? address.province : '',
-    deliveryCompanyId: address?.deliveryCompanyId != null ? String(address.deliveryCompanyId) : '',
+    deliveryCompanyPublicId: address?.deliveryCompanyPublicId ?? '',
     courierBranch: address?.courierBranch ?? '',
     note: address?.note ?? '',
     isDefault: address?.isDefault ?? false,
@@ -63,7 +63,7 @@ function initialState(address?: Address): FormState {
 const text = (value: string) => value.trim() || null
 
 /** Fields the form shows an error under (latitude / longitude: under the map). */
-const SHOWN_FIELDS = new Set(['receiverName', 'phone', 'latitude', 'longitude', 'houseNo', 'street', 'commune', 'district', 'landmark', 'province', 'deliveryCompanyId', 'courierBranch', 'label', 'note'])
+const SHOWN_FIELDS = new Set(['receiverName', 'phone', 'latitude', 'longitude', 'houseNo', 'street', 'commune', 'district', 'landmark', 'province', 'deliveryCompanyPublicId', 'courierBranch', 'label', 'note'])
 
 /** AddressRequest's cross-field rules report under their method names; put them on the field they're about. */
 function toFieldErrors(details: Record<string, string>): Record<string, string> {
@@ -90,7 +90,7 @@ function toRequest(form: FormState): AddressRequest {
     commune: city ? text(form.commune) : null,
     district: city ? text(form.district) : null,
     landmark: city ? text(form.landmark) : null,
-    deliveryCompanyId: city ? null : Number(form.deliveryCompanyId),
+    deliveryCompanyPublicId: city ? null : form.deliveryCompanyPublicId,
     courierBranch: city ? null : text(form.courierBranch),
     note: text(form.note),
     isDefault: form.isDefault,
@@ -105,7 +105,7 @@ function validate(form: FormState, t: (key: string) => string): Record<string, s
   if (form.deliveryType === 'CITY' && !form.pin) errors.pin = t('shop.address.pinRequired')
   if (form.deliveryType === 'PROVINCE') {
     if (!form.province) errors.province = t('shop.address.provinceRequired')
-    if (!form.deliveryCompanyId) errors.deliveryCompanyId = t('shop.address.companyRequired')
+    if (!form.deliveryCompanyPublicId) errors.deliveryCompanyPublicId = t('shop.address.companyRequired')
     if (!form.courierBranch.trim()) errors.courierBranch = t('shop.address.branchRequired')
   }
   return errors
@@ -234,11 +234,11 @@ export function AddressForm({ address, onSaved, onCancel }: Props) {
                 ))}
               </Select>
             </Field>
-            <Field label={t('shop.address.company')} error={error('deliveryCompanyId') ?? (companies.isError ? t('shop.address.companiesFailed') : undefined)}>
-              <Select value={form.deliveryCompanyId} onChange={(event) => set('deliveryCompanyId', event.target.value)} disabled={companies.isPending}>
+            <Field label={t('shop.address.company')} error={error('deliveryCompanyPublicId') ?? (companies.isError ? t('shop.address.companiesFailed') : undefined)}>
+              <Select value={form.deliveryCompanyPublicId} onChange={(event) => set('deliveryCompanyPublicId', event.target.value)} disabled={companies.isPending}>
                 <option value="">{companies.isPending ? t('common.loading') : t('shop.address.chooseCompany')}</option>
                 {companies.data?.map((company) => (
-                  <option key={company.id} value={String(company.id)}>
+                  <option key={company.publicId} value={company.publicId}>
                     {company.name}
                   </option>
                 ))}

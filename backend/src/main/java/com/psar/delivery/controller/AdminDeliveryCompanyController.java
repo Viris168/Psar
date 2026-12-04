@@ -23,6 +23,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.UUID;
+
 @Tag(name = "Admin - delivery companies")
 @RestController
 @RequestMapping("/api/admin/delivery-companies")
@@ -40,9 +42,9 @@ public class AdminDeliveryCompanyController {
     }
 
     @Operation(summary = "Get one delivery company")
-    @GetMapping("/{id}")
-    public DeliveryCompanyResponse get(@PathVariable Long id) {
-        return deliveryCompanyService.get(id);
+    @GetMapping("/{publicId}")
+    public DeliveryCompanyResponse get(@PathVariable UUID publicId) {
+        return deliveryCompanyService.get(publicId);
     }
 
     @Operation(summary = "Create a delivery company")
@@ -53,15 +55,15 @@ public class AdminDeliveryCompanyController {
     }
 
     @Operation(summary = "Update a delivery company (set active = true to restore a deleted one)")
-    @PutMapping("/{id}")
-    public DeliveryCompanyResponse update(@PathVariable Long id, @Valid @RequestBody DeliveryCompanyRequest request) {
-        return deliveryCompanyService.update(id, request);
+    @PutMapping("/{publicId}")
+    public DeliveryCompanyResponse update(@PathVariable UUID publicId, @Valid @RequestBody DeliveryCompanyRequest request) {
+        return deliveryCompanyService.update(publicId, request);
     }
 
     @Operation(summary = "Soft delete a delivery company (sets active = false)")
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{publicId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
-        deliveryCompanyService.delete(id);
+    public void delete(@PathVariable UUID publicId) {
+        deliveryCompanyService.delete(publicId);
     }
 }

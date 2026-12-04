@@ -74,7 +74,7 @@ export function AddressesPage() {
           {addresses.data.map((address) => (
             <li key={address.publicId}>
               <Card className="flex h-full flex-col gap-3">
-                <AddressSummary address={address} companyName={address.deliveryCompanyId != null ? companyNames.get(address.deliveryCompanyId) : undefined} />
+                <AddressSummary address={address} companyName={address.deliveryCompanyPublicId != null ? companyNames.get(address.deliveryCompanyPublicId) : undefined} />
                 <div className="mt-auto flex flex-wrap gap-2">
                   <Button variant="secondary" size="sm" onClick={() => setEditing({ mode: 'edit', address })}>
                     {t('shop.address.edit')}
