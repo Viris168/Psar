@@ -14,14 +14,18 @@ app:
     cloudinary-url: ${CLOUDINARY_URL}
   payment:
     khqr:
-      account-id: ${KHQR_MERCHANT_ID}
+      account-id: ${BAKONG_ACCOUNT_ID}
     bakong:
       mode: ${BAKONG_MODE:bakong}
       token: ${BAKONG_API_TOKEN}
+      daily-limit: ${BAKONG_DAILY_LIMIT:90}         # Bakong allows 100 calls per day; keep a few spare
     webhook:
       secret: ${PAYMENT_WEBHOOK_SECRET}
     simulate:
       enabled: ${PAYMENT_SIMULATE_ENABLED:false}   # true only for the public demo
+    check:                                         # ~8 Bakong calls per QR instead of ~45
+      interval: ${PAYMENT_CHECK_INTERVAL:PT3M}
+      late-window: ${PAYMENT_CHECK_LATE_WINDOW:PT10M}
     folder: ${STORAGE_FOLDER:psar}
 
 springdoc:

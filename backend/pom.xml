@@ -108,13 +108,14 @@
             <version>${shedlock.version}</version>
         </dependency>
 
-        <!-- KHQR codes: the National Bank of Cambodia's official SDK (generates and verifies locally, no network).
-             No SDK class uses OkHttp or commons-validator (the latter pulls a vulnerable commons-beanutils),
+        <!-- KHQR: the app builds codes by hand (KhqrService, as in the Booking-api project); tests verify them
+             with the National Bank of Cambodia's official SDK (offline). No SDK class uses OkHttp or commons-validator (the latter pulls a vulnerable commons-beanutils),
              so both are excluded; Gson's version comes from Spring Boot. -->
         <dependency>
             <groupId>kh.gov.nbc.bakong_khqr</groupId>
             <artifactId>sdk-java</artifactId>
             <version>${bakong-khqr.version}</version>
+            <scope>test</scope>
             <exclusions>
                 <exclusion>
                     <groupId>com.squareup.okhttp3</groupId>

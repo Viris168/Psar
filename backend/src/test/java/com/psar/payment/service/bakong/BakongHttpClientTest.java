@@ -2,16 +2,19 @@ package com.psar.payment.service.bakong;
 
 import com.psar.payment.config.PaymentProperties;
 import com.psar.payment.gateway.GatewayPayment;
+import com.psar.support.TestClock;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
 import java.net.ServerSocket;
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
@@ -31,7 +34,11 @@ class BakongHttpClientTest {
     private static final String BASE = "https://bakong.test";
     private static final String MD5 = "d60f3db96913029a2af979a1662c1e72";
 
+    private static final String NOT_FOUND = """
+            {"responseCode": 1, "errorCode": 1, "data": null, "responseMessage": "Transaction could not be found."}""";
+
     private MockRestServiceServer server;
+    private RestClient restClient;
     private BakongHttpClient client;
 
     @BeforeEach
@@ -39,7 +46,8 @@ class BakongHttpClientTest {
         RestClient.Builder builder = RestClient.builder().baseUrl(BASE)
                 .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer test-token");
         server = MockRestServiceServer.bindTo(builder).build();
-        client = new BakongHttpClient(builder.build());
+        restClient = builder.build();
+        client = new BakongHttpClient(restClient, 0, Clock.systemUTC());
     }
 
     @Test
@@ -118,26 +126,55 @@ class BakongHttpClientTest {
     }
 
     @Test
+    void findPaid_dailyLimitReached_skipsCallUntilNextDay() {
+        TestClock clock = new TestClock();
+        BakongHttpClient limited = new BakongHttpClient(restClient, 2, clock);
+        server.expect(ExpectedCount.times(3), requestTo(BASE + "/v1/check_transaction_by_md5"))
+                .andRespond(withSuccess(NOT_FOUND, MediaType.APPLICATION_JSON));
+
+        limited.findPaid(MD5);
+        limited.findPaid(MD5);
+        assertThat(limited.findPaid(MD5)).isEmpty(); // 3rd call today: no request
+        clock.advance(Duration.ofDays(1));
+        limited.findPaid(MD5);
+
+        server.verify();
+    }
+
+    @Test
+    void findPaid_noDailyLimit_alwaysCalls() {
+        server.expect(ExpectedCount.times(3), requestTo(BASE + "/v1/check_transaction_by_md5"))
+                .andRespond(withSuccess(NOT_FOUND, MediaType.APPLICATION_JSON));
+
+        client.findPaid(MD5);
+        client.findPaid(MD5);
+        client.findPaid(MD5);
+
+        server.verify();
+    }
+
+    @Test
     void findPaid_unreachable_empty() throws Exception {
         int closedPort;
         try (ServerSocket socket = new ServerSocket(0)) {
             closedPort = socket.getLocalPort();
         }
         BakongHttpClient real = new BakongHttpClient(RestClient.builder(), properties("http://127.0.0.1:" + closedPort,
-                "token"));
+                "token"), Clock.systemUTC());
 
         assertThat(real.findPaid(MD5)).isEmpty();
     }
 
     @Test
     void constructor_bakongModeWithoutToken_failsFast() {
-        assertThatThrownBy(() -> new BakongHttpClient(RestClient.builder(), properties(BASE, " ")))
+        assertThatThrownBy(() -> new BakongHttpClient(RestClient.builder(), properties(BASE, " "), Clock.systemUTC()))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("BAKONG_API_TOKEN");
     }
 
     private static PaymentProperties properties(String baseUrl, String token) {
         return new PaymentProperties(null, new PaymentProperties.Bakong("bakong", baseUrl, token,
-                Duration.ofSeconds(1)), null, null, null);
+                Duration.ofSeconds(1), 0), null, null, null);
     }
+
 }

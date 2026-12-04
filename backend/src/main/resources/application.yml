@@ -51,24 +51,38 @@ app:
       - fee: 3.00
   payment:
     khqr:
-      # the shop's Bakong account (e.g. name@bank) shown in every KHQR code
-      account-id: ${KHQR_MERCHANT_ID:psar_shop@devb}
-      merchant-name: ${KHQR_MERCHANT_NAME:Psar Shop}
-      merchant-city: ${KHQR_MERCHANT_CITY:Phnom Penh}
-      currency: USD
+      # Same settings and env names as the Booking-api project.
+      # The Bakong account the money lands in (e.g. name@bank)
+      account-id: ${BAKONG_ACCOUNT_ID:psar_shop@devb}
+      # INDIVIDUAL = EMVCo tag 29; MERCHANT = tag 30 and also needs merchant-id and acquiring-bank
+      account-type: ${BAKONG_ACCOUNT_TYPE:INDIVIDUAL}
+      merchant-id: ${BAKONG_MERCHANT_ID:}
+      acquiring-bank: ${BAKONG_ACQUIRING_BANK:}
+      # Shown in the payer's banking app. Hard limits: 25 and 15 characters (checked at startup)
+      merchant-name: ${BAKONG_MERCHANT_NAME:Psar Shop}
+      merchant-city: ${BAKONG_MERCHANT_CITY:Phnom Penh}
+      merchant-category-code: ${BAKONG_MCC:5999}
+      store-label: ${BAKONG_STORE_LABEL:Psar}
+      terminal-label: ${BAKONG_TERMINAL_LABEL:WEB}
+      # USD = the order total; KHR = the total x khr-per-usd, whole riel
+      currency: ${BAKONG_CURRENCY:USD}
+      khr-per-usd: ${FX_KHR_PER_USD:4100}
     bakong:
       mode: ${BAKONG_MODE:fake}             # fake (dev / tests) or bakong (real Open API)
       base-url: ${BAKONG_BASE_URL:https://api-bakong.nbc.gov.kh}
       token: ${BAKONG_API_TOKEN:}
       timeout: PT5S
+      # Bakong allows 100 API calls per day: stop calling after this many (0 = no limit)
+      daily-limit: ${BAKONG_DAILY_LIMIT:0}
     webhook:
       secret: ${PAYMENT_WEBHOOK_SECRET:}     # empty = every webhook call is rejected
     simulate:
       enabled: false                        # "simulate payment": dev / demo only
     check:
-      min-age: PT1M
-      interval: PT1M
-      late-window: PT30M
+      # Each pending QR is checked about (15 min + late-window) / interval times: mind Bakong's daily limit
+      min-age: ${PAYMENT_CHECK_MIN_AGE:PT1M}
+      interval: ${PAYMENT_CHECK_INTERVAL:PT1M}
+      late-window: ${PAYMENT_CHECK_LATE_WINDOW:PT30M}
   scheduling:
     enabled: ${SCHEDULING_ENABLED:true}   # @Scheduled jobs (with ShedLock); off in tests
   storage:
