@@ -42,7 +42,7 @@ export interface Address {
   houseNo: string | null
   street: string | null
   landmark: string | null
-  deliveryCompanyId: number | null
+  deliveryCompanyPublicId: string | null
   courierBranch: string | null
   note: string | null
   isDefault: boolean
@@ -64,7 +64,7 @@ export interface AddressRequest {
   houseNo?: string | null
   street?: string | null
   landmark?: string | null
-  deliveryCompanyId?: number | null
+  deliveryCompanyPublicId?: string | null
   courierBranch?: string | null
   note?: string | null
   isDefault?: boolean
@@ -72,7 +72,7 @@ export interface AddressRequest {
 
 /** Mirrors com.psar.delivery.dto.response.DeliveryCompanyResponse */
 export interface DeliveryCompany {
-  id: number
+  publicId: string
   name: string
   logoUrl: string | null
   phone: string | null

@@ -1,9 +1,10 @@
 package com.psar.delivery.dto.response;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public record DeliveryCompanyResponse(
-        Long id,
+        UUID publicId,
         String name,
         String logoUrl,
         String phone,

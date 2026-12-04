@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -16,6 +17,9 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "delivery_companies")
 public class DeliveryCompany extends BaseEntity {
+
+    @Column(name = "public_id", nullable = false, unique = true, updatable = false)
+    private UUID publicId = UUID.randomUUID();
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;

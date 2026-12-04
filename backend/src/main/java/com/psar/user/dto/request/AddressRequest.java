@@ -10,6 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 /**
  * Used for both create and update. The cross-field checks mirror the DB constraints
@@ -34,7 +35,7 @@ public record AddressRequest(
         @Size(max = 150) String landmark,
 
         // PROVINCE
-        Long deliveryCompanyId,
+        UUID deliveryCompanyPublicId,
         @Size(max = 150) String courierBranch,
 
         @Size(max = 1000) String note,
@@ -51,6 +52,6 @@ public record AddressRequest(
     @AssertTrue(message = "PROVINCE addresses need a delivery company and courier branch")
     public boolean isProvinceCourierValid() {
         return deliveryType != DeliveryType.PROVINCE
-                || (deliveryCompanyId != null && courierBranch != null && !courierBranch.isBlank());
+                || (deliveryCompanyPublicId != null && courierBranch != null && !courierBranch.isBlank());
     }
 }

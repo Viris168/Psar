@@ -89,7 +89,8 @@ class DeliveryCompanyControllerTest extends IntegrationTest {
         mockMvc.perform(post(ADMIN).with(TestAuth.asRole(1L, "ADMIN"))
                         .contentType(APPLICATION_JSON).content(json(body(name, true))))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").isNumber())
+                .andExpect(jsonPath("$.publicId").isString())
+                .andExpect(jsonPath("$.id").doesNotExist())
                 .andExpect(jsonPath("$.name").value(name))
                 .andExpect(jsonPath("$.baseFee").value(1.5))
                 .andExpect(jsonPath("$.active").value(true));
@@ -112,7 +113,7 @@ class DeliveryCompanyControllerTest extends IntegrationTest {
         Map<String, Object> body = body(company.getName(), true);
         body.remove("active");
 
-        mockMvc.perform(put(ADMIN + "/" + company.getId()).with(TestAuth.asRole(1L, "ADMIN"))
+        mockMvc.perform(put(ADMIN + "/" + company.getPublicId()).with(TestAuth.asRole(1L, "ADMIN"))
                         .contentType(APPLICATION_JSON).content(json(body)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.active").value(false));
@@ -137,7 +138,7 @@ class DeliveryCompanyControllerTest extends IntegrationTest {
         DeliveryCompany company = save("Before " + shortId(), true);
         String name = "After " + shortId();
 
-        mockMvc.perform(put(ADMIN + "/" + company.getId()).with(TestAuth.asRole(1L, "ADMIN"))
+        mockMvc.perform(put(ADMIN + "/" + company.getPublicId()).with(TestAuth.asRole(1L, "ADMIN"))
                         .contentType(APPLICATION_JSON).content(json(body(name, true))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value(name));
@@ -147,7 +148,7 @@ class DeliveryCompanyControllerTest extends IntegrationTest {
 
     @Test
     void update_unknownId_returns404() throws Exception {
-        mockMvc.perform(put(ADMIN + "/" + Long.MAX_VALUE).with(TestAuth.asRole(1L, "ADMIN"))
+        mockMvc.perform(put(ADMIN + "/" + UUID.randomUUID()).with(TestAuth.asRole(1L, "ADMIN"))
                         .contentType(APPLICATION_JSON).content(json(body("Ghost", true))))
                 .andExpect(status().isNotFound());
     }
@@ -156,7 +157,7 @@ class DeliveryCompanyControllerTest extends IntegrationTest {
     void delete_existingCompany_returns204AndKeepsRowInactive() throws Exception {
         DeliveryCompany company = save("Doomed " + shortId(), true);
 
-        mockMvc.perform(delete(ADMIN + "/" + company.getId()).with(TestAuth.asRole(1L, "ADMIN")))
+        mockMvc.perform(delete(ADMIN + "/" + company.getPublicId()).with(TestAuth.asRole(1L, "ADMIN")))
                 .andExpect(status().isNoContent());
 
         assertThat(deliveryCompanyRepository.findById(company.getId()))

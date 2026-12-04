@@ -19,7 +19,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * Delivery companies. Other modules (e.g. user addresses) call this service,
@@ -37,12 +41,28 @@ public class DeliveryCompanyService {
     private final DeliveryCompanyMapper deliveryCompanyMapper;
     private final AuditService auditService;
 
-    /** Used when saving a PROVINCE address. Missing and inactive look the same to the caller. */
+    /**
+     * Used when saving a PROVINCE address: the internal id of an active company, by its public id.
+     * Missing and inactive look the same to the caller.
+     */
     @Transactional(readOnly = true)
-    public void assertActive(Long deliveryCompanyId) {
-        if (deliveryCompanyId == null || !deliveryCompanyRepository.existsByIdAndActiveTrue(deliveryCompanyId)) {
+    public Long requireActiveId(UUID publicId) {
+        if (publicId == null) {
             throw new BusinessRuleException("Delivery company is not available");
         }
+        return deliveryCompanyRepository.findByPublicIdAndActiveTrue(publicId)
+                .map(DeliveryCompany::getId)
+                .orElseThrow(() -> new BusinessRuleException("Delivery company is not available"));
+    }
+
+    /** Public ids by internal id, for showing addresses (inactive companies too); missing ids are left out. */
+    @Transactional(readOnly = true)
+    public Map<Long, UUID> publicIds(Collection<Long> ids) {
+        if (ids.isEmpty()) {
+            return Map.of();
+        }
+        return deliveryCompanyRepository.findAllByIdIn(ids).stream()
+                .collect(Collectors.toMap(DeliveryCompany::getId, DeliveryCompany::getPublicId));
     }
 
     /** For checkout and order pages (inactive companies too: old orders still show their company). 404 if missing. */
@@ -69,24 +89,24 @@ public class DeliveryCompanyService {
     }
 
     @Transactional(readOnly = true)
-    public DeliveryCompanyResponse get(Long id) {
-        return deliveryCompanyMapper.toResponse(find(id));
+    public DeliveryCompanyResponse get(UUID publicId) {
+        return deliveryCompanyMapper.toResponse(find(publicId));
     }
 
     @Transactional
     public DeliveryCompanyResponse create(DeliveryCompanyRequest request) {
         DeliveryCompany company = deliveryCompanyRepository.save(deliveryCompanyMapper.toEntity(request));
-        auditService.recordCreate(AuditEntity.DELIVERY_COMPANY, company.getId().toString(),
+        auditService.recordCreate(AuditEntity.DELIVERY_COMPANY, company.getPublicId().toString(),
                 auditFields(company).toMap());
         return deliveryCompanyMapper.toResponse(company);
     }
 
     @Transactional
-    public DeliveryCompanyResponse update(Long id, DeliveryCompanyRequest request) {
-        DeliveryCompany company = find(id);
+    public DeliveryCompanyResponse update(UUID publicId, DeliveryCompanyRequest request) {
+        DeliveryCompany company = find(publicId);
         AuditFields before = auditFields(company);
         deliveryCompanyMapper.update(request, company);
-        auditService.recordChanges(AuditEntity.DELIVERY_COMPANY, id.toString(), before, auditFields(company));
+        auditService.recordChanges(AuditEntity.DELIVERY_COMPANY, publicId.toString(), before, auditFields(company));
         return deliveryCompanyMapper.toResponse(deliveryCompanyRepository.save(company));
     }
 
@@ -95,25 +115,24 @@ public class DeliveryCompanyService {
      * Deleting an already inactive company is a no-op.
      */
     @Transactional
-    public void delete(Long id) {
-        DeliveryCompany company = find(id);
+    public void delete(UUID publicId) {
+        DeliveryCompany company = find(publicId);
         if (company.isActive()) {
-            auditService.recordDelete(AuditEntity.DELIVERY_COMPANY, id.toString(),
+            auditService.recordDelete(AuditEntity.DELIVERY_COMPANY, publicId.toString(),
                     AuditFields.create().put("name", company.getName()).toMap());
         }
         company.setActive(false);
         deliveryCompanyRepository.save(company);
     }
 
-    /** No public_id yet (open item): audit rows use the id, which is what the API exposes too. */
     private static AuditFields auditFields(DeliveryCompany company) {
         return AuditFields.create().put("name", company.getName()).put("logoUrl", company.getLogoUrl())
                 .put("phone", company.getPhone()).put("trackingUrl", company.getTrackingUrl())
                 .put("baseFee", company.getBaseFee()).put("active", company.isActive());
     }
 
-    private DeliveryCompany find(Long id) {
-        return deliveryCompanyRepository.findById(id).orElseThrow(() -> NotFoundException.of("Delivery company"));
+    private DeliveryCompany find(UUID publicId) {
+        return deliveryCompanyRepository.findByPublicId(publicId).orElseThrow(() -> NotFoundException.of("Delivery company"));
     }
 
     /** Caps the page size and only allows sorting on known properties (unknown ones would be a 500). */

@@ -17,7 +17,7 @@ vi.mock('@/api/addresses', () => ({ fetchAddresses: vi.fn(), createAddress: vi.f
 vi.mock('@/api/cart', () => ({ fetchCart: vi.fn() }))
 vi.mock('@/api/checkout', () => ({ fetchQuote: vi.fn(), placeOrder: vi.fn() }))
 vi.mock('@/api/loyalty', () => ({ fetchMyVouchers: vi.fn() }))
-vi.mock('@/api/deliveryCompanies', () => ({ fetchDeliveryCompanies: vi.fn().mockResolvedValue([{ id: 7, name: 'Vireak Buntham', logoUrl: null, phone: null, trackingUrl: null, baseFee: 1.5, active: true }]) }))
+vi.mock('@/api/deliveryCompanies', () => ({ fetchDeliveryCompanies: vi.fn().mockResolvedValue([{ publicId: 'company-7', name: 'Vireak Buntham', logoUrl: null, phone: null, trackingUrl: null, baseFee: 1.5, active: true }]) }))
 vi.mock('@/features/profile/components/AddressMap', () => ({ AddressMap: () => <div>map</div> }))
 
 const CART: Cart = {
@@ -30,12 +30,12 @@ function address(overrides: Partial<Address>): Address {
   return {
     publicId: 'addr-city', label: 'Home', receiverName: 'Dara', phone: '012 345 678', deliveryType: 'CITY', province: 'Phnom Penh',
     latitude: 11.55, longitude: 104.92, mapAddress: null, district: 'Daun Penh', commune: 'Wat Phnom', houseNo: '12', street: '19',
-    landmark: null, deliveryCompanyId: null, courierBranch: null, note: null, isDefault: true, createdAt: '2026-11-01T00:00:00Z',
+    landmark: null, deliveryCompanyPublicId: null, courierBranch: null, note: null, isDefault: true, createdAt: '2026-11-01T00:00:00Z',
     ...overrides,
   }
 }
 const CITY = address({})
-const PROVINCE = address({ publicId: 'addr-prov', label: 'Mum', deliveryType: 'PROVINCE', province: 'Siem Reap', latitude: null, longitude: null, deliveryCompanyId: 7, courierBranch: 'Sivatha', isDefault: false })
+const PROVINCE = address({ publicId: 'addr-prov', label: 'Mum', deliveryType: 'PROVINCE', province: 'Siem Reap', latitude: null, longitude: null, deliveryCompanyPublicId: 'company-7', courierBranch: 'Sivatha', isDefault: false })
 
 /** Numbers that don't add up on purpose: the page must show them, not recompute them. */
 const QUOTE: CheckoutQuote = {

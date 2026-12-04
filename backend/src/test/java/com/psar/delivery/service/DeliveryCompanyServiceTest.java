@@ -12,8 +12,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
+import java.util.UUID;
+
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class DeliveryCompanyServiceTest extends IntegrationTest {
@@ -25,25 +26,25 @@ class DeliveryCompanyServiceTest extends IntegrationTest {
     private DeliveryCompanyRepository deliveryCompanyRepository;
 
     @Test
-    void assertActive_activeCompany_passes() {
+    void requireActiveId_activeCompany_returnsInternalId() {
         DeliveryCompany company = save("J&T Express", true);
 
-        assertThatCode(() -> deliveryCompanyService.assertActive(company.getId())).doesNotThrowAnyException();
+        assertThat(deliveryCompanyService.requireActiveId(company.getPublicId())).isEqualTo(company.getId());
     }
 
     @Test
-    void assertActive_inactiveCompany_throws() {
+    void requireActiveId_inactiveCompany_throws() {
         DeliveryCompany company = save("Old Courier", false);
 
-        assertThatThrownBy(() -> deliveryCompanyService.assertActive(company.getId()))
+        assertThatThrownBy(() -> deliveryCompanyService.requireActiveId(company.getPublicId()))
                 .isInstanceOf(BusinessRuleException.class);
     }
 
     @Test
-    void assertActive_missingOrNullId_throws() {
-        assertThatThrownBy(() -> deliveryCompanyService.assertActive(Long.MAX_VALUE))
+    void requireActiveId_missingOrNullId_throws() {
+        assertThatThrownBy(() -> deliveryCompanyService.requireActiveId(UUID.randomUUID()))
                 .isInstanceOf(BusinessRuleException.class);
-        assertThatThrownBy(() -> deliveryCompanyService.assertActive(null))
+        assertThatThrownBy(() -> deliveryCompanyService.requireActiveId(null))
                 .isInstanceOf(BusinessRuleException.class);
     }
 
@@ -51,17 +52,17 @@ class DeliveryCompanyServiceTest extends IntegrationTest {
     void deleteDeliveryCompany_softDeletes() {
         DeliveryCompany company = save("Soon Gone", true);
 
-        deliveryCompanyService.delete(company.getId());
+        deliveryCompanyService.delete(company.getPublicId());
 
         DeliveryCompany reloaded = deliveryCompanyRepository.findById(company.getId()).orElseThrow();
         assertThat(reloaded.isActive()).isFalse();
-        assertThatThrownBy(() -> deliveryCompanyService.assertActive(company.getId()))
+        assertThatThrownBy(() -> deliveryCompanyService.requireActiveId(company.getPublicId()))
                 .isInstanceOf(BusinessRuleException.class);
     }
 
     @Test
     void delete_missingCompany_throwsNotFound() {
-        assertThatThrownBy(() -> deliveryCompanyService.delete(Long.MAX_VALUE))
+        assertThatThrownBy(() -> deliveryCompanyService.delete(UUID.randomUUID()))
                 .isInstanceOf(NotFoundException.class);
     }
 
@@ -74,7 +75,7 @@ class DeliveryCompanyServiceTest extends IntegrationTest {
 
         assertThat(page.size()).isEqualTo(100);
         assertThat(page.content()).allMatch(DeliveryCompanyResponse::active)
-                .extracting(DeliveryCompanyResponse::id).doesNotContain(inactive.getId());
+                .extracting(DeliveryCompanyResponse::publicId).doesNotContain(inactive.getPublicId());
     }
 
     private DeliveryCompany save(String name, boolean active) {

@@ -43,7 +43,7 @@ export function AddressPicker({ addresses, selectedId, onSelect, adding, onAddin
                 )}
               >
                 <input type="radio" name="address" className="mt-1 h-4 w-4 accent-emerald-700" checked={selectedId === address.publicId} onChange={() => onSelect(address.publicId)} />
-                <AddressSummary address={address} companyName={address.deliveryCompanyId != null ? companyNames.get(address.deliveryCompanyId) : undefined} />
+                <AddressSummary address={address} companyName={address.deliveryCompanyPublicId != null ? companyNames.get(address.deliveryCompanyPublicId) : undefined} />
               </label>
             ))}
           </div>

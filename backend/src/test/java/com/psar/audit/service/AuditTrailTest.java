@@ -364,7 +364,7 @@ class AuditTrailTest extends IntegrationTest {
                         .contentType(APPLICATION_JSON).content(json(Map.of("name", "J&T " + shortId(), "baseFee", "1.50"))))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString().transform(this::read);
-        String companyId = company.get("id").asText();
+        String companyId = company.get("publicId").asText();
         mockMvc.perform(put("/api/admin/delivery-companies/" + companyId).with(TestAuth.as(admin))
                         .contentType(APPLICATION_JSON).content(json(Map.of("name", company.get("name").asText(),
                                 "baseFee", "2.0"))))
