@@ -13,6 +13,7 @@ import { ProductPage } from '@/features/catalog/pages/ProductPage'
 import { CheckoutPage } from '@/features/checkout/pages/CheckoutPage'
 import { OrderPaymentPage } from '@/features/checkout/pages/OrderPaymentPage'
 import { PointsPage } from '@/features/loyalty/pages/PointsPage'
+import { FavoritesPage } from '@/features/favorites/pages/FavoritesPage'
 import { RewardsPage } from '@/features/loyalty/pages/RewardsPage'
 import { VouchersPage } from '@/features/loyalty/pages/VouchersPage'
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage'
@@ -57,6 +58,7 @@ export const router = createBrowserRouter([
               { index: true, element: <AccountHomePage /> },
               { path: 'orders', element: <MyOrdersPage /> },
               { path: 'orders/:publicId', element: <MyOrderDetailPage /> },
+              { path: 'favorites', element: <FavoritesPage /> },
               { path: 'notifications', element: <NotificationsPage /> },
               { path: 'profile', element: <ProfilePage /> },
               { path: 'addresses', element: <AddressesPage /> },

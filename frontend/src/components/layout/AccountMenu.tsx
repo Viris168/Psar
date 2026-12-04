@@ -83,6 +83,9 @@ export function AccountMenu() {
               <Link role="menuitem" to="/account/orders" className={item} onClick={() => setOpen(false)}>
                 {t('nav.myOrders')}
               </Link>
+              <Link role="menuitem" to="/account/favorites" className={item} onClick={() => setOpen(false)}>
+                {t('nav.myFavorites')}
+              </Link>
             </>
           )}
           {isStaff(user.role) && (

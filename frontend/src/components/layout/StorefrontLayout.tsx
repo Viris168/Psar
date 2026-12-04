@@ -2,7 +2,7 @@ import { Link, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { AccountMenu } from '@/components/layout/AccountMenu'
-import { CartButton, NotificationBell } from '@/components/layout/HeaderIcons'
+import { CartButton, FavoritesButton, NotificationBell } from '@/components/layout/HeaderIcons'
 import { SearchBox } from '@/components/layout/SearchBox'
 
 export function StorefrontLayout() {
@@ -19,6 +19,7 @@ export function StorefrontLayout() {
           </Link>
           <SearchBox className="hidden flex-1 md:block md:max-w-md" />
           <div className="ml-auto flex items-center gap-1">
+            <FavoritesButton />
             <CartButton />
             <NotificationBell />
             <AccountMenu />

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import type { ProductCard as Product } from '@/types/api'
+import { FavoriteButton } from '@/features/favorites/components/FavoriteButton'
 import { formatUsd } from '@/lib/money'
 import { localizedName } from '@/lib/localized'
 
@@ -24,6 +25,8 @@ export function ProductCard({ product }: { product: Product }) {
           </span>
         )}
       </div>
+      {/* above the card's stretched link */}
+      <FavoriteButton product={product} className="absolute right-2 top-2 z-10 h-9 w-9 shadow-sm" />
       <div className="flex flex-1 flex-col gap-1 p-3">
         <p className="text-xs text-gray-500">{localizedName(product.category, i18n.language)}</p>
         <h3 className="line-clamp-2 font-semibold">

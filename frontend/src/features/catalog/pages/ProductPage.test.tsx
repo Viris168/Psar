@@ -5,6 +5,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { fetchMe, login } from '@/api/auth'
 import { addCartItem } from '@/api/cart'
 import { fetchProduct } from '@/api/catalog'
+import { addFavorite, fetchFavorites, removeFavorite } from '@/api/favorites'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { ProductPage } from '@/features/catalog/pages/ProductPage'
 import { clearAuth } from '@/lib/auth'
@@ -12,8 +13,9 @@ import { renderWithProviders, signInAs } from '@/test/render'
 import type { Cart, Me } from '@/types/api'
 import type { ProductDetail } from '@/types/shop'
 
-vi.mock('@/api/catalog', () => ({ fetchProduct: vi.fn() }))
+vi.mock('@/api/catalog', () => ({ fetchProduct: vi.fn(), fetchProducts: vi.fn().mockResolvedValue({ content: [] }) }))
 vi.mock('@/api/cart', () => ({ addCartItem: vi.fn(), fetchCart: vi.fn(), updateCartItem: vi.fn(), removeCartItem: vi.fn(), clearCart: vi.fn() }))
+vi.mock('@/api/favorites', () => ({ fetchFavorites: vi.fn(), addFavorite: vi.fn(), removeFavorite: vi.fn() }))
 vi.mock('@/api/auth', () => ({ login: vi.fn(), fetchMe: vi.fn(), register: vi.fn(), logout: vi.fn() }))
 
 const RICE: ProductDetail = {
@@ -53,6 +55,9 @@ describe('ProductPage', () => {
   beforeEach(() => {
     vi.mocked(fetchProduct).mockResolvedValue(RICE)
     vi.mocked(addCartItem).mockResolvedValue(CART)
+    vi.mocked(fetchFavorites).mockResolvedValue([])
+    vi.mocked(addFavorite).mockResolvedValue()
+    vi.mocked(removeFavorite).mockResolvedValue()
   })
 
   afterEach(() => clearAuth())
@@ -102,5 +107,43 @@ describe('ProductPage', () => {
     renderWithProviders(<App />, { route: '/products/jasmine-rice-5kg' })
 
     expect(await screen.findByRole('button', { name: 'Add to cart' })).toBeDisabled()
+  })
+
+  it('favorites_loggedOut_goesToLoginAndBack', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<App />, { route: '/products/jasmine-rice-5kg' })
+
+    await user.click(await screen.findByRole('button', { name: 'Add Jasmine rice 5 kg to favorites' }))
+
+    expect(addFavorite).not.toHaveBeenCalled()
+    expect(screen.getByTestId('url')).toHaveTextContent(`/login?next=${encodeURIComponent('/products/jasmine-rice-5kg')}`)
+  })
+
+  it('favorites_customer_savesThenRemoves', async () => {
+    signInAs('CUSTOMER')
+    const user = userEvent.setup()
+    renderWithProviders(<App />, { route: '/products/jasmine-rice-5kg' })
+
+    const heart = await screen.findByRole('button', { name: 'Add Jasmine rice 5 kg to favorites' })
+    expect(heart).toHaveAttribute('aria-pressed', 'false')
+    vi.mocked(fetchFavorites).mockResolvedValue([{ ...RICE, mainImageUrl: null, category: RICE.breadcrumb[0] }])
+    await user.click(heart)
+
+    await waitFor(() => expect(addFavorite).toHaveBeenCalledWith('rice-id'))
+    const saved = await screen.findByRole('button', { name: 'Remove Jasmine rice 5 kg from favorites' })
+    expect(saved).toHaveAttribute('aria-pressed', 'true')
+
+    vi.mocked(fetchFavorites).mockResolvedValue([])
+    await user.click(saved)
+    await waitFor(() => expect(removeFavorite).toHaveBeenCalledWith('rice-id'))
+    expect(await screen.findByRole('button', { name: 'Add Jasmine rice 5 kg to favorites' })).toBeInTheDocument()
+  })
+
+  it('favorites_staff_noHeart', async () => {
+    signInAs('STAFF')
+    renderWithProviders(<App />, { route: '/products/jasmine-rice-5kg' })
+
+    await screen.findByRole('button', { name: 'Add to cart' })
+    expect(screen.queryByRole('button', { name: /favorites/ })).not.toBeInTheDocument()
   })
 })
