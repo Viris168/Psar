@@ -5,6 +5,7 @@ import { cn } from '@/components/ui'
 const LINKS = [
   { to: '/account', key: 'overview', end: true },
   { to: '/account/orders', key: 'orders' },
+  { to: '/account/favorites', key: 'favorites' },
   { to: '/account/notifications', key: 'notifications' },
   { to: '/account/points', key: 'points' },
   { to: '/account/rewards', key: 'rewards' },

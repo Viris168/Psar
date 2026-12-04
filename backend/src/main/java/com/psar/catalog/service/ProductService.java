@@ -103,6 +103,20 @@ public class ProductService {
         return productMapper.toDetail(product, images, breadcrumb(product.getCategory()));
     }
 
+    /** Storefront cards for the given products, in the given order; ones not visible in the store are left out. */
+    @Transactional(readOnly = true)
+    public List<ProductResponse> storeCards(List<Long> productIds) {
+        if (productIds.isEmpty()) {
+            return List.of();
+        }
+        Map<Long, Product> byId = productRepository.findAllWithCategoryByIdIn(productIds).stream()
+                .filter(ProductService::visibleInStore)
+                .collect(Collectors.toMap(Product::getId, p -> p));
+        List<Product> products = productIds.stream().map(byId::get).filter(Objects::nonNull).toList();
+        Map<Long, String> mainImages = mainImages(products);
+        return products.stream().map(p -> productMapper.toResponse(p, mainImages.get(p.getId()))).toList();
+    }
+
     // ---- admin -------------------------------------------------------------------------------
 
     /**
@@ -257,11 +271,12 @@ public class ProductService {
         return supplierService.requireActiveId(requested);
     }
 
-    private Map<Long, String> mainImages(Page<Product> products) {
-        if (products.isEmpty()) {
+    private Map<Long, String> mainImages(Iterable<Product> products) {
+        if (!products.iterator().hasNext()) {
             return Map.of();
         }
-        List<Long> ids = products.stream().map(Product::getId).toList();
+        List<Long> ids = new ArrayList<>();
+        products.forEach(p -> ids.add(p.getId()));
         return productRepository.findMainImages(ids).stream()
                 .collect(Collectors.toMap(ProductRepository.MainImageRow::getProductId,
                         ProductRepository.MainImageRow::getImageUrl, (a, b) -> a));
@@ -276,7 +291,7 @@ public class ProductService {
         return crumbs;
     }
 
-    private static boolean visibleInStore(Product product) {
+    static boolean visibleInStore(Product product) {
         Category category = product.getCategory();
         return product.isActive() && category.isActive()
                 && (category.getParent() == null || category.getParent().isActive());
