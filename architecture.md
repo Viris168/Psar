@@ -454,8 +454,15 @@ Push / PR → build → unit + integration tests (Testcontainers) → build Dock
 | 1 | Now | One app + PostgreSQL + RabbitMQ in Docker |
 | 2 | Real users | Redis cache (catalog, promotions), CDN for images |
 | 3 | More traffic | 2+ backend instances behind a load balancer (stateless JWT, ShedLock already in place) |
-| 4 | Heavy reads | PostgreSQL read replica for reports, full-text search |
+| 4 | Heavy reads | PostgreSQL read replica for reports, product search indexes (below) |
 | 5 | Large team | Split modules into services along existing event boundaries |
+
+**Product search indexes (stage 4).** `ProductSpecifications.matches` searches `lower(name)`, `lower(name_kh)` and `lower(sku)` with `LIKE '%q%'`; a B-tree index cannot serve a leading `%`, so every search reads all products. Fine for a small catalog (the planner would skip an index anyway). Add when the catalog reaches a few thousand products or `EXPLAIN ANALYZE` shows a slow seq scan on `products`:
+
+1. New migration: `CREATE EXTENSION IF NOT EXISTS pg_trgm;` and a GIN `gin_trgm_ops` index on each of `lower(name)`, `lower(name_kh)`, `lower(sku)` (must match the expressions the query uses). No Java change.
+2. Check Khmer once on the production database: `SELECT show_trgm('ទឹកក្រូច')` must return trigrams (depends on the database locale; works on `pgvector/pgvector:pg16`).
+3. Searches of 1–2 characters still scan; that is expected.
+4. Later, typo tolerance ("coka" → "coca"): switch the query to trigram similarity (`%` / `similarity()`) ranked by score, on the same indexes. This is the step that replaces Elasticsearch.
 
 Already scale-safe: atomic stock updates, idempotent webhooks/consumers, files off the server disk, pagination, outbox, modular boundaries.
 
