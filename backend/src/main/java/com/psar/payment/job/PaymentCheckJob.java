@@ -61,7 +61,7 @@ public class PaymentCheckJob {
         this.clock = clock;
     }
 
-    @Scheduled(cron = "30 * * * * *")
+    @Scheduled(cron = "#{${app.messaging.enabled:false} && ${app.messaging.jobs-enabled:false} ? '-' : '30 * * * * *'}")
     @SchedulerLock(name = "PaymentCheckJob", lockAtMostFor = "PT5M", lockAtLeastFor = "PT10S")
     public void run() {
         checkPayments();
@@ -87,6 +87,22 @@ public class PaymentCheckJob {
             log.info("Payment check confirmed {} payment(s)", confirmed);
         }
         return confirmed;
+    }
+
+    /** Queued work can be stale. Check again immediately before consuming a provider call. */
+    public void checkIfDue(long paymentId, java.util.function.BooleanSupplier reserveCall) {
+        Instant now = clock.instant();
+        var due = dueForCheck(now).and((root, query, cb) -> cb.equal(root.get("id"), paymentId));
+        paymentRepository.findOne(due).ifPresent(payment -> {
+            if (reserveCall.getAsBoolean()) {
+                check(payment, now);
+            }
+        });
+    }
+
+    public List<Long> dueIds() {
+        return paymentRepository.findAll(dueForCheck(clock.instant()), PageRequest.of(0, BATCH_SIZE))
+                .stream().map(Payment::getId).toList();
     }
 
     private PaymentOutcome check(Payment payment, Instant now) {

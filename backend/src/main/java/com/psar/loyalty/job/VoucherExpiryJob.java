@@ -14,6 +14,8 @@ import org.springframework.stereotype.Component;
  */
 @Slf4j
 @Component
+@org.springframework.boot.autoconfigure.condition.ConditionalOnExpression(
+        "!(${app.messaging.enabled:false} && ${app.messaging.jobs-enabled:false})")
 @RequiredArgsConstructor
 public class VoucherExpiryJob {
 

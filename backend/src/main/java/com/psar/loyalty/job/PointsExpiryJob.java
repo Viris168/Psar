@@ -21,6 +21,8 @@ import java.util.List;
  */
 @Slf4j
 @Component
+@org.springframework.boot.autoconfigure.condition.ConditionalOnExpression(
+        "!(${app.messaging.enabled:false} && ${app.messaging.jobs-enabled:false})")
 public class PointsExpiryJob {
 
     private final PointTransactionRepository transactionRepository;
