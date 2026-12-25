@@ -53,25 +53,25 @@ public class SubscriptionNotificationListener {
         this.requiresNew.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onActivated(SubscriptionActivatedEvent event) {
         try {
-            requiresNew.executeWithoutResult(status -> notifyActivated(event));
+            requiresNew.executeWithoutResult(status -> notifyActivated(null, event));
         } catch (RuntimeException ex) {
             log.error("Subscription-activated notification failed for subscription {}", event.subscriptionId(), ex);
         }
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onExpiring(SubscriptionExpiringEvent event) {
         try {
-            requiresNew.executeWithoutResult(status -> notifyExpiring(event));
+            requiresNew.executeWithoutResult(status -> notifyExpiring(null, event));
         } catch (RuntimeException ex) {
             log.error("Subscription-expiring notification failed for subscription {}", event.subscriptionId(), ex);
         }
     }
 
-    private void notifyActivated(SubscriptionActivatedEvent event) {
+    void notifyActivated(String key, SubscriptionActivatedEvent event) {
         SubscriptionNotice notice = noticeService.notice(event.subscriptionId());
         boolean stacked = notice.startDate().isAfter(Instant.now(clock));
         String message = stacked
@@ -79,14 +79,14 @@ public class SubscriptionNotificationListener {
                         .formatted(notice.planName(), DATE.format(notice.startDate()), DATE.format(notice.memberUntil()))
                 : "Thank you! You are a member until %s: enjoy %s.".formatted(DATE.format(notice.memberUntil()),
                         benefits(notice));
-        notificationService.notifyUsers(List.of(event.userId()), NotificationType.SUBSCRIPTION_ACTIVATED,
+        notificationService.notifyUsersOnce(key, List.of(event.userId()), NotificationType.SUBSCRIPTION_ACTIVATED,
                 stacked ? "Membership renewed" : "Your " + notice.planName() + " membership is active",
                 message, LINK);
     }
 
-    private void notifyExpiring(SubscriptionExpiringEvent event) {
+    void notifyExpiring(String key, SubscriptionExpiringEvent event) {
         SubscriptionNotice notice = noticeService.notice(event.subscriptionId());
-        notificationService.notifyUsers(List.of(event.userId()), NotificationType.SUBSCRIPTION_EXPIRING,
+        notificationService.notifyUsersOnce(key, List.of(event.userId()), NotificationType.SUBSCRIPTION_EXPIRING,
                 "Your membership ends on " + DATE.format(notice.endDate()),
                 "Your %s membership ends on %s. Buy again to keep your benefits: %s.".formatted(notice.planName(),
                         DATE.format(notice.endDate()), benefits(notice)),

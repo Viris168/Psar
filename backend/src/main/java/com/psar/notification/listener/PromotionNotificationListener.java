@@ -68,7 +68,7 @@ public class PromotionNotificationListener {
         this.requiresNew.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onBroadcast(PromotionBroadcastEvent event) {
         try {
             requiresNew.executeWithoutResult(status -> notify(event.promotionId()));
@@ -144,7 +144,7 @@ public class PromotionNotificationListener {
         };
     }
 
-    private static String truncate(String value, int max) {
+    static String truncate(String value, int max) {
         return value.length() <= max ? value : value.substring(0, max - 1) + "…";
     }
 }

@@ -33,6 +33,13 @@ public class PointsLedger {
     private final ApplicationEventPublisher events;
     private final EntityManager entityManager;
 
+    @Transactional(readOnly = true)
+    public PointsEarnedEvent earnedEntry(long id) {
+        var entry = transactionRepository.findById(id)
+                .filter(row -> row.getType() == PointTransactionType.EARN).orElseThrow();
+        return new PointsEarnedEvent(entry.getUserId(), entry.getOrderId(), entry.getPoints(), id);
+    }
+
     /** Points expire one year (calendar, UTC) after they were added. */
     public static Instant lotExpiry(Instant now) {
         return now.atOffset(ZoneOffset.UTC).plusYears(1).toInstant();
@@ -56,9 +63,9 @@ public class PointsLedger {
             return 0;
         }
         userPointsService.change(userId, points);
-        transactionRepository.save(PointTransaction.lot(userId, PointTransactionType.EARN, points, lotExpiry(now),
+        var entry = transactionRepository.save(PointTransaction.lot(userId, PointTransactionType.EARN, points, lotExpiry(now),
                 orderId, null, null, now));
-        events.publishEvent(new PointsEarnedEvent(userId, orderId, points));
+        events.publishEvent(new PointsEarnedEvent(userId, orderId, points, entry.getId()));
         return points;
     }
 

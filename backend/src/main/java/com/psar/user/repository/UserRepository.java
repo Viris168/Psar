@@ -3,6 +3,7 @@ package com.psar.user.repository;
 import com.psar.user.entity.Role;
 import com.psar.user.entity.User;
 import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;
@@ -20,6 +21,10 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
     Optional<User> findByPublicId(UUID publicId);
 
     Optional<User> findByEmail(String email);
+
+    @Query("select u.id from User u where u.active = true and u.role = :role and u.id > :cursor order by u.id")
+    List<Long> activePage(@Param("role") Role role, @Param("cursor") long cursor,
+                          Pageable pageable);
 
     boolean existsByEmail(String email);
 

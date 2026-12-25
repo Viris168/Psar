@@ -40,16 +40,16 @@ public class LowStockNotificationListener {
         this.requiresNew.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onStockLow(StockLowEvent event) {
         try {
-            requiresNew.executeWithoutResult(status -> notify(event.productId()));
+            requiresNew.executeWithoutResult(status -> notify(null, event.productId()));
         } catch (RuntimeException ex) {
             log.error("Low-stock notification failed for product {}", event.productId(), ex);
         }
     }
 
-    private void notify(Long productId) {
+    void notify(String key, Long productId) {
         ProductStockInfo product = stockService.product(productId);
         if (!product.active() || product.quantity() > product.minStock()) {
             log.debug("Product {} is inactive or back above its minimum; no low-stock notification", productId);
@@ -58,7 +58,7 @@ public class LowStockNotificationListener {
         String title = truncate("Low stock: " + product.name(), TITLE_MAX);
         String message = "%s (%s) has %d left (minimum %d).".formatted(
                 product.name(), product.sku(), product.quantity(), product.minStock());
-        notificationService.notifyRoles(RECIPIENT_ROLES, NotificationType.LOW_STOCK, title, message, LINK);
+        notificationService.notifyRolesOnce(key, RECIPIENT_ROLES, NotificationType.LOW_STOCK, title, message, LINK);
     }
 
     private static String truncate(String value, int max) {

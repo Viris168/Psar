@@ -26,6 +26,8 @@ import com.psar.payment.dto.response.PaymentView;
 import com.psar.payment.service.PaymentService;
 import com.psar.loyalty.service.VoucherUsageService;
 import com.psar.promotion.service.PromotionUsageService;
+import com.psar.order.event.TrackingUpdatedEvent;
+import org.springframework.context.ApplicationEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -62,6 +64,7 @@ public class AdminOrderService {
     private static final Set<OrderStatus> NOT_BY_STATUS_CHANGE =
             Set.of(OrderStatus.PAID, OrderStatus.REFUNDED, OrderStatus.CANCELLED);
 
+    private final ApplicationEventPublisher events;
     private final OrderRepository orderRepository;
     private final OrderStatusHistoryRepository historyRepository;
     private final PaymentService paymentService;
@@ -190,6 +193,7 @@ public class AdminOrderService {
         String clean = trackingNo.trim();
         if (!Objects.equals(before, clean)) {
             order.setTrackingNo(clean);
+            events.publishEvent(new TrackingUpdatedEvent(order.getId()));
             orderRepository.save(order);
             auditService.recordChanges(AuditEntity.ORDER, publicId.toString(),
                     AuditFields.create().put("trackingNo", before),
