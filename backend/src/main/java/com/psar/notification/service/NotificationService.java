@@ -16,6 +16,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
@@ -23,11 +24,12 @@ import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
 
 /**
  * In-app notifications: one row per recipient. Other modules call {@link #notifyUsers} / {@link #notifyRoles}
- * (from an AFTER_COMMIT listener, so a notification never rolls back the business change).
+ * for legacy listeners or the keyed variants for idempotent queue delivery.
  * The inbox methods only ever see the current user's rows: someone else's notification is a 404.
  */
 @Service
@@ -38,6 +40,7 @@ public class NotificationService {
     /** Always newest first; the client's sort parameter is ignored. */
     private static final Sort LIST_SORT = Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"));
 
+    private final JdbcTemplate jdbc;
     private final NotificationRepository notificationRepository;
     private final UserDirectoryService userDirectoryService;
     private final NotificationMapper notificationMapper;
@@ -59,6 +62,38 @@ public class NotificationService {
     @Transactional
     public int notifyRoles(Set<String> roles, NotificationType type, String title, String message, String link) {
         return notifyUsers(userDirectoryService.activeUserIdsWithRoles(roles), type, title, message, link);
+    }
+
+    /** Null keys retain the legacy Spring listener path until the queue cutover. */
+    @Transactional
+    public int notifyUsersOnce(String key, Collection<Long> userIds, NotificationType type, String title,
+                               String message, String link) {
+        if (key == null) {
+            return notifyUsers(userIds, type, title, message, link);
+        }
+        int sent = 0;
+        for (Long userId : new TreeSet<>(userIds)) {
+            int claimed = jdbc.update("""
+                    INSERT INTO notification_deliveries (user_id, channel, delivery_key)
+                    VALUES (?, 'APP', ?) ON CONFLICT (delivery_key, user_id, channel) DO NOTHING
+                    """, userId, key);
+            if (claimed == 0) {
+                continue;
+            }
+            var row = notificationRepository.save(build(userId, type, title, message, link));
+            jdbc.update("""
+                    UPDATE notification_deliveries SET status='SENT', notification_id=?, updated_at=now()
+                    WHERE delivery_key=? AND user_id=? AND channel='APP'
+                    """, row.getId(), key, userId);
+            sent++;
+        }
+        return sent;
+    }
+
+    @Transactional
+    public int notifyRolesOnce(String key, Set<String> roles, NotificationType type, String title,
+                               String message, String link) {
+        return notifyUsersOnce(key, userDirectoryService.activeUserIdsWithRoles(roles), type, title, message, link);
     }
 
     // ---- my inbox ----------------------------------------------------------------------------

@@ -48,26 +48,26 @@ public class OrderNotificationListener {
         this.requiresNew.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onOrderPlaced(OrderPlacedEvent event) {
         try {
-            requiresNew.executeWithoutResult(status -> notifyStaff(event.orderId()));
+            requiresNew.executeWithoutResult(status -> notifyStaff(null, event.orderId()));
         } catch (RuntimeException ex) {
             log.error("New-order notification failed for order {}", event.orderId(), ex);
         }
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onStatusChanged(OrderStatusChangedEvent event) {
         try {
-            requiresNew.executeWithoutResult(status -> notifyCustomer(event));
+            requiresNew.executeWithoutResult(status -> notifyCustomer(null, event));
         } catch (RuntimeException ex) {
             log.error("Status notification failed for order {} ({} → {})", event.orderId(), event.from(),
                     event.to(), ex);
         }
     }
 
-    private void notifyStaff(Long orderId) {
+    void notifyStaff(String key, Long orderId) {
         OrderSummary order = orderLookupService.summary(orderId);
         if (!COD.equals(order.paymentMethod())) {
             return; // KHQR: staff hear about it once it is paid (Phase 5)
@@ -75,17 +75,17 @@ public class OrderNotificationListener {
         String title = "New order " + order.orderNo();
         String message = "Cash on delivery order %s (%s), total $%s.".formatted(
                 order.orderNo(), label(order.deliveryType()), order.totalAmount().toPlainString());
-        notificationService.notifyRoles(STAFF_ROLES, NotificationType.NEW_ORDER, title, message,
+        notificationService.notifyRolesOnce(key, STAFF_ROLES, NotificationType.NEW_ORDER, title, message,
                 "/admin/orders/" + order.publicId());
     }
 
-    private void notifyCustomer(OrderStatusChangedEvent event) {
+    void notifyCustomer(String key, OrderStatusChangedEvent event) {
         OrderSummary order = orderLookupService.summary(event.orderId());
         String link = "/account/orders/" + order.publicId();
         if (CANCELLED.equals(event.to())) {
             String message = "Your order %s was cancelled".formatted(order.orderNo())
                     + (event.note() == null ? "." : ": " + event.note());
-            notificationService.notifyUsers(List.of(order.userId()), NotificationType.ORDER_CANCELLED,
+            notificationService.notifyUsersOnce(key, List.of(order.userId()), NotificationType.ORDER_CANCELLED,
                     truncate("Order " + order.orderNo() + " cancelled", TITLE_MAX), truncate(message, MESSAGE_MAX),
                     link);
             return;
@@ -93,7 +93,7 @@ public class OrderNotificationListener {
         String title = "Order %s: %s".formatted(order.orderNo(), label(event.to()));
         String message = "Your order %s is now %s.".formatted(order.orderNo(),
                 label(event.to()).toLowerCase(Locale.ROOT));
-        notificationService.notifyUsers(List.of(order.userId()), NotificationType.ORDER_STATUS_CHANGED,
+        notificationService.notifyUsersOnce(key, List.of(order.userId()), NotificationType.ORDER_STATUS_CHANGED,
                 truncate(title, TITLE_MAX), truncate(message, MESSAGE_MAX), link);
     }
 

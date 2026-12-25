@@ -5,6 +5,7 @@ import com.psar.user.entity.Role;
 import com.psar.user.repository.UserProfileRepository;
 import com.psar.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +33,11 @@ public class UserDirectoryService {
         }
         Set<Role> parsed = roles.stream().map(Role::valueOf).collect(Collectors.toSet());
         return userRepository.findActiveIdsByRoleIn(parsed);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Long> activeCustomersAfter(long cursor, int limit) {
+        return userRepository.activePage(Role.CUSTOMER, cursor, PageRequest.of(0, limit));
     }
 
     /** Active STAFF users whose position is "Driver" (PRD §2): who can deliver CITY orders. */

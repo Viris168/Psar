@@ -4,6 +4,8 @@ import com.psar.common.exception.NotFoundException;
 import com.psar.order.dto.response.OrderSummary;
 import com.psar.order.entity.Order;
 import com.psar.order.repository.OrderRepository;
+import com.psar.order.repository.OrderStatusHistoryRepository;
+import com.psar.order.event.OrderStatusChangedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -18,6 +20,20 @@ import java.util.UUID;
 public class OrderLookupService {
 
     private final OrderRepository orderRepository;
+    private final OrderStatusHistoryRepository history;
+
+    @Transactional(readOnly = true)
+    public OrderStatusChangedEvent transition(long historyId) {
+        var row = history.findById(historyId).orElseThrow(() -> NotFoundException.of("Order history"));
+        return new OrderStatusChangedEvent(row.getOrderId(), null, row.getStatus().name(), row.getNote(), historyId, false);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<OrderSummary> trackedOrder(long orderId) {
+        return orderRepository.findById(orderId)
+                .filter(order -> order.getTrackingNo() != null && !order.getTrackingNo().isBlank())
+                .map(OrderLookupService::toSummary);
+    }
 
     /** 404 if missing. */
     @Transactional(readOnly = true)

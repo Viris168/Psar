@@ -14,6 +14,7 @@ import org.springframework.data.repository.query.Param;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 /** Agents may add query methods; don't change these. */
@@ -58,6 +59,12 @@ public interface UserSubscriptionRepository extends JpaRepository<UserSubscripti
             select count(distinct s.userId) from UserSubscription s
             where s.status = com.psar.subscription.entity.SubscriptionStatus.ACTIVE and s.startDate <= :now and s.endDate > :now""")
     Page<Long> findMemberIds(@Param("now") Instant now, Pageable pageable);
+
+    @Query("""
+            select distinct s.userId from UserSubscription s
+            where s.status = com.psar.subscription.entity.SubscriptionStatus.ACTIVE
+            and s.startDate <= :now and s.endDate > :now and s.userId in :users""")
+    Set<Long> membersIn(@Param("now") Instant now, @Param("users") List<Long> users);
 
     // ---- Agent A: buying, history, unpaid expiry ---------------------------------------------------
 

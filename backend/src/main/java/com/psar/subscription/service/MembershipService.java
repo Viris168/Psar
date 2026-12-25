@@ -10,7 +10,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Who is a member, for every module. A customer is a member at {@code now} ⇔ an ACTIVE period with
@@ -37,6 +39,11 @@ public class MembershipService {
     @Transactional(readOnly = true)
     public boolean isMember(Long userId, Instant now) {
         return subscriptionRepository.findCurrent(userId, now).isPresent();
+    }
+
+    @Transactional(readOnly = true)
+    public Set<Long> memberIds(Instant now, List<Long> users) {
+        return users.isEmpty() ? Set.of() : subscriptionRepository.membersIn(now, users);
     }
 
     /** User ids of everyone who is a member at {@code now}, by id (for broadcasts, in batches). */

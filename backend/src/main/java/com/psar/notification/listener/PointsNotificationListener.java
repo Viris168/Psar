@@ -37,22 +37,22 @@ public class PointsNotificationListener {
         this.requiresNew.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onPointsEarned(PointsEarnedEvent event) {
         if (event.points() <= 0) {
             return;
         }
         try {
-            requiresNew.executeWithoutResult(status -> notify(event));
+            requiresNew.executeWithoutResult(status -> notify(null, event));
         } catch (RuntimeException ex) {
             log.error("Points notification failed for order {}", event.orderId(), ex);
         }
     }
 
-    private void notify(PointsEarnedEvent event) {
+    void notify(String key, PointsEarnedEvent event) {
         OrderSummary order = orderLookupService.summary(event.orderId());
         String points = event.points() == 1 ? "1 point" : event.points() + " points";
-        notificationService.notifyUsers(List.of(event.userId()), NotificationType.POINTS_EARNED,
+        notificationService.notifyUsersOnce(key, List.of(event.userId()), NotificationType.POINTS_EARNED,
                 "You earned " + points,
                 "Order %s earned you %s. Use them for rewards before they expire in a year.".formatted(
                         order.orderNo(), points),

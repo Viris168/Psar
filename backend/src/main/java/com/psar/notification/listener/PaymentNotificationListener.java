@@ -47,41 +47,41 @@ public class PaymentNotificationListener {
         this.requiresNew.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onPaymentSucceeded(PaymentSucceededEvent event) {
         try {
-            requiresNew.executeWithoutResult(status -> notifyPaid(event.orderId()));
+            requiresNew.executeWithoutResult(status -> notifyPaid(null, event.orderId()));
         } catch (RuntimeException ex) {
             log.error("Paid-order notification failed for order {}", event.orderId(), ex);
         }
     }
 
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, condition = "!@notificationMode.enabled()")
     public void onLatePayment(LatePaymentEvent event) {
         try {
-            requiresNew.executeWithoutResult(status -> notifyLate(event.orderId()));
+            requiresNew.executeWithoutResult(status -> notifyLate(null, event.orderId()));
         } catch (RuntimeException ex) {
             log.error("Late-payment notification failed for payment {}", event.paymentId(), ex);
         }
     }
 
-    private void notifyPaid(Long orderId) {
+    void notifyPaid(String key, Long orderId) {
         OrderSummary order = orderLookupService.summary(orderId);
         String amount = "$" + order.totalAmount().toPlainString();
-        notificationService.notifyRoles(STAFF_ROLES, NotificationType.NEW_ORDER, "New order " + order.orderNo(),
+        notificationService.notifyRolesOnce(key, STAFF_ROLES, NotificationType.NEW_ORDER, "New order " + order.orderNo(),
                 "KHQR order %s (%s), paid %s.".formatted(order.orderNo(),
                         OrderNotificationListener.label(order.deliveryType()), amount),
                 "/admin/orders/" + order.publicId());
-        notificationService.notifyUsers(List.of(order.userId()), NotificationType.ORDER_PAID,
+        notificationService.notifyUsersOnce(key, List.of(order.userId()), NotificationType.ORDER_PAID,
                 "Payment received for " + order.orderNo(),
                 "We received your payment of %s for order %s. We are preparing it now.".formatted(
                         amount, order.orderNo()),
                 "/account/orders/" + order.publicId());
     }
 
-    private void notifyLate(Long orderId) {
+    void notifyLate(String key, Long orderId) {
         OrderSummary order = orderLookupService.summary(orderId);
-        notificationService.notifyRoles(REFUND_ROLES, NotificationType.PAYMENT_LATE,
+        notificationService.notifyRolesOnce(key, REFUND_ROLES, NotificationType.PAYMENT_LATE,
                 "Late payment for " + order.orderNo(),
                 ("Order %s was paid ($%s) after it was %s. Refund the customer by hand, then mark the payment "
                         + "refunded.").formatted(order.orderNo(), order.totalAmount().toPlainString(),

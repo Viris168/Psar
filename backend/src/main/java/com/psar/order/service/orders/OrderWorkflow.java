@@ -100,8 +100,9 @@ public class OrderWorkflow {
             pointsLedger.reverseForOrder(order.getId(), now);
         }
         orderRepository.save(order);
-        historyRepository.save(OrderStatusHistory.of(order.getId(), next, actorId, cleanNote, now));
-        events.publishEvent(new OrderStatusChangedEvent(order.getId(), from.name(), next.name(), cleanNote));
+        var history = historyRepository.save(OrderStatusHistory.of(order.getId(), next, actorId, cleanNote, now));
+        events.publishEvent(new OrderStatusChangedEvent(order.getId(), from.name(), next.name(), cleanNote,
+                history.getId(), actorId == null && next == OrderStatus.CANCELLED && EXPIRED_NOTE.equals(cleanNote)));
     }
 
     /**
