@@ -38,6 +38,11 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: dev
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_HEALTH_ENABLED: ${RABBITMQ_HEALTH_ENABLED:-false}
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-psar}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-psar}
       DB_URL: jdbc:postgresql://postgres:5432/psar
       DB_USERNAME: ${DB_USERNAME:-psar}
       DB_PASSWORD: ${DB_PASSWORD:-psar}

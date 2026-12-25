@@ -15,6 +15,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.ResultActions;
 
 import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -43,6 +45,29 @@ class CartControllerTest extends IntegrationTest {
 
     @Autowired
     private ProductRepository productRepository;
+
+    @Autowired
+    private com.psar.order.repository.CartRepository carts;
+
+    @Test
+    void removeLine_remainingCartActivityRestartsOnActualChangeOnly() throws Exception {
+        User customer = orders.customer();
+        Category category = fixtures.category("Reminder activity");
+        Product first = fixtures.product(category, "First", "1.00", 20, 0);
+        Product second = fixtures.product(category, "Second", "1.00", 20, 0);
+        add(customer, first, 1).andExpect(status().isOk());
+        add(customer, second, 2).andExpect(status().isOk());
+        Instant before = carts.findByUserId(customer.getId()).orElseThrow().getLastActivityAt();
+        clock.advance(Duration.ofHours(23));
+        mockMvc.perform(delete("/api/cart/items/{id}", first.getPublicId()).with(TestAuth.as(customer)))
+                .andExpect(status().isOk());
+        Instant after = carts.findByUserId(customer.getId()).orElseThrow().getLastActivityAt();
+        assertThat(after).isAfter(before.plus(Duration.ofHours(22)));
+        clock.advance(Duration.ofHours(1));
+        mockMvc.perform(delete("/api/cart/items/{id}", first.getPublicId()).with(TestAuth.as(customer)))
+                .andExpect(status().isOk());
+        assertThat(carts.findByUserId(customer.getId()).orElseThrow().getLastActivityAt()).isEqualTo(after);
+    }
 
     @Test
     void addToCart_sameProductTwice_addsUp() throws Exception {

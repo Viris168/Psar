@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +28,9 @@ public class Cart extends BaseEntity {
     /** Internal id of the owner (users.id). */
     @Column(name = "user_id", nullable = false, unique = true, updatable = false)
     private Long userId;
+
+    @Column(name = "last_activity_at", nullable = false, insertable = false)
+    private Instant lastActivityAt;
 
     @Setter(AccessLevel.NONE)
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)

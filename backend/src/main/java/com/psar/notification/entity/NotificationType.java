@@ -20,5 +20,8 @@ public enum NotificationType {
     /** Customer: their subscription was paid and is active (until when). */
     SUBSCRIPTION_ACTIVATED,
     /** Customer: their membership ends in 3 days or less, and nothing is bought after it. */
-    SUBSCRIPTION_EXPIRING
+    SUBSCRIPTION_EXPIRING,
+    DELIVERY_OVERDUE,
+    CART_ABANDONED,
+    DAILY_SUMMARY
 }

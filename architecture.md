@@ -242,7 +242,7 @@ chat_conversations 1─N chat_messages, ai_pending_actions
 
 ### 4.4 Indexes
 
-`products(slug)`, `products(category_id)`, `products(is_active)`, `orders(user_id)`, `orders(status)`, `orders(created_at)`, `orders(status, expires_at)`, `payments(status, created_at)`, `cart_items(cart_id)`, `stock_movements(product_id)`, `point_transactions(user_id)`, `promotions(is_active, start_date, end_date)`, `outbox_events(status, created_at)`, `chat_messages(conversation_id)`, `notifications(user_id, is_read)`.
+`products(slug)`, `products(category_id)`, `products(is_active)`, `orders(user_id)`, `orders(status)`, `orders(created_at)`, `orders(status, expires_at)`, `payments(status, created_at)`, `cart_items(cart_id)`, `stock_movements(product_id)`, `point_transactions(user_id)`, `promotions(is_active, start_date, end_date)`, `outbox_events(next_attempt_at, created_at, id) WHERE status = 'PENDING'`, `chat_messages(conversation_id)`, `notifications(user_id, is_read)`.
 
 ### 4.5 Flyway migrations
 
@@ -260,9 +260,12 @@ V7__points_and_rewards.sql      point_rules, point_transactions, rewards, reward
                                 + ALTER orders ADD FK reward_redemption_id
 V8__subscriptions.sql           subscription_plans, user_subscriptions
                                 + ALTER payments ADD FK user_subscription_id
-V9__messaging.sql               outbox_events (Phase 9; shedlock came with V4)
-V10__ai_chatbot.sql             CREATE EXTENSION vector; chat_*, ai_pending_actions, documents
-V11__reviews.sql                reviews
+V9__wishlists.sql               wishlist_items
+V10__rename_wishlist_to_favorites.sql
+V11__index_reward_redemptions_used_order.sql
+V12__delivery_companies_public_id.sql
+V13__messaging.sql              outbox_events, processed_messages, job_occurrences, promotion_broadcasts,
+                                notification_deliveries, carts.last_activity_at
 ```
 
 ---
@@ -292,24 +295,21 @@ POST /api/checkout
 ### 5.2 Payment
 
 ```
-KHQR webhook ─► verify signature/amount ─► store raw_webhook ─► 200 OK
-             ─► outbox: payment.received
-consumer q.payment.process:
-   if payment already SUCCESS → ignore (idempotent via transaction_ref)
-   payment SUCCESS, order PAID, status history ─► outbox: order.paid
-
-Safety net (every 1 min): PENDING payments older than 2 min → ask Bakong API by qr_md5
-                           → if paid, process exactly like the webhook
+Scheduled scan → payment.check.requested → q.payment.process → reload and check eligibility
+   → ask Bakong outside the database transaction, respecting the check interval and daily budget
+   → verified payment → PaymentProcessor (same path as a verified callback)
+   → one transaction for SUCCESS, order PAID or membership activation, history and notification outbox
+A queued request alone cannot confirm payment. Preserve duplicate and late-payment handling.
 ```
 
 ### 5.3 Fulfilment
 
 ```
-order.paid ─► q.delivery.assign
-   CITY     → assign least-busy driver (or manual) → OUT_FOR_DELIVERY
+Order ready for fulfilment → manual assignment (automatic assignment deferred)
+   CITY     → staff assign a driver → OUT_FOR_DELIVERY
    PROVINCE → staff hands parcel to company, enters tracking_no → HANDED_TO_COURIER
 order.status.changed ─► q.notification (customer)
-DELIVERED ─► order.delivered ─► q.points.award ─► points.earned ─► q.notification
+DELIVERED + points ledger entry in one transaction → points.earned → q.notification
 ```
 
 ### 5.4 Cancellation / expiry
@@ -341,12 +341,19 @@ points (at DELIVERED) = highest point_rule where (total − delivery_fee) > min_
 
 ### 6.1 Rules
 
+**Phase 9 Step 0** supplies persistence and event contracts. The flows in §5–6 describe the target after
+cutover. Existing jobs and AFTER_COMMIT notification listeners remain active until their replacements are
+ready. See [the producer inventory and branch contracts](task/task9.md#step-0-handoff).
+Keep OrderPaymentListener and SubscriptionPaymentListener synchronous. PointsLedger earns in the DELIVERED
+transaction. Only follow-up notifications, scheduled requests and external delivery cross RabbitMQ.
+
+
 - Publish only after commit — via the **transactional outbox** (`outbox_events` written in the business transaction; `OutboxRelay` publishes PENDING rows to RabbitMQ every few seconds and marks them SENT).
 - Messages carry IDs, not full objects; consumers reload fresh data.
 - Every consumer is **idempotent**.
 - Retry 3× with backoff, then dead-letter queue. **Never** leave Spring's default infinite requeue.
 - Durable quorum queues for payment-related queues.
-- Before Phase 9: same event records published with Spring `ApplicationEventPublisher` + `@TransactionalEventListener(AFTER_COMMIT)`.
+- Use a separate processed_messages claim per consumer and event ID. The claim and effect commit together.
 
 ### 6.2 Queue map
 
@@ -354,16 +361,21 @@ Exchange `shop.events` (topic), DLX `shop.dlx` → `q.dead-letter`.
 
 | Routing key | Queue | Consumer job |
 |---|---|---|
-| payment.received | q.payment.process | Mark PAID, publish order.paid |
-| order.paid | q.delivery.assign | Assign driver / courier task |
-| order.paid | q.notification | Notify staff |
+| payment.check.requested | q.payment.process | Verify through the payment service |
+| order.created | q.notification | Notify staff on COD |
+| order.paid | q.notification | Notify staff and customer |
 | order.status.changed | q.notification | Notify customer |
 | order.expired | q.notification | "Your order was cancelled" |
-| order.delivered | q.points.award | Award points |
+| order.tracking.updated | q.notification | Notify customer of tracking change |
+| payment.late | q.notification | Notify admin and manager |
 | points.earned | q.notification | Notify customer |
 | stock.low | q.notification | Notify manager |
-| promotion.launched | q.promotion.broadcast | Send to all customers in batches |
-| subscription.expiring | q.subscription | Reminder / expire |
+| promotion.launched, promotion.batch | q.promotion.broadcast | Send to all customers in batches |
+| subscription.activated, subscription.expiring | q.notification | Notify customer |
+| subscription.expiry.requested, subscription.unpaid.requested | q.subscription | Recheck and process expiry |
+| order.expiry.requested, promotion.scan.requested, loyalty.expiry.requested, token.cleanup.requested | q.maintenance | Check due work |
+| stock.scan.requested, delivery.scan.requested, cart.scan.requested, summary.requested | q.reminder | Check recipients and create alerts |
+| telegram.send.requested | q.telegram | Resolve delivery by ID |
 | document.uploaded | q.ai.document | Split, embed, store in PGVector |
 
 ### 6.3 Scheduled jobs (ShedLock)

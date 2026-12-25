@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +33,7 @@ public class CartService {
 
     public static final int MAX_LINES = 50;
 
+    private final Clock clock;
     private final CartRepository cartRepository;
     private final ProductCatalogService productCatalogService;
 
@@ -69,6 +71,7 @@ public class CartService {
             }
             cart.addItem(product.id(), request.quantity());
         });
+        cart.setLastActivityAt(clock.instant());
         return toResponse(cartRepository.save(cart));
     }
 
@@ -78,7 +81,10 @@ public class CartService {
         Long productId = productCatalogService.sellable(productPublicId).id();
         Cart cart = cartRepository.lockByUserId(userId).orElseThrow(() -> NotFoundException.of("Cart item"));
         CartItem item = cart.item(productId).orElseThrow(() -> NotFoundException.of("Cart item"));
-        item.setQuantity(request.quantity());
+        if (item.getQuantity() != request.quantity()) {
+            item.setQuantity(request.quantity());
+            cart.setLastActivityAt(clock.instant());
+        }
         return toResponse(cartRepository.save(cart));
     }
 
@@ -88,7 +94,10 @@ public class CartService {
         Long productId = productCatalogService.sellable(productPublicId).id();
         return cartRepository.lockByUserId(userId)
                 .map(cart -> {
-                    cart.removeItem(productId);
+                    if (cart.item(productId).isPresent()) {
+                        cart.removeItem(productId);
+                        cart.setLastActivityAt(clock.instant());
+                    }
                     return toResponse(cartRepository.save(cart));
                 })
                 .orElseGet(() -> get(userId));

@@ -147,15 +147,17 @@
             <version>${mapstruct.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>rabbitmq</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <!--
-            Added in later phases (uncomment when you reach them):
-
-            Phase 9 - RabbitMQ (ShedLock was added in Phase 4)
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-amqp</artifactId>
-            </dependency>
-
             Phase 11 - Spring AI (import the spring-ai-bom in dependencyManagement)
             spring-ai-starter-model-vertex-ai-gemini (or the Google GenAI starter)
             spring-ai-starter-vector-store-pgvector
