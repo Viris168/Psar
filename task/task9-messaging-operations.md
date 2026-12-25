@@ -3,8 +3,9 @@
 ## Startup and rollout
 
 Messaging is off by default. Set `APP_MESSAGING_ENABLED=true` on the backend to enable the topology,
-listener retries and relay. Keep business producers off until the relevant consumers are installed. With
-Compose, pass this flag to the backend container explicitly. Supply `RABBITMQ_HOST`, `RABBITMQ_PORT`,
+listener retries and relay. Keep business producers off until the relevant consumers are installed. Compose passes
+`APP_MESSAGING_ENABLED`, `APP_MESSAGING_NOTIFICATIONSENABLED` and `APP_MESSAGING_JOBSENABLED`
+to the backend. They default to false. Supply `RABBITMQ_HOST`, `RABBITMQ_PORT`,
 `RABBITMQ_USERNAME` and `RABBITMQ_PASSWORD` via the deployment environment. Keep management access on a
 private network with separate operator credentials. Enable `RABBITMQ_HEALTH_ENABLED=true` only if the
 broker should affect aggregate health.

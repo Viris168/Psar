@@ -3,7 +3,7 @@
 Online store for Cambodia: storefront, inventory, promotions, points, subscriptions and an AI shopping assistant.
 Spring Boot modular monolith + React + PostgreSQL + RabbitMQ.
 
-> **Status:** Phase 0 — project skeleton. See `PRD.md` for the plan.
+> **Status:** Phase 9 messaging and scheduled jobs integrated. Dashboard is next.
 
 ## Docs
 
@@ -57,6 +57,22 @@ Or run everything in Docker: `docker compose up --build` → http://localhost:30
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | Health | http://localhost:8080/actuator/health |
 | RabbitMQ UI | http://localhost:15672 (psar / psar) |
+
+### Phase 9 messaging
+
+The store defaults to in-process notifications and scheduled jobs. To exercise the complete queue flow
+on an isolated Compose stack, configure these three backend flags together in the Compose environment.
+
+```dotenv
+APP_MESSAGING_ENABLED=true
+APP_MESSAGING_NOTIFICATIONSENABLED=true
+APP_MESSAGING_JOBSENABLED=true
+```
+
+Keep Telegram disabled unless verified admin recipients and bot credentials have been configured.
+See the [broker recovery guide](task/task9-messaging-operations.md) and [job settings](task/task9-jobs.md).
+For a repeatable check without any live provider, run
+`./mvnw test -Dtest=MessagingEndToEndTest` from `backend` with Docker available.
 
 ### Optional: Maven wrapper
 

@@ -341,9 +341,11 @@ points (at DELIVERED) = highest point_rule where (total − delivery_fee) > min_
 
 ### 6.1 Rules
 
-**Phase 9 Step 0** supplies persistence and event contracts. The flows in §5–6 describe the target after
-cutover. Existing jobs and AFTER_COMMIT notification listeners remain active until their replacements are
-ready. See [the producer inventory and branch contracts](task/task9.md#step-0-handoff).
+**Phase 9** implements the queue paths in §5–6 behind the three rollout flags in the
+[README](README.md#phase-9-messaging). The default uses direct jobs and AFTER_COMMIT notifications.
+When queued notifications are enabled, the synchronous outbox adapters replace the direct notification
+handlers. With queued jobs enabled, the scanners replace direct schedules. See the
+[producer inventory](task/task9.md#step-0-handoff) and [operations guide](task/task9-messaging-operations.md).
 Keep OrderPaymentListener and SubscriptionPaymentListener synchronous. PointsLedger earns in the DELIVERED
 transaction. Only follow-up notifications, scheduled requests and external delivery cross RabbitMQ.
 
