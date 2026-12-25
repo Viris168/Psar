@@ -48,12 +48,13 @@ Swagger UI: `http://localhost:8080/swagger-ui.html` · RabbitMQ UI: `http://loca
 
 ## Current phase
 
-**Phase 9 in progress.** Step 0 provides V13 and the shared contracts in `task/task9.md`. Current business
-flows still use Spring events. The relay, consumer cutover and job migration are M1–M3. Only the broker
-integration tests need RabbitMQ at this step.
+**Phase 9 integrated and tested. Next up is Phase 10 (Dashboard).** V13 adds the transactional outbox.
+The relay, queued notification consumers and job workers are opt-in. See `README.md` for the three flags,
+`task/task9-messaging-operations.md` for safe rollout and recovery, and `task/task9-jobs.md` for scheduling
+and Telegram. Keep Telegram off unless verified admin destinations are configured.
 
 **Storefront (before Phase 9): done.** The customer website (shop, cart, addresses with a map pin, checkout with quote / coupon / voucher / member delivery, KHQR panel, my account: orders, notifications, profile, points, rewards, vouchers, membership) and staff orders (`/admin/orders`: status, driver, tracking, cancel, refund) on the existing API. Frontend tests: Vitest + Testing Library (`npm test`). Later work includes an Admin UI phase (products, stock, promotions, rewards incl. Khmer reward names, plans, users).
-Notes: one `user_subscriptions` row per purchase; renewals stack (a new period starts when the last ACTIVE one ends) and ACTIVE periods of one customer never overlap (exclusion constraint); a customer is a member ⇔ an ACTIVE period covers now (`MembershipService`, by dates, not the expiry job). Subscription payments are never LATE: a payment after the 15 minutes still activates the period. Activation serializes per customer with an advisory lock (confirmation already holds the paid row). Members get free CITY delivery (fee waived before the order slot), member points (`is_member_order` snapshot at checkout) and members-only promotions (broadcast to members only). Points are earned in the DELIVERED transaction itself; `points_balance`, reward `stock` and voucher `status` change only through their atomic UPDATEs; promotion broadcasts and subscription notifications are in-process until Phase 9. Integration tests deactivate every promotion, put the two seeded point rules and the two seeded plans back after each test (`IntegrationTest`); a customer made a member stays one, so tests use their own customers.
+Notes: one `user_subscriptions` row per purchase; renewals stack (a new period starts when the last ACTIVE one ends) and ACTIVE periods of one customer never overlap (exclusion constraint); a customer is a member ⇔ an ACTIVE period covers now (`MembershipService`, by dates, not the expiry job). Subscription payments are never LATE: a payment after the 15 minutes still activates the period. Activation serializes per customer with an advisory lock (confirmation already holds the paid row). Members get free CITY delivery (fee waived before the order slot), member points (`is_member_order` snapshot at checkout) and members-only promotions (broadcast to members only). Points are earned in the DELIVERED transaction itself; `points_balance`, reward `stock` and voucher `status` change only through their atomic UPDATEs; promotion broadcasts and subscription notifications use the outbox when queued delivery is enabled. Integration tests deactivate every promotion, put the two seeded point rules and the two seeded plans back after each test (`IntegrationTest`); a customer made a member stays one, so tests use their own customers.
 Known gap: refunding an order whose own points already expired takes the same number from the customer's other points (only matters for refunds more than a year after delivery).
 Open: not yet tried against real accounts: Cloudinary uploads, Bakong (`BAKONG_MODE=bakong` + token) — tests use in-memory / fake stand-ins.
 
@@ -86,7 +87,7 @@ Only build what the current phase needs. Do not add tables or features from late
 - Pricing order: item promotion → one coupon → one reward voucher → delivery fee → total ≥ 0. Keep it in `PricingService` as pure, unit-tested logic.
 
 ### Events and background work
-- Publish domain events through the outbox (`outbox_events`) inside the business transaction. Before Phase 9, use `ApplicationEventPublisher` + `@TransactionalEventListener(phase = AFTER_COMMIT)`.
+- Publish domain events through the outbox (`outbox_events`) inside the business transaction. For the default in-process fallback use `ApplicationEventPublisher` + `@TransactionalEventListener(phase = AFTER_COMMIT)`.
 - Event payloads contain IDs only; consumers reload data.
 - Consumers must be idempotent. Retry 3× with backoff, then dead-letter. Never rely on Spring's default infinite requeue.
 - `@Scheduled` jobs use ShedLock, only find work and publish events.

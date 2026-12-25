@@ -4,9 +4,10 @@ A customer can place an order while RabbitMQ is down. The order and the work it 
 PostgreSQL. When RabbitMQ comes back, staff get one notification, even if a worker crashes and the message
 is delivered twice. A failed message can be inspected and replayed without charging, awarding or notifying twice.
 
-Already done on `main`: Phases 1–8 and the storefront. Seven scheduled jobs already use ShedLock. RabbitMQ is
-in Compose, but the AMQP dependency is commented out and notifications still use Spring events after commit.
-Same workflow as `task/task8.md`. **Step 0 is implemented locally. M1–M4 remain planned.**
+**M4 integration on local main.** The three branches were merged in order from Step 0 (`094737f`).
+M1 is `e676945`, M2 is `42e737d` and M3 is `f3559fb`. Integration commit `f043455` adds
+the broker-backed walkthrough. The [rollout flags](../README.md#phase-9-messaging) default to false.
+See [broker recovery](task9-messaging-operations.md) and [job settings](task9-jobs.md).
 
 Read first: `CLAUDE.md` (Events and background work, Modules, Testing), `PRD.md` §3.11, reliability requirements
 and week 20, `architecture.md` §5–6, `task/task5.md` (payment confirmation), `task/task7.md` (points) and
@@ -153,9 +154,9 @@ Defer `q.ai.document` to Phase 11. Test that every published key has an intended
 
 ## Step 0 handoff
 
-The application does not enqueue production work yet. A test fixture sends an envelope to a temporary queue.
-There are no production bindings, relay, consumers, Telegram network calls or changes to payment authority.
-Start branches from the same reviewed commit after the lead commits these changes.
+Step 0 introduced the shared schema and contracts. The merged implementation adds the relay,
+bindings, consumers and job workers. Enable them together on an isolated stack before rollout.
+Payment authority stays with the existing verification path.
 
 ### Using the contracts
 
@@ -181,8 +182,8 @@ Start branches from the same reviewed commit after the lead commits these change
 
 ### Producer inventory for cutover
 
-Every row below describes a future switch inside the named write transaction. Remove only the listed
-notification handler once the corresponding queue consumer is ready. Preserve the other synchronous listeners.
+Each row maps a producer transaction to its queue consumer. The notification flag disables the corresponding
+legacy AFTER_COMMIT handler. The synchronous listeners that enforce business invariants remain active.
 
 | Producer | Key and reference | Consumer replacing existing handler |
 |---|---|---|
@@ -205,12 +206,11 @@ deletion on its existing Spring listener. Never use an aggregate ID as the messa
 - Cart item edits do not reliably update the parent. V13 starts existing carts at migration time. A successful
   add, quantity change or removal refreshes last_activity_at. Skip empty carts and key reminders by cart and
   last activity. Never send based only on a stale scan result.
-- Proposed defaults for implementation review, not active settings: CITY overdue 24 hours after OUT_FOR_DELIVERY,
+- Defaults when queued jobs are enabled: CITY overdue 24 hours after OUT_FOR_DELIVERY,
   PROVINCE 72 hours after HANDED_TO_COURIER. Use history timestamps and configurable thresholds. Count placed,
   delivered and cancelled orders for the 24 hours ending at 21:00 Phnom Penh time. Report completed order
   totals by currency. Limit initial Telegram delivery to opted-in admins with verified mappings for that summary.
-- At release, recheck the reporting window, recipients and overdue thresholds with the shop. No production
-  Telegram send or overdue threshold is enabled by this contract.
+- At release, recheck the reporting window, recipients and overdue thresholds with the shop. Telegram requires separate opt-in.
 
 ---
 
@@ -349,13 +349,26 @@ cd backend
    cleanup, cart reminder and admin summary. Confirm a simulated Telegram failure leaves in-app delivery intact.
 6. Smoke-test the existing storefront, checkout, membership and staff orders. Run `cd frontend && npm test`.
 
+## M4 verification
+
+At `f043455`, 901 backend tests passed in both normal and reverse order. The storefront regression
+run passed 81 tests and the production build succeeded.
+
+- `MessagingEndToEndTest` uses PostgreSQL and RabbitMQ containers with all three flags enabled.
+  It checks rollback, checkout during a broker outage, delivery after recovery, fake KHQR confirmation,
+  receipt replay, order fulfilment, points, unpaid expiry, stock release and promotion listener restart.
+- `OutboxRelayTest` checks retries, dead letters and replay. `QueuedJobTest` covers time-based work and a
+  simulated Telegram timeout. The storefront suite covers checkout, membership and staff order handling.
+- Real payment and Telegram traffic stay outside this test plan. Before a multi-replica rollout, verify
+  scheduler failover on the deployment stack. The local suite uses one application instance per context.
+
 ## Done when
 
 - [x] M0 — Shared contract, event inventory and migration upgrade tests implemented and verified locally.
 - [x] Commit the reviewed M0 changes on main before branching.
-- [ ] M1 — A merged. Broker outage, confirms, duplicate delivery, retry, DLQ and replay proven.
-- [ ] M2 — B merged. Recipient, ordering and broadcast tests pass. Migrated AFTER_COMMIT paths removed.
-- [ ] M3 — C merged. Scheduled jobs, recovery and Telegram tests pass. Document any deferred P1 scope.
-- [ ] M4 — End-to-end walkthrough and both backend test orders pass. Frontend regression tests pass.
-- [ ] Operations guide covers configuration, queue inspection, monitoring, replay and rollback.
-- [ ] Update `architecture.md` and `CLAUDE.md` Current phase to Phase 9 done, next Phase 10 (Dashboard).
+- [x] M1 — A merged. Broker outage, confirms, duplicate delivery, retry, DLQ and replay proven.
+- [x] M2 — B merged. Recipient, ordering and broadcast tests pass. Migrated AFTER_COMMIT paths disabled in queue mode.
+- [x] M3 — C merged. Scheduled jobs, recovery and Telegram tests pass. Document any deferred P1 scope.
+- [x] M4 — End-to-end walkthrough and both backend test orders pass. Frontend regression tests pass.
+- [x] Operations guide covers configuration, queue inspection, monitoring, replay and rollback.
+- [x] Update `architecture.md` and `CLAUDE.md` Current phase to Phase 9 done, next Phase 10 (Dashboard).

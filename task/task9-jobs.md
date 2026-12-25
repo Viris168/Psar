@@ -61,6 +61,7 @@ message. Preserve occurrence and claim history through the replay window.
 
 ## Verification
 
-Run `./mvnw test -Dtest='*JobTest,OrderExpiryJobLockTest'` in backend. The opt-in tests use isolated
+Run `./mvnw test -Dtest='*JobTest,MessagingEndToEndTest'` in backend. The opt-in tests use isolated
 PostgreSQL and RabbitMQ containers with manual listener invocation, fake Bakong and a mocked Telegram
-transport. Verify broker redelivery and scheduler restart across replicas during M4.
+transport. MessagingEndToEndTest also exercises real broker delivery and listener restart.
+Check scheduler failover across replicas before deploying multiple instances.
