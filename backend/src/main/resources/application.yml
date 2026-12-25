@@ -8,9 +8,19 @@ spring:
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME:psar}
     password: ${RABBITMQ_PASSWORD:psar}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
     listener:
       simple:
         default-requeue-rejected: false
+        retry:
+          enabled: ${app.messaging.enabled:false}
+          max-attempts: 4
+          initial-interval: 1s
+          multiplier: 2
+          max-interval: 4s
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/psar}
     username: ${DB_USERNAME:psar}
