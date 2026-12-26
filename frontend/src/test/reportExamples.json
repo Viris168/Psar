@@ -1,0 +1,32 @@
+{
+  "range": { "from": "2024-01-31", "to": "2024-02-01" },
+  "sales": {
+    "deliveredOrders": 2,
+    "revenueUsd": 20.50,
+    "buckets": [
+      { "periodStart": "2024-01-31", "deliveredOrders": 1, "revenueUsd": 12.50 },
+      { "periodStart": "2024-02-01", "deliveredOrders": 1, "revenueUsd": 8.00 }
+    ]
+  },
+  "topProducts": {
+    "content": [
+      { "productId": "00000000-0000-4000-8000-00000000000b", "name": "B", "unitsSold": 3 },
+      { "productId": "00000000-0000-4000-8000-00000000000a", "name": "A", "unitsSold": 2 }
+    ],
+    "page": 0, "size": 20, "totalElements": 2, "totalPages": 1
+  },
+  "byProvince": {
+    "content": [{ "province": "Phnom Penh", "deliveredOrders": 2 }],
+    "page": 0, "size": 20, "totalElements": 1, "totalPages": 1
+  },
+  "byDeliveryType": {
+    "content": [{ "deliveryType": "CITY", "deliveredOrders": 2 }],
+    "page": 0, "size": 20, "totalElements": 1, "totalPages": 1
+  },
+  "lowStock": {
+    "content": [
+      { "publicId": "00000000-0000-4000-8000-00000000000a", "sku": "SKU-A", "name": "A", "quantity": 2, "minStock": 2 }
+    ],
+    "page": 0, "size": 20, "totalElements": 1, "totalPages": 1
+  }
+}
