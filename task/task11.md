@@ -233,7 +233,7 @@ interrupted reply has blank text in history. The server reserves both rows in a 
 calls the configured provider outside it and commits the final reply before sending done. See M1.3 for retry behavior. Sourced replies stay hidden until M3 can recheck citation visibility.
 
 AI stays off by default. Use synthetic messages only. The input checks catch obvious sensitive fields
-but cannot reliably recognize personal information in free text. Tools and retrieval are not wired yet.
+but cannot reliably recognize personal information in free text. Explicit public catalog commands use the storefront service. Other business tools and document retrieval are pending.
 Run `./mvnw test -Dtest=ChatControllerTest,ChatProviderConfigTest` from backend for the offline HTTP
 and provider configuration tests. These use H2 and test doubles. Run the separate M0 PostgreSQL checks
 before deploying.
@@ -410,6 +410,10 @@ The local PostgreSQL 16 rehearsal checked V18, duplicate delivery, model replace
 - Reject cross-user access and ensure a demoted manager cannot recover restricted data through memory.
 
 ## Agent B — Tools and confirmations
+
+Follow the [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md). On the chat branch, `CatalogSearch` recognizes `Find products rice`, `Search products SKU` and `ស្វែងរកទំនិញ អង្ករ`. It calls `ProductService.searchPublic` with an authenticated actor, page zero, five results and name sorting. A result contains only a localized product name, unit, selling price and stock availability. A new message ID gets fresh data. A replay returns the original saved text. Results stay visible in the owned transcript but are excluded from later prompts, session slots and long-term memory.
+
+Use `./scripts/verify-phase11-m1.sh` on the chat branch for Docker integration checks and the configured model fixture. The last local attempt, including the M2.1 catalog comparison, had 15 container startup errors and did not run the live model stage.
 
 ### Build
 

@@ -124,6 +124,10 @@ Only episodes enter the memory queue. The outbox carries a job ID. The worker ig
 
 Make long-term recall optional and off by default. Let users inspect, correct or forget saved items. On withdrawal or deletion, block reads immediately, invalidate cached copies and clear JSONB values and remove vectors in the database transaction. Keep a deletion marker until delayed events can no longer recreate them. Preserve independently required purchase and audit records. Production retention and external processing need approval.
 
+### Explicit product search
+
+On the chat branch, a recognized English or Khmer product search takes a read-only path after reservation. The server rechecks the actor, calls the public catalog once, and renders up to five products directly into the stream. The model receives no catalog rows. The saved answer is available for exact replay and transcript display. Later prompts omit the answer so old prices and availability cannot be mistaken for fresh evidence. See the [M2 plan](task/Phase-11-M2-Plan.md).
+
 ### One message, one durable outcome
 
 1. React uses authenticated fetch to POST text, language and clientMessageId to `/api/chat/conversations/{id}/messages`. Validate access, quotas and input before opening a stream.
