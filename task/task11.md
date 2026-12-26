@@ -233,7 +233,7 @@ interrupted reply has blank text in history. The server reserves both rows in a 
 calls the configured provider outside it and commits the final reply before sending done. See M1.3 for retry behavior. Sourced replies stay hidden until M3 can recheck citation visibility.
 
 AI stays off by default. Use synthetic messages only. The input checks catch obvious sensitive fields
-but cannot reliably recognize personal information in free text. Explicit public catalog commands use the storefront service. Other business tools and document retrieval are pending.
+but cannot reliably recognize personal information in free text. Explicit public catalog commands use the storefront service. Supported business requests use direct service adapters. Document retrieval belongs to M3.
 Run `./mvnw test -Dtest=ChatControllerTest,ChatProviderConfigTest` from backend for the offline HTTP
 and provider configuration tests. These use H2 and test doubles. Run the separate M0 PostgreSQL checks
 before deploying.
@@ -254,8 +254,7 @@ before deploying.
 
 Only complete, uncited pairs for the owner and current role enter model memory. Raw tool messages
 and interrupted answers stay out. The current request takes priority over older pairs. Spring AI's
-JTokkit estimate can differ from provider billing and excludes protocol overhead. Business callbacks
-are reserved for M2. Quotas are local to this JVM and reset on restart.
+JTokkit estimate can differ from provider billing and excludes protocol overhead. Business operations use server-side routing. Quotas are local to this JVM and reset on restart.
 
 Admission rejects excess requests with 429 before reservation. An expired deadline before streaming
 returns 504. After start, timeout or budget exhaustion produces a terminal AI_TIMEOUT or AI_RATE_LIMITED
@@ -278,7 +277,7 @@ reply returns 404. Retried generation uses only earlier complete exchanges.
 
 Every 30 seconds and on reservation, mark streams older than the configured timeout plus 15 seconds
 as interrupted. Recovery never initiates model work. Both terminal writes require the claimed attempt.
-M2 must reuse the existing proposal key and M1.9 must deduplicate extraction by source turn.
+M2 reuses the existing proposal key and M1.9 must deduplicate extraction by source turn.
 These future integrations still need their own effect tests.
 
 ### Memory implementation contracts
@@ -413,7 +412,20 @@ The local PostgreSQL 16 rehearsal checked V18, duplicate delivery, model replace
 
 Follow the [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md). On the chat branch, `CatalogSearch` recognizes `Find products rice`, `Search products SKU` and `ស្វែងរកទំនិញ អង្ករ`. It calls `ProductService.searchPublic` with an authenticated actor, page zero, five results and name sorting. A result contains only a localized product name, unit, selling price and stock availability. A new message ID gets fresh data. A replay returns the original saved text. Results stay visible in the owned transcript but are excluded from later prompts, session slots and long-term memory.
 
-Use `./scripts/verify-phase11-m1.sh` on the chat branch for Docker integration checks and the configured model fixture. The last local attempt, including the M2.1 catalog comparison, had 15 container startup errors and did not run the live model stage.
+### Implemented on the chat branch
+
+`StoreTools` matches supported phrases in English and Khmer. The server derives identity from the authenticated account and rechecks access at execution. Business data stays out of model context. Unrecognized chat cannot invoke a decision endpoint.
+
+| Access | Example messages |
+|---|---|
+| Signed in | `find rice in stock under $10`, `search products rice category=grains min=2 max=8 stock=true`, `promotions` |
+| Customer | `my orders`, `order <public UUID>`, `my points`, `my membership` |
+| Manager or admin | `low stock`, `sales` (month to date), `sales 2024-01-01 to 2024-01-31` (inclusive) |
+| Manager or admin | `propose purchase <supplier UUID> <product UUID> <quantity>` with up to 20 distinct product and quantity pairs |
+
+The private page at `/admin/purchase-approvals` prepares a single-product draft and reviews single or multi-product drafts. It loads active choices from `GET /api/chat/actions/choices?kind=product&q=rice` or `kind=supplier`. The owner's first 20 unexpired proposals appear at `GET /api/chat/actions`. Each expires after 15 minutes. Submit `{"costs":[{"productId":"<UUID>","unitCost":"2.50"}]}` to `POST /api/chat/actions/{id}/confirm` or `{}` to `POST /api/chat/actions/{id}/reject`. Only the private confirmation accepts prices. The purchase service keeps its standard audit. The AI_ACTION entry contains the action and order references without prices.
+
+See the [live checks](Phase-11-M2-Plan.md#run-the-live-checks) for the remaining Docker and model tests.
 
 ### Build
 
@@ -422,7 +434,7 @@ Use `./scripts/verify-phase11-m1.sh` on the chat branch for Docker integration c
 - Resolve products and suppliers by public ID. Ask for clarification on ambiguous matches.
   The model may propose a supplier, products and quantities. Store a WAITING action bound to its
   creator, conversation, immutable proposal and expiry. A chat message saying yes has no effect.
-- PurchaseOrderService.create requires unitCost. Proposed approach: collect it in a private,
+- PurchaseOrderService.create requires unitCost. Collect it in a private,
   authorized review form outside chat. Show the operator the exact inputs before submission.
   Validate costs and quantities on the server. Never infer cost from selling price or expose stored
   catalog costs. Changing supplier or quantities requires a new proposal.

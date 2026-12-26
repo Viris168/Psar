@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. 83 focused backend tests and 98 frontend tests passed. Live Redis, RabbitMQ, pgvector, embedding calibration and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. 92 focused backend tests and 101 frontend tests passed. M2.7 awaits live acceptance. Live Redis, RabbitMQ, pgvector, embedding calibration and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
 
 [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md) covers the live checks, service contracts, estimates and demo. The revised M2 estimate is ten working days including the private review form and integration tests.
 
@@ -73,10 +73,11 @@ Run from backend with a working container runtime.
 ## M2 · Connect live tools and purchase decisions
 
 - [x] Add explicit English and Khmer public catalog commands with bounded results and replay tests on the chat branch.
-- [ ] Complete M2.1–M2.4 from the [delivery plan](Phase-11-M2-Plan.md#m2-sequence). Verify real catalog visibility, promotion routing, owned orders, loyalty, subscriptions, inventory and reporting. Recheck role and ownership at execution.
-- [ ] Reconcile the Task 10 fixture against USD 12.50 for January and USD 20.50 for January 31 through February 1 in Phnom Penh.
-- [ ] Save an immutable proposal. Collect unit costs only in the private review form. Lock and revalidate on confirmation, then commit the order, decision and execution audit together.
-- [ ] Test rejection, expiry, role removal, audit failure and competing decisions. Keep receiving, stock adjustments, refunds and payment changes outside chat.
+- [x] Route supported catalog, promotion, account, low stock and sales requests through existing services with role and ownership checks.
+- [x] Verify the Task 10 report SQL on PostgreSQL 16 with synthetic deliveries spanning midnight in Phnom Penh.
+- [x] Save immutable proposals and collect costs through the private English and Khmer review form.
+- [x] Test competing decisions, expiry, role removal and audit rollback with H2 and mocked business services.
+- [ ] Run the [M2.7 acceptance demo](Phase-11-M2-Plan.md#m27-acceptance-demo), including real database comparisons and AI-disabled checkout and payment regressions.
 
 **Demo** — Propose five units of product A. Confirm from two tabs. Verify exactly one PENDING purchase order, one AI_ACTION execution record and zero stock movements. Force audit failure on a fresh proposal and verify rollback.
 
@@ -127,7 +128,7 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M1.7 | V18 lifecycle SQL checked on PostgreSQL 16 with a substitute vector column. Real ranking and model calibration remain open | In progress |
 | M1.8 | Packaged v2 and v1 rollback, unknown releases, workflow restrictions and stale state tested | Passed offline |
 | M1.9 | Prompt budgets, redacted embedding requests, replay after deletion and bilingual controls tested. Live broker rehearsal pending | In progress |
-| M2 | Explicit catalog commands tested with a mock. Database comparison, other tools, race tests and audit checks pending | Started |
+| M2 | December 27, 2026 · Local tests, lint and build passed. Three integration tests blocked at Docker startup | Live acceptance open |
 | M3 | Citation checks, recovery log and UI walkthrough | Pending |
 | M4 | Tested commit, suite results, evaluation report and rollback rehearsal | Pending |
 

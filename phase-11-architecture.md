@@ -126,7 +126,9 @@ Make long-term recall optional and off by default. Let users inspect, correct or
 
 ### Explicit product search
 
-On the chat branch, a recognized English or Khmer product search takes a read-only path after reservation. The server rechecks the actor, calls the public catalog once, and renders up to five products directly into the stream. The model receives no catalog rows. The saved answer is available for exact replay and transcript display. Later prompts omit the answer so old prices and availability cannot be mistaken for fresh evidence. See the [M2 plan](task/Phase-11-M2-Plan.md).
+On the chat branch, the server reserves a turn, recognizes supported English or Khmer requests and rechecks the actor before calling existing services. Catalog and promotions use public fields. Orders, points and membership are customer-scoped. Low stock and sales require manager or admin access. Read results stream directly to the client and remain in the owned transcript for replay. Later model prompts, session slots and long-term memory exclude tool results.
+
+A purchase request saves a 15-minute WAITING draft with the completed turn. The private review page collects unit costs separately. Confirmation locks the creator’s action, verifies active permissions and current availability, and commits the PENDING order, AI_ACTION audit and decision in one transaction. Retries return the existing outcome. Receiving remains a separate inventory operation. See the [M2 plan](task/Phase-11-M2-Plan.md).
 
 ### One message, one durable outcome
 
