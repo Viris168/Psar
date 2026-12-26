@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1 and M1.2 passed offline checks on `task11/agent-a-chat`. M1.3–M1.9 are planned. Docker verification and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 are planned. Docker verification and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
 
 ## Delivery calendar
 
@@ -47,7 +47,7 @@ Run from backend with a working container runtime.
 
 - [x] M1.1 · Implement authenticated conversation creation, paged history, streaming POST and cancellation. Persist the reply before emitting done.
 - [x] M1.2 · Bound memory, concurrent streams, request frequency, token use and tool rounds. Enforce the configured deadline across the whole turn.
-- [ ] M1.3 · Handle duplicate requests, disconnected clients and stale turns. Exclude partial replies and restricted content after role changes.
+- [x] M1.3 · Handle duplicate requests, disconnected clients and stale turns. Exclude partial replies and restricted content after role changes.
 
 **Demo** — Split Khmer characters across network reads. Interrupt the stream, reload, retry the same message ID and continue in English. Show one final reply, ordered history and no data visible to another account.
 
@@ -117,7 +117,7 @@ Replace each pending entry with a commit, test report or demo reference when the
 |---|---|---|
 | M0 | `3515c52` · 10 offline tests passed · 13 Docker checks blocked at setup | Verification and approval pending |
 | M1.1–M1.2 | Chat branch `7183965` and `183e5e3` · 56 focused tests passed at M1.2 | Offline checks passed |
-| M1.3 | Duplicate request, stale worker and restart tests | Pending |
+| M1.3 | 61 focused tests passed, including retry races and disconnect. PostgreSQL 16 standalone restart and V15 checked separately. | Offline checks passed |
 | M1.4–M1.5 | Redis eviction, workflow resume and revision conflicts | Pending |
 | M1.6–M1.7 | Firestore correction, bilingual recall and owner isolation | Pending |
 | M1.8–M1.9 | Workflow rollback, prompt budgets and deletion after replay | Pending |

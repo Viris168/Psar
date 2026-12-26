@@ -13,6 +13,7 @@ import com.psar.common.exception.NotFoundException;
 import com.psar.common.web.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.PessimisticLockingFailureException;
+import org.springframework.dao.QueryTimeoutException;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -37,8 +38,15 @@ public class ConversationService {
     private final Actor.Resolver actors;
     private final AiProperties settings;
 
+    private final TurnRecoveryService recovery;
+
+    public sealed interface Reservation permits Turn, Replay {}
+    public record Replay(Actor actor, UUID clientMessageId, String text) implements Reservation {}
     public record Turn(Actor actor, UUID conversationId, UUID clientMessageId,
-                       UUID replyId, ChatMemory.Input input) {}
+                       UUID replyId, long attempt, ChatMemory.Input input) implements Reservation {}
+
+    private record Existing(UUID id, String text, String language, String role, String status,
+                            String answer, long attempt, boolean visible) {}
 
     @Transactional
     public Conversation create(long userId) {
@@ -75,7 +83,8 @@ public class ConversationService {
                     + (lock ? " for update nowait" : ""), UUID.class, id, userId).isEmpty()) {
                 throw NotFoundException.of("Conversation");
             }
-        } catch (PessimisticLockingFailureException busy) {
+        } catch (PessimisticLockingFailureException | QueryTimeoutException busy) {
+            if (!lock) throw busy;
             throw new ConflictException("Conversation is busy");
         }
         return actor;
@@ -102,8 +111,38 @@ public class ConversationService {
     }
 
     @Transactional
-    public Turn reserve(long userId, UUID id, SendMessage request, TurnBudget budget) {
+    public Reservation reserve(long userId, UUID id, SendMessage request, TurnBudget budget) {
         String text = Normalizer.normalize(request.text().strip(), Normalizer.Form.NFC);
+        var actor = owner(userId, id, true);
+        budget.remaining();
+        var clientId = request.clientMessageId();
+        recovery.recoverConversation(id);
+        var existing = jdbc.query("""
+                select a.id, u.content, u.language, u.actor_role, a.status, a.content, a.attempt,
+                       a.actor_role=u.actor_role and cast(a.citations as varchar)='[]'
+                from chat_messages u join chat_messages a
+                  on a.conversation_id=u.conversation_id and a.client_message_id=u.client_message_id
+                where u.conversation_id=? and u.client_message_id=? and u.role='USER' and a.role='ASSISTANT'
+                """, (rs, n) -> new Existing(rs.getObject(1, UUID.class), rs.getString(2), rs.getString(3),
+                rs.getString(4), rs.getString(5), rs.getString(6), rs.getLong(7), rs.getBoolean(8)),
+                id, clientId).stream().findFirst().orElse(null);
+
+        if (existing != null) {
+            if (!existing.visible() || !actor.role().name().equals(existing.role())) {
+                throw NotFoundException.of("Message");
+            }
+            if (!text.equals(existing.text()) || !request.language().equals(existing.language())) {
+                throw new ConflictException("Message ID already used with different input");
+            }
+            if ("COMPLETED".equals(existing.status())) {
+                return new Replay(actor, clientId, existing.answer());
+            }
+        }
+        if (jdbc.queryForObject("""
+                select exists(select 1 from chat_messages where conversation_id=? and status='STREAMING')
+                """, Boolean.class, id)) {
+            throw new ConflictException("Conversation has an active turn");
+        }
         if (text.isBlank() || text.indexOf(0) >= 0 || text.codePointCount(0, text.length()) > settings.maxInputChars()) {
             throw new BadRequestException("Invalid message length or content");
         }
@@ -112,14 +151,16 @@ public class ConversationService {
         }
         var input = ChatMemory.prepare(text, request.language(), settings.maxContextTokens());
         budget.remaining();
-        var actor = owner(userId, id, true);
-        budget.remaining();
-        var clientId = request.clientMessageId();
-        if (jdbc.queryForObject("""
-                select exists(select 1 from chat_messages
-                    where conversation_id=? and (client_message_id=? or status='STREAMING'))
-                """, Boolean.class, id, clientId)) {
-            throw new ConflictException("Turn already exists or conversation is busy");
+        if (existing != null) {
+            int claimed = jdbc.update("""
+                    update chat_messages set status='STREAMING', content='', attempt=attempt+1,
+                        attempt_started_at=current_timestamp
+                    where id=? and attempt=? and status in ('FAILED','INTERRUPTED')
+                    """, existing.id(), existing.attempt());
+            if (claimed != 1) throw new ConflictException("Turn already claimed");
+            touch(id);
+            budget.remaining();
+            return new Turn(actor, id, clientId, existing.id(), existing.attempt() + 1, input);
         }
         String insert = """
                 insert into chat_messages(id,conversation_id,client_message_id,role,actor_role,language,status,content)
@@ -130,29 +171,29 @@ public class ConversationService {
         jdbc.update(insert, replyId, id, clientId, "ASSISTANT", actor.role().name(), request.language(), "STREAMING", "");
         touch(id);
         budget.remaining();
-        return new Turn(actor, id, clientId, replyId, input);
+        return new Turn(actor, id, clientId, replyId, 1, input);
     }
 
-    public void checkAccess(Turn turn) {
-        if (!actors.requireActive(turn.actor().userId()).equals(turn.actor())) {
+    public void checkAccess(Actor actor) {
+        if (!actors.requireActive(actor.userId()).equals(actor)) {
             throw new ForbiddenException("Conversation access changed");
         }
     }
 
     @Transactional
     public boolean complete(Turn turn, String text, TurnBudget budget) {
-        checkAccess(turn);
+        checkAccess(turn.actor());
         if (jdbc.update("""
-                update chat_messages set status='COMPLETED', content=? where id=? and status='STREAMING'
-                """, text, turn.replyId()) == 0) return false;
+                update chat_messages set status='COMPLETED', content=? where id=? and attempt=? and status='STREAMING'
+                """, text, turn.replyId(), turn.attempt()) == 0) return false;
         touch(turn.conversationId());
         budget.remaining();
         return true;
     }
 
     public void stop(Turn turn, boolean failed) {
-        jdbc.update("update chat_messages set status=? where id=? and status='STREAMING'",
-                failed ? "FAILED" : "INTERRUPTED", turn.replyId());
+        jdbc.update("update chat_messages set status=? where id=? and attempt=? and status='STREAMING'",
+                failed ? "FAILED" : "INTERRUPTED", turn.replyId(), turn.attempt());
     }
 
     private void touch(UUID id) {

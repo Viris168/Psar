@@ -9,7 +9,10 @@ import com.psar.ai.dto.request.SendMessage;
 import com.psar.ai.service.chat.ChatProvider;
 import com.psar.ai.service.chat.ChatStreamService;
 import com.psar.ai.service.chat.ConversationService;
+import com.psar.ai.service.chat.TurnBudget;
+import com.psar.ai.service.chat.TurnRecoveryService;
 import com.psar.ai.service.tool.ActiveActorResolver;
+import com.psar.common.exception.ConflictException;
 import com.psar.common.handler.SecurityErrorHandler;
 import com.psar.common.security.SecurityConfig;
 import com.psar.user.entity.Role;
@@ -36,10 +39,13 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
@@ -54,11 +60,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "app.ai.enabled=true", "app.ai.provider=ollama", "app.ai.chat-model=test", "app.ai.embedding-model=test"
 })
 @Import({SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
-        ChatStreamService.class, ChatMemory.class, ActiveActorResolver.class, ChatControllerTest.Database.class})
+        TurnRecoveryService.class, ChatStreamService.class, ChatMemory.class, ActiveActorResolver.class, ChatControllerTest.Database.class})
 class ChatControllerTest {
     @TestConfiguration
     @EnableTransactionManagement
     static class Database {
+        @Bean
+        Clock clock() { return Clock.systemUTC(); }
+
         @Bean
         DriverManagerDataSource dataSource() {
             return new DriverManagerDataSource("jdbc:h2:mem:chat;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;NON_KEYWORDS=POSITION");
@@ -82,11 +91,16 @@ class ChatControllerTest {
                     .replace("TIMESTAMPTZ", "timestamp with time zone")
                     .replace("JSONB", "varchar").replace(" CHECK (jsonb_typeof(citations) = 'array')", "");
             for (String statement : sql.split(";")) if (!statement.isBlank()) jdbc.execute(statement);
+            String recovery = new ClassPathResource("db/migration/V15__chat_turn_recovery.sql")
+                    .getContentAsString(StandardCharsets.UTF_8);
+            for (String statement : recovery.split(";")) if (!statement.isBlank()) jdbc.execute(statement);
             return jdbc;
         }
     }
 
     private static final String BASE = "/api/chat/conversations";
+    @Autowired ConversationService conversations;
+    @Autowired TurnRecoveryService recovery;
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
     @Autowired JdbcTemplate jdbc;
@@ -227,6 +241,9 @@ class ChatControllerTest {
         mvc.perform(post(url).header("Authorization", "Bearer user1").contentType("application/json")
                 .content(mapper.writeValueAsBytes(new SendMessage(UUID.randomUUID(), "competing turn", "en"))))
                 .andExpect(status().isConflict());
+        mvc.perform(post(url).header("Authorization", "Bearer user1").contentType("application/json")
+                .content(mapper.writeValueAsBytes(new SendMessage(id, "បង្វិលទំនិញ", "en"))))
+                .andExpect(status().isConflict());
         String cancel = url + "/" + id + "/stream";
         mvc.perform(delete(cancel).header("Authorization", "Bearer user2")).andExpect(status().isNotFound());
         mvc.perform(delete(cancel).header("Authorization", "Bearer user1")).andExpect(status().isNoContent());
@@ -326,5 +343,129 @@ class ChatControllerTest {
         assertThat(wire(a)).contains("event:done");
         assertThat(wire(b)).contains("event:done");
         assertThat(wire(send(third, UUID.randomUUID(), "en"))).contains("event:done");
+    }
+
+    @Test
+    void fiveSendsReplayOneAnswerAndRejectChangedInputOrRole() throws Exception {
+        String url = create();
+        var id = UUID.randomUUID();
+        doAnswer(call -> {
+            call.<Consumer<String>>getArgument(1).accept("saved reply");
+            return null;
+        }).when(provider).stream(anyList(), any());
+        for (int i = 0; i < 5; i++) {
+            assertThat(wire(send(url, id, "km"))).containsSubsequence("event:start", "saved reply", "event:done");
+        }
+        for (var changed : List.of(new SendMessage(id, "changed", "km"),
+                new SendMessage(id, "បង្វិលទំនិញ", "en"))) {
+            mvc.perform(post(url).header("Authorization", "Bearer user1").contentType("application/json")
+                    .content(mapper.writeValueAsBytes(changed))).andExpect(status().isConflict());
+        }
+        when(lookup.activeRole(1)).thenReturn(Optional.of("STAFF"));
+        mvc.perform(post(url).header("Authorization", "Bearer user1").contentType("application/json")
+                .content(mapper.writeValueAsBytes(new SendMessage(id, "បង្វិលទំនិញ", "km"))))
+                .andExpect(status().isNotFound());
+        verify(provider, times(1)).stream(anyList(), any());
+        assertThat(jdbc.queryForObject("select count(*) from chat_messages", Long.class)).isEqualTo(2);
+    }
+
+    @Test
+    void failedTurnRetriesWithoutReadingLaterMessages() throws Exception {
+        var url = create();
+        var id = UUID.randomUUID();
+        doThrow(new IllegalStateException("provider down")).doAnswer(call -> {
+            call.<Consumer<String>>getArgument(1).accept("retried");
+            return null;
+        }).when(provider).stream(anyList(), any());
+        assertThat(wire(send(url, id, "km"))).contains("event:error");
+        pair("CUSTOMER", "later question", "later answer", "COMPLETED");
+        assertThat(wire(send(url, id, "km"))).contains("retried", "event:done");
+        verify(provider, times(2)).stream(argThat(messages -> messages.size() == 2), any());
+        assertThat(jdbc.queryForObject("select attempt from chat_messages where client_message_id=? and role='ASSISTANT'",
+                Long.class, id)).isEqualTo(2);
+    }
+
+    private TurnBudget budget() {
+        return new TurnBudget(Duration.ofSeconds(10), System::nanoTime);
+    }
+
+    @Test
+    void recoveryOnlyReclaimsExpiredAttemptsAndFencesLateWrites() {
+        var chat = conversations.create(1);
+        var id = UUID.randomUUID();
+        var request = new SendMessage(id, "  Cafe\u0301  ", "en");
+        var first = (ConversationService.Turn) conversations.reserve(1, chat.id(), request, budget());
+        recovery.recoverStale();
+        assertThat(jdbc.queryForObject("select status from chat_messages where id=?", String.class, first.replyId()))
+                .isEqualTo("STREAMING");
+        jdbc.update("update chat_messages set attempt_started_at=? where id=?",
+                java.time.OffsetDateTime.now().minusMinutes(5), first.replyId());
+        recovery.recoverStale();
+        assertThat(jdbc.queryForObject("select status from chat_messages where id=?", String.class, first.replyId()))
+                .isEqualTo("INTERRUPTED");
+        var retry = (ConversationService.Turn) conversations.reserve(1, chat.id(), new SendMessage(id, "Café", "en"), budget());
+        assertThat(retry.replyId()).isEqualTo(first.replyId());
+        assertThat(retry.attempt()).isEqualTo(2);
+        assertThat(conversations.complete(first, "stale", budget())).isFalse();
+        conversations.stop(first, true);
+        recovery.recoverStale();
+        assertThat(conversations.complete(retry, "new answer", budget())).isTrue();
+        assertThat(jdbc.queryForObject("select content from chat_messages where id=?", String.class, first.replyId()))
+                .isEqualTo("new answer");
+    }
+
+    @Test
+    void simultaneousRetriesHaveOneWinner() throws Exception {
+        var chat = conversations.create(1);
+        var request = new SendMessage(UUID.randomUUID(), "retry", "en");
+        var first = (ConversationService.Turn) conversations.reserve(1, chat.id(), request, budget());
+        conversations.stop(first, true);
+        var ready = new CountDownLatch(2);
+        java.util.concurrent.Callable<Boolean> claim = () -> {
+            ready.countDown();
+            if (!ready.await(3, TimeUnit.SECONDS)) throw new AssertionError("second tab unavailable");
+            try {
+                return conversations.reserve(1, chat.id(), request, budget()) instanceof ConversationService.Turn;
+            } catch (ConflictException busy) {
+                return false;
+            }
+        };
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            var one = executor.submit(claim);
+            var two = executor.submit(claim);
+            assertThat(List.of(one.get(), two.get())).containsExactlyInAnyOrder(true, false);
+        }
+        assertThat(jdbc.queryForObject("select attempt from chat_messages where status='STREAMING'", Long.class))
+                .isEqualTo(2);
+    }
+
+    @Test
+    void clientDisconnectAllowsSameIdRetryWithNoPartialReply() throws Exception {
+        var started = new CountDownLatch(1);
+        var interrupted = new CountDownLatch(1);
+        doAnswer(call -> {
+            call.<Consumer<String>>getArgument(1).accept("partial");
+            started.countDown();
+            try {
+                Thread.sleep(10000);
+            } catch (InterruptedException expected) {
+                interrupted.countDown();
+            }
+            return null;
+        }).doAnswer(call -> {
+            call.<Consumer<String>>getArgument(1).accept("fresh");
+            return null;
+        }).when(provider).stream(anyList(), any());
+        String url = create();
+        var id = UUID.randomUUID();
+        var result = send(url, id, "en");
+        assertThat(started.await(1, TimeUnit.SECONDS)).isTrue();
+        var async = (org.springframework.mock.web.MockAsyncContext) result.getRequest().getAsyncContext();
+        var error = new jakarta.servlet.AsyncEvent(async, new IOException("client disconnected"));
+        for (var listener : List.copyOf(async.getListeners())) listener.onError(error);
+        assertThat(interrupted.await(1, TimeUnit.SECONDS)).isTrue();
+        assertThat(wire(send(url, id, "en"))).contains("fresh", "event:done").doesNotContain("partial");
+        assertThat(jdbc.queryForList("select content from chat_messages order by position", String.class))
+                .containsExactly("បង្វិលទំនិញ", "fresh");
     }
 }

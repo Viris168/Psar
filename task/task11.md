@@ -230,9 +230,7 @@ Use src/test/chatFixtures.ts in frontend tests. All fake providers and PDFs are 
 Create, list and read history with an authenticated session. Use POST for streaming and DELETE for
 explicit cancellation. The active worker registry is local to one application instance. A failed or
 interrupted reply has blank text in history. The server reserves both rows in a short transaction,
-calls the configured provider outside it and commits the final reply before sending done. A competing
-turn or reused ID currently returns 409. Safe replay and stale turn recovery remain
-for subsequent M1 work. Sourced replies stay hidden until M3 can recheck citation visibility.
+calls the configured provider outside it and commits the final reply before sending done. See M1.3 for retry behavior. Sourced replies stay hidden until M3 can recheck citation visibility.
 
 AI stays off by default. Use synthetic messages only. The input checks catch obvious sensitive fields
 but cannot reliably recognize personal information in free text. Tools and retrieval are not wired yet.
@@ -268,9 +266,20 @@ From backend run `./mvnw test -Dtest=ChatControllerTest,ChatLimitsTest,BoundedTo
 
 ### M1.3 · Retry and recovery
 
-- [ ] Lock the owned conversation. Compare normalized text and language for the same clientMessageId. Replay a completed response, report active work or claim a failed or interrupted reply. Reject changed inputs with 409.
-- [ ] Fence late completions with an attempt revision. Recover stale streams after timeout plus grace. Keep one user row, reply and proposal per turn. Never repeat a decision or enqueue duplicate memory effects.
-- [ ] Test a lost connection, two tabs, restart, role removal and an old worker finishing after a retry.
+- [x] Lock the owned conversation. Compare normalized text and language for the same clientMessageId. Replay a completed response, report active work or claim a failed or interrupted reply. Reject changed inputs with 409.
+- [x] Fence late completions with an attempt revision. Recover stale streams after timeout plus grace. Keep one user row, reply and proposal per turn. Never repeat a decision or enqueue duplicate memory effects.
+- [x] Test a lost connection, two tabs, restart, role removal and an old worker finishing after a retry.
+
+[V15](../backend/src/main/resources/db/migration/V15__chat_turn_recovery.sql) adds attempt and attempt_started_at.
+The client reloads history and explicitly resends the same ID, normalized text and language.
+An authorized completed reply returns start, one saved delta and done without calling the provider.
+Changed payloads or active generation return 409. A foreign conversation, changed role or restricted
+reply returns 404. Retried generation uses only earlier complete exchanges.
+
+Every 30 seconds and on reservation, mark streams older than the configured timeout plus 15 seconds
+as interrupted. Recovery never initiates model work. Both terminal writes require the claimed attempt.
+M2 must reuse the existing proposal key and M1.9 must deduplicate extraction by source turn.
+These future integrations still need their own effect tests.
 
 ### Memory implementation contracts
 
@@ -435,7 +444,7 @@ Run affected suites and commit only owned files before handoff.
 ## Done when
 
 - [ ] M0 — Contracts, migrations, permissions and shared fixtures verified and committed.
-- [ ] M1.1–M1.3 — Bilingual streaming, history, isolation and safe retries pass.
+- [x] M1.1–M1.3 — Bilingual streaming, history, isolation and safe retries pass.
 - [ ] M1.4–M1.9 — Five memory layers, fallback, consent, correction and replay-safe deletion pass.
 - [ ] M2 — Role-scoped tools and confirmed purchase creation pass concurrency and audit checks.
 - [ ] M3 — Both chat surfaces, document ingestion, retrieval and citations pass.

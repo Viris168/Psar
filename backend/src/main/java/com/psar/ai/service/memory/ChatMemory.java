@@ -49,11 +49,12 @@ public class ChatMemory {
                 where c.id=? and c.user_id=? and u.actor_role=? and a.actor_role=u.actor_role
                   and a.role='ASSISTANT' and u.status='COMPLETED' and a.status='COMPLETED'
                   and cast(u.citations as varchar)='[]' and cast(a.citations as varchar)='[]'
+                  and u.position < (select position from chat_messages where id=?)
                   and u.client_message_id<>?
                 order by u.position desc limit ?
                 """, (rs, n) -> new Pair(rs.getString(1), rs.getString(2)),
                 turn.conversationId(), turn.actor().userId(), turn.actor().role().name(),
-                turn.clientMessageId(), settings.memoryTurns());
+                turn.replyId(), turn.clientMessageId(), settings.memoryTurns());
 
         var messages = new ArrayDeque<Message>();
         messages.add(new UserMessage(turn.input().text()));

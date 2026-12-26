@@ -3,6 +3,7 @@ package com.psar.ai.service.chat;
 import com.psar.ai.config.AiProperties;
 import com.psar.ai.dto.request.SendMessage;
 import com.psar.ai.service.chat.ConversationService.Turn;
+import com.psar.ai.service.chat.ConversationService.Replay;
 import com.psar.ai.service.memory.ChatMemory;
 import com.psar.ai.service.tool.Actor;
 import com.psar.common.exception.ApiException;
@@ -52,7 +53,13 @@ public class ChatStreamService {
         Turn turn = null;
         try {
             budget.remaining();
-            turn = conversations.reserve(userId, conversationId, request, budget);
+            var reservation = conversations.reserve(userId, conversationId, request, budget);
+            if (reservation instanceof Replay replay) {
+                var result = replay(replay, budget);
+                permit.close();
+                return result;
+            }
+            turn = (Turn) reservation;
             var session = new Session(turn, budget, permit);
             session.start(provider);
             return session.emitter;
@@ -60,6 +67,25 @@ public class ChatStreamService {
             permit.close();
             if (turn != null) conversations.stop(turn, true);
             throw ex;
+        }
+    }
+
+    // Replay committed text without registering a worker, calling tools or writing new rows.
+    private SseEmitter replay(Replay saved, TurnBudget budget) {
+        conversations.checkAccess(saved.actor());
+        var emitter = new SseEmitter(Math.max(1, TimeUnit.NANOSECONDS.toMillis(budget.remaining())));
+        send(emitter, new ChatEvent.Start(saved.clientMessageId(), 1));
+        send(emitter, new ChatEvent.Delta(saved.clientMessageId(), 2, saved.text()));
+        send(emitter, new ChatEvent.Done(saved.clientMessageId(), 3));
+        emitter.complete();
+        return emitter;
+    }
+
+    private static void send(SseEmitter emitter, ChatEvent event) {
+        try {
+            emitter.send(SseEmitter.event().name(event.eventName()).data(event, MediaType.APPLICATION_JSON));
+        } catch (IOException ex) {
+            throw new UncheckedIOException(ex);
         }
     }
 
@@ -87,7 +113,7 @@ public class ChatStreamService {
 
         void start(ChatProvider provider) {
             // Queue start so MVC commits the SSE headers before concurrent writes.
-            send(new ChatEvent.Start(turn.clientMessageId(), 1));
+            send(emitter, new ChatEvent.Start(turn.clientMessageId(), 1));
             worker = Thread.ofVirtual().unstarted(() -> run(provider));
             emitter.onTimeout(() -> stop(ErrorCode.AI_TIMEOUT));
             emitter.onError(error -> stop(null));
@@ -113,14 +139,14 @@ public class ChatStreamService {
                 if (terminal) return;
                 budget.remaining();
                 var messages = memory.prompt(turn);
-                conversations.checkAccess(turn);
+                conversations.checkAccess(turn.actor());
                 budget.remaining();
                 if (terminal) return;
                 provider.stream(messages, this::delta);
                 if (reply.isEmpty() || reply.toString().isBlank()) throw new Unavailable();
                 if (finish()) {
                     try {
-                        send(new ChatEvent.Done(turn.clientMessageId(), ++seq));
+                        send(emitter, new ChatEvent.Done(turn.clientMessageId(), ++seq));
                     } finally {
                         emitter.complete();
                     }
@@ -144,7 +170,7 @@ public class ChatStreamService {
         private void delta(String text) {
             if (terminal) throw new IllegalStateException("Stream closed");
             budget.remaining();
-            conversations.checkAccess(turn);
+            conversations.checkAccess(turn.actor());
             if (text.isEmpty()) return;
             if (TurnBudget.tokens(reply.toString() + text) > settings.maxOutputTokens()) {
                 throw new ChatLimits.Limited();
@@ -153,7 +179,7 @@ public class ChatStreamService {
                 budget.remaining();
                 if (terminal) throw new IllegalStateException("Stream closed");
                 reply.append(text);
-                send(new ChatEvent.Delta(turn.clientMessageId(), ++seq, text));
+                send(emitter, new ChatEvent.Delta(turn.clientMessageId(), ++seq, text));
             }
         }
 
@@ -182,7 +208,7 @@ public class ChatStreamService {
                         default -> "Chat unavailable";
                     };
                     synchronized (output) {
-                        send(new ChatEvent.Error(turn.clientMessageId(), ++seq, ErrorResponse.of(code, message)));
+                        send(emitter, new ChatEvent.Error(turn.clientMessageId(), ++seq, ErrorResponse.of(code, message)));
                     }
                 }
             } catch (UncheckedIOException ignored) {
@@ -192,13 +218,6 @@ public class ChatStreamService {
             }
         }
 
-        private void send(ChatEvent event) {
-            try {
-                emitter.send(SseEmitter.event().name(event.eventName()).data(event, MediaType.APPLICATION_JSON));
-            } catch (IOException ex) {
-                throw new UncheckedIOException(ex);
-            }
-        }
     }
 
     private static class Unavailable extends ApiException {
