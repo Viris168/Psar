@@ -91,7 +91,7 @@ scope above. No role can open someone else's chat or approve their proposal.
   or ollama and supply AI_CHAT_MODEL and AI_EMBEDDING_MODEL. Gemini requires GEMINI_API_KEY.
   For Ollama in Docker set OLLAMA_BASE_URL to an address reachable from the container.
   Default limits are 45 seconds, 4,000 input characters, 1,024 output tokens, four tool rounds
-  and 20 requests per minute. These are validated configuration values, pending enforcement.
+  and 20 requests per minute. See M1.2 for enforcement and additional limits.
 - **M0.2 — Database.** [V14](../backend/src/main/resources/db/migration/V14__ai_chatbot.sql)
   requires PostgreSQL with the vector extension available even when AI is off. Flyway creates the
   extension. In managed environments provision it first if the migration role lacks permission.
@@ -225,7 +225,7 @@ Create, list and read history with an authenticated session. Use POST for stream
 explicit cancellation. The active worker registry is local to one application instance. A failed or
 interrupted reply has blank text in history. The server reserves both rows in a short transaction,
 calls the configured provider outside it and commits the final reply before sending done. A competing
-turn or reused ID currently returns 409. Safe replay, stale turn recovery and bounded memory remain
+turn or reused ID currently returns 409. Safe replay and stale turn recovery remain
 for subsequent M1 work. Sourced replies stay hidden until M3 can recheck citation visibility.
 
 AI stays off by default. Use synthetic messages only. The input checks catch obvious sensitive fields
@@ -233,6 +233,32 @@ but cannot reliably recognize personal information in free text. Tools and retri
 Run `./mvnw test -Dtest=ChatControllerTest,ChatProviderConfigTest` from backend for the offline HTTP
 and provider configuration tests. These use H2 and test doubles. Run the separate M0 PostgreSQL checks
 before deploying.
+
+### M1.2 · Chat memory and resource limits
+
+| Setting | Default | Scope |
+|---|---:|---|
+| AI_MEMORY_TURNS | 6 | Newest eligible pairs, replayed in chronological order |
+| AI_MAX_CONTEXT_TOKENS | 8192 | Estimated system instruction, current request and history |
+| AI_MAX_INPUT_CHARS | 4000 | Normalized Unicode code points per request |
+| AI_MAX_OUTPUT_TOKENS | 1024 | Provider generation limit and local estimated streamed text cap |
+| AI_REQUESTS_PER_MINUTE | 20 | Rolling 60 seconds per account, including attempts that fail validation after admission |
+| AI_MAX_STREAMS_PER_USER | 2 | Concurrent workers per account across conversations |
+| AI_MAX_CONCURRENT_STREAMS | 16 | Concurrent workers per application instance |
+| AI_MAX_TOOL_ROUNDS / AI_MAX_TOOL_CALLS | 4 / 8 | Entire batches charged before any tool runs |
+| AI_TIMEOUT | PT45S | One monotonic deadline starting before admission |
+
+Only complete, uncited pairs for the owner and current role enter model memory. Raw tool messages
+and interrupted answers stay out. The current request takes priority over older pairs. Spring AI's
+JTokkit estimate can differ from provider billing and excludes protocol overhead. Business callbacks
+are reserved for M2. Quotas are local to this JVM and reset on restart.
+
+Admission rejects excess requests with 429 before reservation. An expired deadline before streaming
+returns 504. After start, timeout or budget exhaustion produces a terminal AI_TIMEOUT or AI_RATE_LIMITED
+error. The worker is interrupted on timeout and keeps its slot until it exits. Blocking external calls
+can take longer to unwind. The conversation lock fails fast on contention. No automatic retries.
+
+From backend run `./mvnw test -Dtest=ChatControllerTest,ChatLimitsTest,BoundedToolCallingManagerTest,AiConfigTest,ChatProviderConfigTest`.
 
 ### Build
 

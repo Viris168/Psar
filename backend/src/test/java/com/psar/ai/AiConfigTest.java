@@ -33,6 +33,9 @@ class AiConfigTest {
         var local = runner.withPropertyValues("app.ai.enabled=true", "app.ai.provider=ollama");
         local.run(ctx -> assertThat(ctx).hasNotFailed());
         local.withPropertyValues("app.ai.timeout=PT0S").run(ctx -> assertThat(ctx).hasFailed());
-        local.withPropertyValues("app.ai.requests-per-minute=0").run(ctx -> assertThat(ctx).hasFailed());
+        for (String limit : new String[]{"requests-per-minute", "max-concurrent-streams", "max-streams-per-user",
+                "memory-turns", "max-context-tokens", "max-tool-rounds", "max-tool-calls", "max-output-tokens"}) {
+            local.withPropertyValues("app.ai." + limit + "=0").run(ctx -> assertThat(ctx).hasFailed());
+        }
     }
 }

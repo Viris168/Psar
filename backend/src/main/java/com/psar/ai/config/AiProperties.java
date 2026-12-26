@@ -16,7 +16,9 @@ public record AiProperties(boolean enabled, @NotNull Provider provider, String g
                            String chatModel, String embeddingModel, URI ollamaBaseUrl,
                            @NotNull Duration timeout, @Positive int maxOutputTokens,
                            @Positive int maxInputChars, @Positive int requestsPerMinute,
-                           @Positive int maxToolRounds) {
+                           @Positive int maxToolRounds, @Positive int maxToolCalls,
+                           @Positive int memoryTurns, @Positive int maxContextTokens,
+                           @Positive int maxConcurrentStreams, @Positive int maxStreamsPerUser) {
     /** Must match Flyway V14. Reindex before switching embedding models. */
     public static final int EMBEDDING_DIMENSIONS = 768;
 
@@ -32,9 +34,10 @@ public record AiProperties(boolean enabled, @NotNull Provider provider, String g
                 || "https".equalsIgnoreCase(ollamaBaseUrl.getScheme()));
     }
 
-    @AssertTrue(message = "AI timeout must be positive")
+    @AssertTrue(message = "AI timeout must be between 1 ms and 1 day")
     public boolean isTimeoutValid() {
-        return timeout != null && timeout.isPositive();
+        return timeout != null && timeout.compareTo(Duration.ofMillis(1)) >= 0
+                && timeout.compareTo(Duration.ofDays(1)) <= 0;
     }
 
     @Override

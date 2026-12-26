@@ -39,7 +39,7 @@ Run from backend with a working container runtime.
 ## M1 · Stream and restore private conversations
 
 - [x] M1.1 · Implement authenticated conversation creation, paged history, streaming POST and cancellation. Persist the reply before emitting done.
-- [ ] Bound memory, concurrent streams, request frequency, token use and tool rounds. Enforce the configured deadline across the whole turn.
+- [x] M1.2 · Bound memory, concurrent streams, request frequency, token use and tool rounds. Enforce the configured deadline across the whole turn.
 - [ ] Handle duplicate requests, disconnected clients and stale turns. Exclude partial replies and restricted content after role changes.
 
 **Demo** — Split Khmer characters across network reads. Interrupt the stream, reload, retry the same message ID and continue in English. Show one final reply, ordered history and no data visible to another account.
@@ -91,7 +91,7 @@ Replace each pending entry with a commit, test report or demo reference when the
 | Gate | Evidence | Status |
 |---|---|---|
 | M0 | Migration results, fixture run and shared commit | In progress |
-| M1 | Bilingual stream, retry and isolation tests | Pending |
+| M1 | M1.1 and M1.2 offline tests pass. Retry and recovery still pending. | In progress |
 | M2 | Service comparisons, race tests and audit counts | Pending |
 | M3 | Citation checks, recovery log and UI walkthrough | Pending |
 | M4 | Tested commit, suite results, evaluation report and rollback rehearsal | Pending |

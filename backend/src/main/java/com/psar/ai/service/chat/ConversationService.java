@@ -4,6 +4,7 @@ import com.psar.ai.config.AiProperties;
 import com.psar.ai.dto.request.SendMessage;
 import com.psar.ai.dto.response.ChatMessage;
 import com.psar.ai.dto.response.Conversation;
+import com.psar.ai.service.memory.ChatMemory;
 import com.psar.ai.service.tool.Actor;
 import com.psar.common.exception.BadRequestException;
 import com.psar.common.exception.ConflictException;
@@ -11,6 +12,7 @@ import com.psar.common.exception.ForbiddenException;
 import com.psar.common.exception.NotFoundException;
 import com.psar.common.web.PageResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -36,7 +38,7 @@ public class ConversationService {
     private final AiProperties settings;
 
     public record Turn(Actor actor, UUID conversationId, UUID clientMessageId,
-                       UUID replyId, String text, String language) {}
+                       UUID replyId, ChatMemory.Input input) {}
 
     @Transactional
     public Conversation create(long userId) {
@@ -68,9 +70,13 @@ public class ConversationService {
 
     private Actor owner(long userId, UUID id, boolean lock) {
         Actor actor = actors.requireActive(userId);
-        if (jdbc.queryForList("select id from chat_conversations where id=? and user_id=?"
-                + (lock ? " for update" : ""), UUID.class, id, userId).isEmpty()) {
-            throw NotFoundException.of("Conversation");
+        try {
+            if (jdbc.queryForList("select id from chat_conversations where id=? and user_id=?"
+                    + (lock ? " for update nowait" : ""), UUID.class, id, userId).isEmpty()) {
+                throw NotFoundException.of("Conversation");
+            }
+        } catch (PessimisticLockingFailureException busy) {
+            throw new ConflictException("Conversation is busy");
         }
         return actor;
     }
@@ -96,8 +102,7 @@ public class ConversationService {
     }
 
     @Transactional
-    public Turn reserve(long userId, UUID id, SendMessage request) {
-        var actor = owner(userId, id, true);
+    public Turn reserve(long userId, UUID id, SendMessage request, TurnBudget budget) {
         String text = Normalizer.normalize(request.text().strip(), Normalizer.Form.NFC);
         if (text.isBlank() || text.indexOf(0) >= 0 || text.codePointCount(0, text.length()) > settings.maxInputChars()) {
             throw new BadRequestException("Invalid message length or content");
@@ -105,6 +110,10 @@ public class ConversationService {
         if (SENSITIVE.matcher(text).find()) {
             throw new BadRequestException("Remove sensitive information before sending");
         }
+        var input = ChatMemory.prepare(text, request.language(), settings.maxContextTokens());
+        budget.remaining();
+        var actor = owner(userId, id, true);
+        budget.remaining();
         var clientId = request.clientMessageId();
         if (jdbc.queryForObject("""
                 select exists(select 1 from chat_messages
@@ -120,7 +129,8 @@ public class ConversationService {
         jdbc.update(insert, UUID.randomUUID(), id, clientId, "USER", actor.role().name(), request.language(), "COMPLETED", text);
         jdbc.update(insert, replyId, id, clientId, "ASSISTANT", actor.role().name(), request.language(), "STREAMING", "");
         touch(id);
-        return new Turn(actor, id, clientId, replyId, text, request.language());
+        budget.remaining();
+        return new Turn(actor, id, clientId, replyId, input);
     }
 
     public void checkAccess(Turn turn) {
@@ -130,12 +140,13 @@ public class ConversationService {
     }
 
     @Transactional
-    public boolean complete(Turn turn, String text) {
+    public boolean complete(Turn turn, String text, TurnBudget budget) {
         checkAccess(turn);
         if (jdbc.update("""
                 update chat_messages set status='COMPLETED', content=? where id=? and status='STREAMING'
                 """, text, turn.replyId()) == 0) return false;
         touch(turn.conversationId());
+        budget.remaining();
         return true;
     }
 

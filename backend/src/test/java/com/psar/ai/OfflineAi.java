@@ -55,7 +55,7 @@ public final class OfflineAi {
         var events = new ArrayList<ChatEvent>();
         events.add(new ChatEvent.Start(TURN, 1));
         try {
-            provider.stream("បង្វិលទំនិញ", text -> events.add(new ChatEvent.Delta(TURN, events.size() + 1, text)));
+            provider.stream(List.of(new org.springframework.ai.chat.messages.UserMessage("បង្វិលទំនិញ")), text -> events.add(new ChatEvent.Delta(TURN, events.size() + 1, text)));
             events.add(new ChatEvent.Citation(TURN, events.size() + 1, SOURCE));
             events.add(new ChatEvent.Done(TURN, events.size() + 1));
         } catch (IllegalStateException ex) {
