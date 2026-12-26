@@ -30,7 +30,7 @@ public final class OfflineAi {
     };
 
     public static final Tool<String, List<String>> PRODUCTS = Tool.guarded(
-            id -> new Actor(id, com.psar.user.entity.Role.STAFF), Actor.Capability.PRODUCTS,
+            id -> new Actor(id, com.psar.ai.service.tool.Actor.Role.STAFF), Actor.Capability.PRODUCTS,
             (actor, query) -> "A".equalsIgnoreCase(query) ? List.of("A") : List.of());
 
     public static List<ChatEvent> purchase() {

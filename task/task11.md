@@ -120,6 +120,7 @@ Paths are relative to `/api`. Controllers and runtime enforcement ship in M1–M
 | GET /chat/conversations | Page the caller's conversations, most recently updated first. |
 | GET /chat/conversations/{id}/messages | Page visible messages in stable order with citations and current proposal status. |
 | POST /chat/conversations/{id}/messages | Accept clientMessageId, text and language (en or km). Stream the answer as text/event-stream. |
+| DELETE /chat/conversations/{id}/messages/{clientMessageId}/stream | Cancel the caller’s active stream on this server. Return 204 or 404 for an unknown or unowned stream. |
 | POST /chat/actions/{id}/confirm | Explicit authenticated decision on a reviewed proposal. Return its status and purchase order number. |
 | POST /chat/actions/{id}/reject | Reject a waiting proposal. Never create an order. |
 | POST /admin/ai/documents | ADMIN multipart PDF upload with audience. Return 202 and document UUID. |
@@ -217,6 +218,21 @@ Use src/test/chatFixtures.ts in frontend tests. All fake providers and PDFs are 
 - Coordinate changes to shared contracts through the lead. Keep unrelated payment edits intact.
 
 ## Agent A — Streaming chat and memory
+
+### M1.1 · Owned conversations and SSE
+
+Create, list and read history with an authenticated session. Use POST for streaming and DELETE for
+explicit cancellation. The active worker registry is local to one application instance. A failed or
+interrupted reply has blank text in history. The server reserves both rows in a short transaction,
+calls the configured provider outside it and commits the final reply before sending done. A competing
+turn or reused ID currently returns 409. Safe replay, stale turn recovery and bounded memory remain
+for subsequent M1 work. Sourced replies stay hidden until M3 can recheck citation visibility.
+
+AI stays off by default. Use synthetic messages only. The input checks catch obvious sensitive fields
+but cannot reliably recognize personal information in free text. Tools and retrieval are not wired yet.
+Run `./mvnw test -Dtest=ChatControllerTest,ChatProviderConfigTest` from backend for the offline HTTP
+and provider configuration tests. These use H2 and test doubles. Run the separate M0 PostgreSQL checks
+before deploying.
 
 ### Build
 

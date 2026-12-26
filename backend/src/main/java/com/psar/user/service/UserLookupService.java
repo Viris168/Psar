@@ -23,6 +23,11 @@ public class UserLookupService {
     private final UserRepository userRepository;
     private final UserProfileRepository userProfileRepository;
 
+    @Transactional(readOnly = true)
+    public Optional<String> activeRole(long userId) {
+        return userRepository.findById(userId).filter(User::isActive).map(user -> user.getRole().name());
+    }
+
     /** Two queries for a whole page. Ids that don't exist are simply missing from the map. */
     @Transactional(readOnly = true)
     public Map<Long, UserSummary> summaries(Collection<Long> userIds) {

@@ -38,7 +38,7 @@ Run from backend with a working container runtime.
 
 ## M1 · Stream and restore private conversations
 
-- [ ] Implement authenticated conversation creation, paged history, streaming POST and cancellation. Persist the reply before emitting done.
+- [x] M1.1 · Implement authenticated conversation creation, paged history, streaming POST and cancellation. Persist the reply before emitting done.
 - [ ] Bound memory, concurrent streams, request frequency, token use and tool rounds. Enforce the configured deadline across the whole turn.
 - [ ] Handle duplicate requests, disconnected clients and stale turns. Exclude partial replies and restricted content after role changes.
 

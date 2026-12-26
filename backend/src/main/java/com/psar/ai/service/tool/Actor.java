@@ -1,12 +1,12 @@
 package com.psar.ai.service.tool;
 
-import com.psar.user.entity.Role;
-
 import java.util.Objects;
 import java.util.UUID;
 
 /** Server-only identity. Pass the ID across threads and resolve again at each access. */
 public record Actor(long userId, Role role) {
+    public enum Role { ADMIN, MANAGER, STAFF, CUSTOMER }
+
     public Actor {
         if (userId <= 0) throw new IllegalArgumentException("Invalid actor");
         Objects.requireNonNull(role);
