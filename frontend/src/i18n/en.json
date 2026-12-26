@@ -1,4 +1,20 @@
 {
+  "memory": {
+    "title": "Chat memory",
+    "help": "With your permission, PSAR saves laptop search topics and explicit brand preferences across chats for up to 90 days. To save a brand, send “remember brand Lenovo”. Forgetting saved items keeps your chat history.",
+    "enable": "Enable memory",
+    "revoke": "Turn off and forget",
+    "brand": "Preferred brand",
+    "java": "Laptop search for Java development",
+    "laptop": "Laptop search",
+    "remove": "Forget",
+    "previous": "Previous",
+    "next": "Next",
+    "clear": "Forget all",
+    "confirm": "Remove all saved memories?",
+    "error": "Could not update or load memories. Try again.",
+    "saved": "Settings updated. External cleanup may take a moment."
+  },
   "app": {
     "name": "Psar",
     "footer": "Psar · Phnom Penh delivery and every province"

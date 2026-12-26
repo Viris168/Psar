@@ -29,8 +29,8 @@ class AiMigrationTest {
                 Flyway.configure().dataSource(db).target("13").load().migrate();
                 jdbc.queryForObject(userSql, Long.class, "owner@psar.test");
             }
-            var migration = Flyway.configure().dataSource(db).target("15").load();
-            assertThat(migration.migrate().migrationsExecuted).isEqualTo(upgrade ? 2 : 15);
+            var migration = Flyway.configure().dataSource(db).target("16").load();
+            assertThat(migration.migrate().migrationsExecuted).isEqualTo(upgrade ? 3 : 16);
             assertThat(migration.migrate().migrationsExecuted).isZero();
             if (!upgrade) jdbc.queryForObject(userSql, Long.class, "owner@psar.test");
             Long owner = jdbc.queryForObject("select id from users where email='owner@psar.test'", Long.class);

@@ -5,14 +5,10 @@ import com.psar.ai.service.chat.ConversationService.Turn;
 import com.psar.ai.service.chat.TurnBudget;
 import com.psar.common.exception.BadRequestException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
-import org.springframework.ai.chat.messages.SystemMessage;
-import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayDeque;
 import java.util.List;
 
 @Service
@@ -21,7 +17,9 @@ public class ChatMemory {
     private final JdbcTemplate jdbc;
     private final AiProperties settings;
 
-    private record Pair(String question, String answer) {}
+    private final MemoryManager manager;
+
+    record Pair(String question, String answer) {}
 
     public record Input(String system, String text, int historyTokens) {}
 
@@ -39,14 +37,24 @@ public class ChatMemory {
     }
 
     public List<Message> prompt(Turn turn) {
-        int remaining = turn.input().historyTokens();
+        long revision = manager.revision(turn);
+        var pairs = manager.history(turn, revision, settings.memoryTurns(), () -> load(turn));
+        var context = manager.context(turn, revision);
+        if (manager.revision(turn) != revision) {
+            // Consent or history changed during an external read. Discard the stale snapshot.
+            return ContextBuilder.build(turn.input(), manager.instructions(turn), "", List.of());
+        }
+        return ContextBuilder.build(turn.input(), manager.instructions(turn), context, pairs);
+    }
+
+    private List<Pair> load(Turn turn) {
         // A user row alone is not a completed exchange. Filter before LIMIT, newest pairs first.
-        var pairs = jdbc.query("""
+        return jdbc.query("""
                 select u.content, a.content
                 from chat_conversations c
                 join chat_messages u on u.conversation_id=c.id and u.role='USER'
                 join chat_messages a on a.conversation_id=c.id and a.client_message_id=u.client_message_id
-                where c.id=? and c.user_id=? and u.actor_role=? and a.actor_role=u.actor_role
+                where c.id=? and c.user_id=? and u.position>c.memory_floor and u.actor_role=? and a.actor_role=u.actor_role
                   and a.role='ASSISTANT' and u.status='COMPLETED' and a.status='COMPLETED'
                   and cast(u.citations as varchar)='[]' and cast(a.citations as varchar)='[]'
                   and u.position < (select position from chat_messages where id=?)
@@ -56,15 +64,5 @@ public class ChatMemory {
                 turn.conversationId(), turn.actor().userId(), turn.actor().role().name(),
                 turn.replyId(), turn.clientMessageId(), settings.memoryTurns());
 
-        var messages = new ArrayDeque<Message>();
-        messages.add(new UserMessage(turn.input().text()));
-        for (var pair : pairs) {
-            remaining -= TurnBudget.tokens(pair.question()) + TurnBudget.tokens(pair.answer());
-            if (remaining < 0) break;
-            messages.addFirst(new AssistantMessage(pair.answer()));
-            messages.addFirst(new UserMessage(pair.question()));
-        }
-        messages.addFirst(new SystemMessage(turn.input().system()));
-        return List.copyOf(messages);
     }
 }

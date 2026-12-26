@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 are planned. Docker verification and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [initial implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. Full acceptance is pending. Docker verification and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
 
 ## Delivery calendar
 
@@ -118,9 +118,9 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M0 | `3515c52` · 10 offline tests passed · 13 Docker checks blocked at setup | Verification and approval pending |
 | M1.1–M1.2 | Chat branch `7183965` and `183e5e3` · 56 focused tests passed at M1.2 | Offline checks passed |
 | M1.3 | 61 focused tests passed, including retry races and disconnect. PostgreSQL 16 standalone restart and V15 checked separately. | Offline checks passed |
-| M1.4–M1.5 | Redis eviction, workflow resume and revision conflicts | Pending |
-| M1.6–M1.7 | Firestore correction, bilingual recall and owner isolation | Pending |
-| M1.8–M1.9 | Workflow rollback, prompt budgets and deletion after replay | Pending |
+| M1.4–M1.5 | Cache and state unit tests passed. Live Redis checks pending | In progress |
+| M1.6–M1.7 | Consent, correction and isolation tested with fakes. Live adapter checks pending | In progress |
+| M1.8–M1.9 | Packaged workflow and delayed delivery tests. Live rollback and broker rehearsal pending | In progress |
 | M2 | Service comparisons, race tests and audit counts | Pending |
 | M3 | Citation checks, recovery log and UI walkthrough | Pending |
 | M4 | Tested commit, suite results, evaluation report and rollback rehearsal | Pending |

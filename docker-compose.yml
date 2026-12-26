@@ -20,6 +20,13 @@ services:
       timeout: 5s
       retries: 10
 
+  redis:
+    image: redis:7-alpine
+    profiles: ["memory"]
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+
   rabbitmq:
     image: rabbitmq:4-management           # used from Phase 9; UI at http://localhost:15672
     environment:
@@ -49,6 +56,13 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/psar
       DB_USERNAME: ${DB_USERNAME:-psar}
       DB_PASSWORD: ${DB_PASSWORD:-psar}
+      AI_REDIS_ENABLED: ${AI_REDIS_ENABLED:-false}
+      AI_REDIS_HOST: redis
+      AI_PERSONAL_MEMORY_ENABLED: ${AI_PERSONAL_MEMORY_ENABLED:-false}
+      AI_FIRESTORE_PROJECT: ${AI_FIRESTORE_PROJECT:-}
+      AI_FIRESTORE_EMULATOR: ${AI_FIRESTORE_EMULATOR:-}
+      AI_EPISODE_MODEL: ${AI_EPISODE_MODEL:-}
+      AI_MIN_SIMILARITY: ${AI_MIN_SIMILARITY:-0.75}
       AI_ENABLED: ${AI_ENABLED:-false}
       AI_PROVIDER: ${AI_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

@@ -283,6 +283,38 @@ These future integrations still need their own effect tests.
 
 ### Memory implementation contracts
 
+**M1.4–M1.9 initial implementation on the chat branch.** The checklist below tracks full acceptance.
+The current slice supports laptop searches, a single preferred brand per role, and one Git workflow.
+No live memory service is required for basic chat. See [V16](../backend/src/main/resources/db/migration/V16__agent_memory.sql).
+
+| Layer | How to exercise the initial implementation | Remaining verification |
+|---|---|---|
+| Redis history | Run `docker compose --profile memory up -d redis` and set `AI_REDIS_ENABLED=true`. Use private networking. | Real expiry, eviction, outage latency and failover |
+| Session | Ask for a laptop, then reply with a whole USD amount such as `800`. State expires after 30 minutes. | Live Redis compare-and-set races, more intents and M2 proposal reconciliation |
+| Preferences | Set `AI_FIRESTORE_PROJECT` and an emulator URL in `AI_FIRESTORE_EMULATOR`. Send `remember brand Lenovo` or `ចងចាំម៉ាក Lenovo` after opt-in. | Emulator and managed Firestore, credential and storage review |
+| Episodes | Point `OLLAMA_BASE_URL` to a controlled Ollama instance. Set `AI_EPISODE_MODEL` to a 768-dimensional model. Ask about a laptop for Java development. | pgvector ranking, bilingual evaluation, model migration and calibration of the provisional 0.75 threshold |
+| Procedures | Inspect `backend/src/main/resources/ai-knowledge/product-search-v1.yaml`. Deploy a reviewed Git revision. | Deployment rollback exercise and additional approved workflows |
+| Privacy and integration | In Profile, enable memory, inspect or correct a brand, forget a record and withdraw. Confirm an earlier job cannot restore a deleted preference. | Real broker outage, deletion deadlines, multi-instance races and cost review |
+
+For synthetic tests only, personal recall requires `AI_ENABLED=true`, a working chat model,
+`APP_MESSAGING_ENABLED=true`, `AI_PERSONAL_MEMORY_ENABLED=true` and at least one configured long-term
+adapter. Start PostgreSQL with vector and RabbitMQ. For a host-run backend, use the Spring property
+`app.messaging.enabled=true`. The Firestore adapter uses application default credentials outside
+emulator mode. Keep live use off until approvals are recorded. No credentials belong in Git.
+
+PostgreSQL holds the item index, sanitized values, consent, source links and revisions. Firestore
+mirrors a scoped brand through a versioned document. A read requires matching revisions. Episodes
+store an allowlisted topic summary in PostgreSQL, and only eligible records participate in vector
+search. The initial consent and item lifetime is 90 days. An expiry sweep runs every 15 minutes.
+A content-free tombstone blocks old deliveries. Corrections and deletion advance the context boundary
+so prior messages remain visible in history but leave future prompts. Redis invalidation is best effort,
+with revision checks and TTL as a fallback. Personalization does not authorize business actions.
+
+Offline checks from backend use `./mvnw test -Dtest=MemoryTest,ChatControllerTest`. The controller
+suite uses H2 with adapted DDL, mock external stores and a mock publisher. Run `AiMigrationTest`
+and `OutboxRelayTest` with Docker before integrating. Run `npm test` from frontend.
+
+
 Follow [the five-layer design](../phase-11-architecture.md#3-five-memory-layers). Agent A owns the services under `com.psar.ai.service.memory`. The lead coordinates dependencies, the next available Flyway migration, infrastructure, configuration and queue registration. Agent C owns user controls. Agent B keeps tool permissions and decisions in Java. Use fake adapters in CI and keep startup independent of optional stores when AI is off.
 
 #### M1.4 · Conversation history cache
@@ -330,8 +362,8 @@ Example after the customer asks for a laptop for Java development
 #### M1.9 · Context, extraction and privacy
 
 - [ ] Compose `MemoryManager`, `MemoryPolicyService` and `ContextBuilder`. Resolve active identity from the server. Load scoped history and state, then eligible preferences and episodes. Keep instructions separate from untrusted data. Apply M1.2 budgets to the assembled prompt, including M2 evidence and M3 passages. Test oversized context and optional store outages.
-- [ ] Proposed route `ai.memory.extract.requested` → `q.ai.memory`. Use a durable BIGINT job reference in the Phase 9 envelope. Insert the job and outbox event in the completed reply transaction. Reuse relay retries and dead-letter handling. Deduplicate by source turn and memory kind. Recheck consent, source existence, active role and deletion revision on every replay. Never send raw chat in a broker payload.
-- [ ] Proposed authenticated API under `/api/chat/memory` includes GET and PUT `/consent`, paged GET `/items`, PATCH and DELETE `/items/{id}`, and DELETE `/items` for forget-all. Derive the owner from authentication. Return 404 on foreign IDs. Corrections must invalidate stale embeddings. Show status and controls in both languages.
+- [ ] Route `ai.memory.extract.requested` → `q.ai.memory`. Use a durable BIGINT job reference in the Phase 9 envelope. Insert the job and outbox event in the completed reply transaction. Reuse relay retries and dead-letter handling. Deduplicate by source turn and memory kind. Recheck consent, source existence, active role and deletion revision on every replay. Never send raw chat in a broker payload.
+- [ ] Authenticated API under `/api/chat/memory` includes GET and PUT `/consent`, paged GET `/items`, PATCH and DELETE `/items/{id}`, and DELETE `/items` for forget-all. Derive the owner from authentication. Return 404 on foreign IDs. Corrections must invalidate stale embeddings. Show status and controls in both languages.
 - [ ] Record withdrawal and deletion in PostgreSQL before acknowledging them. Suppress affected reads immediately, purge Redis, Firestore and vectors with retryable jobs and reject stale writes. Cascade source deletion to derivatives. Test forget-all during a broker outage followed by replay. Keep personal recall disabled until retention, deletion and external processing are approved.
 
 ### Build

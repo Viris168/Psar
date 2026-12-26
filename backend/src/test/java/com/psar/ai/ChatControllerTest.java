@@ -3,6 +3,14 @@ package com.psar.ai;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.config.AiConfig;
 import com.psar.ai.service.memory.ChatMemory;
+import com.psar.ai.service.memory.MemoryManager;
+import com.psar.ai.service.memory.MemoryPolicyService;
+import com.psar.ai.service.memory.MemoryStores;
+import com.psar.ai.service.memory.MemoryWorker;
+import com.psar.ai.service.tool.Actor;
+import com.psar.ai.service.memory.MemoryCache;
+import com.psar.ai.controller.MemoryController;
+import com.psar.messaging.outbox.OutboxPublisher;
 import com.psar.ai.config.AiProperties;
 import com.psar.ai.controller.ChatController;
 import com.psar.ai.dto.request.SendMessage;
@@ -54,13 +62,14 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = ChatController.class, properties = {
-        "app.ai.timeout=PT2S", "app.ai.memory-turns=2", "app.ai.max-context-tokens=300",
+@WebMvcTest(controllers = {ChatController.class, MemoryController.class}, properties = {
+        "app.ai.memory.personal-enabled=true", "app.messaging.enabled=true",
+        "app.ai.timeout=PT3S", "app.ai.memory-turns=2", "app.ai.max-context-tokens=300",
         "app.ai.max-output-tokens=100", "app.ai.requests-per-minute=100", "app.ai.max-concurrent-streams=2",
         "app.ai.enabled=true", "app.ai.provider=ollama", "app.ai.chat-model=test", "app.ai.embedding-model=test"
 })
 @Import({SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
-        TurnRecoveryService.class, ChatStreamService.class, ChatMemory.class, ActiveActorResolver.class, ChatControllerTest.Database.class})
+        TurnRecoveryService.class, ChatStreamService.class, ChatMemory.class, MemoryManager.class, MemoryPolicyService.class, ActiveActorResolver.class, ChatControllerTest.Database.class})
 class ChatControllerTest {
     @TestConfiguration
     @EnableTransactionManagement
@@ -94,6 +103,10 @@ class ChatControllerTest {
             String recovery = new ClassPathResource("db/migration/V15__chat_turn_recovery.sql")
                     .getContentAsString(StandardCharsets.UTF_8);
             for (String statement : recovery.split(";")) if (!statement.isBlank()) jdbc.execute(statement);
+            String memory = new ClassPathResource("db/migration/V16__agent_memory.sql")
+                    .getContentAsString(StandardCharsets.UTF_8)
+                    .split("-- A deleted source")[0].replace("TIMESTAMPTZ","timestamp with time zone").replace("vector(768)","varchar");
+            for (String statement : memory.split(";")) if (!statement.isBlank()) jdbc.execute(statement);
             return jdbc;
         }
     }
@@ -105,6 +118,12 @@ class ChatControllerTest {
     @Autowired ObjectMapper mapper;
     @Autowired JdbcTemplate jdbc;
     @Autowired AiProperties settings;
+    @MockitoBean OutboxPublisher outbox;
+    @MockitoBean MemoryCache cache;
+    @MockitoBean MemoryStores stores;
+    @Autowired MemoryPolicyService policy;
+    @Autowired Actor.Resolver actors;
+    @Autowired ChatMemory memory;
     @MockitoBean JwtService tokens;
     @MockitoBean UserRepository users;
     @MockitoBean UserLookupService lookup;
@@ -112,6 +131,9 @@ class ChatControllerTest {
 
     @BeforeEach
     void setup() {
+        jdbc.update("delete from ai_memory_jobs");
+        jdbc.update("delete from ai_memory_items");
+        jdbc.update("delete from ai_memory_consent");
         jdbc.update("delete from chat_messages");
         jdbc.update("delete from chat_conversations");
         for (long id = 1; id <= 2; id++) {
@@ -467,5 +489,70 @@ class ChatControllerTest {
         assertThat(wire(send(url, id, "en"))).contains("fresh", "event:done").doesNotContain("partial");
         assertThat(jdbc.queryForList("select content from chat_messages order by position", String.class))
                 .containsExactly("បង្វិលទំនិញ", "fresh");
+    }
+
+    @Test
+    void consentCorrectionIsolationAndWithdrawalSurviveRedelivery() throws Exception {
+        String path = "/api/chat/memory";
+        when(stores.brandsEnabled()).thenReturn(true);
+        String owner = "Bearer user1";
+        mvc.perform(get(path + "/consent")).andExpect(status().isUnauthorized());
+        mvc.perform(put(path + "/consent").header("Authorization",owner).contentType("application/json")
+                .content("{\"enabled\":true}")).andExpect(status().isOk()).andExpect(jsonPath("$.enabled").value(true));
+        var chat = conversations.create(1);
+        var request = new SendMessage(UUID.randomUUID(),"remember brand Lenovo","en");
+        var turn = (ConversationService.Turn) conversations.reserve(1,chat.id(),request,budget());
+        assertThat(conversations.complete(turn,"OK",budget())).isTrue();
+        assertThat(conversations.reserve(1,chat.id(),request,budget())).isInstanceOf(ConversationService.Replay.class);
+        verify(outbox,times(1)).publish(any());
+        var id = jdbc.queryForObject("select id from ai_memory_items",UUID.class);
+        var worker = new MemoryWorker(jdbc,stores,policy,actors,mapper);
+        long firstJob = jdbc.queryForObject("select id from ai_memory_jobs",Long.class);
+        worker.process(firstJob);
+        verify(stores).sync(eq(1L),eq(id),eq(1L),eq("Lenovo"),eq("CUSTOMER"),anyLong(),anyString(),eq(turn.replyId()));
+        when(stores.brand(1,id,1)).thenReturn("Lenovo");
+        var second = conversations.create(1);
+        var followup = (ConversationService.Turn) conversations.reserve(1,second.id(),
+                new SendMessage(UUID.randomUUID(),"new computer","en"),budget());
+        assertThat(memory.prompt(followup)).extracting(Message::getText).anyMatch(text -> text.contains("Lenovo"));
+        mvc.perform(get(path + "/items").header("Authorization",owner))
+                .andExpect(jsonPath("$.content[0].value").value("Lenovo"));
+        mvc.perform(delete(path + "/items/" + id).header("Authorization","Bearer user2"))
+                .andExpect(status().isNotFound());
+        mvc.perform(patch(path + "/items/" + id).header("Authorization",owner).contentType("application/json")
+                .content("{\"value\":\"Dell\",\"revision\":1}")).andExpect(status().isNoContent());
+        mvc.perform(put(path + "/consent").header("Authorization",owner).contentType("application/json")
+                .content("{\"enabled\":false}")).andExpect(status().isOk());
+        mvc.perform(get(path + "/items").header("Authorization",owner))
+                .andExpect(jsonPath("$.totalElements").value(0));
+        worker.process(firstJob);
+        verify(stores,times(1)).sync(anyLong(),any(),anyLong(),any(),any(),anyLong(),any(),any());
+        worker.process(jdbc.queryForObject("select max(id) from ai_memory_jobs",Long.class));
+        verify(stores).sync(eq(1L),eq(id),eq(3L),isNull(),anyString(),anyLong(),anyString(),any());
+        assertThat(memory.prompt(followup)).extracting(Message::getText).noneMatch(text -> text.contains("Lenovo"));
+        assertThat(jdbc.queryForObject("select deleted from ai_memory_items",Boolean.class)).isTrue();
+        assertThat(jdbc.queryForObject("select count(*) from ai_memory_jobs",Long.class)).isEqualTo(3);
+    }
+
+    @Test
+    void noEpisodeWithoutConsentAndExpiryBlocksDelivery() {
+        when(stores.episodesEnabled()).thenReturn(true);
+        var chat = conversations.create(1);
+        var first = (ConversationService.Turn) conversations.reserve(1,chat.id(),
+                new SendMessage(UUID.randomUUID(),"Java laptop","en"),budget());
+        conversations.complete(first,"OK",budget());
+        verifyNoInteractions(outbox);
+        policy.consent(1,true);
+        var next = (ConversationService.Turn) conversations.reserve(1,chat.id(),
+                new SendMessage(UUID.randomUUID(),"Java laptop","en"),budget());
+        conversations.complete(next,"OK",budget());
+        assertThat(jdbc.queryForObject("select value_text from ai_memory_items",String.class))
+                .isEqualTo("Searched for a laptop for Java development");
+        jdbc.update("update ai_memory_consent set expires_at=current_timestamp");
+        assertThat(policy.consent(1).enabled()).isFalse();
+        var worker = new MemoryWorker(jdbc,stores,policy,actors,mapper);
+        worker.process(jdbc.queryForObject("select id from ai_memory_jobs", Long.class));
+        assertThat(policy.items(1,org.springframework.data.domain.PageRequest.of(0,5)).totalElements()).isZero();
+        assertThat(jdbc.queryForObject("select count(*) from ai_episodic_memories",Long.class)).isZero();
     }
 }

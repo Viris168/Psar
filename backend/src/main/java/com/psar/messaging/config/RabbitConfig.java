@@ -33,6 +33,7 @@ public class RabbitConfig {
             case SUBSCRIPTION_EXPIRY, SUBSCRIPTION_UNPAID -> "q.subscription";
             case ORDER_EXPIRY, PROMOTION_SCAN, LOYALTY_EXPIRY, TOKEN_CLEANUP -> "q.maintenance";
             case STOCK_SCAN, DELIVERY_SCAN, CART_SCAN, SUMMARY -> "q.reminder";
+            case MEMORY_EXTRACT -> "q.ai.memory";
             case DOCUMENT_UPLOADED -> "q.ai.document";
             case TELEGRAM_SEND -> "q.telegram";
         };

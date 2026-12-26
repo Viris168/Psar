@@ -6,7 +6,7 @@
 
 A customer can ask “Has my order shipped, and can I return it?” in one turn. PSAR checks the order through the customer's account and retrieves the relevant policy separately. It can show the shipping status even when no policy is available. A manager can turn a low-stock report into a purchase proposal. Only the manager's explicit decision in a private form can create an order.
 
-This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. M1.3 adds [V15](backend/src/main/resources/db/migration/V15__chat_turn_recovery.sql) for recovery. Additional stores remain planned. The linked PDF and PNG predate this design.
+This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. M1.3 adds [V15](backend/src/main/resources/db/migration/V15__chat_turn_recovery.sql) for recovery. The chat branch now includes an [initial memory implementation](task/task11.md#memory-implementation-contracts) and V16. The additional stores are optional and live integration checks remain open. The linked PDF and PNG predate this design.
 
 ## 1. Runtime boundaries
 

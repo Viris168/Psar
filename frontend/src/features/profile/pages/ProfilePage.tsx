@@ -1,3 +1,4 @@
+import { MemorySettings } from '@/features/profile/components/MemorySettings'
 import { useTranslation } from 'react-i18next'
 import { LoadingState } from '@/components/ui'
 import { PasswordForm } from '@/features/profile/components/PasswordForm'
@@ -12,6 +13,7 @@ export function ProfilePage() {
     <section className="space-y-4">
       <h1 className="text-2xl font-semibold">{t('account.profile.title')}</h1>
       <ProfileForm key={user.publicId} me={user} />
+      <MemorySettings key={user.publicId + "-memory"} owner={user.publicId} />
       <PasswordForm />
     </section>
   )

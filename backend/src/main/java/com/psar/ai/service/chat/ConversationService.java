@@ -5,6 +5,10 @@ import com.psar.ai.dto.request.SendMessage;
 import com.psar.ai.dto.response.ChatMessage;
 import com.psar.ai.dto.response.Conversation;
 import com.psar.ai.service.memory.ChatMemory;
+import com.psar.ai.service.memory.MemoryManager;
+import com.psar.ai.service.memory.MemoryPolicyService;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.context.ApplicationEventPublisher;
 import com.psar.ai.service.tool.Actor;
 import com.psar.common.exception.BadRequestException;
 import com.psar.common.exception.ConflictException;
@@ -39,6 +43,8 @@ public class ConversationService {
     private final AiProperties settings;
 
     private final TurnRecoveryService recovery;
+    private final ApplicationEventPublisher events;
+    private final ObjectProvider<MemoryPolicyService> policies;
 
     public sealed interface Reservation permits Turn, Replay {}
     public record Replay(Actor actor, UUID clientMessageId, String text) implements Reservation {}
@@ -186,7 +192,12 @@ public class ConversationService {
         if (jdbc.update("""
                 update chat_messages set status='COMPLETED', content=? where id=? and attempt=? and status='STREAMING'
                 """, text, turn.replyId(), turn.attempt()) == 0) return false;
-        touch(turn.conversationId());
+        policies.ifAvailable(policy -> policy.enqueue(turn));
+        jdbc.update("update chat_conversations set updated_at=current_timestamp, memory_revision=memory_revision+1 where id=?",
+                turn.conversationId());
+        long revision = jdbc.queryForObject("select memory_revision from chat_conversations where id=?",
+                Long.class, turn.conversationId());
+        events.publishEvent(new MemoryManager.Committed(turn, text, revision, settings.memoryTurns()));
         budget.remaining();
         return true;
     }
