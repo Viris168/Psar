@@ -1,22 +1,25 @@
 # PSAR Phase 11 · AI shopping assistant milestones
 
-[Architecture](../phase-11-architecture.md) · [Large diagrams](../PSAR-Architecture.pdf) · [Engineering tasks and API contracts](task11.md)
+[Architecture](../phase-11-architecture.md) · [Original diagrams before memory expansion](../PSAR-Architecture.pdf) · [Engineering tasks and API contracts](task11.md)
 
-**Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. The store works with AI disabled.
+**Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M0 contracts and offline fixtures are ready. Docker verification and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1 and M1.2 passed offline checks on `task11/agent-a-chat`. M1.3–M1.9 are planned. Docker verification and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
 
 ## Delivery calendar
 
-Proposed estimates in working days. The parallel schedule assumes three independent workstreams and lead integration time. For one developer, follow the solo column. Reserve the final two days of M4 for fixes and retesting.
+Revised planning estimates in working days, counting from project start. These are estimates for the expanded scope, not committed dates. The parallel schedule assumes three independent workstreams and lead integration time. For one developer, follow the solo column. Reserve the final two days of M4 for fixes and retesting.
 
 | Milestone | Owner | Parallel days | Solo days | Ready when |
 |---|---|---|---|---|
 | M0 · Shared foundation | Lead | 1–3 | 1–3 | All teams can run the same offline fixtures |
-| M1 · Chat and memory | A | 4–7 | 4–7 | A bilingual conversation survives a reload |
-| M2 · Business tools | B | 4–8 | 8–12 | Two confirmations create one order |
-| M3 · Document search and UI | C | 4–10 | 13–19 | Both chat surfaces show verifiable citations |
-| M4 · Integration and release | Lead + A/B/C | 11–15 | 20–24 | Recovery, evaluation and store regressions pass |
+| M1.1–M1.3 · Chat and recovery | A | 4–7 | 4–7 | Safe retries after disconnect and restart |
+| M1.4–M1.5 · Redis history and state | A | 8–10 | 8–10 | Eviction preserves history and cannot repeat actions |
+| M1.6–M1.7 · Facts and experiences | A | 11–15 | 11–15 | Scoped recall passes consent and isolation checks |
+| M1.8–M1.9 · Workflows and memory integration | A + lead | 16–20 | 16–20 | Workflow rollback and replay-safe deletion pass |
+| M2 · Business tools | B | 4–8 | 21–25 | Two confirmations create one order |
+| M3 · Document search, chat and memory controls | C | 4–12 | 26–34 | Both interfaces show citations and memory controls |
+| M4 · Integration and release | Lead + A/B/C | 21–25 | 35–39 | Recovery, evaluation and store regressions pass |
 
 M1–M3 start from the same verified M0 commit. Use fakes for missing dependencies. Integrate A, then B, then C. Start M4 after all three pass their individual checks. A failed gate moves dependent dates.
 
@@ -36,13 +39,34 @@ Run from backend with a working container runtime.
 
 **Handoff** — Each workstream can start from the recorded commit without a live API key.
 
-## M1 · Stream and restore private conversations
+## M1 · Chat, recovery and five memory layers
 
-- [ ] Implement authenticated conversation creation, paged history, streaming POST and cancellation. Persist the reply before emitting done.
-- [ ] Bound memory, concurrent streams, request frequency, token use and tool rounds. Enforce the configured deadline across the whole turn.
-- [ ] Handle duplicate requests, disconnected clients and stale turns. Exclude partial replies and restricted content after role changes.
+[Architecture](../phase-11-architecture.md#3-five-memory-layers) · [Implementation contracts](task11.md#memory-implementation-contracts)
+
+### Streaming and recovery
+
+- [x] M1.1 · Implement authenticated conversation creation, paged history, streaming POST and cancellation. Persist the reply before emitting done.
+- [x] M1.2 · Bound memory, concurrent streams, request frequency, token use and tool rounds. Enforce the configured deadline across the whole turn.
+- [ ] M1.3 · Handle duplicate requests, disconnected clients and stale turns. Exclude partial replies and restricted content after role changes.
 
 **Demo** — Split Khmer characters across network reads. Interrupt the stream, reload, retry the same message ID and continue in English. Show one final reply, ordered history and no data visible to another account.
+
+### Short-term memory
+
+- [ ] M1.4 · Cache six eligible exchanges in Redis for 30 minutes. Prove a cache miss or outage reloads the same authorized PostgreSQL history.
+- [ ] M1.5 · Store structured session progress separately. Reject a stale tab update, resume a missing field and verify that expiry cannot approve or repeat a purchase.
+
+### Long-term memory
+
+- [ ] M1.6 · Save explicit, opt-in preferences in Firestore. Demonstrate correction and a temporary override in a new conversation.
+- [ ] M1.7 · Retrieve relevant experience summaries from PostgreSQL with pgvector. Test bilingual paraphrases, unrelated questions, role changes and account isolation.
+- [ ] M1.8 · Load approved Git workflows, optionally through S3 or GCS. Reject invalid versions and roll back without weakening Java permission checks.
+
+### Integration and privacy
+
+- [ ] M1.9 · Assemble authorized context within the existing budget. Publish extraction through the transactional outbox and RabbitMQ. Verify opt-out, deletion, duplicate delivery and recovery from an unavailable store.
+
+**Demo** — Ask in Khmer for a laptop for Java development. Save a brand with consent. In a new English chat, verify the saved brand and earlier use case. Confirm a second account sees neither. Delete the memory while RabbitMQ is offline, restore delivery and prove replay cannot recreate it.
 
 ## M2 · Connect live tools and purchase decisions
 
@@ -58,6 +82,7 @@ Run from backend with a working container runtime.
 - [ ] Build admin PDF upload, private storage, transactional outbox delivery, RabbitMQ indexing and replay-safe chunk writes. Publish complete versions atomically.
 - [ ] Filter current READY documents by audience and embedding model before ranking. Validate citations against authorized passages and retain page numbers.
 - [ ] Deliver storefront and admin chat with history, cancel, retry, citations and private proposal review. Check mobile and desktop layouts in Khmer and English.
+- [ ] Add opt-in, inspect, correct, forget and revoke controls in both languages. Verify that the UI reflects deletion even while background cleanup is pending.
 
 **Demo** — Upload the synthetic return policy during a broker outage. Restore the broker and verify the seven-day fixture answer cites page one in both languages. Show that a broken replacement leaves the previous version available. Test an unknown rule, a restricted PDF and a document containing misleading instructions.
 
@@ -67,7 +92,7 @@ Run from backend with a working container runtime.
 |---|---|---|
 | 1 | Integrated build | Run the [full walkthrough](task11.md#end-to-end-walkthrough) with real services and controlled providers |
 | 2 | Quality and cost report | Record tool accuracy, supported policy answers, first visible response p95, tokens and cost by language, model and sample size |
-| 3 | Recovery rehearsal | Interrupt provider, broker and worker. Disable AI and verify checkout, payments, staff orders and dashboard |
+| 3 | Recovery rehearsal | Interrupt provider, broker, worker, Redis and Firestore. Replay a deleted memory event. Disable AI and verify checkout, payments, staff orders and dashboard |
 | 4 | Fixes and regression | Rerun affected checks and full suites. Attach results to the tested commit |
 | 5 | Release decision | Review evidence, document rollback and update phase status only on approval |
 
@@ -78,11 +103,11 @@ Run from the repository root.
 (cd frontend && npm test && npm run lint && npm run build)
 ```
 
-**Release blockers** — Any cross-account disclosure, unauthorized operation, duplicate order, incorrect monetary value, inaccessible citation or failed core store regression blocks release. Record missing evidence as unverified.
+**Release blockers** — Unconsented recall, resurrection of deleted data, unauthorized workflow changes, cross-account disclosure, unauthorized operation, duplicate order, incorrect monetary value, inaccessible citation or failed core store regression blocks release. Record missing evidence as unverified.
 
 **Proposed quality targets** — For each language, at least 95% correct tool selection and 95% policy answers supported by cited passages on answerable cases. Measure abstentions separately on unanswerable cases. Target p95 first visible response within three seconds under a documented staging load. Separate fake-provider results from live synthetic checks. Agree on spending limits before enabling a live provider.
 
-**Rollout** — Add separate controls for read-only chat and purchase proposals. Start with internal read-only users, expand to customer reads, then enable manager proposals after concurrency and audit checks. On failure disable the affected capability or set AI_ENABLED=false and restart. Preserve history, audit records and existing purchase orders. Reconcile pending decisions before re-enabling.
+**Rollout** — Keep personal recall off until storage, retention and external processing are approved. Enable each memory adapter independently and keep deletion processing available during rollback. Add separate controls for read-only chat and purchase proposals. Start with internal read-only users, expand to customer reads, then enable manager proposals after concurrency and audit checks. On failure disable the affected capability or set AI_ENABLED=false and restart. Preserve history, audit records and existing purchase orders. Reconcile pending decisions before re-enabling.
 
 ## Evidence tracker
 
@@ -91,7 +116,11 @@ Replace each pending entry with a commit, test report or demo reference when the
 | Gate | Evidence | Status |
 |---|---|---|
 | M0 | `3515c52` · 10 offline tests passed · 13 Docker checks blocked at setup | Verification and approval pending |
-| M1 | Bilingual stream, retry and isolation tests | Pending |
+| M1.1–M1.2 | Chat branch `7183965` and `183e5e3` · 56 focused tests passed at M1.2 | Offline checks passed |
+| M1.3 | Duplicate request, stale worker and restart tests | Pending |
+| M1.4–M1.5 | Redis eviction, workflow resume and revision conflicts | Pending |
+| M1.6–M1.7 | Firestore correction, bilingual recall and owner isolation | Pending |
+| M1.8–M1.9 | Workflow rollback, prompt budgets and deletion after replay | Pending |
 | M2 | Service comparisons, race tests and audit counts | Pending |
 | M3 | Citation checks, recovery log and UI walkthrough | Pending |
 | M4 | Tested commit, suite results, evaluation report and rollback rehearsal | Pending |

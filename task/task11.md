@@ -18,12 +18,13 @@ Keep checkout and the dashboard usable with AI disabled.
 
 ## Milestone plan
 
-Target: the PRD's **week 24** chatbot milestone. Each row has a testable exit check.
+Week 24 was the original chatbot target. Use the [revised estimates](PSAR-Phase-11-Milestones.md#delivery-calendar) for the expanded memory scope.
 
 | Milestone | Owner | Exit check |
 |---|---|---|
 | M0 — Shared contracts | Lead | Fresh and V13 databases migrate. All three agents can run the same fixtures with fake chat and embedding providers, without credentials. |
-| M1 — Streaming chat and memory | A | English and Khmer replies stream, survive reload and stay private to the conversation owner. A failed stream can be retried safely. |
+| M1.1–M1.3 — Streaming chat and recovery | A | English and Khmer replies stream, survive reload and stay private to the conversation owner. A failed stream can be retried safely. |
+| M1.4–M1.9 — Five memory layers | A + lead | Redis loss preserves history. Recall is opt-in, scoped and erasable. Approved workflows can roll back. |
 | M2 — Tools and confirmations | B | Answers match existing services. Unauthorized calls fail. Two simultaneous confirmations create one purchase order and one AI_ACTION execution record. |
 | M3 — PDF retrieval and chat UI | C | An admin uploads a PDF. Both chat surfaces show sourced answers, history and role-appropriate controls. Failed indexing exposes no partial results. |
 | M4 — Integration and demo | Lead + A/B/C | Complete the bilingual walkthrough with real application services, test isolation and recovery, run regressions and document rollout. |
@@ -36,7 +37,7 @@ M1–M3 start in parallel after M0. Integrate **A → B → C**. M4 requires all
 |---|---|---|---|
 | Branch | `task11/agent-a-chat` | `task11/agent-b-tools` | `task11/agent-c-rag-ui` |
 | Worktree | `../psar-task11-a` | `../psar-task11-b` | `../psar-task11-c` |
-| Builds | Spring AI, SSE, saved messages, context and recovery | Role checks, service adapters, proposals, decisions and audit | PDF upload, indexing, retrieval, React chat and document management |
+| Builds | Spring AI, SSE, memory manager, extraction and recovery | Role checks, service adapters, proposals, decisions and audit | PDF upload, indexing, retrieval, React chat and document management |
 | Starts from | Fake tools and retriever | Authenticated actor and tool contracts | Mock streams, action examples and embedding fixtures |
 
 ## Permissions and data rules
@@ -87,11 +88,11 @@ scope above. No role can open someone else's chat or approve their proposal.
   and PDFBox 3.0.8. The backend imports the chat client, Gemini chat and text embeddings,
   Ollama and pgvector modules directly. Provider beans and request enforcement belong to later
   work. No provider starts automatically. See [environment settings](../.env.example).
-- Keep AI_ENABLED=false by default. For later provider wiring, set AI_PROVIDER to gemini
+- Keep AI_ENABLED=false by default. For provider wiring, set AI_PROVIDER to gemini
   or ollama and supply AI_CHAT_MODEL and AI_EMBEDDING_MODEL. Gemini requires GEMINI_API_KEY.
   For Ollama in Docker set OLLAMA_BASE_URL to an address reachable from the container.
   Default limits are 45 seconds, 4,000 input characters, 1,024 output tokens, four tool rounds
-  and 20 requests per minute. These are validated configuration values, pending enforcement.
+  and 20 requests per minute. See M1.2 for enforcement on the chat branch.
 - **M0.2 — Database.** [V14](../backend/src/main/resources/db/migration/V14__ai_chatbot.sql)
   requires PostgreSQL with the vector extension available even when AI is off. Flyway creates the
   extension. In managed environments provision it first if the migration role lacks permission.
@@ -120,6 +121,7 @@ Paths are relative to `/api`. Controllers and runtime enforcement ship in M1–M
 | GET /chat/conversations | Page the caller's conversations, most recently updated first. |
 | GET /chat/conversations/{id}/messages | Page visible messages in stable order with citations and current proposal status. |
 | POST /chat/conversations/{id}/messages | Accept clientMessageId, text and language (en or km). Stream the answer as text/event-stream. |
+| DELETE /chat/conversations/{id}/messages/{clientMessageId}/stream | Cancel the caller’s active stream on this server. Return 204 or 404 for an unknown or unowned stream. |
 | POST /chat/actions/{id}/confirm | Explicit authenticated decision on a reviewed proposal. Return its status and purchase order number. |
 | POST /chat/actions/{id}/reject | Reject a waiting proposal. Never create an order. |
 | POST /admin/ai/documents | ADMIN multipart PDF upload with audience. Return 202 and document UUID. |
@@ -181,7 +183,7 @@ code and keep the old current version. Replay the same reference after remediati
 
 ## Step 0 handoff
 
-Shared local commit `3515c522919978a1225f77c5d5f66d904a96ac49` is checked out in all three worktrees.
+Shared local commit `3515c522919978a1225f77c5d5f66d904a96ac49` was the starting point for all three worktrees.
 On 2026-12-26, clean worktrees passed 7 backend and 3 frontend offline tests, TypeScript and focused lint.
 Docker socket access was denied. All 13 container checks errored during setup. Fresh and upgraded
 pgvector schemas, full startup, seeded data and broker bindings still require verification.
@@ -222,6 +224,106 @@ Use src/test/chatFixtures.ts in frontend tests. All fake providers and PDFs are 
 - Coordinate changes to shared contracts through the lead. Keep unrelated payment edits intact.
 
 ## Agent A — Streaming chat and memory
+
+### M1.1 · Owned conversations and SSE
+
+Create, list and read history with an authenticated session. Use POST for streaming and DELETE for
+explicit cancellation. The active worker registry is local to one application instance. A failed or
+interrupted reply has blank text in history. The server reserves both rows in a short transaction,
+calls the configured provider outside it and commits the final reply before sending done. A competing
+turn or reused ID currently returns 409. Safe replay and stale turn recovery remain
+for subsequent M1 work. Sourced replies stay hidden until M3 can recheck citation visibility.
+
+AI stays off by default. Use synthetic messages only. The input checks catch obvious sensitive fields
+but cannot reliably recognize personal information in free text. Tools and retrieval are not wired yet.
+Run `./mvnw test -Dtest=ChatControllerTest,ChatProviderConfigTest` from backend for the offline HTTP
+and provider configuration tests. These use H2 and test doubles. Run the separate M0 PostgreSQL checks
+before deploying.
+
+### M1.2 · Chat memory and resource limits
+
+| Setting | Default | Scope |
+|---|---:|---|
+| AI_MEMORY_TURNS | 6 | Newest eligible pairs, replayed in chronological order |
+| AI_MAX_CONTEXT_TOKENS | 8192 | Estimated system instruction, current request and history |
+| AI_MAX_INPUT_CHARS | 4000 | Normalized Unicode code points per request |
+| AI_MAX_OUTPUT_TOKENS | 1024 | Provider generation limit and local estimated streamed text cap |
+| AI_REQUESTS_PER_MINUTE | 20 | Rolling 60 seconds per account, including attempts that fail validation after admission |
+| AI_MAX_STREAMS_PER_USER | 2 | Concurrent workers per account across conversations |
+| AI_MAX_CONCURRENT_STREAMS | 16 | Concurrent workers per application instance |
+| AI_MAX_TOOL_ROUNDS / AI_MAX_TOOL_CALLS | 4 / 8 | Entire batches charged before any tool runs |
+| AI_TIMEOUT | PT45S | One monotonic deadline starting before admission |
+
+Only complete, uncited pairs for the owner and current role enter model memory. Raw tool messages
+and interrupted answers stay out. The current request takes priority over older pairs. Spring AI's
+JTokkit estimate can differ from provider billing and excludes protocol overhead. Business callbacks
+are reserved for M2. Quotas are local to this JVM and reset on restart.
+
+Admission rejects excess requests with 429 before reservation. An expired deadline before streaming
+returns 504. After start, timeout or budget exhaustion produces a terminal AI_TIMEOUT or AI_RATE_LIMITED
+error. The worker is interrupted on timeout and keeps its slot until it exits. Blocking external calls
+can take longer to unwind. The conversation lock fails fast on contention. No automatic retries.
+
+From backend run `./mvnw test -Dtest=ChatControllerTest,ChatLimitsTest,BoundedToolCallingManagerTest,AiConfigTest,ChatProviderConfigTest`.
+
+### M1.3 · Retry and recovery
+
+- [ ] Lock the owned conversation. Compare normalized text and language for the same clientMessageId. Replay a completed response, report active work or claim a failed or interrupted reply. Reject changed inputs with 409.
+- [ ] Fence late completions with an attempt revision. Recover stale streams after timeout plus grace. Keep one user row, reply and proposal per turn. Never repeat a decision or enqueue duplicate memory effects.
+- [ ] Test a lost connection, two tabs, restart, role removal and an old worker finishing after a retry.
+
+### Memory implementation contracts
+
+Follow [the five-layer design](../phase-11-architecture.md#3-five-memory-layers). Agent A owns the services under `com.psar.ai.service.memory`. The lead coordinates dependencies, the next available Flyway migration, infrastructure, configuration and queue registration. Agent C owns user controls. Agent B keeps tool permissions and decisions in Java. Use fake adapters in CI and keep startup independent of optional stores when AI is off.
+
+#### M1.4 · Conversation history cache
+
+- [ ] Add a Redis cache around the M1.2 JDBC reader. Use `psar:ai:history:{userId}:{role}:{conversationId}:{revision}` with a 30-minute TTL. Verify ownership and the durable revision before serving a hit. Populate only completed, authorized pairs and invalidate on changes.
+- [ ] Test cold and warm reads, expiry, eviction, Redis outage, account isolation and role changes. Full pagination still comes from PostgreSQL.
+
+#### M1.5 · Structured session state
+
+- [ ] Store a separate `psar:ai:state:{userId}:{role}:{conversationId}` record with 30-minute idle expiry. Use an atomic revision check for updates. Validate transitions and fields in Java. Persist only safe workflow progress.
+- [ ] Reject stale writes and clear incompatible state after role or workflow changes. On a miss recheck durable proposals and request missing inputs. Never use Redis as proof of approval, current privileges or remaining quota.
+
+Example after the customer asks for a laptop for Java development
+
+```json
+{
+  "intent": "PRODUCT_SEARCH",
+  "status": "WAITING_FOR_USER",
+  "step": "COLLECT_BUDGET",
+  "slots": {"category": "Laptop", "use": "Java development"},
+  "pendingField": "budget",
+  "completedSteps": ["IDENTIFY_INTENT"],
+  "language": "km",
+  "lastCommittedTurn": "00000000-0000-4000-8000-000000000011",
+  "workflowVersion": "product-search-v1",
+  "revision": 3
+}
+```
+
+#### M1.6 · Semantic memory
+
+- [ ] Implement a backend-only Firestore adapter at `users/{userId}/memories/{memoryId}`. Store an allowlisted key, typed value, role scope, source turn, consent revision, record revision and timestamps including expiry. Use a stable ID per scoped preference. Require explicit permission to save. Do not infer enduring preferences from a single search.
+- [ ] Test remembering a preferred brand across conversations, correcting it, a one-turn override, expired consent and out-of-order updates. Block secrets, costs, payment data, addresses and raw tool results.
+
+#### M1.7 · Episodic memory
+
+- [ ] Add `ai_episodic_memories` in a new migration, separate from document `vector_store`. Include a public UUID, owner, actor role, source conversation and turn, sanitized summary, event type, embedding model, vector(768), consent revision, creation and expiry. Enforce source ownership and uniqueness per source turn, type and model.
+- [ ] Filter by actor, role, current consent, live source, expiry and embedding model before similarity ranking. Return up to five relevant summaries above a calibrated threshold. Reindex before switching models. Test paraphrases in Khmer and English, no match, incompatible vectors and another account with a closer match.
+
+#### M1.8 · Procedural memory
+
+- [ ] Version prompts and YAML workflows in Git under `ai-knowledge/`. Validate schemas, permitted tools and transitions in CI. Pin an approved revision per turn. Optional S3 or GCS distribution must verify the released artifact against a trusted manifest.
+- [ ] Test rollback and invalid versions. Reject any workflow that bypasses confirmation. User text, retrieved passages and extraction workers cannot publish instructions.
+
+#### M1.9 · Context, extraction and privacy
+
+- [ ] Compose `MemoryManager`, `MemoryPolicyService` and `ContextBuilder`. Resolve active identity from the server. Load scoped history and state, then eligible preferences and episodes. Keep instructions separate from untrusted data. Apply M1.2 budgets to the assembled prompt, including M2 evidence and M3 passages. Test oversized context and optional store outages.
+- [ ] Proposed route `ai.memory.extract.requested` → `q.ai.memory`. Use a durable BIGINT job reference in the Phase 9 envelope. Insert the job and outbox event in the completed reply transaction. Reuse relay retries and dead-letter handling. Deduplicate by source turn and memory kind. Recheck consent, source existence, active role and deletion revision on every replay. Never send raw chat in a broker payload.
+- [ ] Proposed authenticated API under `/api/chat/memory` includes GET and PUT `/consent`, paged GET `/items`, PATCH and DELETE `/items/{id}`, and DELETE `/items` for forget-all. Derive the owner from authentication. Return 404 on foreign IDs. Corrections must invalidate stale embeddings. Show status and controls in both languages.
+- [ ] Record withdrawal and deletion in PostgreSQL before acknowledging them. Suppress affected reads immediately, purge Redis, Firestore and vectors with retryable jobs and reject stale writes. Cascade source deletion to derivatives. Test forget-all during a broker outage followed by replay. Keep personal recall disabled until retention, deletion and external processing are approved.
 
 ### Build
 
@@ -274,6 +376,7 @@ Use src/test/chatFixtures.ts in frontend tests. All fake providers and PDFs are 
   to READY, current, authorized versions before passing excerpts to the model.
 - Show PROCESSING, READY and FAILED. Handle unreadable or scanned PDFs without searchable text.
   Document replay and replacement. Cite source title and page. Say when evidence is insufficient.
+- Add bilingual memory settings for consent, correction and deletion. Test withdrawal with a delayed extraction job and verify another account cannot inspect the items.
 - Add accessible chat to both layouts with saved threads, streaming text, stop, retry and citations.
   Show authorized users a review card and explicit confirm/reject controls. Keep sensitive form
   fields out of transcript storage. Add ADMIN upload and status views. Translate all UI text.
@@ -298,7 +401,7 @@ Run affected suites and commit only owned files before handoff.
 ## Merge order
 
 1. Lead verifies M0 on fresh and upgraded databases and records the common commit.
-2. Merge A and check streaming and history with fake adapters.
+2. Merge A and verify M1.1–M1.9 with controlled providers, memory adapters and replay tests.
 3. Merge B and verify real service calls, ownership, confirmation races and audit rows.
 4. Merge C, replace temporary wiring with real adapters and run M4 in an isolated integration worktree.
    Keep unrelated local edits on main intact.
@@ -316,9 +419,11 @@ Run affected suites and commit only owned files before handoff.
    unchanged stock. Repeat after role removal and verify denial.
 5. Interrupt a stream, restart a worker and retry. Check saved history, document counts and purchase
    orders. Disable AI and smoke-test checkout, payments, staff orders and the dashboard.
+6. Opt in as A, save a preferred brand and complete a laptop comparison in Khmer. Open a new chat in English. Verify preference recall and relevant prior context. Check that B gets neither. Expire Redis, resume safely, correct the brand, then revoke consent and replay extraction. Verify the deleted memory stays absent.
 
 ## M4 verification
 
+- Exercise real Redis expiry, the Firestore emulator, pgvector episode retrieval and RabbitMQ redelivery with synthetic accounts. Verify workflow rollback and record deletion evidence.
 - Backend: run `./mvnw test` and `./mvnw verify` with PostgreSQL/pgvector and RabbitMQ Testcontainers.
 - Frontend: run `npm test`, `npm run lint` and `npm run build`. Check both layouts on desktop and mobile.
 - Record the tested commit, suite counts, first-response latency, retrieval quality on the bilingual
@@ -330,7 +435,8 @@ Run affected suites and commit only owned files before handoff.
 ## Done when
 
 - [ ] M0 — Contracts, migrations, permissions and shared fixtures verified and committed.
-- [ ] M1 — Bilingual streaming, history, isolation and safe retries pass.
+- [ ] M1.1–M1.3 — Bilingual streaming, history, isolation and safe retries pass.
+- [ ] M1.4–M1.9 — Five memory layers, fallback, consent, correction and replay-safe deletion pass.
 - [ ] M2 — Role-scoped tools and confirmed purchase creation pass concurrency and audit checks.
 - [ ] M3 — Both chat surfaces, document ingestion, retrieval and citations pass.
 - [ ] M4 — Integrated walkthrough, recovery and regression results recorded.
