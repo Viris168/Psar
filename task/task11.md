@@ -283,8 +283,8 @@ These future integrations still need their own effect tests.
 
 ### Memory implementation contracts
 
-**M1.4–M1.9 initial implementation on the chat branch.** The checklist below tracks full acceptance.
-The current slice supports laptop searches, a single preferred brand per role, and one Git workflow.
+**M1.4–M1.9 implementation on the chat branch.** The checklist below tracks full acceptance.
+The current slice supports laptop searches, a single preferred brand per role, and two reviewed revisions of the laptop workflow.
 No live memory service is required for basic chat. See V16 and V17.
 
 | Layer | How to exercise the initial implementation | Remaining verification |
@@ -293,7 +293,7 @@ No live memory service is required for basic chat. See V16 and V17.
 | Session | Ask for a laptop, then reply with a whole USD amount such as `800`. State expires after 30 minutes. | Live Redis compare-and-set races, expiry and M2 end-to-end proposal checks |
 | Preferences | Opt in and send `remember brand Lenovo` or `ចងចាំម៉ាក Lenovo`. Open a new chat with RabbitMQ disabled and verify recall. | One-turn overrides, concurrent updates and production retention review |
 | Episodes | Point `OLLAMA_BASE_URL` to a controlled Ollama instance. Set `AI_EPISODE_MODEL` to a 768-dimensional model. Ask about a laptop for Java development. | pgvector ranking, bilingual evaluation, model migration and calibration of the provisional 0.75 threshold |
-| Procedures | Inspect `backend/src/main/resources/ai-knowledge/product-search-v1.yaml`. Deploy a reviewed Git revision. | Deployment rollback exercise and additional approved workflows |
+| Procedures | Use the packaged `product-search-v2` workflow. Restart with `AI_MEMORY_WORKFLOW=product-search-v1` to roll back. | Deployment rollback exercise and additional approved workflows |
 | Privacy and integration | In Profile, enable memory, inspect or correct a brand, forget a record and withdraw. Confirm an earlier job cannot restore a deleted preference. | Real broker outage, deletion deadlines, multi-instance races and cost review |
 
 For synthetic tests, enable `AI_ENABLED=true` and `AI_PERSONAL_MEMORY_ENABLED=true`, configure a chat model and opt in through Profile. Semantic memory uses the existing PostgreSQL connection. Only episodic processing requires RabbitMQ, `APP_MESSAGING_ENABLED=true` and `AI_EPISODE_MODEL`. Keep live use off until approvals are recorded.
@@ -350,7 +350,7 @@ Example after the customer asks for a laptop for Java development
   "completedSteps": ["IDENTIFY_INTENT"],
   "language": "km",
   "lastCommittedTurn": "00000000-0000-4000-8000-000000000011",
-  "workflowVersion": "product-search-v1",
+  "workflowVersion": "product-search-v2",
   "revision": 3
 }
 ```
@@ -358,24 +358,41 @@ Example after the customer asks for a laptop for Java development
 #### M1.6 · Semantic memory
 
 - [x] Store explicit, allowlisted brand preferences as PostgreSQL JSONB with a stable ID per user and role. Require opt-in, a completed source and a supported save command. Keep ordinary searches out of semantic memory.
-- [ ] Test remembering a preferred brand across conversations, correcting it, a one-turn override, expired consent and out-of-order updates. Block secrets, costs, payment data, addresses and raw tool results.
+- [x] Test remembering a preferred brand across conversations, correcting it, a one-turn override, expired consent and out-of-order updates. Block secrets, costs, payment data, addresses and raw tool results.
+
+An explicit brand mention such as `Dell only today` suppresses preference recall for the turn. It leaves the saved value unchanged. The same applies to `any brand` and `ម៉ាកណាក៏បាន`. Only the explicit save command or a revision-checked profile correction changes a brand.
 
 #### M1.7 · Episodic memory
 
-- [ ] Add `ai_episodic_memories` in a new migration, separate from document `vector_store`. Include a public UUID, owner, actor role, source conversation and turn, sanitized summary, event type, embedding model, vector(768), consent revision, creation and expiry. Enforce source ownership and uniqueness per source turn, type and model.
-- [ ] Filter by actor, role, current consent, live source, expiry and embedding model before similarity ranking. Return up to five relevant summaries above a calibrated threshold. Reindex before switching models. Test paraphrases in Khmer and English, no match, incompatible vectors and another account with a closer match.
+- [x] Add `ai_episodic_memories` in a new migration, separate from document `vector_store`. Include a public UUID, owner, actor role, source conversation and turn, sanitized summary, event type, embedding model, vector(768), consent revision, creation and expiry. Enforce source ownership and uniqueness per source turn, type and model.
+- [x] Filter by owner, role, current consent, completed source, expiry, revision and model before cosine ranking. Return up to five distinct summaries. V18 enforces source conversation and role, and clears the memory payload when its source is deleted.
+- [ ] Run `EpisodeDeliveryTest` with pgvector and RabbitMQ. Verify the closer foreign match is excluded. Calibrate the provisional 0.75 threshold against bilingual queries and unrelated examples with the intended 768-dimensional model.
+
+Only two normalized topics currently reach the embedding service, laptop search and laptop search for Java development. Generic questions skip retrieval. English and Khmer aliases map to these topics. The embedding service receives no original chat text.
+
+**Model changes.** Stop previous workers and keep new model traffic out of service during reindexing. Set `AI_EPISODE_MODEL` on the new workers. From the chat branch root, run `psql -v ON_ERROR_STOP=1 -v episode_model="$AI_EPISODE_MODEL" -f scripts/reindex-memory-episodes.sql` against the intended database. Drain the queue and repeat until no eligible rows need reindexing. Each batch enqueues up to 250 job IDs. Replays skip matching vectors and recheck consent before replacing an old model. Verify retrieval before enabling traffic.
 
 #### M1.8 · Procedural memory
 
-- [ ] Version prompts and YAML workflows in Git under `ai-knowledge/`. Validate schemas, permitted tools and transitions in CI. Pin an approved revision per turn. Optional S3 or GCS distribution must verify the released artifact against a trusted manifest.
-- [ ] Test rollback and invalid versions. Reject any workflow that bypasses confirmation. User text, retrieved passages and extraction workers cannot publish instructions.
+- [x] Version prompts and YAML workflows in Git under `ai-knowledge/`. Validate schemas, permitted tools and transitions in CI. Pin an approved revision per turn. Optional S3 or GCS distribution must verify the released artifact against a trusted manifest.
+- [x] Test rollback and invalid versions. Reject any workflow that bypasses confirmation. User text, retrieved passages and extraction workers cannot publish instructions.
+
+The packaged `chat-v1.txt` prompt and selected YAML release are immutable for the application instance. Startup rejects unknown workflow IDs. A rollback discards incompatible session slots on the next access. No remote workflow distribution is enabled.
 
 #### M1.9 · Context, extraction and privacy
 
-- [ ] Compose `MemoryManager`, `MemoryPolicyService` and `ContextBuilder`. Resolve active identity from the server. Load scoped history and state, then eligible preferences and episodes. Keep instructions separate from untrusted data. Apply M1.2 budgets to the assembled prompt, including M2 evidence and M3 passages. Test oversized context and optional store outages.
-- [ ] Route only episode jobs through `ai.memory.extract.requested` → `q.ai.memory`. Use a durable BIGINT job reference in the Phase 9 envelope. Insert the job and outbox event in the completed reply transaction. Reuse relay retries and dead-letter handling. Deduplicate by source turn and memory kind. Recheck consent, source existence, active role and deletion revision on every replay. Never send raw chat in a broker payload.
-- [ ] Authenticated API under `/api/chat/memory` includes GET and PUT `/consent`, paged GET `/items`, PATCH and DELETE `/items/{id}`, and DELETE `/items` for forget-all. Derive the owner from authentication. Return 404 on foreign IDs. Corrections must invalidate stale embeddings. Show status and controls in both languages.
-- [ ] Record withdrawal and deletion in PostgreSQL before acknowledging them. Suppress affected reads immediately, clear JSONB and vectors transactionally, invalidate Redis by revision and reject stale writes. Cascade source deletion to derivatives. Test forget-all during a broker outage followed by replay. Keep personal recall disabled until retention, deletion and external processing are approved.
+- [x] Compose `MemoryManager`, `MemoryPolicyService` and `ContextBuilder`. Resolve active identity from the server. Load scoped history and state, then eligible preferences and episodes. Keep instructions separate from untrusted data. Apply M1.2 budgets to the assembled prompt, including M2 evidence and M3 passages. Test oversized context and optional store outages.
+- [x] Route only episode jobs through `ai.memory.extract.requested` → `q.ai.memory`. Use a durable BIGINT job reference in the Phase 9 envelope. Insert the job and outbox event in the completed reply transaction. Reuse relay retries and dead-letter handling. Deduplicate by source turn and memory kind. Recheck consent, source existence, active role and deletion revision on every replay. Never send raw chat in a broker payload.
+- [x] Authenticated API under `/api/chat/memory` includes GET and PUT `/consent`, paged GET `/items`, PATCH and DELETE `/items/{id}`, and DELETE `/items` for forget-all. Derive the owner from authentication. Return 404 on foreign IDs. Corrections must invalidate stale embeddings. Show status and controls in both languages.
+- [x] Record withdrawal and deletion in PostgreSQL before acknowledging them. Suppress affected reads immediately, clear JSONB and vectors transactionally, invalidate Redis by revision and reject stale writes. Cascade source deletion to derivatives. Offline tests simulate withheld delivery and replay after forget-all. Keep personal recall disabled until retention, deletion and external processing are approved.
+
+- [ ] Rehearse a real broker outage and delayed delivery. Run these integration checks with Docker from `backend` on the chat branch.
+
+```sh
+./mvnw test -Dtest=HistoryCacheTest,SessionRedisTest,AiMigrationTest,EpisodeDeliveryTest,OutboxRelayTest
+```
+
+The local PostgreSQL 16 rehearsal checked V18, duplicate delivery, model replacement and deletion with a text column standing in for the vector type. It does not verify pgvector ranking. The live tests require Docker socket access. M2 and M3 must authorize facts and passages before passing them to the prompt builder.
 
 ### Build
 
