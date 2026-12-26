@@ -18,6 +18,7 @@ export function MemorySettings({ owner }: { owner: string }) {
     queryKey: [...key, 'consent'],
     queryFn: async () => (await api.get<{ enabled: boolean; available: boolean }>(path + '/consent')).data,
     retry: false,
+    gcTime: 0,
   })
   const items = useQuery({
     queryKey: [...key, 'items', page],
@@ -34,6 +35,7 @@ export function MemorySettings({ owner }: { owner: string }) {
     },
   })
   const active = consent.data?.enabled
+  if (consent.isError) return <p role="alert">{t('memory.error')}</p>
   if (!active && !consent.data?.available) return null
   return <Card className="space-y-3">
     <h2 className="font-semibold">{t('memory.title')}</h2>
@@ -45,7 +47,7 @@ export function MemorySettings({ owner }: { owner: string }) {
     }}>{t(active ? 'memory.revoke' : 'memory.enable')}</Button>
     {active && <>
       {items.data?.content.map(item => <div key={item.id} className="flex flex-wrap items-center gap-3">
-        {item.kind === 'BRAND' ? <Select aria-label={t('memory.brand')} value={item.value} disabled={update.isPending}
+        {item.kind === 'BRAND' ? <Select aria-label={t('memory.brand')} value={item.value} disabled={update.isPending || !consent.data?.available}
           onChange={event => {
             const value = event.target.value
             update.mutate(() => api.patch(path + '/items/' + item.id, { value, revision: item.revision }))

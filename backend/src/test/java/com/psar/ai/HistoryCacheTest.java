@@ -40,7 +40,7 @@ class HistoryCacheTest {
         var beans = new StaticListableBeanFactory();
         beans.addBean("cache", cache);
         var manager = new MemoryManager(beans.getBeanProvider(MemoryCache.class),
-                beans.getBeanProvider(MemoryPolicyService.class), jdbc, new ObjectMapper());
+                beans.getBeanProvider(MemoryPolicyService.class), jdbc, new ObjectMapper(), "product-search-v2");
         var settings = mock(AiProperties.class);
         when(settings.memoryTurns()).thenReturn(6);
         memory = new ChatMemory(jdbc, settings, manager);

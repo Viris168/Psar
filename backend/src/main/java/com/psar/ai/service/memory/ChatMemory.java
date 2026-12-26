@@ -23,13 +23,19 @@ public class ChatMemory {
 
     public record Input(String system, String text, int historyTokens, String language) {}
 
+    private static final String SYSTEM = systemPrompt();
+
+    private static String systemPrompt() {
+        try {
+            return new org.springframework.core.io.ClassPathResource("ai-knowledge/chat-v1.txt")
+                    .getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        } catch (java.io.IOException missing) {
+            throw new IllegalStateException("Missing packaged chat prompt", missing);
+        }
+    }
+
     public static Input prepare(String text, String locale, int maxTokens) {
-        String language = "km".equals(locale) ? "Khmer" : "English";
-        String system = """
-                You are PSAR's shopping assistant. Reply in %s.
-                You have no access to live store data or actions. Say when you cannot verify a fact.
-                Do not request credentials, payment details, addresses or private costs.
-                """.formatted(language);
+        String system = SYSTEM.formatted("km".equals(locale) ? "Khmer" : "English");
         int remaining = maxTokens - TurnBudget.tokens(system) - TurnBudget.tokens(text);
         if (remaining < 0) throw new BadRequestException("Message exceeds the context limit");
 
@@ -37,6 +43,11 @@ public class ChatMemory {
     }
 
     public List<Message> prompt(Turn turn) {
+        return prompt(turn, List.of(), List.of());
+    }
+
+    /** Callers must authorize service facts and document excerpts before supplying them. */
+    public List<Message> prompt(Turn turn, List<String> serviceFacts, List<String> passages) {
         long revision = manager.revision(turn);
         var pairs = manager.history(turn, revision, settings.memoryTurns(), () -> load(turn));
         var context = manager.context(turn, revision);
@@ -44,7 +55,7 @@ public class ChatMemory {
             // Consent or history changed during an external read. Discard the stale snapshot.
             return ContextBuilder.build(turn.input(), manager.instructions(turn), "", List.of());
         }
-        return ContextBuilder.build(turn.input(), manager.instructions(turn), context, pairs);
+        return ContextBuilder.build(turn.input(), manager.instructions(turn), context, pairs, serviceFacts, passages);
     }
 
     private List<Pair> load(Turn turn) {

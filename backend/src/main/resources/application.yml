@@ -68,6 +68,7 @@ app:
       redis-host: ${AI_REDIS_HOST:localhost}
       redis-port: ${AI_REDIS_PORT:6379}
       personal-enabled: ${AI_PERSONAL_MEMORY_ENABLED:false}
+      workflow: ${AI_MEMORY_WORKFLOW:product-search-v2}
       episode-model: ${AI_EPISODE_MODEL:}
       min-similarity: ${AI_MIN_SIMILARITY:0.75}
   cors:

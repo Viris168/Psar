@@ -39,7 +39,10 @@ public record SessionState(String intent, String status, String step, Slots slot
     }
 
     static boolean laptop(String text) {
-        return text.toLowerCase(Locale.ROOT).contains("laptop") || text.contains("កុំព្យូទ័រយួរដៃ");
+        String lower = text.toLowerCase(Locale.ROOT);
+        return lower.contains("laptop") || lower.contains("notebook computer")
+                || lower.contains("portable computer") || text.contains("កុំព្យូទ័រយួរដៃ")
+                || text.contains("កុំព្យូទ័រចល័ត");
     }
 
     static boolean amount(String text) {

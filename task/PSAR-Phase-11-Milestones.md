@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [initial implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. Full acceptance is pending. Docker verification and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. 81 focused backend tests and 98 frontend tests passed. Live Redis, RabbitMQ, pgvector, embedding calibration and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
 
 ## Delivery calendar
 
@@ -58,9 +58,9 @@ Run from backend with a working container runtime.
 
 ### Long-term memory
 
-- [ ] M1.6 · Save explicit, opt-in preferences in PostgreSQL JSONB (V17). Verify migration, cross-chat recall, correction, a temporary override and deletion with messaging disabled.
+- [x] M1.6 · Save explicit, opt-in preferences in PostgreSQL JSONB (V17). Verify migration, cross-chat recall, correction, a temporary override and deletion with messaging disabled.
 - [ ] M1.7 · Retrieve relevant experience summaries from PostgreSQL with pgvector. Test bilingual paraphrases, unrelated questions, role changes and account isolation.
-- [ ] M1.8 · Load approved Git workflows, optionally through S3 or GCS. Reject invalid versions and roll back without weakening Java permission checks.
+- [x] M1.8 · Load approved Git workflows, optionally through S3 or GCS. Reject invalid versions and roll back without weakening Java permission checks.
 
 ### Integration and privacy
 
@@ -120,8 +120,10 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M1.3 | 61 focused tests passed, including retry races and disconnect. PostgreSQL 16 standalone restart and V15 checked separately. | Offline checks passed |
 | M1.4 | Offline history checks and PostgreSQL 16 query checks passed. [Live Redis and PostgreSQL test](task11.md#m14--conversation-history-cache) pending Docker access | In progress |
 | M1.5 | Bilingual laptop search, stale updates, role changes and read-only proposal recovery tested offline. [Live Redis race and expiry checks](task11.md#m15--structured-session-state) pending Docker access | In progress |
-| M1.6–M1.7 | V17 backfill checked on PostgreSQL 16. 67 focused tests passed, including cross-chat recall with messaging disabled, correction and isolation. Live pgvector checks pending | In progress |
-| M1.8–M1.9 | Packaged workflow and delayed delivery tests. Live rollback and broker rehearsal pending | In progress |
+| M1.6 | JSONB migration, correction, expiry, one-turn override, isolation and deletion checked | Passed offline |
+| M1.7 | V18 lifecycle SQL checked on PostgreSQL 16 with a substitute vector column. Real ranking and model calibration remain open | In progress |
+| M1.8 | Packaged v2 and v1 rollback, unknown releases, workflow restrictions and stale state tested | Passed offline |
+| M1.9 | Prompt budgets, redacted embedding requests, replay after deletion and bilingual controls tested. Live broker rehearsal pending | In progress |
 | M2 | Service comparisons, race tests and audit counts | Pending |
 | M3 | Citation checks, recovery log and UI walkthrough | Pending |
 | M4 | Tested commit, suite results, evaluation report and rollback rehearsal | Pending |

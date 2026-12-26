@@ -553,7 +553,7 @@ class ChatControllerTest {
         var chat = conversations.create(1).id();
         String key = "psar:ai:state:1:CUSTOMER:" + chat;
         conversations.complete(reserve(chat,"laptop","en"),"Budget?",budget());
-        values.compute(key,(k,v) -> v.replace("product-search-v1","old-workflow"));
+        values.compute(key,(k,v) -> v.replace("product-search-v2","old-workflow"));
         var amount = reserve(chat,"800","en");
         assertThat(memory.prompt(amount)).extracting(Message::getText)
                 .anyMatch(text -> text.contains("No active search"));
@@ -682,6 +682,57 @@ class ChatControllerTest {
         } finally {
             org.springframework.test.util.ReflectionTestUtils.setField(policy, "messaging", true);
         }
+    }
+
+    @Test
+    void ownedDeletionScrubsJsonAndDoesNotRevokeOtherConsent() throws Exception {
+        policy.consent(1,true);
+        conversations.complete(reserve(conversations.create(1).id(),"remember brand Acer","en"),"OK",budget());
+        var id = jdbc.queryForObject("select id from ai_memory_items",UUID.class);
+        mvc.perform(delete("/api/chat/memory/items/"+id).header("Authorization","Bearer user1"))
+                .andExpect(status().isNoContent());
+        assertThat(jdbc.queryForObject("select deleted and semantic_data is null from ai_memory_items",
+                Boolean.class)).isTrue();
+        assertThat(policy.consent(1).enabled()).isTrue();
+        verifyNoInteractions(outbox);
+    }
+
+    @Test
+    void oneTurnBrandOverrideDoesNotReplaceTheSavedPreference() {
+        policy.consent(1,true);
+        conversations.complete(reserve(conversations.create(1).id(),"remember brand Lenovo","en"),"Saved",budget());
+        var override = reserve(conversations.create(1).id(),"Only Dell today","en");
+        assertThat(memory.prompt(override)).extracting(Message::getText)
+                .noneMatch(text -> text.contains("Lenovo"));
+        conversations.complete(override,"Dell",budget());
+        var next = reserve(conversations.create(1).id(),"What do I prefer?","en");
+        assertThat(memory.prompt(next)).extracting(Message::getText)
+                .anyMatch(text -> text.contains("Preferred brand: Lenovo"));
+        jdbc.update("update ai_memory_consent set expires_at=current_timestamp");
+        assertThat(memory.prompt(next)).extracting(Message::getText)
+                .noneMatch(text -> text.contains("Lenovo"));
+        policy.purgeExpired();
+        assertThat(jdbc.queryForObject("select semantic_data from ai_memory_items",String.class)).isNull();
+    }
+
+    @Test
+    void forgetAllWhileBrokerIsOfflineMakesDelayedJobsInert() throws Exception {
+        when(stores.episodesEnabled()).thenReturn(true);
+        policy.consent(1,true);
+        var turn = reserve(conversations.create(1).id(),"Java laptop private details","en");
+        conversations.complete(turn,"OK",budget());
+        long job = jdbc.queryForObject("select id from ai_memory_jobs",Long.class);
+        verify(outbox).publish(new com.psar.messaging.event.DomainEvent(
+                com.psar.messaging.event.Route.MEMORY_EXTRACT,
+                new com.psar.messaging.event.DomainEvent.MemoryJob(job)));
+        mvc.perform(delete("/api/chat/memory/items").header("Authorization","Bearer user1"))
+                .andExpect(status().isNoContent());
+        var worker = new MemoryWorker(jdbc,stores,policy,actors,mapper);
+        worker.process(job);
+        worker.process(job);
+        assertThat(jdbc.queryForObject("select value_text from ai_memory_items",String.class)).isNull();
+        assertThat(jdbc.queryForObject("select count(*) from ai_episodic_memories",Long.class)).isZero();
+        verify(stores,times(1)).episodesEnabled();
     }
 
     @Test

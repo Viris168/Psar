@@ -39,6 +39,8 @@ public class MemoryPolicyService {
     public record Consent(boolean enabled, boolean available) {}
     public record Item(UUID id, String kind, String value, long revision, Instant expiresAt) {}
     private static final List<String> BRANDS = List.of("Samsung","Lenovo","Apple","Dell","Asus","Acer","HP","Xiaomi");
+    private static final java.util.regex.Pattern BRAND_MENTION = java.util.regex.Pattern.compile(
+            "(?i)(?<![a-z0-9])(?:" + String.join("|", BRANDS) + ")(?![a-z0-9])");
     private static final String LIVE = """
              from ai_memory_items i join ai_memory_consent c on i.user_id=c.user_id
              join chat_messages m on m.id=i.source_id
@@ -118,8 +120,8 @@ public class MemoryPolicyService {
     }
 
     private void erase(UUID id) {
-        jdbc.update("delete from ai_episodic_memories where id=?", id);
         jdbc.update("update ai_memory_items set deleted=true,value_text=null,semantic_data=null,revision=revision+1 where id=?", id);
+        jdbc.update("delete from ai_episodic_memories where id=?", id);
     }
 
     public PageResponse<Item> items(long user, Pageable requested) {
@@ -187,6 +189,13 @@ public class MemoryPolicyService {
         return null;
     }
 
+    // A mentioned brand applies to this request. Only the exact save command persists it.
+    static boolean overridesBrand(String text) {
+        String lower = text.toLowerCase(Locale.ROOT);
+        return lower.contains("any brand") || lower.contains("no preference") || lower.contains("ម៉ាកណាក៏បាន")
+                || BRAND_MENTION.matcher(text).find();
+    }
+
     static String episode(String text) {
         if (!SessionState.laptop(text)) return null;
         return text.toLowerCase(Locale.ROOT).contains("java")
@@ -207,7 +216,8 @@ public class MemoryPolicyService {
                 select c.revision from ai_memory_consent c join chat_messages m on m.id=?
                 join chat_conversations h on h.id=m.conversation_id and h.user_id=c.user_id
                 where c.user_id=? and c.enabled and c.expires_at>current_timestamp and m.position>h.memory_floor
-                """,Long.class,turn.replyId(),user);
+                  and m.role='ASSISTANT' and m.status='COMPLETED' and m.actor_role=? and h.id=?
+                """,Long.class,turn.replyId(),user,role,turn.conversationId());
         if (revisions.isEmpty()) return;
         if (fact) {
             var existing = jdbc.queryForList("""
@@ -236,7 +246,7 @@ public class MemoryPolicyService {
         long user = turn.actor().userId();
         String role = turn.actor().role().name();
         StringBuilder data = new StringBuilder();
-        if (brandCommand(turn.input().text()) == null) {
+        if (!overridesBrand(turn.input().text())) {
             var facts = jdbc.queryForList("select i.semantic_data" + LIVE + " and i.kind='BRAND'",
                     String.class,user,role);
             for (String fact : facts) {
@@ -244,23 +254,30 @@ public class MemoryPolicyService {
                 if (!value.isEmpty()) data.append("\nPreferred brand: ").append(value);
             }
         }
-        if (messaging && stores.episodesEnabled() && consent(user).enabled()) {
+        // Only transmit an allowlisted search description to the embedding endpoint.
+        String topic = episode(turn.input().text());
+        if (topic != null && messaging && threshold > 0 && threshold <= 1
+                && stores.episodesEnabled() && consent(user).enabled()) {
             try {
-                String query = stores.vector(turn.input().text());
+                String query = stores.vector(topic);
                 var summaries = jdbc.queryForList("""
                         with eligible as materialized (
                           select e.summary,e.embedding from ai_episodic_memories e
                           join ai_memory_items i on i.id=e.id and i.revision=e.revision
+                          join chat_conversations h on h.id=e.conversation_id and h.user_id=e.user_id
                           join chat_messages m on m.id=e.source_id and m.status='COMPLETED' and m.actor_role=e.actor_role
                           and m.conversation_id=e.conversation_id and m.role='ASSISTANT'
                           join ai_memory_consent c on c.user_id=e.user_id and c.enabled and c.revision=e.consent_revision
                           where e.user_id=? and e.actor_role=? and e.embedding_model=? and not i.deleted
                           and i.user_id=e.user_id and i.source_id=e.source_id and i.actor_role=e.actor_role
+                          and i.kind='EPISODE' and i.expires_at>now() and e.summary=i.value_text
                           and i.consent_revision=e.consent_revision and e.expires_at>now() and c.expires_at>now()
-                        ) select summary from eligible where 1-(embedding <=> cast(? as vector))>=?
-                        order by embedding <=> cast(? as vector) limit 5
+                        ) select summary from eligible group by summary
+                        having min(embedding <=> cast(? as vector)) <= 1.0 - ?
+                        order by min(embedding <=> cast(? as vector)),summary limit 5
                         """,String.class,user,role,stores.model(),query,threshold,query);
-                summaries.stream().distinct().forEach(s -> data.append("\nPrior search: ").append(s));
+                summaries.stream().filter(s -> s.equals(episode(s)))
+                        .forEach(s -> data.append("\nPrior search: ").append(s));
             } catch (RuntimeException unavailable) { /* Fall back to short-term memory. */ }
         }
         return data.toString();

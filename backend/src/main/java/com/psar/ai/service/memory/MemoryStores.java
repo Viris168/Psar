@@ -43,8 +43,11 @@ public class MemoryStores {
 
     String vector(String text) {
         if (!episodesEnabled()) throw new IllegalStateException("Episode embeddings disabled");
-        var values = request(text).path("embeddings").path(0);
-        if (values.size() != AiProperties.EMBEDDING_DIMENSIONS) throw new IllegalStateException("Invalid embedding size");
+        return checkedVector(request(text).path("embeddings").path(0));
+    }
+
+    static String checkedVector(JsonNode values) {
+        if (!values.isArray() || values.size() != AiProperties.EMBEDDING_DIMENSIONS) throw new IllegalStateException("Invalid embedding size");
         float[] vector = new float[values.size()];
         double norm = 0;
         for (int i = 0; i < vector.length; i++) {

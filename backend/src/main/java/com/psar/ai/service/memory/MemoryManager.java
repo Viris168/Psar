@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.service.chat.ConversationService.Turn;
 import com.psar.ai.service.memory.ChatMemory.Pair;
 import com.psar.ai.service.tool.Actor;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -16,13 +16,22 @@ import java.util.List;
 import java.util.function.Supplier;
 
 @Service
-@RequiredArgsConstructor
 public class MemoryManager {
     private final ObjectProvider<MemoryCache> caches;
     private final ObjectProvider<MemoryPolicyService> policies;
     private final JdbcTemplate jdbc;
     private final ObjectMapper mapper;
-    private final Workflow workflow = Workflow.load();
+    private final Workflow workflow;
+
+    public MemoryManager(ObjectProvider<MemoryCache> caches, ObjectProvider<MemoryPolicyService> policies,
+                         JdbcTemplate jdbc, ObjectMapper mapper,
+                         @Value("${app.ai.memory.workflow:product-search-v2}") String release) {
+        this.caches = caches;
+        this.policies = policies;
+        this.jdbc = jdbc;
+        this.mapper = mapper;
+        this.workflow = Workflow.load(release);
+    }
 
     public record Invalidated(long user, java.util.UUID conversation, long revision) {}
 

@@ -45,14 +45,18 @@ public class MemoryWorker {
                 left join chat_messages m on m.id=i.source_id
                 left join chat_conversations h on h.id=m.conversation_id
                 where j.id=? and i.kind='EPISODE' and not i.deleted
+                  and not exists (select 1 from ai_episodic_memories e where e.id=i.id
+                                  and e.revision=i.revision and e.embedding_model=?)
                 """, (r,n) -> new Job(r.getObject("id",UUID.class),r.getLong("user_id"),r.getString("actor_role"),
-                r.getString("value_text"),r.getLong("revision"),r.getBoolean("eligible")),jobId);
+                r.getString("value_text"),r.getLong("revision"),r.getBoolean("eligible")),jobId,stores.model());
         if (jobs.isEmpty()) return;
         Job j = jobs.getFirst();
         if (!policy.available() || !stores.episodesEnabled() || !j.eligible()
+                || j.value() == null || !j.value().equals(MemoryPolicyService.episode(j.value()))
                 || !actors.requireActive(j.user()).role().name().equals(j.role())) return;
         String vector = stores.vector(j.value());
-        // Recheck the source and revision after embedding, before publishing the vector.
+        // Lock the item during publication. Erasure takes the same lock before deleting the vector.
+        if (!actors.requireActive(j.user()).role().name().equals(j.role())) return;
         jdbc.update("""
                 insert into ai_episodic_memories(id,user_id,conversation_id,source_id,actor_role,event_type,
                     summary,embedding_model,embedding,consent_revision,revision,expires_at)
@@ -60,9 +64,15 @@ public class MemoryWorker {
                     i.value_text,?,cast(? as vector),i.consent_revision,i.revision,i.expires_at
                 from ai_memory_items i join chat_messages m on m.id=i.source_id
                 join ai_memory_consent c on c.user_id=i.user_id and c.revision=i.consent_revision
-                where i.id=? and i.revision=? and not i.deleted and c.enabled and m.status='COMPLETED'
+                join chat_conversations h on h.id=m.conversation_id and h.user_id=i.user_id
+                join users u on u.id=i.user_id and u.is_active and u.role=i.actor_role
+                where m.role='ASSISTANT' and m.actor_role=i.actor_role and i.kind='EPISODE'
+                  and i.id=? and i.revision=? and not i.deleted and c.enabled and m.status='COMPLETED'
                   and i.expires_at>now() and c.expires_at>now()
-                on conflict(id) do nothing
+                for update of i
+                on conflict(id) do update set embedding=excluded.embedding,embedding_model=excluded.embedding_model
+                    where ai_episodic_memories.revision=excluded.revision
+                      and ai_episodic_memories.embedding_model<>excluded.embedding_model
                 """,stores.model(),vector,j.item(),j.revision());
     }
 }

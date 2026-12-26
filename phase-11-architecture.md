@@ -6,7 +6,7 @@
 
 A customer can ask “Has my order shipped, and can I return it?” in one turn. PSAR checks the order through the customer's account and retrieves the relevant policy separately. It can show the shipping status even when no policy is available. A manager can turn a low-stock report into a purchase proposal. Only the manager's explicit decision in a private form can create an order.
 
-This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. M1.3 adds [V15](backend/src/main/resources/db/migration/V15__chat_turn_recovery.sql) for recovery. The chat branch now includes an [initial memory implementation](task/task11.md#memory-implementation-contracts) with V16 and [V17](backend/src/main/resources/db/migration/V17__semantic_memory_jsonb.sql). The additional stores are optional and live integration checks remain open. The linked PDF and PNG predate this design.
+This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. M1.3 adds [V15](backend/src/main/resources/db/migration/V15__chat_turn_recovery.sql) for recovery. The chat branch now includes a [memory implementation](task/task11.md#memory-implementation-contracts) with V16 and [V17](backend/src/main/resources/db/migration/V17__semantic_memory_jsonb.sql). V18 binds each episode to its source conversation and role and scrubs saved payloads on source deletion. The additional stores are optional and live integration checks remain open. The linked PDF and PNG predate this design.
 
 ## 1. Runtime boundaries
 
@@ -118,7 +118,9 @@ flowchart TD
 
 The reply transaction saves an explicit brand as `{"key":"preferred_brand","value":"Lenovo"}`. A unique index permits one brand per user and role. Reads use the authenticated owner, role, current consent, live source and expiry. Corrections check the record revision. Semantic recall needs no broker, embeddings or additional database credentials.
 
-Only episodes enter the memory queue. The outbox carries a job ID. The worker ignores legacy preference jobs, rechecks authorization and revision, and deduplicates vector writes. Answer delivery does not wait for embedding.
+A one-turn brand request takes precedence over a saved brand without updating it. Only the supported laptop topics are embedded. The application normalizes both Khmer and English requests to safe topic descriptions. Redis state remains separate. The base prompt and approved YAML workflow ship with the backend. The default release is `product-search-v2` and the previous release remains available for rollback.
+
+Only episodes enter the memory queue. The outbox carries a job ID. The worker ignores legacy preference jobs, rechecks authorization and revision, and deduplicates vector writes. Indexing happens after commit. Query embedding runs during opted-in retrieval and can time out without dropping saved preferences.
 
 Make long-term recall optional and off by default. Let users inspect, correct or forget saved items. On withdrawal or deletion, block reads immediately, invalidate cached copies and clear JSONB values and remove vectors in the database transaction. Keep a deletion marker until delayed events can no longer recreate them. Preserve independently required purchase and audit records. Production retention and external processing need approval.
 
