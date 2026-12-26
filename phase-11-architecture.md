@@ -1,12 +1,12 @@
 # PSAR Phase 11 · Shopping assistant
 
-[Milestone plan](task/PSAR-Phase-11-Milestones.md) · [Open the three large diagrams](PSAR-Architecture.pdf) · [Full-size overview](PSAR-Overview.png)
+[Milestone plan](task/PSAR-Phase-11-Milestones.md) · [Original diagrams before the memory expansion](PSAR-Architecture.pdf) · [Original overview](PSAR-Overview.png)
 
 **Proposed architecture** · Storefront and admin panel · English and Khmer
 
 A customer can ask “Has my order shipped, and can I return it?” in one turn. PSAR checks the order through the customer's account and retrieves the relevant policy separately. It can show the shipping status even when no policy is available. A manager can turn a low-stock report into a purchase proposal. Only the manager's explicit decision in a private form can create an order.
 
-This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). The working tree contains configuration, package scaffolding and a [V14 migration](backend/src/main/resources/db/migration/V14__ai_chatbot.sql). The flows and release tests below are implementation targets.
+This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. Recovery and the additional stores below are planned work. The linked PDF and PNG predate this design.
 
 ## 1. Runtime boundaries
 
@@ -17,7 +17,7 @@ flowchart TD
     U["React storefront and admin"] -->|"Authenticated POST"| G["Spring Security · actor and limits"]
     subgraph app["Spring Boot · PSAR"]
       G -->|"Chat"| C["Chat coordinator"]
-      C <-->|"Owned turns"| H[("Chat history")]
+      C <-->|"Authorized context"| H["Memory manager"]
       C <-->|"Minimal context"| M["Model gateway"]
       C --> T["Tool policy and argument checks"]
       T --> R["Read adapters"]
@@ -41,7 +41,7 @@ flowchart TD
     class H,V,S data
 ```
 
-Cylinders represent logical stores in the same PostgreSQL database. Business modules expose services and DTOs. Only the AI module accesses its own repositories. RabbitMQ handles background indexing. Interactive requests stay on the HTTP path.
+PostgreSQL owns chat records, published document chunks and pending decisions. Section 3 covers the additional memory stores. Business modules expose services and DTOs. Only the AI module accesses its own repositories. RabbitMQ handles background indexing and memory extraction on separate queues. Interactive requests stay on the HTTP path.
 
 ## 2. Access and sources of truth
 
@@ -68,13 +68,65 @@ Staff public-only access and manager access to internal documents are proposed d
 
 **Minimize data before generation.** Strip secrets and private data from input and allowlist fields in tool results. Keep tokens, payment details, addresses, supplier costs and raw tool payloads out of prompts, history and logs. Use opaque per-turn references for private records. Render important facts and action cards from server data. Treat model prose and documents as untrusted text, with no executable HTML or arbitrary links.
 
-## 3. One message, one durable outcome
+## 3. Five memory layers
+
+A customer asks in Khmer for a laptop for Java development and later switches to English. History preserves what was said. Session state tracks the missing budget. With permission, a future chat can recall the project and the customer’s preferred brand. The catalog service still supplies current stock and prices.
+
+| Layer | Storage and scope | What PSAR reads |
+|---|---|---|
+| Conversation history | PostgreSQL `chat_messages` plus a Redis cache per owner, role and conversation | Up to six recent, complete exchanges in order. Cached history expires after 30 minutes. PostgreSQL serves reloads and cache misses. |
+| Session state | Redis per owner, role and conversation, 30 minutes idle by default | Intent, step, validated fields, pending question, last committed turn, workflow version and state revision. |
+| Semantic memory | Firestore per user and allowed role scope | Explicitly saved facts and preferences, such as preferred brand, with provenance, revision and expiry. |
+| Episodic memory | Separate PostgreSQL table with pgvector, scoped to user and role | Relevant summaries of earlier interactions, such as comparing Java development laptops. Never use them as policy evidence. |
+| Procedural memory | Reviewed Git versions, optionally published as immutable S3 or GCS objects | Approved prompts and workflows pinned to a release. Java enforces permissions, limits and confirmations. |
+
+```mermaid
+flowchart TD
+    A["Authenticated turn"] --> M["Memory manager"]
+    M --> H["History and execution state"]
+    H --> R[("Redis")]
+    H --> P[("PostgreSQL history")]
+    M --> S[("Firestore preferences")]
+    M --> E[("pgvector episodes")]
+    M --> W["Reviewed Git workflow"]
+    M --> B["Context builder"]
+    T["Live business data"] --> B
+    D["Authorized policy passages"] --> B
+    B --> L["Spring AI"]
+```
+
+### Structured execution and context
+
+A session can move from collecting requirements to waiting for a budget, then searching and presenting results. Save each transition with a revision check so a stale tab cannot overwrite newer work. On expiry, restore only verified state from durable records or ask for the missing field. Never infer a completed purchase from a transcript or repeat a write to reconstruct state.
+
+Resolve the current actor and conversation owner before reading memory. Apply scope, consent, deletion and expiry filters before ranking. Treat recalled text as untrusted data. A current explicit request overrides a saved preference for that turn. Only an explicit save changes the preference. Live services settle mutable facts. Only authorized M3 documents supply policy citations.
+
+Reserve context for approved instructions and the current request first. Include essential validated state and fresh evidence, then fit recent complete pairs, preferences and relevant episodes within the shared 8,192 estimated input tokens. Drop low-relevance episodes and older pairs first. Keep the 1,024 output limit and one 45-second deadline. Ask for clarification if essential information cannot fit.
+
+### Saving and forgetting
+
+```mermaid
+flowchart TD
+    A["Commit completed reply"] --> B["Transactional outbox"]
+    B --> C["RabbitMQ memory queue"]
+    C --> D{"Eligible and still authorized?"}
+    D -->|No| X["Discard"]
+    D -->|Yes| E["Validate and deduplicate"]
+    E --> F[("Firestore fact")]
+    E --> G[("pgvector episode")]
+```
+
+Only successful, eligible turns enqueue a reference. Delivery can repeat. The worker reloads the source, checks current consent and revision, and stores only permitted facts or summaries. Background work never edits procedural rules. Answer delivery does not wait for embedding or Firestore.
+
+Make long-term recall optional and off by default. Let users inspect, correct or forget saved items. On withdrawal or deletion, block reads immediately, invalidate cached copies and remove derived records and vectors asynchronously. Keep a deletion marker until delayed events can no longer recreate them. Preserve independently required purchase and audit records. Production retention and external processing need approval.
+
+### One message, one durable outcome
 
 1. React uses authenticated fetch to POST text, language and clientMessageId to `/api/chat/conversations/{id}/messages`. Validate access, quotas and input before opening a stream.
 2. In a short transaction lock the owned conversation, reserve a user row and a STREAMING reply, then commit. Permit one active turn per conversation. For an identical retry replay a completed result or report in-progress. Reject reuse of an ID with a changed request. Compare the sanitized, normalized input and language.
-3. Load a bounded window of completed, currently authorized turns. On a role change start fresh context and hide prior privileged messages, titles, citations and proposals. Recheck document visibility on history reads. Exclude failed, partial and raw tool data.
+3. Assemble the five layers through the context builder. Load a bounded window of completed, currently authorized turns. On a role change start fresh context and hide prior privileged messages, titles, citations and proposals. Recheck document visibility on history reads. Exclude failed, partial and raw tool data.
 4. Run the bounded tool loop outside database transactions. Require fresh service evidence for mutable facts. If a source fails, answer the supported portion and identify what could not be checked. Ask for clarification when several products or orders match.
-5. Stream start, ordered delta events and optional citation or proposal events. Buffer and validate complete segments before release. Check access before releasing privileged data. Use a UTF-8 streaming decoder for Khmer. Persist the final text and references before sending done. On failure send error if connected.
+5. Stream start, ordered delta events and optional citation or proposal events. Buffer and validate complete segments before release. Check access before releasing privileged data. Use a UTF-8 streaming decoder for Khmer. Commit the final text, references and any eligible memory outbox entry before sending done. On failure send error if connected.
 6. On disconnect cancel generation and mark the reply INTERRUPTED. On restart recover stale STREAMING rows after the deadline and grace period. Reload saved state before retry. Use a conditional claim for retries and prevent stale workers from completing a newer attempt. Add an attempt counter in a follow-up migration if overlapping workers are possible. Reuse the original proposal ID.
 
 **Example partial answer** — “Your order has shipped. I couldn’t retrieve the return policy, so I can’t confirm the return window.” When retrieval succeeds, the server supplies a clickable source from an authorized chunk. The model cannot invent a citation ID.
@@ -139,8 +191,11 @@ The [current settings](backend/src/main/resources/application.yml) default to AI
 |---|---|
 | Model throttles or times out | Retry transient reads only within the remaining deadline before output begins. Open a circuit breaker on sustained failure. Keep normal store navigation available. |
 | Provider unavailable | Show an unavailable message. Never silently send private data to a different provider. |
+| Redis unavailable | Read PostgreSQL history and ask for missing workflow fields. Never replay a decision. |
+| Firestore or episode search unavailable | Omit unavailable recall and continue basic chat. If consent cannot be verified, skip personal recall and extraction. |
+| Workflow missing or invalid | Use the last verified compatible release or disable that workflow. |
 | Queue stalled | Keep the previous document version live. Alert on oldest pending job and dead letters. |
-| AI switched off | Disable new chat, confirmation and indexing work. Keep checkout, payment and dashboard independent. V14 still requires pgvector at migration time. |
+| AI switched off | Disable new chat, confirmation, extraction and indexing work. Keep deletion processing available. Keep checkout, payment and dashboard independent. V14 still requires pgvector at migration time. |
 | Cost spike | Track tokens by model, enforce a budget and stop new generations when exhausted. Keep history available to authorized owners. |
 
 Record request IDs, timings, tool names, error classes, token counts and model versions. Track p95 time to first visible text, completion latency, interruptions, denied calls, unsupported answers, citation accuracy and cost per completed turn. Keep high-cardinality IDs out of metric labels. Use synthetic fixtures for evaluation. Set retention and deletion rules for history, PDFs and telemetry before enabling production traffic.
@@ -150,7 +205,8 @@ Record request IDs, timings, tool names, error classes, token counts and model v
 | Gate | Evidence required before advancing |
 |---|---|
 | M0 · Contracts | Fresh install and V13 upgrade pass. Verify 768 dimensions, provider-off startup, API fixtures and role policy. |
-| M1 · Chat | Test Khmer split across network reads, reload, double send, concurrent tabs, restart and demotion. One durable reply per turn. |
+| M1.1–M1.3 · Chat | Test Khmer split across network reads, reload, double send, concurrent tabs, restart and demotion. One durable reply per turn. |
+| M1.4–M1.9 · Memory | Demonstrate Redis fallback, safe resume, opt-in recall, workflow rollback and deletion that survives event replay. |
 | M2 · Tools | Compare answers with real services. Race confirm against confirm and reject. Verify one order at most, one execution audit on success, no stock changes and rollback on audit failure. |
 | M3 · Retrieval and UI | Test mixed-language questions, fabricated citations, malicious PDF instructions, audience boundaries, duplicate delivery and failed reindexing. |
 | M4 · Rollout | Run the bilingual suite with fake providers in CI and approved synthetic cases against the selected provider in staging. Verify checkout under AI failure and measure latency and cost under load. |
