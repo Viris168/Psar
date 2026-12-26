@@ -77,6 +77,7 @@ export function useAuthState(): AuthState {
   return useSyncExternalStore(subscribeAuth, getAuthState)
 }
 
+export const DASHBOARD_ROLES: Role[] = ['ADMIN', 'MANAGER']
 export const STAFF_ROLES: Role[] = ['ADMIN', 'MANAGER', 'STAFF']
 
 export function isStaff(role: Role | undefined | null): boolean {

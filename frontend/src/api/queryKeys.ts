@@ -45,6 +45,7 @@ export const queryKeys = {
   subscription: (publicId: string) => ['subscriptions', 'detail', publicId] as const,
 
   // ---- Agent C: staff --------------------------------------------------------------------------
+  report: (name: string, params: object) => ['admin', 'reports', name, params] as const,
   adminOrdersAll: ['admin', 'orders'] as const,
   adminOrders: (query: object) => ['admin', 'orders', 'list', query] as const,
   adminOrder: (publicId: string) => ['admin', 'orders', 'detail', publicId] as const,

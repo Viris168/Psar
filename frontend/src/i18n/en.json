@@ -43,6 +43,33 @@
     "haveAccount": "Already have an account?",
     "loginLink": "Log in"
   },
+  "dashboard": {
+    "title": "Dashboard",
+    "apply": "Apply dates",
+    "period": "{{from}} – {{to}} · Cambodia time · Refunded orders excluded",
+    "invalid": "Choose a valid start and end date in order, up to 366 days inclusive.",
+    "revenue": "Revenue (USD)",
+    "delivered": "Delivered orders",
+    "sales": "Sales trends",
+    "DAY": "Daily",
+    "MONTH": "Monthly",
+    "table": "Sales data table",
+    "products": "Top-selling products",
+    "product": "Product",
+    "units": "Paid units sold",
+    "byProvince": "Delivered orders by province",
+    "province": "Province",
+    "byDelivery": "Delivered orders by delivery type",
+    "stock": "Current low stock",
+    "quantity": "In stock",
+    "minimum": "Minimum",
+    "refresh": "Refresh stock",
+    "firstPage": "First page",
+    "noSales": "No delivered orders in this period.",
+    "noProducts": "No paid units sold in this period.",
+    "noStock": "All products are above minimum stock.",
+    "failed": "Could not load this report."
+  },
   "admin": {
     "nav": {
       "orders": "Orders",
