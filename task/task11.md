@@ -285,27 +285,23 @@ These future integrations still need their own effect tests.
 
 **M1.4–M1.9 initial implementation on the chat branch.** The checklist below tracks full acceptance.
 The current slice supports laptop searches, a single preferred brand per role, and one Git workflow.
-No live memory service is required for basic chat. See [V16](../backend/src/main/resources/db/migration/V16__agent_memory.sql).
+No live memory service is required for basic chat. See [V16](../backend/src/main/resources/db/migration/V16__agent_memory.sql) and [V17](../backend/src/main/resources/db/migration/V17__semantic_memory_jsonb.sql).
 
 | Layer | How to exercise the initial implementation | Remaining verification |
 |---|---|---|
 | Redis history | Run `docker compose --profile memory up -d redis` and set `AI_REDIS_ENABLED=true`. Use private networking. | Real expiry, eviction, outage latency and failover |
 | Session | Ask for a laptop, then reply with a whole USD amount such as `800`. State expires after 30 minutes. | Live Redis compare-and-set races, more intents and M2 proposal reconciliation |
-| Preferences | Set `AI_FIRESTORE_PROJECT` and an emulator URL in `AI_FIRESTORE_EMULATOR`. Send `remember brand Lenovo` or `ចងចាំម៉ាក Lenovo` after opt-in. | Emulator and managed Firestore, credential and storage review |
+| Preferences | Opt in and send `remember brand Lenovo` or `ចងចាំម៉ាក Lenovo`. Open a new chat with RabbitMQ disabled and verify recall. | One-turn overrides, concurrent updates and production retention review |
 | Episodes | Point `OLLAMA_BASE_URL` to a controlled Ollama instance. Set `AI_EPISODE_MODEL` to a 768-dimensional model. Ask about a laptop for Java development. | pgvector ranking, bilingual evaluation, model migration and calibration of the provisional 0.75 threshold |
 | Procedures | Inspect `backend/src/main/resources/ai-knowledge/product-search-v1.yaml`. Deploy a reviewed Git revision. | Deployment rollback exercise and additional approved workflows |
 | Privacy and integration | In Profile, enable memory, inspect or correct a brand, forget a record and withdraw. Confirm an earlier job cannot restore a deleted preference. | Real broker outage, deletion deadlines, multi-instance races and cost review |
 
-For synthetic tests only, personal recall requires `AI_ENABLED=true`, a working chat model,
-`APP_MESSAGING_ENABLED=true`, `AI_PERSONAL_MEMORY_ENABLED=true` and at least one configured long-term
-adapter. Start PostgreSQL with vector and RabbitMQ. For a host-run backend, use the Spring property
-`app.messaging.enabled=true`. The Firestore adapter uses application default credentials outside
-emulator mode. Keep live use off until approvals are recorded. No credentials belong in Git.
+For synthetic tests, enable `AI_ENABLED=true` and `AI_PERSONAL_MEMORY_ENABLED=true`, configure a chat model and opt in through Profile. Semantic memory uses the existing PostgreSQL connection. Only episodic processing requires RabbitMQ, `APP_MESSAGING_ENABLED=true` and `AI_EPISODE_MODEL`. Keep live use off until approvals are recorded.
 
-PostgreSQL holds the item index, sanitized values, consent, source links and revisions. Firestore
-mirrors a scoped brand through a versioned document. A read requires matching revisions. Episodes
-store an allowlisted topic summary in PostgreSQL, and only eligible records participate in vector
-search. The initial consent and item lifetime is 90 days. An expiry sweep runs every 15 minutes.
+**V17 upgrade on the chat branch.** Stop older writers and workers before migration. V17 moves existing BRAND values from `value_text` into `ai_memory_items.semantic_data` as `{"key":"preferred_brand","value":"Lenovo"}`. It preserves IDs, source links, role, consent and record revisions, and expiry. Deleted values stay empty. The database checks the payload and enforces one BRAND per user and role. Retire any previous remote copies separately under the retention policy. V17 only changes PostgreSQL.
+
+The reply transaction saves preferences directly. Reads use the same consent and source filters as Profile. Corrections require the current revision. Only episodes retain a sanitized summary in `value_text` and use asynchronous vector indexing. Older preference jobs are ignored.
+The initial consent and item lifetime is 90 days. An expiry sweep runs every 15 minutes.
 A content-free tombstone blocks old deliveries. Corrections and deletion advance the context boundary
 so prior messages remain visible in history but leave future prompts. Redis invalidation is best effort,
 with revision checks and TTL as a fallback. Personalization does not authorize business actions.
@@ -346,7 +342,7 @@ Example after the customer asks for a laptop for Java development
 
 #### M1.6 · Semantic memory
 
-- [ ] Implement a backend-only Firestore adapter at `users/{userId}/memories/{memoryId}`. Store an allowlisted key, typed value, role scope, source turn, consent revision, record revision and timestamps including expiry. Use a stable ID per scoped preference. Require explicit permission to save. Do not infer enduring preferences from a single search.
+- [x] Store explicit, allowlisted brand preferences as PostgreSQL JSONB with a stable ID per user and role. Require opt-in, a completed source and a supported save command. Keep ordinary searches out of semantic memory.
 - [ ] Test remembering a preferred brand across conversations, correcting it, a one-turn override, expired consent and out-of-order updates. Block secrets, costs, payment data, addresses and raw tool results.
 
 #### M1.7 · Episodic memory
@@ -362,9 +358,9 @@ Example after the customer asks for a laptop for Java development
 #### M1.9 · Context, extraction and privacy
 
 - [ ] Compose `MemoryManager`, `MemoryPolicyService` and `ContextBuilder`. Resolve active identity from the server. Load scoped history and state, then eligible preferences and episodes. Keep instructions separate from untrusted data. Apply M1.2 budgets to the assembled prompt, including M2 evidence and M3 passages. Test oversized context and optional store outages.
-- [ ] Route `ai.memory.extract.requested` → `q.ai.memory`. Use a durable BIGINT job reference in the Phase 9 envelope. Insert the job and outbox event in the completed reply transaction. Reuse relay retries and dead-letter handling. Deduplicate by source turn and memory kind. Recheck consent, source existence, active role and deletion revision on every replay. Never send raw chat in a broker payload.
+- [ ] Route only episode jobs through `ai.memory.extract.requested` → `q.ai.memory`. Use a durable BIGINT job reference in the Phase 9 envelope. Insert the job and outbox event in the completed reply transaction. Reuse relay retries and dead-letter handling. Deduplicate by source turn and memory kind. Recheck consent, source existence, active role and deletion revision on every replay. Never send raw chat in a broker payload.
 - [ ] Authenticated API under `/api/chat/memory` includes GET and PUT `/consent`, paged GET `/items`, PATCH and DELETE `/items/{id}`, and DELETE `/items` for forget-all. Derive the owner from authentication. Return 404 on foreign IDs. Corrections must invalidate stale embeddings. Show status and controls in both languages.
-- [ ] Record withdrawal and deletion in PostgreSQL before acknowledging them. Suppress affected reads immediately, purge Redis, Firestore and vectors with retryable jobs and reject stale writes. Cascade source deletion to derivatives. Test forget-all during a broker outage followed by replay. Keep personal recall disabled until retention, deletion and external processing are approved.
+- [ ] Record withdrawal and deletion in PostgreSQL before acknowledging them. Suppress affected reads immediately, clear JSONB and vectors transactionally, invalidate Redis by revision and reject stale writes. Cascade source deletion to derivatives. Test forget-all during a broker outage followed by replay. Keep personal recall disabled until retention, deletion and external processing are approved.
 
 ### Build
 
@@ -464,7 +460,7 @@ Run affected suites and commit only owned files before handoff.
 
 ## M4 verification
 
-- Exercise real Redis expiry, the Firestore emulator, pgvector episode retrieval and RabbitMQ redelivery with synthetic accounts. Verify workflow rollback and record deletion evidence.
+- Exercise real Redis expiry, PostgreSQL JSONB upgrades and corrections, pgvector episode retrieval and RabbitMQ redelivery with synthetic accounts. Verify workflow rollback and record deletion evidence.
 - Backend: run `./mvnw test` and `./mvnw verify` with PostgreSQL/pgvector and RabbitMQ Testcontainers.
 - Frontend: run `npm test`, `npm run lint` and `npm run build`. Check both layouts on desktop and mobile.
 - Record the tested commit, suite counts, first-response latency, retrieval quality on the bilingual

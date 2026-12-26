@@ -192,7 +192,7 @@ public class ConversationService {
         if (jdbc.update("""
                 update chat_messages set status='COMPLETED', content=? where id=? and attempt=? and status='STREAMING'
                 """, text, turn.replyId(), turn.attempt()) == 0) return false;
-        policies.ifAvailable(policy -> policy.enqueue(turn));
+        policies.ifAvailable(policy -> policy.recordCompletedTurn(turn));
         jdbc.update("update chat_conversations set updated_at=current_timestamp, memory_revision=memory_revision+1 where id=?",
                 turn.conversationId());
         long revision = jdbc.queryForObject("select memory_revision from chat_conversations where id=?",

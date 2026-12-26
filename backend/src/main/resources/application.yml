@@ -68,8 +68,6 @@ app:
       redis-host: ${AI_REDIS_HOST:localhost}
       redis-port: ${AI_REDIS_PORT:6379}
       personal-enabled: ${AI_PERSONAL_MEMORY_ENABLED:false}
-      firestore-project: ${AI_FIRESTORE_PROJECT:}
-      firestore-emulator: ${AI_FIRESTORE_EMULATOR:}
       episode-model: ${AI_EPISODE_MODEL:}
       min-similarity: ${AI_MIN_SIMILARITY:0.75}
   cors:

@@ -90,6 +90,7 @@ class ChatControllerTest {
         @Bean
         JdbcTemplate jdbc(DriverManagerDataSource db) throws IOException {
             var jdbc = new JdbcTemplate(db);
+            jdbc.execute("create domain jsonb as varchar(256)");
             jdbc.execute("create table users(id bigint primary key)");
             jdbc.execute("insert into users values(1),(2)");
             // Run just the conversation portion of V14, adapting PostgreSQL-only types and indexes.
@@ -107,6 +108,8 @@ class ChatControllerTest {
                     .getContentAsString(StandardCharsets.UTF_8)
                     .split("-- A deleted source")[0].replace("TIMESTAMPTZ","timestamp with time zone").replace("vector(768)","varchar");
             for (String statement : memory.split(";")) if (!statement.isBlank()) jdbc.execute(statement);
+            // H2 stores the serialized payload. AiMigrationTest covers PostgreSQL JSONB constraints.
+            jdbc.execute("alter table ai_memory_items add column semantic_data jsonb");
             return jdbc;
         }
     }
@@ -492,9 +495,8 @@ class ChatControllerTest {
     }
 
     @Test
-    void consentCorrectionIsolationAndWithdrawalSurviveRedelivery() throws Exception {
+    void semanticMemoryIsLocalScopedAndRevocable() throws Exception {
         String path = "/api/chat/memory";
-        when(stores.brandsEnabled()).thenReturn(true);
         String owner = "Bearer user1";
         mvc.perform(get(path + "/consent")).andExpect(status().isUnauthorized());
         mvc.perform(put(path + "/consent").header("Authorization",owner).contentType("application/json")
@@ -504,13 +506,12 @@ class ChatControllerTest {
         var turn = (ConversationService.Turn) conversations.reserve(1,chat.id(),request,budget());
         assertThat(conversations.complete(turn,"OK",budget())).isTrue();
         assertThat(conversations.reserve(1,chat.id(),request,budget())).isInstanceOf(ConversationService.Replay.class);
-        verify(outbox,times(1)).publish(any());
+        verifyNoInteractions(outbox);
         var id = jdbc.queryForObject("select id from ai_memory_items",UUID.class);
-        var worker = new MemoryWorker(jdbc,stores,policy,actors,mapper);
-        long firstJob = jdbc.queryForObject("select id from ai_memory_jobs",Long.class);
-        worker.process(firstJob);
-        verify(stores).sync(eq(1L),eq(id),eq(1L),eq("Lenovo"),eq("CUSTOMER"),anyLong(),anyString(),eq(turn.replyId()));
-        when(stores.brand(1,id,1)).thenReturn("Lenovo");
+        assertThat(jdbc.queryForObject("select value_text from ai_memory_items",String.class)).isNull();
+        var data = mapper.readTree(jdbc.queryForObject("select semantic_data from ai_memory_items",String.class));
+        assertThat(data.path("key").asText()).isEqualTo("preferred_brand");
+        assertThat(data.path("value").asText()).isEqualTo("Lenovo");
         var second = conversations.create(1);
         var followup = (ConversationService.Turn) conversations.reserve(1,second.id(),
                 new SendMessage(UUID.randomUUID(),"new computer","en"),budget());
@@ -521,17 +522,43 @@ class ChatControllerTest {
                 .andExpect(status().isNotFound());
         mvc.perform(patch(path + "/items/" + id).header("Authorization",owner).contentType("application/json")
                 .content("{\"value\":\"Dell\",\"revision\":1}")).andExpect(status().isNoContent());
+        mvc.perform(patch(path + "/items/" + id).header("Authorization",owner).contentType("application/json")
+                .content("{\"value\":\"Apple\",\"revision\":1}")).andExpect(status().isConflict());
+        mvc.perform(get(path + "/items").header("Authorization",owner))
+                .andExpect(jsonPath("$.content[0].value").value("Dell"));
         mvc.perform(put(path + "/consent").header("Authorization",owner).contentType("application/json")
                 .content("{\"enabled\":false}")).andExpect(status().isOk());
         mvc.perform(get(path + "/items").header("Authorization",owner))
                 .andExpect(jsonPath("$.totalElements").value(0));
-        worker.process(firstJob);
-        verify(stores,times(1)).sync(anyLong(),any(),anyLong(),any(),any(),anyLong(),any(),any());
-        worker.process(jdbc.queryForObject("select max(id) from ai_memory_jobs",Long.class));
-        verify(stores).sync(eq(1L),eq(id),eq(3L),isNull(),anyString(),anyLong(),anyString(),any());
-        assertThat(memory.prompt(followup)).extracting(Message::getText).noneMatch(text -> text.contains("Lenovo"));
-        assertThat(jdbc.queryForObject("select deleted from ai_memory_items",Boolean.class)).isTrue();
-        assertThat(jdbc.queryForObject("select count(*) from ai_memory_jobs",Long.class)).isEqualTo(3);
+        verifyNoInteractions(outbox);
+        assertThat(jdbc.queryForObject("select semantic_data from ai_memory_items",String.class)).isNull();
+        assertThat(jdbc.queryForObject("select count(*) from ai_memory_jobs",Long.class)).isZero();
+        assertThat(memory.prompt(followup)).extracting(Message::getText)
+                .noneMatch(text -> text.contains("Lenovo") || text.contains("Dell"));
+    }
+
+    @Test
+    void semanticRecallAndReplacementWorkWithMessagingDisabled() {
+        org.springframework.test.util.ReflectionTestUtils.setField(policy, "messaging", false);
+        try {
+            policy.consent(1,true);
+            var chat = conversations.create(1);
+            for (String brand : java.util.List.of("Lenovo", "Dell")) {
+                var turn = (ConversationService.Turn) conversations.reserve(1,chat.id(),
+                        new SendMessage(UUID.randomUUID(),"ចងចាំម៉ាក " + brand,"km"),budget());
+                assertThat(conversations.complete(turn,"OK",budget())).isTrue();
+            }
+            var next = (ConversationService.Turn) conversations.reserve(1,conversations.create(1).id(),
+                    new SendMessage(UUID.randomUUID(),"new computer","en"),budget());
+            assertThat(memory.prompt(next)).extracting(Message::getText)
+                    .anyMatch(text -> text.contains("Dell")).noneMatch(text -> text.contains("Lenovo"));
+            assertThat(jdbc.queryForObject("select revision from ai_memory_items",Long.class)).isEqualTo(2);
+            policy.forgetAll(1);
+            assertThat(jdbc.queryForObject("select semantic_data from ai_memory_items",String.class)).isNull();
+            verifyNoInteractions(outbox,stores);
+        } finally {
+            org.springframework.test.util.ReflectionTestUtils.setField(policy, "messaging", true);
+        }
     }
 
     @Test

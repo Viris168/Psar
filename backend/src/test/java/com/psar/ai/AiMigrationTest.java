@@ -34,6 +34,19 @@ class AiMigrationTest {
             assertThat(migration.migrate().migrationsExecuted).isZero();
             if (!upgrade) jdbc.queryForObject(userSql, Long.class, "owner@psar.test");
             Long owner = jdbc.queryForObject("select id from users where email='owner@psar.test'", Long.class);
+            jdbc.update("""
+                    insert into ai_memory_items(id,user_id,actor_role,kind,consent_revision,revision,value_text,expires_at)
+                    values (gen_random_uuid(),?,'ADMIN','BRAND',1,2,'Lenovo',now()+interval '1 day')
+                    """, owner);
+            var semantic = Flyway.configure().dataSource(db).target("17").load();
+            assertThat(semantic.migrate().migrationsExecuted).isOne();
+            assertThat(semantic.migrate().migrationsExecuted).isZero();
+            assertThat(jdbc.queryForObject("""
+                    select semantic_data->>'value' from ai_memory_items
+                    where value_text is null and revision=2 and semantic_data->>'key'='preferred_brand'
+                    """, String.class)).isEqualTo("Lenovo");
+            assertThatThrownBy(() -> jdbc.update("update ai_memory_items set semantic_data='{}'::jsonb"))
+                    .isInstanceOf(DataIntegrityViolationException.class);
             Long other = jdbc.queryForObject(userSql, Long.class, "other@psar.test");
             UUID chat = jdbc.queryForObject("insert into chat_conversations(user_id) values (?) returning id",
                     UUID.class, owner);

@@ -58,13 +58,13 @@ Run from backend with a working container runtime.
 
 ### Long-term memory
 
-- [ ] M1.6 · Save explicit, opt-in preferences in Firestore. Demonstrate correction and a temporary override in a new conversation.
+- [ ] M1.6 · Save explicit, opt-in preferences in PostgreSQL JSONB (V17). Verify migration, cross-chat recall, correction, a temporary override and deletion with messaging disabled.
 - [ ] M1.7 · Retrieve relevant experience summaries from PostgreSQL with pgvector. Test bilingual paraphrases, unrelated questions, role changes and account isolation.
 - [ ] M1.8 · Load approved Git workflows, optionally through S3 or GCS. Reject invalid versions and roll back without weakening Java permission checks.
 
 ### Integration and privacy
 
-- [ ] M1.9 · Assemble authorized context within the existing budget. Publish extraction through the transactional outbox and RabbitMQ. Verify opt-out, deletion, duplicate delivery and recovery from an unavailable store.
+- [ ] M1.9 · Assemble authorized context within the existing budget. Publish episode extraction through the transactional outbox and RabbitMQ. Verify opt-out, deletion, duplicate delivery and recovery from an unavailable store.
 
 **Demo** — Ask in Khmer for a laptop for Java development. Save a brand with consent. In a new English chat, verify the saved brand and earlier use case. Confirm a second account sees neither. Delete the memory while RabbitMQ is offline, restore delivery and prove replay cannot recreate it.
 
@@ -92,7 +92,7 @@ Run from backend with a working container runtime.
 |---|---|---|
 | 1 | Integrated build | Run the [full walkthrough](task11.md#end-to-end-walkthrough) with real services and controlled providers |
 | 2 | Quality and cost report | Record tool accuracy, supported policy answers, first visible response p95, tokens and cost by language, model and sample size |
-| 3 | Recovery rehearsal | Interrupt provider, broker, worker, Redis and Firestore. Replay a deleted memory event. Disable AI and verify checkout, payments, staff orders and dashboard |
+| 3 | Recovery rehearsal | Interrupt provider, broker, worker and Redis. Verify JSONB recall during broker downtime and replay a deleted episode job. Disable AI and verify checkout, payments, staff orders and dashboard |
 | 4 | Fixes and regression | Rerun affected checks and full suites. Attach results to the tested commit |
 | 5 | Release decision | Review evidence, document rollback and update phase status only on approval |
 
@@ -119,7 +119,7 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M1.1–M1.2 | Chat branch `7183965` and `183e5e3` · 56 focused tests passed at M1.2 | Offline checks passed |
 | M1.3 | 61 focused tests passed, including retry races and disconnect. PostgreSQL 16 standalone restart and V15 checked separately. | Offline checks passed |
 | M1.4–M1.5 | Cache and state unit tests passed. Live Redis checks pending | In progress |
-| M1.6–M1.7 | Consent, correction and isolation tested with fakes. Live adapter checks pending | In progress |
+| M1.6–M1.7 | V17 backfill checked on PostgreSQL 16. 67 focused tests passed, including cross-chat recall with messaging disabled, correction and isolation. Live pgvector checks pending | In progress |
 | M1.8–M1.9 | Packaged workflow and delayed delivery tests. Live rollback and broker rehearsal pending | In progress |
 | M2 | Service comparisons, race tests and audit counts | Pending |
 | M3 | Citation checks, recovery log and UI walkthrough | Pending |

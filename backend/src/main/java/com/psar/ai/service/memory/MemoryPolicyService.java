@@ -1,5 +1,6 @@
 package com.psar.ai.service.memory;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.config.AiProperties;
 import com.psar.ai.service.chat.ConversationService.Turn;
 import com.psar.ai.service.tool.Actor;
@@ -24,6 +25,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class MemoryPolicyService {
     private final JdbcTemplate jdbc;
+    private final ObjectMapper mapper;
     private final Clock clock;
     private final org.springframework.context.ApplicationEventPublisher events;
     private final Actor.Resolver actors;
@@ -47,7 +49,7 @@ public class MemoryPolicyService {
             """;
 
     public boolean available() {
-        return ai.enabled() && enabled && messaging && (stores.brandsEnabled() || stores.episodesEnabled());
+        return ai.enabled() && enabled;
     }
 
     private OffsetDateTime now() { return OffsetDateTime.now(clock); }
@@ -117,17 +119,17 @@ public class MemoryPolicyService {
 
     private void erase(UUID id) {
         jdbc.update("delete from ai_episodic_memories where id=?", id);
-        jdbc.update("update ai_memory_items set deleted=true,value_text=null,revision=revision+1 where id=?", id);
-        publish(id);
+        jdbc.update("update ai_memory_items set deleted=true,value_text=null,semantic_data=null,revision=revision+1 where id=?", id);
     }
 
     public PageResponse<Item> items(long user, Pageable requested) {
         String role = actors.requireActive(user).role().name();
         var page = PageRequest.of(requested.getPageNumber(), Math.min(requested.getPageSize(),100));
         long count = jdbc.queryForObject("select count(*)" + LIVE, Long.class, user, role);
-        var rows = jdbc.query("select i.id,i.kind,i.value_text,i.revision,i.expires_at" + LIVE
+        var rows = jdbc.query("select i.id,i.kind,i.value_text,i.revision,i.expires_at,i.semantic_data" + LIVE
                 + " order by i.updated_at desc,i.id limit ? offset ?", (r,n) -> new Item(r.getObject(1,UUID.class),
-                r.getString(2),r.getString(3),r.getLong(4),r.getTimestamp(5).toInstant()),
+                r.getString(2),"BRAND".equals(r.getString(2)) ? readBrand(r.getString(6)) : r.getString(3),
+                r.getLong(4),r.getTimestamp(5).toInstant()),
                 user,role,page.getPageSize(),page.getOffset());
         return PageResponse.from(new PageImpl<>(rows,page,count));
     }
@@ -143,15 +145,14 @@ public class MemoryPolicyService {
             if (!available() || !kinds.getFirst().equals("BRAND") || !BRANDS.contains(value))
                 throw new BadRequestException("Unsupported preference");
             if (jdbc.update("""
-                    update ai_memory_items set value_text=?,revision=revision+1,updated_at=current_timestamp
+                    update ai_memory_items set semantic_data=cast(? as jsonb),revision=revision+1,updated_at=current_timestamp
                     where id=? and revision=? and not deleted
-                    """, value,id,revision) != 1) throw new ConflictException("Memory changed");
-            publish(id);
+                    """, brandJson(value),id,revision) != 1) throw new ConflictException("Memory changed");
         }
         invalidate(user);
     }
 
-    private void publish(UUID id) {
+    private void publishEpisode(UUID id) {
         jdbc.update("""
                 insert into ai_memory_jobs(item_id,revision)
                 select id,revision from ai_memory_items where id=?
@@ -161,6 +162,22 @@ public class MemoryPolicyService {
                 where i.id=?
                 """, Long.class, id);
         outbox.publish(new DomainEvent(Route.MEMORY_EXTRACT,new DomainEvent.MemoryJob(job)));
+    }
+
+    private String brandJson(String brand) {
+        return mapper.createObjectNode().put("key","preferred_brand").put("value",brand).toString();
+    }
+
+    private String readBrand(String json) {
+        if (json == null) return "";
+        try {
+            var data = mapper.readTree(json);
+            String value = data.path("value").asText("");
+            if ("preferred_brand".equals(data.path("key").asText()) && BRANDS.contains(value)) return value;
+        } catch (com.fasterxml.jackson.core.JsonProcessingException ignored) {
+            // Exclude malformed preferences from the prompt.
+        }
+        return "";
     }
 
     static String brandCommand(String text) {
@@ -177,12 +194,12 @@ public class MemoryPolicyService {
     }
 
     /** Called in the transaction that finishes a reply. No network access here. */
-    public void enqueue(Turn turn) {
+    public void recordCompletedTurn(Turn turn) {
         if (!available()) return;
         String brand = brandCommand(turn.input().text());
         String summary = episode(turn.input().text());
         boolean fact = brand != null;
-        if (fact ? !stores.brandsEnabled() : !stores.episodesEnabled() || summary == null) return;
+        if (!fact && (summary == null || !messaging || !stores.episodesEnabled())) return;
         long user = turn.actor().userId();
         String role = turn.actor().role().name();
         lock(user);
@@ -199,20 +216,19 @@ public class MemoryPolicyService {
             if (!existing.isEmpty()) {
                 var id = existing.getFirst();
                 jdbc.update("""
-                        update ai_memory_items set value_text=?,source_id=?,consent_revision=?,revision=revision+1,
+                        update ai_memory_items set semantic_data=cast(? as jsonb),source_id=?,consent_revision=?,revision=revision+1,
                             deleted=false,updated_at=current_timestamp,expires_at=? where id=?
-                        """,brand,turn.replyId(),revisions.getFirst(),now().plusDays(90),id);
-                publish(id);
+                        """,brandJson(brand),turn.replyId(),revisions.getFirst(),now().plusDays(90),id);
                 return;
             }
         }
         UUID id = UUID.randomUUID();
         jdbc.update("""
-                insert into ai_memory_items(id,user_id,actor_role,kind,source_id,consent_revision,revision,value_text,expires_at)
-                values (?,?,?,?,?,?,1,?,?)
+                insert into ai_memory_items(id,user_id,actor_role,kind,source_id,consent_revision,revision,value_text,semantic_data,expires_at)
+                values (?,?,?,?,?,?,1,?,cast(? as jsonb),?)
                 """,id,user,role,fact?"BRAND":"EPISODE",turn.replyId(),revisions.getFirst(),
-                fact?brand:summary,now().plusDays(90));
-        publish(id);
+                fact ? null : summary, fact ? brandJson(brand) : null, now().plusDays(90));
+        if (!fact) publishEpisode(id);
     }
 
     String recall(Turn turn) {
@@ -220,19 +236,15 @@ public class MemoryPolicyService {
         long user = turn.actor().userId();
         String role = turn.actor().role().name();
         StringBuilder data = new StringBuilder();
-        if (stores.brandsEnabled() && brandCommand(turn.input().text()) == null) {
-            try {
-                var facts = jdbc.query("select i.id,i.revision,i.value_text" + LIVE + " and i.kind='BRAND' limit 1",
-                        (r,n) -> new Item(r.getObject(1,UUID.class),"BRAND",r.getString(3),r.getLong(2),null),user,role);
-                for (var item : facts) {
-                    String value = stores.brand(user,item.id(),item.revision());
-                    if (BRANDS.contains(value) && value.equals(item.value()) &&
-                            jdbc.queryForObject("select count(*)" + LIVE + " and i.id=? and i.revision=?",
-                                    Long.class,user,role,item.id(),item.revision()) == 1) data.append("\nPreferred brand: ").append(value);
-                }
-            } catch (RuntimeException unavailable) { /* Skip unavailable preferences. */ }
+        if (brandCommand(turn.input().text()) == null) {
+            var facts = jdbc.queryForList("select i.semantic_data" + LIVE + " and i.kind='BRAND'",
+                    String.class,user,role);
+            for (String fact : facts) {
+                String value = readBrand(fact);
+                if (!value.isEmpty()) data.append("\nPreferred brand: ").append(value);
+            }
         }
-        if (stores.episodesEnabled() && consent(user).enabled()) {
+        if (messaging && stores.episodesEnabled() && consent(user).enabled()) {
             try {
                 String query = stores.vector(turn.input().text());
                 var summaries = jdbc.queryForList("""
