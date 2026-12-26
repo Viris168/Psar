@@ -4,6 +4,9 @@ A manager opens the dashboard, selects a month and sees how many orders were del
 revenue they generated and which products sold most. The manager can compare provinces and delivery
 types, then check what needs restocking today. Switching from days to months preserves the totals.
 
+**Integrated on task10/m4.** M0 `81b2f41` is the common base. A `ab2e94a`, B `1d382b1`
+and C `5e6306b` merged in that order through `71752cb`. See [verification](#m4-verification).
+
 Read first: [CLAUDE.md](../CLAUDE.md) (Modules, Frontend, Testing), [PRD.md](../PRD.md) §2.1,
 §3.12 and week 21, [Task 4](task4.md) (order lifecycle), [Task 5](task5.md) (payments) and
 [Task 9 jobs](task9-jobs.md) (daily summary). Check the current code before copying examples.
@@ -229,11 +232,43 @@ a controlled clock and fake payments. Run affected tests before handing off.
 
 ## M4 verification
 
-- In backend run `./mvnw test` and `./mvnw verify` with Docker available for Testcontainers.
-- In frontend run `npm test`, `npm run lint` and `npm run build`.
-- Inspect PostgreSQL query plans for a busy month and the maximum range on representative test data.
-  Record row counts, timings and any index decisions. Verify the dashboard with the broker offline.
-- Record the tested commit, suite results, walkthrough outcomes and remaining limitations here.
+Tested the combined code at `71752cb` on the integration branch. No changes to payment code
+from the separate main working tree were included.
+
+- Both `./mvnw test` and `./mvnw verify` passed 932 tests each with no skips.
+- `npm test` passed 93 tests. Lint and the production build passed. Vite warned about the
+  713 kB main JavaScript bundle before gzip. The run reused Agent C's installed dependencies.
+- A temporary Chromium harness served the built frontend and sent API calls to Spring Boot with
+  a disposable PostgreSQL 16 database, scheduling off and an unreachable RabbitMQ port.
+  The test logged in through the API, then loaded the dashboard using the refresh session.
+- MANAGER at 1366 px and ADMIN in Khmer at 375 px saw two deliveries and $20.50.
+  Monthly grouping preserved the amount. January alone showed $12.50. Restoring both days
+  restored $20.50. Products ranked B then A and both breakdowns counted two.
+- Adding one unit through the inventory adjustment API removed A on stock refresh without
+  changing sales. A simulated province HTTP 503 recovered on retry in Khmer. Neither viewport
+  had horizontal page overflow.
+- STAFF and CUSTOMER received 403 and anonymous requests received 401 on all five endpoints.
+  Direct dashboard navigation redirected all three. STAFF could still load the orders API.
+
+### Query review
+
+PostgreSQL 16, EXPLAIN ANALYZE with buffers, single local samples. A rolled-back transaction
+added 36,600 deliveries across leap year 2024, 109,800 history rows and 73,200 items across
+two products and 25 province labels. The M0 fixture remained present. These are SQL timings
+for the data queries, excluding separate page counts, catalog lookups and network time.
+
+| Query | January (31 days) | Full year (366 days) |
+|---|---:|---:|
+| Daily sales | 23.8 ms | 79.1 ms |
+| Top products | 32.7 ms | 217.6 ms |
+| Province | 24.8 ms | 90.7 ms |
+| Delivery type | 19.2 ms | 68.8 ms |
+
+The first-delivery aggregate scanned history for both ranges to avoid counting repeat events.
+The annual product query used a 4,160 kB external merge sort. No index migration was added.
+Before scaling, repeat with realistic catalog diversity and concurrent requests. Check the cost
+of sorting item snapshots and retrieving large ties. The existing-data history check below
+is still required on the rollout database.
 
 ## Done when
 
@@ -242,9 +277,9 @@ a controlled clock and fake payments. Run affected tests before handing off.
   The PostgreSQL fixture verified the midnight boundary, repeated delivery and refund exclusion.
 - [ ] Check existing delivery history before rollout. Local Compose PostgreSQL was offline and
   the default localhost login failed. The existing-data count remains unknown.
-- [ ] M1 — Sales totals and date boundaries verified in PostgreSQL.
-- [ ] M2 — Product rankings, breakdowns and current stock verified.
-- [ ] M3 — English and Khmer dashboard passes role, filter and accessibility tests.
-- [ ] M4 — Live walkthrough, query review and regression suites pass.
-- [ ] Document report semantics and deferred P2 export. Update architecture.md and CLAUDE.md
+- [x] M1 — Sales totals and date boundaries verified in PostgreSQL.
+- [x] M2 — Product rankings, breakdowns and current stock verified.
+- [x] M3 — English and Khmer dashboard passes role, filter and accessibility tests.
+- [x] M4 — Live walkthrough, query review and regression suites pass.
+- [x] Document report semantics and deferred P2 export. Update architecture.md and CLAUDE.md
       to Phase 10 done, next Phase 11 (AI chatbot).

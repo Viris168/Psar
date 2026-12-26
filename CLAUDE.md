@@ -48,7 +48,11 @@ Swagger UI: `http://localhost:8080/swagger-ui.html` · RabbitMQ UI: `http://loca
 
 ## Current phase
 
-**Phase 9 integrated and tested. Next up is Phase 10 (Dashboard).** V13 adds the transactional outbox.
+**Phase 10 dashboard integrated and tested. Next up is Phase 11 (AI chatbot).**
+ADMIN and MANAGER use `/admin/dashboard`. See `task/task10.md` for reporting rules,
+verification and the delivery history check before rollout. Excel export remains P2.
+
+Phase 9 V13 adds the transactional outbox.
 The relay, queued notification consumers and job workers are opt-in. See `README.md` for the three flags,
 `task/task9-messaging-operations.md` for safe rollout and recovery, and `task/task9-jobs.md` for scheduling
 and Telegram. Keep Telegram off unless verified admin destinations are configured.

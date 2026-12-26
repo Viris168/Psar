@@ -2,7 +2,16 @@
 
 **Project:** Psar — online store + inventory + AI assistant (Cambodia)
 **Style:** Modular monolith, event-driven background work
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-26
+
+**Current phase** — Phase 10 dashboard integrated. Phase 11 AI chatbot is next.
+
+ADMIN and MANAGER use `/admin/dashboard`. The order module serves read-only sales, product,
+province and delivery reports under `/api/admin/reports`. They share the first delivery timestamp
+for currently delivered orders, Phnom Penh calendar dates and stored USD totals. Later refunds
+remove sales from the original period. Catalog services resolve public product IDs in bulk.
+Current stock comes independently from `/api/admin/inventory/low-stock`. Dashboard reads
+require no broker. Excel export remains P2. See [Task 10](task/task10.md#step-0-handoff).
 
 See `PRD.md` for product requirements and `essential-architecture.md` for the one-page summary.
 
