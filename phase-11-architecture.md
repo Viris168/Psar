@@ -6,7 +6,7 @@
 
 A customer can ask “Has my order shipped, and can I return it?” in one turn. PSAR checks the order through the customer's account and retrieves the relevant policy separately. It can show the shipping status even when no policy is available. A manager can turn a low-stock report into a purchase proposal. Only the manager's explicit decision in a private form can create an order.
 
-This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. Recovery and the additional stores below are planned work. The linked PDF and PNG predate this design.
+This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. M1.3 adds V15 for recovery. The chat branch now includes an [initial memory implementation](task/task11.md#memory-implementation-contracts) with V16 and V17. The additional stores are optional and live integration checks remain open. The linked PDF and PNG predate this design.
 
 ## 1. Runtime boundaries
 
@@ -76,7 +76,7 @@ A customer asks in Khmer for a laptop for Java development and later switches to
 |---|---|---|
 | Conversation history | PostgreSQL `chat_messages` plus a Redis cache per owner, role and conversation | Up to six recent, complete exchanges in order. Cached history expires after 30 minutes. PostgreSQL serves reloads and cache misses. |
 | Session state | Redis per owner, role and conversation, 30 minutes idle by default | Intent, step, validated fields, pending question, last committed turn, workflow version and state revision. |
-| Semantic memory | Firestore per user and allowed role scope | Explicitly saved facts and preferences, such as preferred brand, with provenance, revision and expiry. |
+| Semantic memory | PostgreSQL JSONB in `ai_memory_items.semantic_data`, scoped to user and role | Explicitly saved facts and preferences, such as preferred brand, with provenance, revision and expiry. |
 | Episodic memory | Separate PostgreSQL table with pgvector, scoped to user and role | Relevant summaries of earlier interactions, such as comparing Java development laptops. Never use them as policy evidence. |
 | Procedural memory | Reviewed Git versions, optionally published as immutable S3 or GCS objects | Approved prompts and workflows pinned to a release. Java enforces permissions, limits and confirmations. |
 
@@ -86,7 +86,7 @@ flowchart TD
     M --> H["History and execution state"]
     H --> R[("Redis")]
     H --> P[("PostgreSQL history")]
-    M --> S[("Firestore preferences")]
+    M --> S[("PostgreSQL JSONB preferences")]
     M --> E[("pgvector episodes")]
     M --> W["Reviewed Git workflow"]
     M --> B["Context builder"]
@@ -107,18 +107,20 @@ Reserve context for approved instructions and the current request first. Include
 
 ```mermaid
 flowchart TD
-    A["Commit completed reply"] --> B["Transactional outbox"]
-    B --> C["RabbitMQ memory queue"]
-    C --> D{"Eligible and still authorized?"}
-    D -->|No| X["Discard"]
-    D -->|Yes| E["Validate and deduplicate"]
-    E --> F[("Firestore fact")]
-    E --> G[("pgvector episode")]
+    A["Eligible completed reply"] --> B{"Memory type"}
+    B -->|Explicit preference| F[("PostgreSQL JSONB")]
+    B -->|Search episode| C["Summary and outbox job"]
+    C --> D["RabbitMQ"]
+    D --> E{"Source and consent still valid?"}
+    E -->|No| X["Discard"]
+    E -->|Yes| G[("Embed and save in pgvector")]
 ```
 
-Only successful, eligible turns enqueue a reference. Delivery can repeat. The worker reloads the source, checks current consent and revision, and stores only permitted facts or summaries. Background work never edits procedural rules. Answer delivery does not wait for embedding or Firestore.
+The reply transaction saves an explicit brand as `{"key":"preferred_brand","value":"Lenovo"}`. A unique index permits one brand per user and role. Reads use the authenticated owner, role, current consent, live source and expiry. Corrections check the record revision. Semantic recall needs no broker, embeddings or additional database credentials.
 
-Make long-term recall optional and off by default. Let users inspect, correct or forget saved items. On withdrawal or deletion, block reads immediately, invalidate cached copies and remove derived records and vectors asynchronously. Keep a deletion marker until delayed events can no longer recreate them. Preserve independently required purchase and audit records. Production retention and external processing need approval.
+Only episodes enter the memory queue. The outbox carries a job ID. The worker ignores legacy preference jobs, rechecks authorization and revision, and deduplicates vector writes. Answer delivery does not wait for embedding.
+
+Make long-term recall optional and off by default. Let users inspect, correct or forget saved items. On withdrawal or deletion, block reads immediately, invalidate cached copies and clear JSONB values and remove vectors in the database transaction. Keep a deletion marker until delayed events can no longer recreate them. Preserve independently required purchase and audit records. Production retention and external processing need approval.
 
 ### One message, one durable outcome
 
@@ -126,8 +128,8 @@ Make long-term recall optional and off by default. Let users inspect, correct or
 2. In a short transaction lock the owned conversation, reserve a user row and a STREAMING reply, then commit. Permit one active turn per conversation. For an identical retry replay a completed result or report in-progress. Reject reuse of an ID with a changed request. Compare the sanitized, normalized input and language.
 3. Assemble the five layers through the context builder. Load a bounded window of completed, currently authorized turns. On a role change start fresh context and hide prior privileged messages, titles, citations and proposals. Recheck document visibility on history reads. Exclude failed, partial and raw tool data.
 4. Run the bounded tool loop outside database transactions. Require fresh service evidence for mutable facts. If a source fails, answer the supported portion and identify what could not be checked. Ask for clarification when several products or orders match.
-5. Stream start, ordered delta events and optional citation or proposal events. Buffer and validate complete segments before release. Check access before releasing privileged data. Use a UTF-8 streaming decoder for Khmer. Commit the final text, references and any eligible memory outbox entry before sending done. On failure send error if connected.
-6. On disconnect cancel generation and mark the reply INTERRUPTED. On restart recover stale STREAMING rows after the deadline and grace period. Reload saved state before retry. Use a conditional claim for retries and prevent stale workers from completing a newer attempt. Add an attempt counter in a follow-up migration if overlapping workers are possible. Reuse the original proposal ID.
+5. Stream start, ordered delta events and optional citation or proposal events. Buffer and validate complete segments before release. Check access before releasing privileged data. Use a UTF-8 streaming decoder for Khmer. Commit the final text, references and any saved preference or episode outbox entry before sending done. On failure send error if connected.
+6. On disconnect cancel generation and mark the reply INTERRUPTED. On restart recover stale STREAMING rows after the deadline and grace period. Reload saved state before retry. Use a conditional claim for retries and prevent stale workers from completing a newer attempt. V15 increments the attempt on each retry. Both completion and interruption check that revision. Reuse the original proposal ID.
 
 **Example partial answer** — “Your order has shipped. I couldn’t retrieve the return policy, so I can’t confirm the return window.” When retrieval succeeds, the server supplies a clickable source from an authorized chunk. The model cannot invent a citation ID.
 
@@ -192,7 +194,7 @@ The [current settings](backend/src/main/resources/application.yml) default to AI
 | Model throttles or times out | Retry transient reads only within the remaining deadline before output begins. Open a circuit breaker on sustained failure. Keep normal store navigation available. |
 | Provider unavailable | Show an unavailable message. Never silently send private data to a different provider. |
 | Redis unavailable | Read PostgreSQL history and ask for missing workflow fields. Never replay a decision. |
-| Firestore or episode search unavailable | Omit unavailable recall and continue basic chat. If consent cannot be verified, skip personal recall and extraction. |
+| Episode search unavailable | Keep PostgreSQL preferences available and omit episodes. If consent cannot be verified, skip personal recall and extraction. |
 | Workflow missing or invalid | Use the last verified compatible release or disable that workflow. |
 | Queue stalled | Keep the previous document version live. Alert on oldest pending job and dead letters. |
 | AI switched off | Disable new chat, confirmation, extraction and indexing work. Keep deletion processing available. Keep checkout, payment and dashboard independent. V14 still requires pgvector at migration time. |
