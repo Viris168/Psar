@@ -21,7 +21,7 @@ public class ChatMemory {
 
     record Pair(String question, String answer) {}
 
-    public record Input(String system, String text, int historyTokens) {}
+    public record Input(String system, String text, int historyTokens, String language) {}
 
     public static Input prepare(String text, String locale, int maxTokens) {
         String language = "km".equals(locale) ? "Khmer" : "English";
@@ -33,7 +33,7 @@ public class ChatMemory {
         int remaining = maxTokens - TurnBudget.tokens(system) - TurnBudget.tokens(text);
         if (remaining < 0) throw new BadRequestException("Message exceeds the context limit");
 
-        return new Input(system, text, remaining);
+        return new Input(system, text, remaining, locale);
     }
 
     public List<Message> prompt(Turn turn) {

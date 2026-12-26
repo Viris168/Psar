@@ -119,7 +119,7 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M1.1–M1.2 | Chat branch `7183965` and `183e5e3` · 56 focused tests passed at M1.2 | Offline checks passed |
 | M1.3 | 61 focused tests passed, including retry races and disconnect. PostgreSQL 16 standalone restart and V15 checked separately. | Offline checks passed |
 | M1.4 | Offline history checks and PostgreSQL 16 query checks passed. [Live Redis and PostgreSQL test](task11.md#m14--conversation-history-cache) pending Docker access | In progress |
-| M1.5 | Session state unit tests passed. Live Redis checks pending | In progress |
+| M1.5 | Bilingual laptop search, stale updates, role changes and read-only proposal recovery tested offline. [Live Redis race and expiry checks](task11.md#m15--structured-session-state) pending Docker access | In progress |
 | M1.6–M1.7 | V17 backfill checked on PostgreSQL 16. 67 focused tests passed, including cross-chat recall with messaging disabled, correction and isolation. Live pgvector checks pending | In progress |
 | M1.8–M1.9 | Packaged workflow and delayed delivery tests. Live rollback and broker rehearsal pending | In progress |
 | M2 | Service comparisons, race tests and audit counts | Pending |

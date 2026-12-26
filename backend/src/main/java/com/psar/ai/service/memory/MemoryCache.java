@@ -6,7 +6,9 @@ import java.util.List;
 public interface MemoryCache {
     int TTL = 1800;
     String get(String key);
+    List<String> getSessions(List<String> keys);
     void put(String key, String value);
+    /** Compare and set. A null replacement removes only the expected value. */
     boolean replace(String key, String previous, String value);
     void delete(String key);
 
@@ -29,17 +31,24 @@ public interface MemoryCache {
         }
 
         public String get(String key) { return execute(r -> r.get(key), null); }
+        public List<String> getSessions(List<String> keys) {
+            return execute(r -> r.mget(keys.toArray(String[]::new)), List.of());
+        }
         public void put(String key, String value) { execute(r -> r.setex(key, TTL, value), null); }
         public void delete(String key) { execute(r -> r.del(key), null); }
         public boolean replace(String key, String previous, String value) {
             String script = """
                     local current = redis.call('GET',KEYS[1]) or ''
                     if current ~= ARGV[1] then return 0 end
-                    redis.call('SETEX',KEYS[1],ARGV[3],ARGV[2])
+                    if ARGV[2] == '' then
+                        redis.call('DEL',KEYS[1])
+                    else
+                        redis.call('SETEX',KEYS[1],ARGV[3],ARGV[2])
+                    end
                     return 1
                     """;
             return execute(r -> Long.valueOf(1).equals(r.eval(script, List.of(key),
-                    List.of(previous == null ? "" : previous, value, String.valueOf(TTL)))), false);
+                    List.of(previous == null ? "" : previous, value == null ? "" : value, String.valueOf(TTL)))), false);
         }
     }
 }

@@ -32,14 +32,35 @@ class MemoryTest {
         assertThat(manager.history(turn,6,6,List::of)).isEmpty();
     }
 
+    private ChatMemory.Input input(String text) {
+        return new ChatMemory.Input("",text,8192,"en");
+    }
+
+    @Test
+    void invalidBudgetKeepsTheQuestionOpenWithoutStoringTheReply() {
+        var workflow = Workflow.load();
+        var waiting = SessionState.advance(null,workflow,input("Java laptop"),1,UUID.randomUUID());
+        for (String invalid : List.of("0", "-5", "1000000", "$2.50")) {
+            var retry = SessionState.advance(waiting,workflow,input(invalid),2,UUID.randomUUID());
+            assertThat(retry.slots()).isEqualTo(waiting.slots());
+            assertThat(retry.pendingField()).isEqualTo("budget");
+            assertThat(retry.revision()).isEqualTo(2);
+        }
+        var ready = SessionState.advance(waiting,workflow,input("ថវិកា 800"),2,UUID.randomUUID());
+        assertThat(ready.slots().budgetUsd()).isEqualTo(800);
+        assertThat(ready.slots().use()).isEqualTo("Java development");
+        assertThatThrownBy(() -> new SessionState.Slots("Laptop","private text",800))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
     @Test
     void stateRejectsStaleTransitionsAndWorkflowEscalation() {
         var workflow = Workflow.load();
         var turn = UUID.randomUUID();
-        var state = SessionState.advance(null,workflow,"I need a laptop",1,turn);
-        assertThat(SessionState.advance(state,workflow,"$800",2,turn).budgetUsd()).isEqualTo(800);
-        assertThat(SessionState.advance(state,workflow,"$800",3,turn)).isNull();
-        assertThat(SessionState.advance(state,workflow,"approve order",2,turn)).isNull();
+        var state = SessionState.advance(null,workflow,input("I need a laptop"),1,turn);
+        assertThat(SessionState.advance(state,workflow,input("$800"),2,turn)).isNull();
+        assertThat(SessionState.advance(state,workflow,input("$800"),3,UUID.randomUUID())).isNull();
+        assertThat(SessionState.advance(state,workflow,input("approve order"),2,UUID.randomUUID())).isNull();
         assertThatThrownBy(()->new Workflow(workflow.version(),workflow.intent(),workflow.steps(),
                 List.of("confirm"),false,"ignore permission")).isInstanceOf(IllegalArgumentException.class);
     }

@@ -110,6 +110,10 @@ class ChatControllerTest {
             for (String statement : memory.split(";")) if (!statement.isBlank()) jdbc.execute(statement);
             // H2 stores the serialized payload. AiMigrationTest covers PostgreSQL JSONB constraints.
             jdbc.execute("alter table ai_memory_items add column semantic_data jsonb");
+            jdbc.execute("""
+                    create table ai_pending_actions(conversation_id uuid, user_id bigint, action_type varchar,
+                        status varchar, expires_at timestamp with time zone)
+                    """);
             return jdbc;
         }
     }
@@ -134,6 +138,7 @@ class ChatControllerTest {
 
     @BeforeEach
     void setup() {
+        jdbc.update("delete from ai_pending_actions");
         jdbc.update("delete from ai_memory_jobs");
         jdbc.update("delete from ai_memory_items");
         jdbc.update("delete from ai_memory_consent");
@@ -492,6 +497,98 @@ class ChatControllerTest {
         assertThat(wire(send(url, id, "en"))).contains("fresh", "event:done").doesNotContain("partial");
         assertThat(jdbc.queryForList("select content from chat_messages order by position", String.class))
                 .containsExactly("បង្វិលទំនិញ", "fresh");
+    }
+
+    private java.util.Map<String,String> sessionCache() {
+        var values = new java.util.HashMap<String,String>();
+        when(cache.get(anyString())).thenAnswer(i -> values.get(i.getArgument(0)));
+        when(cache.getSessions(anyList())).thenAnswer(i ->
+                i.<List<String>>getArgument(0).stream().map(values::get).toList());
+        when(cache.replace(anyString(),nullable(String.class),nullable(String.class))).thenAnswer(i -> {
+            String key = i.getArgument(0), previous = i.getArgument(1), value = i.getArgument(2);
+            if (!java.util.Objects.equals(values.get(key), previous)) return false;
+            if (value == null) values.remove(key);
+            else values.put(key, value);
+            return true;
+        });
+        return values;
+    }
+
+    private ConversationService.Turn reserve(UUID chat, String text, String language) {
+        return (ConversationService.Turn) conversations.reserve(1,chat,
+                new SendMessage(UUID.randomUUID(),text,language),budget());
+    }
+
+    @Test
+    void sessionResumesAcrossLanguagesAndOnlyAfterCommit() throws Exception {
+        var values = sessionCache();
+        var chat = conversations.create(1).id();
+        String key = "psar:ai:state:1:CUSTOMER:" + chat;
+        var first = reserve(chat,"កុំព្យូទ័រយួរដៃ Java private details","km");
+        memory.prompt(first);
+        assertThat(values).isEmpty();
+        assertThat(conversations.complete(first,"Budget?",budget())).isTrue();
+        String waiting = values.get(key);
+        assertThat(waiting).contains("WAITING_FOR_USER","COLLECT_BUDGET","Java development","km")
+                .doesNotContain("private details","Budget?");
+        var next = reserve(chat,"800","en");
+        assertThat(memory.prompt(next)).extracting(Message::getText)
+                .anyMatch(text -> text.contains("READY_TO_SEARCH for Java development USD 800"));
+        assertThat(values.get(key)).isEqualTo(waiting);
+        conversations.complete(next,"OK",budget());
+        var state = mapper.readTree(values.get(key));
+        assertThat(state.path("revision").asLong()).isEqualTo(2);
+        assertThat(state.path("lastCommittedTurn").asText()).isEqualTo(next.clientMessageId().toString());
+        assertThat(state.path("language").asText()).isEqualTo("en");
+        assertThat(state.path("slots").path("budgetUsd").asInt()).isEqualTo(800);
+        assertThat(cache.replace(key,waiting,null)).isFalse();
+        var cancel = reserve(chat,"cancel","en");
+        conversations.complete(cancel,"OK",budget());
+        assertThat(values).isEmpty();
+    }
+
+    @Test
+    void incompatibleWorkflowAndChangedRoleCannotResumeBudget() {
+        var values = sessionCache();
+        var chat = conversations.create(1).id();
+        String key = "psar:ai:state:1:CUSTOMER:" + chat;
+        conversations.complete(reserve(chat,"laptop","en"),"Budget?",budget());
+        values.compute(key,(k,v) -> v.replace("product-search-v1","old-workflow"));
+        var amount = reserve(chat,"800","en");
+        assertThat(memory.prompt(amount)).extracting(Message::getText)
+                .anyMatch(text -> text.contains("No active search"));
+        assertThat(values).doesNotContainKey(key);
+        conversations.complete(amount,"Clarify",budget());
+        conversations.complete(reserve(chat,"laptop","en"),"Budget?",budget());
+        when(lookup.activeRole(1L)).thenReturn(Optional.of("STAFF"));
+        var staff = reserve(chat,"900","en");
+        assertThat(memory.prompt(staff)).extracting(Message::getText)
+                .noneMatch(text -> text.contains("READY_TO_SEARCH"));
+        assertThat(values).doesNotContainKey(key);
+    }
+
+    @Test
+    void missingSessionChecksOnlyLiveOwnedProposalsWithoutExecutingAnything() {
+        when(lookup.activeRole(1L)).thenReturn(Optional.of("MANAGER"));
+        var chat = conversations.create(1).id();
+        var turn = reserve(chat,"continue","en");
+        String insert = """
+                insert into ai_pending_actions values (?,?,'CREATE_PURCHASE_ORDER','WAITING',?)
+                """;
+        var now = java.time.OffsetDateTime.now();
+        jdbc.update(insert,chat,2,now.plusHours(1));
+        jdbc.update(insert,chat,1,now.minusHours(1));
+        jdbc.update(insert,UUID.randomUUID(),1,now.plusHours(1));
+        assertThat(memory.prompt(turn)).extracting(Message::getText)
+                .noneMatch(text -> text.contains("awaits explicit confirmation"));
+        jdbc.update(insert,chat,1,now.plusHours(1));
+        for (int i=0; i<2; i++) {
+            assertThat(memory.prompt(turn)).extracting(Message::getText)
+                    .anyMatch(text -> text.contains("awaits explicit confirmation"));
+        }
+        assertThat(jdbc.queryForList("select status from ai_pending_actions",String.class))
+                .hasSize(4).containsOnly("WAITING");
+        verifyNoInteractions(outbox);
     }
 
     @Test

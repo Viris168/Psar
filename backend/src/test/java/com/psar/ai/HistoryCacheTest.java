@@ -68,7 +68,7 @@ class HistoryCacheTest {
     }
 
     private List<String> prompt(long user, Actor.Role role) {
-        var turn = new Turn(new Actor(user,role),chat,request,reply,1,new ChatMemory.Input("system","next",8192));
+        var turn = new Turn(new Actor(user,role),chat,request,reply,1,new ChatMemory.Input("system","next",8192,"en"));
         return memory.prompt(turn).stream().map(Message::getText).toList();
     }
 

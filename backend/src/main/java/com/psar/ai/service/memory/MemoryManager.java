@@ -4,12 +4,14 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.service.chat.ConversationService.Turn;
 import com.psar.ai.service.memory.ChatMemory.Pair;
+import com.psar.ai.service.tool.Actor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -78,18 +80,51 @@ public class MemoryManager {
         return SessionState.laptop(t.input().text()) ? workflow.instruction() : "";
     }
 
+    private SessionState session(Turn t, long revision) {
+        var cache = caches.getIfAvailable();
+        if (cache == null) return null;
+        // Read all role keys in one round trip. Old roles may be cleared, never resumed.
+        String active = "psar:ai:state:" + scope(t);
+        var keys = Arrays.stream(Actor.Role.values())
+                .map(role -> "psar:ai:state:" + t.actor().userId() + ":" + role + ":" + t.conversationId())
+                .toList();
+        var values = cache.getSessions(keys);
+        SessionState current = null;
+        for (int i = 0; i < values.size(); i++) {
+            String raw = values.get(i);
+            if (raw == null) continue;
+            var prior = read(raw, SessionState.class);
+            if (prior != null && prior.revision() > revision) continue;
+            if (keys.get(i).equals(active) && prior != null && prior.revision() == revision
+                    && workflow.version().equals(prior.workflowVersion())) {
+                current = prior;
+            } else {
+                cache.replace(keys.get(i), raw, null);
+            }
+        }
+        return current;
+    }
+
     String context(Turn t, long revision) {
         if (t.attempt() > 1) return "";
-        var cache = caches.getIfAvailable();
         String state = "";
-        if (cache != null) {
-            var prior = read(cache.get("psar:ai:state:" + scope(t)), SessionState.class);
-            var next = SessionState.advance(prior, workflow, t.input().text(), revision + 1, t.clientMessageId());
-            if (next != null) state = "Laptop search: " + next.step()
-                    + (next.budgetUsd() == null ? "" : " USD " + next.budgetUsd());
+        var prior = session(t, revision);
+        var next = SessionState.advance(prior, workflow, t.input(), revision + 1, t.clientMessageId());
+        if (next != null) state = next.description();
+        else if (SessionState.amount(t.input().text())) state = "No active search. Ask what the amount is for.";
+        if (prior == null && t.actor().allows(Actor.Capability.PURCHASE_PROPOSAL) && hasPendingProposal(t)) {
+            state += "\nA purchase proposal awaits explicit confirmation. No purchase was executed by this turn.";
         }
         var policy = policies.getIfAvailable();
         return state + (policy == null ? "" : policy.recall(t));
+    }
+
+    private boolean hasPendingProposal(Turn t) {
+        return Boolean.TRUE.equals(jdbc.queryForObject("""
+                select exists(select 1 from ai_pending_actions
+                    where conversation_id=? and user_id=? and action_type='CREATE_PURCHASE_ORDER'
+                      and status='WAITING' and expires_at>current_timestamp)
+                """, Boolean.class, t.conversationId(), t.actor().userId()));
     }
 
     @TransactionalEventListener
@@ -113,10 +148,10 @@ public class MemoryManager {
             String previousState = cache.get(key);
             var prior = read(previousState, SessionState.class);
             if (prior != null && prior.revision() >= event.revision()) return;
-            var next = t.attempt() == 1 ? SessionState.advance(prior, workflow, t.input().text(),
+            var next = t.attempt() == 1 ? SessionState.advance(prior, workflow, t.input(),
                     event.revision(), t.clientMessageId()) : null;
             if (next != null || previousState != null) {
-                cache.replace(key, previousState, mapper.writeValueAsString(next));
+                cache.replace(key, previousState, next == null ? null : mapper.writeValueAsString(next));
             }
         } catch (JsonProcessingException ignored) { /* Missing state asks for fresh input. */ }
     }
