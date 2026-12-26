@@ -290,7 +290,7 @@ No live memory service is required for basic chat. See V16 and V17.
 | Layer | How to exercise the initial implementation | Remaining verification |
 |---|---|---|
 | Redis history | Run `docker compose --profile memory up -d redis` and set `AI_REDIS_ENABLED=true`. Use private networking. | Real expiry, eviction, outage latency and failover |
-| Session | Ask for a laptop, then reply with a whole USD amount such as `800`. State expires after 30 minutes. | Live Redis compare-and-set races, more intents and M2 proposal reconciliation |
+| Session | Ask for a laptop, then reply with a whole USD amount such as `800`. State expires after 30 minutes. | Live Redis compare-and-set races, expiry and M2 end-to-end proposal checks |
 | Preferences | Opt in and send `remember brand Lenovo` or `ចងចាំម៉ាក Lenovo`. Open a new chat with RabbitMQ disabled and verify recall. | One-turn overrides, concurrent updates and production retention review |
 | Episodes | Point `OLLAMA_BASE_URL` to a controlled Ollama instance. Set `AI_EPISODE_MODEL` to a 768-dimensional model. Ask about a laptop for Java development. | pgvector ranking, bilingual evaluation, model migration and calibration of the provisional 0.75 threshold |
 | Procedures | Inspect `backend/src/main/resources/ai-knowledge/product-search-v1.yaml`. Deploy a reviewed Git revision. | Deployment rollback exercise and additional approved workflows |
@@ -330,8 +330,13 @@ PostgreSQL 16 standalone checks passed for the history query, source deletion an
 
 #### M1.5 · Structured session state
 
-- [ ] Store a separate `psar:ai:state:{userId}:{role}:{conversationId}` record with 30-minute idle expiry. Use an atomic revision check for updates. Validate transitions and fields in Java. Persist only safe workflow progress.
-- [ ] Reject stale writes and clear incompatible state after role or workflow changes. On a miss recheck durable proposals and request missing inputs. Never use Redis as proof of approval, current privileges or remaining quota.
+- [x] Store a separate `psar:ai:state:{userId}:{role}:{conversationId}` record with 30-minute idle expiry. Use an atomic revision check for updates. Validate transitions and fields in Java. Persist only safe workflow progress.
+- [x] Validate revisions, workflow version, role and turn identity. Clear incompatible state using compare-and-delete. On a miss, ask what a standalone amount refers to. For authorized managers and admins, check PostgreSQL for an unexpired WAITING purchase proposal in the same account and conversation. This read cannot approve or replay a purchase.
+- [ ] Run `./mvnw test -Dtest=SessionRedisTest` from the chat branch backend with Docker. Verify that two competing tabs produce one winner, successful updates reset the 30-minute expiry, and an expired key rejects a late update.
+
+**Current scope.** A completed laptop request stores a category and optionally the Java development use case. A follow-up accepts whole USD amounts from 1 to 999999 in English or Khmer. Invalid numeric replies keep the budget question open. A new laptop request restarts collection. An unrelated completed turn clears the workflow. The language follows the latest committed turn. Redis never holds raw chat, approval decisions or quota in the session record.
+
+The offline tests cover role changes, version mismatches, stale updates, missing sessions and read-only proposal checks. M2 owns the actual purchase flow. Live Redis testing remains pending because Docker socket access was denied.
 
 Example after the customer asks for a laptop for Java development
 
