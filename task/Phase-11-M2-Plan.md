@@ -4,7 +4,7 @@
 
 ## Current position
 
-The implementation lives on `task11/agent-a-chat`. The main worktree carries the plan. M1 remains open until the live checks pass. The catalog command is the first read-only M2 feature. Other M2 services and purchase decisions are pending.
+The implementation lives on `task11/agent-a-chat`. The main worktree carries the plan. M1 remains open until the live checks pass. M2.1–M2.6 are implemented on the chat branch. M2.7 remains open for live acceptance.
 
 | Check | Evidence so far | What closes it |
 |---|---|---|
@@ -13,6 +13,9 @@ The implementation lives on `task11/agent-a-chat`. The main worktree carries the
 | M1.7 | PostgreSQL lifecycle SQL tested with a substitute vector column | Real pgvector isolates the closer foreign match. The selected embedding model passes the bilingual fixture check |
 | M1.9 | Consent and delayed delivery tested offline | With RabbitMQ stopped, forget saved data. Restart and redeliver twice. No vector or preference returns |
 | M2.1 | English and Khmer HTTP tests pass with a mocked storefront | A database-backed test verifies visibility, stock status, price and hidden cost |
+| M2.2–M2.4 | Bilingual routing and role checks tested with service doubles. PostgreSQL 16 returned USD 12.50 and 20.50 using the Task 10 report SQL and synthetic midnight deliveries | Verify the running services against the fixtures |
+| M2.5–M2.6 | H2 with mocked purchase and audit services passed concurrent confirm, confirm versus reject, expiry, demotion, tampering and rollback. UI tests cover draft creation, private confirmation and rejection | Verify the real order, execution audit and unchanged inventory in PostgreSQL |
+| M2.7 | 92 focused backend and 101 frontend tests passed. Frontend lint and build passed | Run the live checks and demo below |
 
 ### Run the live checks
 
@@ -24,7 +27,7 @@ On the chat branch, use a Docker-enabled runner, JDK 21 or newer and an Ollama s
 
 The first stage starts disposable PostgreSQL, Redis and RabbitMQ containers. The second stage calls Ollama with synthetic samples only. It checks that the configured threshold exceeds the largest unrelated similarity and is at most the related-topic similarity. If the scores overlap, review the model and fixtures before changing the threshold. Record the commit, model tag, scores and test reports in the milestone log. This small fixture check does not establish production retrieval quality.
 
-The separate M2.1 database comparison runs from `backend` with `./mvnw test -Dtest=CatalogSearchIntegrationTest`. The latest local run could not start containers because the Docker socket was inaccessible. No embedding model was configured. Keep personal memory off by default until storage, retention and external processing have been approved.
+From `backend`, run `./mvnw test -Dtest=CatalogSearchIntegrationTest,AiFixturesTest,M2DeliveryTest`. On December 27, 2026 all three stopped at container startup because Docker socket access was denied. No service assertions ran. No embedding model was configured. Keep personal memory off by default until storage, retention and external processing have been approved.
 
 ## M2 sequence
 
@@ -46,5 +49,12 @@ The estimates below assume one developer and working test infrastructure. Work o
 2. Search for `Search products DRK-COCONUT-500` with the sample catalog installed. Confirm an unknown SKU receives an empty-result message. The supported search terms are product names and SKUs.
 3. Replay the original client message ID. Verify the original answer returns once. Send a **new** request after a price or stock change and verify a fresh lookup.
 4. In a separate conversation, opt in and send `remember brand Lenovo`. Ask for Dell only today, then open a new chat. The saved preference remains Lenovo. Public search commands do not create saved preferences or episodes.
+
+## M2.7 acceptance demo
+
+1. As a customer, compare `find rice in stock under $10`, `promotions`, `my orders`, `ពិន្ទុរបស់ខ្ញុំ` and `my membership` against their source pages. Try a second customer's order ID and verify no details appear. Check that staff cannot read sales or create proposals.
+2. As a manager, compare `ស្តុកទាប` and `sales 2024-01-31 to 2024-02-01` with inventory and Task 10. Repeat with an admin.
+3. Open `/admin/purchase-approvals`. Select a supplier, product and quantity 5. Prepare a proposal and reload. Verify the same draft remains visible only to its creator. Confirm from two tabs with unit cost 2.50. Check for one PENDING order totaling USD 12.50, one AI_ACTION and no change in inventory. Repeat with rejection and a disconnected client. Check transcript and stream for leaked costs.
+4. Nine payment unit tests passed with AI disabled. Docker blocked 13 payment controller tests. From `backend`, run `./mvnw test -Dapp.ai.enabled=false -Dtest=CheckoutOrderEndToEndTest,PaymentSimulationControllerTest,PaymentWebhookControllerTest`. Attach the revision and test reports to the milestone log before sign-off.
 
 **Scope boundary.** Explicit catalog searches use the public storefront service directly. They do not turn general chat into a catalog agent. Long-term episodes remain limited to the approved laptop topics. Adding more saved categories requires corresponding consent text and deletion tests. M3 owns policy citations and the full chat interface.

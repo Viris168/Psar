@@ -10,7 +10,9 @@ import com.psar.ai.service.memory.MemoryPolicyService;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.ApplicationEventPublisher;
 import com.psar.ai.service.tool.Actor;
-import com.psar.ai.service.tool.CatalogSearch;
+import com.psar.ai.service.tool.StoreTools;
+import com.psar.ai.service.action.PurchaseActions;
+import com.psar.ai.service.action.Proposals;
 import com.psar.common.exception.BadRequestException;
 import com.psar.common.exception.ConflictException;
 import com.psar.common.exception.ForbiddenException;
@@ -40,6 +42,7 @@ public class ConversationService {
             + "|\\bbearer\\s+\\S+|(?<!\\d)(?:\\d[ -]?){13,19}(?!\\d)");
 
     private final JdbcTemplate jdbc;
+    private final PurchaseActions actions;
     private final Actor.Resolver actors;
     private final AiProperties settings;
 
@@ -48,7 +51,7 @@ public class ConversationService {
     private final ObjectProvider<MemoryPolicyService> policies;
 
     public sealed interface Reservation permits Turn, Replay {}
-    public record Replay(Actor actor, UUID clientMessageId, String text) implements Reservation {}
+    public record Replay(Actor actor, UUID clientMessageId, String text, Proposals.Summary proposal) implements Reservation {}
     public record Turn(Actor actor, UUID conversationId, UUID clientMessageId,
                        UUID replyId, long attempt, ChatMemory.Input input) implements Reservation {}
 
@@ -108,12 +111,13 @@ public class ConversationService {
         var role = owner(userId, id, false).role().name();
         var page = page(requested);
         long count = jdbc.queryForObject("select count(*)" + VISIBLE, Long.class, id, role);
-        var rows = jdbc.query("select id,client_message_id,position,role,language,status,content" + VISIBLE
+        var rows = jdbc.query("select id,client_message_id,position,role,language,status,content,tool_name" + VISIBLE
                 + " order by position limit ? offset ?", (rs, n) -> new ChatMessage(
                 rs.getObject("id", UUID.class), rs.getObject("client_message_id", UUID.class),
                 rs.getLong("position"), rs.getString("role"), rs.getString("language"),
                 rs.getString("status"), "COMPLETED".equals(rs.getString("status")) ? rs.getString("content") : "",
-                List.of(), null), id, role, page.getPageSize(), page.getOffset());
+                List.of(), "PURCHASE_PROPOSAL".equals(rs.getString("tool_name"))
+                        ? actions.lookup(new Actor.Turn(userId,id,rs.getObject(2,UUID.class))) : null), id, role, page.getPageSize(), page.getOffset());
         return PageResponse.from(new PageImpl<>(rows, page, count));
     }
 
@@ -123,6 +127,8 @@ public class ConversationService {
         var actor = owner(userId, id, true);
         budget.remaining();
         var clientId = request.clientMessageId();
+        var requestTool = StoreTools.parse(text);
+        if (requestTool != null) requestTool.authorize(actor);
         recovery.recoverConversation(id);
         var existing = jdbc.query("""
                 select a.id, u.content, u.language, u.actor_role, a.status, a.content, a.attempt,
@@ -142,7 +148,8 @@ public class ConversationService {
                 throw new ConflictException("Message ID already used with different input");
             }
             if ("COMPLETED".equals(existing.status())) {
-                return new Replay(actor, clientId, existing.answer());
+                return new Replay(actor, clientId, existing.answer(),requestTool != null && requestTool.draft()!=null
+                        ? actions.lookup(new Actor.Turn(userId,id,clientId)) : null);
             }
         }
         if (jdbc.queryForObject("""
@@ -153,7 +160,10 @@ public class ConversationService {
         if (text.isBlank() || text.indexOf(0) >= 0 || text.codePointCount(0, text.length()) > settings.maxInputChars()) {
             throw new BadRequestException("Invalid message length or content");
         }
-        if (SENSITIVE.matcher(text).find()) {
+        // Only validated UUID/quantity commands can be mistaken for card numbers.
+        boolean idsOnly = requestTool != null && (requestTool.draft()!=null
+                || requestTool.capability()==Actor.Capability.OWN_ORDERS);
+        if ((!idsOnly && SENSITIVE.matcher(text).find()) || text.matches("(?is).*\\bunit[ _-]?costs?\\b.*")) {
             throw new BadRequestException("Remove sensitive information before sending");
         }
         var input = ChatMemory.prepare(text, request.language(), settings.maxContextTokens());
@@ -190,16 +200,19 @@ public class ConversationService {
     @Transactional
     public boolean complete(Turn turn, String text, TurnBudget budget) {
         checkAccess(turn.actor());
-        boolean catalog = CatalogSearch.term(turn.input().text()).isPresent();
+        var tool = StoreTools.parse(turn.input().text());
         if (jdbc.update("""
                 update chat_messages set status='COMPLETED', content=?, tool_name=? where id=? and attempt=? and status='STREAMING'
-                """, text, catalog ? CatalogSearch.NAME : null, turn.replyId(), turn.attempt()) == 0) return false;
-        if (!catalog) policies.ifAvailable(policy -> policy.recordCompletedTurn(turn));
+                """, text, tool == null ? null : tool.capability().name(), turn.replyId(), turn.attempt()) == 0) return false;
+        if (tool != null && tool.draft()!=null) {
+            actions.propose(new Actor.Turn(turn.actor().userId(),turn.conversationId(),turn.clientMessageId()),tool.draft());
+        }
+        if (tool == null) policies.ifAvailable(policy -> policy.recordCompletedTurn(turn));
         jdbc.update("update chat_conversations set updated_at=current_timestamp, memory_revision=memory_revision+1 where id=?",
                 turn.conversationId());
         long revision = jdbc.queryForObject("select memory_revision from chat_conversations where id=?",
                 Long.class, turn.conversationId());
-        events.publishEvent(new MemoryManager.Committed(turn, text, revision, settings.memoryTurns(), catalog));
+        events.publishEvent(new MemoryManager.Committed(turn, text, revision, settings.memoryTurns(), tool != null));
         budget.remaining();
         return true;
     }

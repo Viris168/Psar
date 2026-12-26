@@ -15,6 +15,7 @@ interface NavItem {
 /** Admin pages visible per role. The backend checks every action again. Later admin phases add items here. */
 const NAV: NavItem[] = [
   { to: '/admin/dashboard', label: 'dashboard.title', roles: DASHBOARD_ROLES },
+  { to: '/admin/purchase-approvals', label: 'approvals.title', roles: DASHBOARD_ROLES },
   { to: '/admin/orders', label: 'admin.nav.orders', roles: ['ADMIN', 'MANAGER', 'STAFF'] },
 ]
 

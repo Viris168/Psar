@@ -28,6 +28,10 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
 
     boolean existsByEmail(String email);
 
+    // Read the current database role even if authentication already loaded the entity.
+    @Query(value="select role from users where id=:id and is_active for share", nativeQuery=true)
+    Optional<String> lockActiveRole(@Param("id") long id);
+
     /**
      * Locks the active users with this role (SELECT ... FOR UPDATE, in id order to avoid deadlocks), so two admins
      * demoting/disabling each other at the same time can't leave the shop without an ADMIN.

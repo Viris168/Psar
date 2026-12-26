@@ -6,7 +6,8 @@ import com.psar.ai.service.chat.ConversationService.Turn;
 import com.psar.ai.service.chat.ConversationService.Replay;
 import com.psar.ai.service.memory.ChatMemory;
 import com.psar.ai.service.tool.Actor;
-import com.psar.ai.service.tool.CatalogSearch;
+import com.psar.ai.service.tool.StoreTools;
+import com.psar.ai.service.action.PurchaseActions;
 import com.psar.common.exception.ApiException;
 import com.psar.common.exception.ErrorCode;
 import com.psar.common.exception.NotFoundException;
@@ -29,12 +30,14 @@ public class ChatStreamService {
     private final AiProperties settings;
     private final ObjectProvider<ChatProvider> providers;
     private final ChatLimits limits;
-    private final CatalogSearch catalog;
+    private final StoreTools tools;
+    private final PurchaseActions actions;
     private final ConcurrentHashMap<Actor.Turn, Session> active = new ConcurrentHashMap<>();
 
     public ChatStreamService(ConversationService conversations, ChatMemory memory, AiProperties settings,
-                             ObjectProvider<ChatProvider> providers, CatalogSearch catalog) {
-        this.catalog = catalog;
+                             ObjectProvider<ChatProvider> providers, StoreTools tools, PurchaseActions actions) {
+        this.tools = tools;
+        this.actions = actions;
         this.conversations = conversations;
         this.memory = memory;
         this.settings = settings;
@@ -79,7 +82,8 @@ public class ChatStreamService {
         var emitter = new SseEmitter(Math.max(1, TimeUnit.NANOSECONDS.toMillis(budget.remaining())));
         send(emitter, new ChatEvent.Start(saved.clientMessageId(), 1));
         send(emitter, new ChatEvent.Delta(saved.clientMessageId(), 2, saved.text()));
-        send(emitter, new ChatEvent.Done(saved.clientMessageId(), 3));
+        if (saved.proposal()!=null) send(emitter,new ChatEvent.Proposal(saved.clientMessageId(),3,saved.proposal()));
+        send(emitter, new ChatEvent.Done(saved.clientMessageId(), saved.proposal()==null ? 3 : 4));
         emitter.complete();
         return emitter;
     }
@@ -141,13 +145,13 @@ public class ChatStreamService {
             try {
                 if (terminal) return;
                 budget.remaining();
-                var term = CatalogSearch.term(turn.input().text());
-                if (term.isPresent()) {
+                var tool = StoreTools.parse(turn.input().text());
+                if (tool != null) {
                     conversations.checkAccess(turn.actor());
                     budget.remaining();
                     if (terminal) return;
                     new TurnBudget.Tools(settings).claim(1);
-                    delta(catalog.answer(turn.actor(),term.get(),turn.input().language()));
+                    delta(tools.answer(turn.actor(),tool,turn.input().language()));
                 } else {
                     var messages = memory.prompt(turn);
                     conversations.checkAccess(turn.actor());
@@ -158,6 +162,10 @@ public class ChatStreamService {
                 if (reply.isEmpty() || reply.toString().isBlank()) throw new Unavailable();
                 if (finish()) {
                     try {
+                        if (tool != null && tool.draft()!=null) {
+                            var proposal = actions.lookup(key);
+                            send(emitter,new ChatEvent.Proposal(turn.clientMessageId(),++seq,proposal));
+                        }
                         send(emitter, new ChatEvent.Done(turn.clientMessageId(), ++seq));
                     } finally {
                         emitter.complete();
@@ -169,6 +177,8 @@ public class ChatStreamService {
                 stop(ErrorCode.AI_TIMEOUT);
             } catch (ChatLimits.Limited limit) {
                 stop(ErrorCode.AI_RATE_LIMITED);
+            } catch (ApiException rejected) {
+                stop(rejected.getErrorCode());
             } catch (RuntimeException failure) {
                 stop(ErrorCode.AI_UNAVAILABLE);
             } finally {

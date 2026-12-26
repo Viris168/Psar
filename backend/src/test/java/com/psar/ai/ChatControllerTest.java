@@ -9,6 +9,19 @@ import com.psar.ai.service.memory.MemoryStores;
 import com.psar.ai.service.memory.MemoryWorker;
 import com.psar.ai.service.tool.Actor;
 import com.psar.ai.service.tool.CatalogSearch;
+import com.psar.ai.service.tool.StoreTools;
+import com.psar.ai.service.action.PurchaseActions;
+import com.psar.ai.controller.ActionController;
+import com.psar.ai.service.action.Proposals;
+import com.psar.audit.service.AuditService;
+import com.psar.inventory.service.PurchaseOrderService;
+import com.psar.inventory.service.StockService;
+import com.psar.inventory.service.SupplierService;
+import com.psar.loyalty.service.PointsService;
+import com.psar.order.service.SalesReportService;
+import com.psar.order.service.orders.OrderService;
+import com.psar.promotion.service.PublicPromotionService;
+import com.psar.subscription.service.MySubscriptionService;
 import com.psar.catalog.dto.response.ProductResponse;
 import com.psar.catalog.service.ProductService;
 import com.psar.common.web.PageResponse;
@@ -62,21 +75,22 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = {ChatController.class, MemoryController.class}, properties = {
+@WebMvcTest(controllers = {ActionController.class, ChatController.class, MemoryController.class}, properties = {
         "app.ai.memory.personal-enabled=true", "app.messaging.enabled=true",
         "app.ai.timeout=PT3S", "app.ai.memory-turns=2", "app.ai.max-context-tokens=300",
         "app.ai.max-output-tokens=100", "app.ai.requests-per-minute=100", "app.ai.max-concurrent-streams=2",
         "app.ai.enabled=true", "app.ai.provider=ollama", "app.ai.chat-model=test", "app.ai.embedding-model=test"
 })
-@Import({CatalogSearch.class, SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
+@Import({StoreTools.class, PurchaseActions.class, CatalogSearch.class, SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
         TurnRecoveryService.class, ChatStreamService.class, ChatMemory.class, MemoryManager.class, MemoryPolicyService.class, ActiveActorResolver.class, ChatControllerTest.Database.class})
 class ChatControllerTest {
     @TestConfiguration
-    @EnableTransactionManagement
+    @EnableTransactionManagement(proxyTargetClass=true)
     static class Database {
         @Bean
         Clock clock() { return Clock.systemUTC(); }
@@ -116,8 +130,11 @@ class ChatControllerTest {
             jdbc.execute("alter table ai_memory_items add column semantic_data jsonb");
             jdbc.execute("""
                     create table ai_pending_actions(conversation_id uuid, user_id bigint, action_type varchar,
-                        status varchar, expires_at timestamp with time zone)
+                        status varchar default 'WAITING', expires_at timestamp with time zone,
+                        id uuid default random_uuid() primary key,client_message_id uuid,payload jsonb,
+                        created_at timestamp with time zone,po_no varchar, unique(conversation_id,client_message_id,action_type))
                     """);
+            jdbc.execute("create table simulated_orders(id uuid primary key)");
             return jdbc;
         }
     }
@@ -140,9 +157,22 @@ class ChatControllerTest {
     @MockitoBean UserLookupService lookup;
     @MockitoBean ChatProvider provider;
     @MockitoBean ProductService products;
+    @MockitoBean StockService stock;
+    @MockitoBean SupplierService suppliers;
+    @MockitoBean PurchaseOrderService purchases;
+    @MockitoBean AuditService audit;
+    @MockitoBean OrderService orders;
+    @MockitoBean MySubscriptionService subscriptions;
+    @MockitoBean PointsService points;
+    @MockitoBean PublicPromotionService promotions;
+    @MockitoBean SalesReportService reports;
+    @Autowired PurchaseActions actions;
+
+    private final java.util.Map<Long,User> accounts = new java.util.HashMap<>();
 
     @BeforeEach
     void setup() {
+        jdbc.update("delete from simulated_orders");
         jdbc.update("delete from ai_pending_actions");
         jdbc.update("delete from ai_memory_jobs");
         jdbc.update("delete from ai_memory_items");
@@ -151,6 +181,7 @@ class ChatControllerTest {
         jdbc.update("delete from chat_conversations");
         for (long id = 1; id <= 2; id++) {
             var user = mock(User.class);
+            accounts.put(id,user);
             var publicId = UUID.randomUUID();
             when(user.getId()).thenReturn(id);
             when(user.getPublicId()).thenReturn(publicId);
@@ -184,6 +215,172 @@ class ChatControllerTest {
         return wire(mvc.perform(post(url).header("Authorization","Bearer user1").contentType("application/json")
                 .content(mapper.writeValueAsBytes(new SendMessage(id,text,language))))
                 .andExpect(request().asyncStarted()).andReturn());
+    }
+
+    private void role(long id, Role role) {
+        when(accounts.get(id).getRole()).thenReturn(role);
+        when(lookup.activeRole(id)).thenReturn(Optional.of(role.name()));
+        when(lookup.lockActiveRole(id)).thenReturn(Optional.of(role.name()));
+    }
+
+    @Test
+    void liveReadsUseBoundedFiltersAndAuthenticatedIdentity() throws Exception {
+        var url = create();
+        when(products.searchPublic(any(),eq(0),eq(5))).thenReturn(new PageResponse<>(List.of(),0,5,0,0));
+        search(url,UUID.randomUUID(),"Find rice category=grains min=2 up to $8 in stock","en");
+        verify(products).searchPublic(new ProductService.PublicFilter("grains","rice",
+                new java.math.BigDecimal("2"),new java.math.BigDecimal("8"),true,"NAME"),0,5);
+        when(points.myPoints(1L)).thenReturn(new com.psar.loyalty.dto.response.MyPointsResponse(80,0,null,List.of()));
+        assertThat(search(url,UUID.randomUUID(),"How many points do I have?","en")).contains("80");
+        when(subscriptions.me(1L)).thenReturn(new com.psar.subscription.dto.response.MySubscriptionResponse(false,null,null,false,null));
+        assertThat(search(url,UUID.randomUUID(),"my membership","en")).contains("No active membership");
+        when(promotions.listRunning(any())).thenReturn(new PageResponse<>(List.of(),0,5,0,0));
+        assertThat(search(url,UUID.randomUUID(),"promotions","en")).contains("No matching results");
+        var foreign = UUID.randomUUID();
+        when(orders.getMine(1L,foreign)).thenThrow(com.psar.common.exception.NotFoundException.of("Order"));
+        assertThat(search(url,UUID.randomUUID(),"order "+foreign,"en")).contains("NOT_FOUND");
+        verify(orders).getMine(1L,foreign);
+        mvc.perform(post(url).header("Authorization","Bearer user1").contentType("application/json")
+                .content(mapper.writeValueAsBytes(new SendMessage(UUID.randomUUID(),"low stock","en"))))
+                .andExpect(status().isForbidden());
+        verifyNoInteractions(stock,provider);
+    }
+
+    @Test
+    void roleMatrixAndInclusiveSalesRanges() throws Exception {
+        var url = create();
+        role(1,Role.STAFF);
+        assertThatThrownBy(() -> reserve(jdbc.queryForObject("select id from chat_conversations",UUID.class),
+                "my points","en")).isInstanceOf(com.psar.common.exception.ForbiddenException.class);
+        role(1,Role.ADMIN);
+        when(reports.sales(any(),any())).thenReturn(new com.psar.order.dto.response.SalesReportResponse(
+                2,new java.math.BigDecimal("20.50"),List.of()));
+        assertThat(search(url,UUID.randomUUID(),"sales 2024-01-31 to 2024-02-01","en")).contains("20.50");
+        verify(reports).sales(new com.psar.order.dto.request.ReportRange(java.time.LocalDate.of(2024,1,31),
+                java.time.LocalDate.of(2024,2,1)),com.psar.order.dto.request.ReportGrouping.DAY);
+        when(stock.lowStock(any())).thenReturn(new PageResponse<>(List.of(),0,5,0,0));
+        assertThat(search(url,UUID.randomUUID(),"low stock","en")).contains("No matching results");
+        verifyNoInteractions(provider);
+    }
+
+    private final UUID supplier = UUID.randomUUID(), product = UUID.randomUUID();
+    private final Actor manager = new Actor(1,Actor.Role.MANAGER);
+    private final List<Proposals.Decisions.Cost> costs = List.of(
+            new Proposals.Decisions.Cost(product,new java.math.BigDecimal("2.50")));
+
+    private UUID draft() throws Exception {
+        role(1,Role.MANAGER);
+        when(stock.product(product)).thenReturn(new com.psar.catalog.dto.response.ProductStockInfo(
+                1L,product,"SKU","A",1,1,true));
+        var po = mock(com.psar.inventory.dto.response.PurchaseOrderDetailResponse.class);
+        when(po.poNo()).thenReturn("PO-TEST");
+        when(purchases.create(any(),eq(1L))).thenAnswer(inv -> {
+            jdbc.update("insert into simulated_orders values (?)",UUID.randomUUID());
+            return po;
+        });
+        var url=create();
+        var client=UUID.randomUUID();
+        String text="propose purchase "+supplier+" "+product+" 5";
+        assertThat(search(url,client,text,"en")).contains("event:proposal","WAITING","event:done");
+        assertThat(search(url,client,text,"en")).contains("event:proposal","WAITING");
+        mvc.perform(get(url).header("Authorization","Bearer user1")).andExpect(jsonPath("$.content[1].proposal.status").value("WAITING"));
+        verifyNoInteractions(provider);
+        return jdbc.queryForObject("select id from ai_pending_actions",UUID.class);
+    }
+
+    @Test
+    void twoConfirmationsCommitOnePurchaseAndOneAudit() throws Exception {
+        var id = draft();
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var barrier = new java.util.concurrent.CyclicBarrier(2);
+            java.util.concurrent.Callable<String> confirm = () -> {
+                barrier.await(5,TimeUnit.SECONDS);
+                return actions.confirm(manager,id,costs).poNo();
+            };
+            var first = executor.submit(confirm);
+            var second = executor.submit(confirm);
+            assertThat(first.get()).isEqualTo("PO-TEST");
+            assertThat(second.get()).isEqualTo("PO-TEST");
+        }
+        verify(purchases).create(argThat(r -> r.supplierPublicId().equals(supplier)
+                && r.items().getFirst().quantity()==5 && r.items().getFirst().unitCost().equals(costs.getFirst().unitCost())),eq(1L));
+        verify(audit).recordAiPurchase(1L,id,"PO-TEST");
+        assertThat(jdbc.queryForObject("select count(*) from simulated_orders",Integer.class)).isOne();
+        assertThat(actions.reject(manager,id).status()).isEqualTo(Proposals.Status.CONFIRMED);
+    }
+
+    @Test
+    void auditFailureRollsBackTheOrderAndDecision() throws Exception {
+        var id=draft();
+        doThrow(new IllegalStateException("audit failed")).when(audit).recordAiPurchase(anyLong(),any(),anyString());
+        assertThatThrownBy(() -> actions.confirm(manager,id,costs)).isInstanceOf(IllegalStateException.class);
+        assertThat(jdbc.queryForObject("select count(*) from simulated_orders",Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("select status from ai_pending_actions",String.class)).isEqualTo("WAITING");
+    }
+
+    @Test
+    void privateEndpointRejectsTamperingAndOtherOwners() throws Exception {
+        var id=draft();
+        var path="/api/chat/actions/"+id;
+        role(2,Role.ADMIN);
+        mvc.perform(post(path+"/reject").header("Authorization","Bearer user2")).andExpect(status().isNotFound());
+        var body=mapper.createObjectNode();
+        body.putArray("costs").addObject().put("productId",product.toString()).put("unitCost","2.50");
+        body.put("quantity",500);
+        mvc.perform(post(path+"/confirm").header("Authorization","Bearer user1").contentType("application/json")
+                .content(body.toString())).andExpect(status().isBadRequest());
+        body.remove("quantity");
+        mvc.perform(post(path+"/confirm").header("Authorization","Bearer user1").contentType("application/json")
+                .content(body.toString())).andExpect(status().isOk()).andExpect(jsonPath("$.poNo").value("PO-TEST"));
+        assertThat(jdbc.queryForList("select content from chat_messages",String.class)).noneMatch(t -> t.contains("2.50"));
+    }
+
+    @Test
+    void revokedRoleExpiryAndMismatchedProductCannotExecute() throws Exception {
+        var id=draft();
+        role(1,Role.STAFF);
+        assertThatThrownBy(() -> actions.confirm(manager,id,costs)).isInstanceOf(com.psar.common.exception.ForbiddenException.class);
+        role(1,Role.MANAGER);
+        assertThatThrownBy(() -> actions.confirm(manager,id,List.of(new Proposals.Decisions.Cost(
+                UUID.randomUUID(),java.math.BigDecimal.ONE)))).isInstanceOf(com.psar.common.exception.BadRequestException.class);
+        jdbc.update("update ai_pending_actions set expires_at=current_timestamp");
+        assertThat(actions.confirm(manager,id,costs).status()).isEqualTo(Proposals.Status.EXPIRED);
+        verify(purchases,never()).create(any(),any());
+    }
+
+    @Test
+    void competingRejectionAndConfirmationReturnTheSameTerminalDecision() throws Exception {
+        var id = draft();
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var barrier = new java.util.concurrent.CyclicBarrier(2);
+            var a = executor.submit(() -> { barrier.await(5,TimeUnit.SECONDS); return actions.confirm(manager,id,costs); });
+            var b = executor.submit(() -> { barrier.await(5,TimeUnit.SECONDS); return actions.reject(manager,id); });
+            var result = a.get();
+            assertThat(b.get().status()).isEqualTo(result.status());
+            int expected = result.status()==Proposals.Status.CONFIRMED ? 1 : 0;
+            verify(purchases,times(expected)).create(any(),eq(1L));
+            verify(audit,times(expected)).recordAiPurchase(eq(1L),eq(id),anyString());
+        }
+    }
+
+    @Test
+    void inactiveProductsAndLateDemotionsBlockConfirmation() throws Exception {
+        var id = draft();
+        when(stock.product(product)).thenReturn(new com.psar.catalog.dto.response.ProductStockInfo(
+                1L,product,"SKU","A",1,1,false));
+        assertThatThrownBy(() -> actions.confirm(manager,id,costs)).isInstanceOf(ConflictException.class);
+        when(lookup.lockActiveRole(1L)).thenReturn(Optional.of("STAFF"));
+        assertThatThrownBy(() -> actions.confirm(manager,id,costs))
+                .isInstanceOf(com.psar.common.exception.ForbiddenException.class);
+        verify(purchases,never()).create(any(),any());
+    }
+
+    @Test
+    void rejectedProposalIsTerminal() throws Exception {
+        var id=draft();
+        assertThat(actions.reject(manager,id).status()).isEqualTo(Proposals.Status.REJECTED);
+        assertThat(actions.confirm(manager,id,costs).status()).isEqualTo(Proposals.Status.REJECTED);
+        verify(purchases,never()).create(any(),any());
     }
 
     @Test
@@ -616,7 +813,7 @@ class ChatControllerTest {
         var chat = conversations.create(1).id();
         var turn = reserve(chat,"continue","en");
         String insert = """
-                insert into ai_pending_actions values (?,?,'CREATE_PURCHASE_ORDER','WAITING',?)
+                insert into ai_pending_actions(conversation_id,user_id,action_type,status,expires_at) values (?,?,'CREATE_PURCHASE_ORDER','WAITING',?)
                 """;
         var now = java.time.OffsetDateTime.now();
         jdbc.update(insert,chat,2,now.plusHours(1));
