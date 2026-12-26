@@ -181,6 +181,11 @@ code and keep the old current version. Replay the same reference after remediati
 
 ## Step 0 handoff
 
+Shared local commit `3515c522919978a1225f77c5d5f66d904a96ac49` is checked out in all three worktrees.
+On 2026-12-26, clean worktrees passed 7 backend and 3 frontend offline tests, TypeScript and focused lint.
+Docker socket access was denied. All 13 container checks errored during setup. Fresh and upgraded
+pgvector schemas, full startup, seeded data and broker bindings still require verification.
+
 Run these checks from the root. No provider key is required.
 
 ```sh

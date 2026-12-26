@@ -26,7 +26,7 @@ M1–M3 start from the same verified M0 commit. Use fakes for missing dependenci
 - [ ] Agree on staff public access, internal document visibility, retention, upload limits, proposal expiry and approved provider data handling. Default to public documents until internal access is approved.
 - [x] Publish the actor, tool, citation, proposal, error and streaming contracts. Define the outbox event and retry policy for indexing.
 - [x] Supply fake chat and embedding providers, typed React stream fixtures and the [shared dataset](task11.md#shared-test-data). Validate a complete offline turn and a failed turn.
-- [ ] Record the common commit and test results. Keep unrelated working-tree changes separate.
+- [x] Record the common commit and test results. Keep unrelated working-tree changes separate.
 
 Run from backend with a working container runtime.
 
@@ -90,7 +90,7 @@ Replace each pending entry with a commit, test report or demo reference when the
 
 | Gate | Evidence | Status |
 |---|---|---|
-| M0 | Migration results, fixture run and shared commit | In progress |
+| M0 | `3515c52` · 10 offline tests passed · 13 Docker checks blocked at setup | Verification and approval pending |
 | M1 | Bilingual stream, retry and isolation tests | Pending |
 | M2 | Service comparisons, race tests and audit counts | Pending |
 | M3 | Citation checks, recovery log and UI walkthrough | Pending |
