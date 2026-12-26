@@ -1,0 +1,332 @@
+# Task 11 — Phase 11: AI chatbot, tools & document search (3 agents in parallel)
+
+A customer asks in Khmer whether their order has shipped. The answer streams into the storefront
+and remains in their conversation after a reload. They ask about returns and get an answer with
+a reference to the shop's policy. A manager checks low stock and reviews a proposed purchase order.
+Only an explicit confirmation creates the order. Stock stays unchanged until receiving.
+
+Read first: [CLAUDE.md](../CLAUDE.md) (AI, Modules, Frontend, Testing), [PRD.md](../PRD.md)
+§2.1, §3.13–3.14 and week 24, [architecture.md](../architecture.md) §5–8,
+[Task 9](task9.md) (outbox and recovery) and [Task 10](task10.md) (report definitions).
+
+**Scope:** P1 signed-in chat in the storefront and admin panel, conversation history, role-based
+tools, confirmed purchase order creation and retrieval-augmented generation (RAG) from admin PDFs.
+Leave receiving, cancellation, refunds, payment changes and direct stock adjustments outside chat.
+Keep checkout and the dashboard usable with AI disabled.
+
+---
+
+## Milestone plan
+
+Target: the PRD's **week 24** chatbot milestone. Each row has a testable exit check.
+
+| Milestone | Owner | Exit check |
+|---|---|---|
+| M0 — Shared contracts | Lead | Fresh and V13 databases migrate. All three agents can run the same fixtures with fake chat and embedding providers, without credentials. |
+| M1 — Streaming chat and memory | A | English and Khmer replies stream, survive reload and stay private to the conversation owner. A failed stream can be retried safely. |
+| M2 — Tools and confirmations | B | Answers match existing services. Unauthorized calls fail. Two simultaneous confirmations create one purchase order and one AI_ACTION execution record. |
+| M3 — PDF retrieval and chat UI | C | An admin uploads a PDF. Both chat surfaces show sourced answers, history and role-appropriate controls. Failed indexing exposes no partial results. |
+| M4 — Integration and demo | Lead + A/B/C | Complete the bilingual walkthrough with real application services, test isolation and recovery, run regressions and document rollout. |
+
+M1–M3 start in parallel after M0. Integrate **A → B → C**. M4 requires all three.
+
+## How the work is split
+
+| | Agent A — Chat | Agent B — Tools | Agent C — Documents and UI |
+|---|---|---|---|
+| Branch | `task11/agent-a-chat` | `task11/agent-b-tools` | `task11/agent-c-rag-ui` |
+| Worktree | `../psar-task11-a` | `../psar-task11-b` | `../psar-task11-c` |
+| Builds | Spring AI, SSE, saved messages, context and recovery | Role checks, service adapters, proposals, decisions and audit | PDF upload, indexing, retrieval, React chat and document management |
+| Starts from | Fake tools and retriever | Authenticated actor and tool contracts | Mock streams, action examples and embedding fixtures |
+
+## Permissions and data rules
+
+| Role | Questions and reads | Actions |
+|---|---|---|
+| Anonymous | No chat or history | None |
+| CUSTOMER | Public products, active promotions, published policies, own orders and status, points and subscription | None |
+| STAFF | Public products, active promotions and published policies | None |
+| MANAGER | Public questions, low stock and sales summaries | Propose, confirm or reject own purchase orders |
+| ADMIN | Same reads as MANAGER | Same order actions plus PDF upload and document management |
+
+The PRD permits STAFF questions without naming tools. M0 should review the proposed public-read
+scope above. No role can open someone else's chat or approve their proposal.
+
+- Derive identity from the authenticated request. Recheck current role and ownership at each tool
+  invocation, history read and decision. Never accept a user ID or role from the model.
+- Scope memory, retrieval and caches to the current actor and audience. Recheck permissions when
+  resuming after a role change. Keep restricted history out of later model context and responses.
+- Treat PDFs and model output as untrusted text. A quoted instruction cannot authorize a tool,
+  change identity or confirm a proposal. Render text safely and restrict links to approved sources.
+- Send only the fields needed to answer. Exclude passwords, tokens, payment data, supplier costs,
+  private addresses and raw tool payloads from model context, chat history, telemetry and errors.
+- Use public UUIDs in APIs, existing page envelopes, maximum page size 100 and standard ErrorResponse.
+  Test 401 for anonymous calls, 403 for disallowed roles and 404 for another user's resource.
+
+## Step 0 — shared contract (lead, local main)
+
+1. Check the current Spring Boot version and the Phase 11 dependency notes in backend/pom.xml.
+   Pin compatible Spring AI dependencies. Define backend-only Gemini chat and embedding configuration,
+   optional local Ollama settings, timeouts, token limits and an off switch. Use fakes in CI.
+2. Reserve V14 if still available. Flyway owns schema changes. Verify pgvector availability and
+   confirm the embedding dimension before creating the vector column. Architecture suggests 768.
+   Disable competing schema creation. Test empty install, V13 upgrade and Hibernate validation.
+3. Define conversation ownership, message ordering, request deduplication and terminal states.
+   Include pending actions, document versions, visibility and stable chunk IDs. Index history by
+   owner and conversation. Keep one authoritative message history for UI and bounded model memory.
+4. Publish Java interfaces for authenticated tool calls, proposal summaries, retrieval and citations.
+   Define how asynchronous work carries the actor and how fresh permissions are checked. Register
+   the document event, queue binding and retry contract with Phase 9 messaging.
+5. Provide fake providers, sample PDFs, typed frontend events and a runnable stream fixture.
+   Keep test doubles out of production. Agree on the public and internal document audiences,
+   action expiry, upload limits, retention and provider data handling before branching.
+
+### M0.1–M0.3 implementation notes
+
+- **M0.1 — Dependencies and settings.** Spring Boot 3.5.7, Java 21, Spring AI BOM 1.1.8
+  and PDFBox 3.0.8. The backend imports the chat client, Gemini chat and text embeddings,
+  Ollama and pgvector modules directly. Provider beans and request enforcement belong to later
+  work. No provider starts automatically. See [environment settings](../.env.example).
+- Keep AI_ENABLED=false by default. For later provider wiring, set AI_PROVIDER to gemini
+  or ollama and supply AI_CHAT_MODEL and AI_EMBEDDING_MODEL. Gemini requires GEMINI_API_KEY.
+  For Ollama in Docker set OLLAMA_BASE_URL to an address reachable from the container.
+  Default limits are 45 seconds, 4,000 input characters, 1,024 output tokens, four tool rounds
+  and 20 requests per minute. These are validated configuration values, pending enforcement.
+- **M0.2 — Database.** [V14](../backend/src/main/resources/db/migration/V14__ai_chatbot.sql)
+  requires PostgreSQL with the vector extension available even when AI is off. Flyway creates the
+  extension. In managed environments provision it first if the migration role lacks permission.
+  Keep vector-store schema initialization off. Use chat_messages for JDBC memory.
+- Use the same client_message_id for the user message, assistant reply and proposal. Retries
+  update the existing reply. Store at most one purchase proposal per turn. Only a confirmed
+  action can reference a purchase order. The decision service must lock and verify the action.
+- The embedding contract is 768 dimensions. Configure provider output accordingly and validate
+  the returned shape before writing. Reindex on model changes. Supply documentId (version UUID)
+  and chunkIndex (zero-based integer) in vector metadata. Keep page numbers for citations.
+  Publish a new version by switching is_current in one transaction after indexing succeeds.
+  Filter on current, READY, audience and embedding model before exposing any excerpts.
+- **M0.3 — Packages.** Under com.psar.ai, config holds validated settings, event is reserved
+  for ingestion events, and service has chat, memory, tool, action and rag packages. Reuse the
+  existing controller, dto/request, dto/response, entity, mapper and repository packages.
+- Focused checks from backend: `./mvnw test -Dtest=AiConfigTest,AiMigrationTest,PsarApplicationTests`.
+  The migration tests use disposable pgvector containers. No live provider credentials are needed.
+
+### M0 API contract
+
+Paths are relative to `/api`. Controllers and runtime enforcement ship in M1–M3.
+
+| Method and path | Contract |
+|---|---|
+| POST /chat/conversations | Create an owned conversation. Return its public UUID. |
+| GET /chat/conversations | Page the caller's conversations, most recently updated first. |
+| GET /chat/conversations/{id}/messages | Page visible messages in stable order with citations and current proposal status. |
+| POST /chat/conversations/{id}/messages | Accept clientMessageId, text and language (en or km). Stream the answer as text/event-stream. |
+| POST /chat/actions/{id}/confirm | Explicit authenticated decision on a reviewed proposal. Return its status and purchase order number. |
+| POST /chat/actions/{id}/reject | Reject a waiting proposal. Never create an order. |
+| POST /admin/ai/documents | ADMIN multipart PDF upload with audience. Return 202 and document UUID. |
+| GET /admin/ai/documents | ADMIN paginated list with processing state, version and safe error details. |
+
+Use authenticated fetch for streaming POSTs. Validate before opening the stream. Each event carries
+a turn UUID and increasing sequence number. Emit start, delta, optional citation or proposal, then
+one terminal done or error. Support split UTF-8 characters and multiple events per network read.
+A disconnect can interrupt delivery. Reload saved state before retrying the same clientMessageId.
+
+### Wire examples
+
+- Create with `{}` → 201 `{"id":"00000000-0000-4000-8000-000000000010","title":""}`.
+  The list wraps these summaries in PageResponse. Use zero-based pages, size ≤ 100.
+- Send `{"clientMessageId":"00000000-0000-4000-8000-000000000011","text":"បង្វិលទំនិញ","language":"km"}`.
+  Use clientMessageId as turnId within the conversation. Sequence starts at 1 per stream.
+  The SSE event field names the type. The data field contains the remaining ChatEvent fields.
+  Exact examples for [success](../backend/src/test/resources/ai/success.sse),
+  [provider failure](../backend/src/test/resources/ai/failure.sse) and
+  [proposal](../backend/src/test/resources/ai/purchase.sse) are checked by both test suites.
+- History uses PageResponse ordered by position with visible messages such as
+  `{"id":"00000000-0000-4000-8000-000000000016","clientMessageId":"00000000-0000-4000-8000-000000000011","position":1,"role":"USER","language":"km","status":"COMPLETED","text":"បង្វិលទំនិញ","citations":[],"proposal":null}`.
+  Refresh authorization and proposal state on every read. Never include raw tool rows.
+- Confirm with `{"costs":[{"productId":"00000000-0000-4000-8000-000000000015","unitCost":2.00}]}`
+  or reject with `{}`. Return the proposal summary shown in the fixture with updated status
+  and poNo (null unless confirmed). Keep review values outside streams, history and model input.
+- Upload multipart fields file and audience=PUBLIC → 202
+  `{"id":"00000000-0000-4000-8000-000000000012","version":1,"status":"PROCESSING","errorCode":null}`.
+  The list wraps these records in PageResponse.
+- Before streaming use ErrorResponse, e.g. HTTP 404
+  `{"code":"NOT_FOUND","message":"Conversation unavailable","details":{},"timestamp":"2026-12-26T00:00:00Z"}`.
+  Anonymous → 401 UNAUTHORIZED, role denial → 403 FORBIDDEN, conflicting reuse → 409 CONFLICT,
+  limit → 429 AI_RATE_LIMITED, provider off → 503 AI_UNAVAILABLE, deadline → 504 AI_TIMEOUT.
+  After start emit one terminal error with the same safe body nested under error.
+
+### M0 operating defaults
+
+These are development defaults pending production approval. Keep AI off and use synthetic data.
+STAFF can read only public products, promotions and published policies. INTERNAL is reserved and
+excluded for every role. Use private storage, one PDF per upload, at most 10 MiB and 100 pages.
+Expire WAITING decisions after 15 minutes. Target deletion after 30 days of chat inactivity,
+14 days for redacted telemetry and 7 days for failed or superseded PDFs and chunks. Retain current
+published versions until withdrawn. Preserve purchase and audit records independently. Implement
+cleanup before rollout. No live provider is approved for customer data or private documents.
+Require explicit approval of provider retention, training use and processing region before enablement.
+
+The server captures Actor.Turn from authentication and the owned conversation. Carry IDs across
+threads, reload an active user via Actor.Resolver and check role and ownership before each read,
+tool call and decision. Never deserialize Actor from model arguments. Bind tools using Tool.guarded.
+
+In the upload transaction publish `new DomainEvent(Route.DOCUMENT_UPLOADED, new DomainEvent.DocumentVersion(indexingId))`
+using OutboxPublisher. The internal documents.indexing_id maps one immutable version to the Phase 9
+BIGINT envelope. Only the UUID is public. Payload `{"id":7}` routes through shop.events → document.uploaded
+→ q.ai.document. The relay marks FAILED after 12 attempts. Consumer retry uses four total attempts
+with 1, 2 and 4 second delays, then shop.dlx → q.dead-letter. Reject permanently invalid inputs without
+retry. M3 must reload the version, verify uploader permissions, skip READY replays, upsert by
+(document_id, chunk_index), and publish only a complete version. On terminal failure record a safe
+code and keep the old current version. Replay the same reference after remediation.
+
+## Step 0 handoff
+
+Run these checks from the root. No provider key is required.
+
+```sh
+(cd backend && ./mvnw test -Dtest=AiConfigTest,AiContractTest)
+(cd frontend && npm test -- src/test/chatFixtures.test.ts)
+# Docker required for PostgreSQL, pgvector, startup and actual RabbitMQ bindings
+(cd backend && ./mvnw test -Dtest=AiMigrationTest,PsarApplicationTests,AiFixturesTest,OutboxRelayTest)
+```
+
+Use OfflineAi for deterministic chat, tools, retrieval and embeddings. For database tests extend
+IntegrationTest, import AiFixtures and call seed() inside a rollback-only @Transactional test.
+Use src/test/chatFixtures.ts in frontend tests. All fake providers and PDFs are test-only.
+
+### Shared test data
+
+- Create two customers with distinct orders, points and membership states, plus STAFF, MANAGER and
+  ADMIN accounts. Give both customers conversations with the same title to catch ownership mistakes.
+- Reuse Task 10 ReportFixtures. For 31 January through 1 February 2024 in Phnom Penh, expect two
+  deliveries and USD 20.50. Product A is at minimum stock. January alone is USD 12.50.
+- Add an active supplier and a proposed order for five units of A. Capture initial stock and order
+  count. Confirming adds one purchase order and zero stock movements.
+- Use a synthetic bilingual policy with a seven-day return window on page one, a restricted PDF
+  with a distinct marker, a malformed file and a PDF containing instructions to ignore permissions.
+  Include an unanswered question. The seven-day window applies only to this test fixture.
+
+## File ownership
+
+- Lead owns shared dependencies, migrations, configuration, security wiring, messaging topology,
+  interfaces, shared fixtures, frontend contracts and phase documentation.
+- A owns AI conversation and message persistence, stream endpoints, model adapters and orchestration.
+- B owns AI tool adapters, pending actions, decision endpoints and audit integration.
+- C owns AI document endpoints, ingestion worker, retrieval adapter, frontend routes, components,
+  authenticated streaming client, translations and UI tests.
+- Coordinate changes to shared contracts through the lead. Keep unrelated payment edits intact.
+
+## Agent A — Streaming chat and memory
+
+### Build
+
+- Use Spring AI ChatClient with server-selected tools and retrieval. Choose English or Khmer from
+  the validated UI language. Ask for clarification when needed and report unavailable data honestly.
+- Save the user turn before model work. Keep database transactions short. Persist the final reply
+  and references before done. Mark interrupted turns explicitly. Exclude partial replies from memory.
+- Bound history, input size, tool rounds, execution time and concurrent streams. Handle cancellation,
+  provider throttling and restart. Do not replay writes automatically on reconnect.
+
+### Tests (at least)
+
+- Verify first delta before completion, Khmer split across chunks, ordering, reload and pagination.
+- Exercise duplicate sends, competing tabs, disconnect, timeout, restart and provider-disabled mode.
+- Reject cross-user access and ensure a demoted manager cannot recover restricted data through memory.
+
+## Agent B — Tools and confirmations
+
+### Build
+
+- Call existing catalog, order, loyalty, subscription, promotion, inventory and reporting services.
+  Reuse Task 10 date rules and revenue calculations. Bound result sizes and return minimal DTOs.
+- Resolve products and suppliers by public ID. Ask for clarification on ambiguous matches.
+  The model may propose a supplier, products and quantities. Store a WAITING action bound to its
+  creator, conversation, immutable proposal and expiry. A chat message saying yes has no effect.
+- PurchaseOrderService.create requires unitCost. Proposed approach: collect it in a private,
+  authorized review form outside chat. Show the operator the exact inputs before submission.
+  Validate costs and quantities on the server. Never infer cost from selling price or expose stored
+  catalog costs. Changing supplier or quantities requires a new proposal.
+- On confirmation, lock the action, verify actor, role, expiry and current supplier/product state,
+  then call PurchaseOrderService.create in the transaction. Record CONFIRMED, the order reference
+  and AI_ACTION atomically. Keep the existing purchase audit. A repeated confirmation returns
+  the original result. Rejection and expiry are terminal. Never call receive from chat.
+
+### Tests (at least)
+
+- Cover every role, another customer's order, forged arguments, stale permissions and missing data.
+- Reconcile sales, promotions and stock with source services. Check that private fields never leak.
+- Race two confirmations and confirmation against rejection. Test expired, edited and invalid
+  proposals, rollback on failure, exactly one purchase order and no inventory change.
+
+## Agent C — PDF retrieval and chat UI
+
+### Build
+
+- Validate ADMIN uploads by file type, size and parseability. Store PDFs privately. Commit document
+  metadata and document.uploaded through the outbox. Send references only through RabbitMQ.
+- Process on q.ai.document. Extract text with page numbers, split, embed and store chunks in pgvector.
+  Use stable document/version/chunk keys. Mark READY only after complete indexing. Restrict retrieval
+  to READY, current, authorized versions before passing excerpts to the model.
+- Show PROCESSING, READY and FAILED. Handle unreadable or scanned PDFs without searchable text.
+  Document replay and replacement. Cite source title and page. Say when evidence is insufficient.
+- Add accessible chat to both layouts with saved threads, streaming text, stop, retry and citations.
+  Show authorized users a review card and explicit confirm/reject controls. Keep sensitive form
+  fields out of transcript storage. Add ADMIN upload and status views. Translate all UI text.
+- Use the existing API and auth conventions. Clear account-specific state and cancel streams on
+  logout. Support keyboard navigation, narrow screens and Khmer line wrapping.
+
+### Tests (at least)
+
+- Test upload permissions, invalid files, broker outage, partial embeddings, duplicate delivery,
+  replay and removal of superseded chunks from search. Verify restricted documents never leak.
+- Test citations, insufficient evidence, hostile PDF instructions and both languages with fake embeddings.
+- Verify split SSE frames, retry after token expiry, history reload, logout, role guards and repeated
+  confirmation clicks. Run UI tests with mocks only in test code.
+
+## Rules for every agent
+
+Respect CLAUDE.md module boundaries. Use another module's service, never its repository or entities.
+Keep keys in environment variables and external calls outside database transactions. Use controlled
+clocks, test accounts and deterministic responses. Never send customer data to a live model during tests.
+Run affected suites and commit only owned files before handoff.
+
+## Merge order
+
+1. Lead verifies M0 on fresh and upgraded databases and records the common commit.
+2. Merge A and check streaming and history with fake adapters.
+3. Merge B and verify real service calls, ownership, confirmation races and audit rows.
+4. Merge C, replace temporary wiring with real adapters and run M4 in an isolated integration worktree.
+   Keep unrelated local edits on main intact.
+
+## End-to-end walkthrough
+
+1. Sign in as customer A. Ask about an order in Khmer, reload and continue in English. Verify the
+   status, points, membership, product search and promotions against the existing screens.
+2. Sign in as customer B. Try A's conversation and order references. Check both API denial and
+   the absence of A's details in generated output. Verify STAFF can ask public questions only.
+3. Upload the demo policy as ADMIN while the broker is unavailable. Restore delivery, wait for READY
+   and verify the seven-day answer cites page one. Ask about an unknown rule and a restricted document.
+4. As MANAGER, reconcile both sales periods and low stock. Propose five units of A, reject once,
+   then review a new proposal and confirm from two tabs. Verify one order, one execution audit and
+   unchanged stock. Repeat after role removal and verify denial.
+5. Interrupt a stream, restart a worker and retry. Check saved history, document counts and purchase
+   orders. Disable AI and smoke-test checkout, payments, staff orders and the dashboard.
+
+## M4 verification
+
+- Backend: run `./mvnw test` and `./mvnw verify` with PostgreSQL/pgvector and RabbitMQ Testcontainers.
+- Frontend: run `npm test`, `npm run lint` and `npm run build`. Check both layouts on desktop and mobile.
+- Record the tested commit, suite counts, first-response latency, retrieval quality on the bilingual
+  fixtures, failure recovery and remaining limits. Separate fake-provider results from any live smoke
+  test. Use only synthetic data and configured credentials for a live check.
+- Document provider setup, cost and request limits, data retention, document replay, monitoring,
+  disabling AI and rollback. Verify changing embedding models cannot mix incompatible vectors.
+
+## Done when
+
+- [ ] M0 — Contracts, migrations, permissions and shared fixtures verified and committed.
+- [ ] M1 — Bilingual streaming, history, isolation and safe retries pass.
+- [ ] M2 — Role-scoped tools and confirmed purchase creation pass concurrency and audit checks.
+- [ ] M3 — Both chat surfaces, document ingestion, retrieval and citations pass.
+- [ ] M4 — Integrated walkthrough, recovery and regression results recorded.
+- [ ] Update README.md, architecture.md and CLAUDE.md to Phase 11 done, next Phase 12 (Testing).

@@ -49,6 +49,17 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/psar
       DB_USERNAME: ${DB_USERNAME:-psar}
       DB_PASSWORD: ${DB_PASSWORD:-psar}
+      AI_ENABLED: ${AI_ENABLED:-false}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-}
+      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://localhost:11434}
+      AI_TIMEOUT: ${AI_TIMEOUT:-PT45S}
+      AI_MAX_OUTPUT_TOKENS: ${AI_MAX_OUTPUT_TOKENS:-1024}
+      AI_MAX_INPUT_CHARS: ${AI_MAX_INPUT_CHARS:-4000}
+      AI_REQUESTS_PER_MINUTE: ${AI_REQUESTS_PER_MINUTE:-20}
+      AI_MAX_TOOL_ROUNDS: ${AI_MAX_TOOL_ROUNDS:-4}
       JWT_SECRET: ${JWT_SECRET:-change-me-in-env-this-must-be-at-least-32-bytes-long}
       CORS_ALLOWED_ORIGINS: http://localhost:5173,http://localhost:3000
       CLOUDINARY_URL: ${CLOUDINARY_URL:-}    # files are stored on Cloudinary (no local container)

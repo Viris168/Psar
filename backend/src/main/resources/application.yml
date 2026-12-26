@@ -46,6 +46,18 @@ spring:
         max-page-size: 100
 
 app:
+  ai:
+    enabled: ${AI_ENABLED:false}
+    provider: ${AI_PROVIDER:gemini}
+    gemini-api-key: ${GEMINI_API_KEY:}
+    chat-model: ${AI_CHAT_MODEL:}
+    embedding-model: ${AI_EMBEDDING_MODEL:}
+    ollama-base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    timeout: ${AI_TIMEOUT:PT45S}
+    max-output-tokens: ${AI_MAX_OUTPUT_TOKENS:1024}
+    max-input-chars: ${AI_MAX_INPUT_CHARS:4000}
+    requests-per-minute: ${AI_REQUESTS_PER_MINUTE:20}
+    max-tool-rounds: ${AI_MAX_TOOL_ROUNDS:4}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
   jwt:

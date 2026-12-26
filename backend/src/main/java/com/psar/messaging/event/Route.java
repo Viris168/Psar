@@ -29,6 +29,7 @@ public enum Route {
     DELIVERY_SCAN("delivery.scan.requested", JobOccurrence.class),
     CART_SCAN("cart.scan.requested", JobOccurrence.class),
     SUMMARY("summary.requested", JobOccurrence.class),
+    DOCUMENT_UPLOADED("document.uploaded", DocumentVersion.class),
     TELEGRAM_SEND("telegram.send.requested", Delivery.class);
 
     private final String key;

@@ -27,5 +27,6 @@ public record DomainEvent(Route route, Reference payload) {
     public record Subscription(long id) implements Reference {}
     public record Broadcast(long id) implements Reference {}
     public record JobOccurrence(long id) implements Reference {}
+    public record DocumentVersion(long id) implements Reference {}
     public record Delivery(long id) implements Reference {}
 }

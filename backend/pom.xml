@@ -30,7 +30,21 @@
         <!-- 6.x is the Spring 6 line; 7.x needs Spring 7 / Boot 4 -->
         <shedlock.version>6.10.0</shedlock.version>
         <bakong-khqr.version>1.0.0.15</bakong-khqr.version>
+        <spring-ai.version>1.1.8</spring-ai.version>
+        <pdfbox.version>3.0.8</pdfbox.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <!-- Web, data, validation, security -->
@@ -157,12 +171,32 @@
             <scope>test</scope>
         </dependency>
 
-        <!--
-            Phase 11 - Spring AI (import the spring-ai-bom in dependencyManagement)
-            spring-ai-starter-model-vertex-ai-gemini (or the Google GenAI starter)
-            spring-ai-starter-vector-store-pgvector
-            spring-ai-starter-model-chat-memory-repository-jdbc
-        -->
+        <!-- Explicit modules keep provider startup opt-in and schema creation under Flyway. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-client-chat</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-google-genai</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-google-genai-embedding</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-ollama</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-pgvector-store</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>${pdfbox.version}</version>
+        </dependency>
 
         <!-- Test -->
         <dependency>

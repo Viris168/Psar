@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Import;
  * Starts the full app against a real PostgreSQL: proves Flyway migrations run
  * and JPA entities match the schema (ddl-auto=validate).
  */
-@SpringBootTest
+@SpringBootTest(properties = "app.ai.enabled=false")
 @Import(TestcontainersConfiguration.class)
 class PsarApplicationTests {
 

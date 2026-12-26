@@ -64,6 +64,9 @@ public enum ErrorCode {
     PLAN_INACTIVE(HttpStatus.UNPROCESSABLE_ENTITY),
 
     // 500
+    AI_RATE_LIMITED(HttpStatus.TOO_MANY_REQUESTS),
+    AI_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE),
+    AI_TIMEOUT(HttpStatus.GATEWAY_TIMEOUT),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR);
 
     private final HttpStatus status;

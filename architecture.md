@@ -229,10 +229,10 @@ Order statuses: `PENDING_PAYMENT, CONFIRMED, PAID, PROCESSING, OUT_FOR_DELIVERY,
 | Table | Key columns |
 |---|---|
 | chat_conversations | id (UUID), user_id, title |
-| chat_messages | conversation_id, role (USER/ASSISTANT/TOOL), content, tool_name |
-| ai_pending_actions | conversation_id, user_id, action_type, payload (JSONB), status (WAITING/CONFIRMED/REJECTED/EXPIRED) |
-| documents | file_name, file_url, uploaded_by, status (PROCESSING/READY/FAILED) |
-| vector_store | id (UUID), content, metadata (JSON), embedding VECTOR(768) — managed by Spring AI |
+| chat_messages | conversation_id, position, client_message_id, role, actor_role, language, status, content, tool_name, citations |
+| ai_pending_actions | conversation_id, user_id, client_message_id, action_type, payload (JSONB), expires_at, po_no, status (WAITING/CONFIRMED/REJECTED/EXPIRED) |
+| documents | document_key, version, file_name, storage_key, uploaded_by, audience, is_current, embedding_model, status (PROCESSING/READY/FAILED) |
+| vector_store | id (UUID), content, metadata (JSONB), document_id, chunk_index, embedding VECTOR(768) — schema managed by Flyway |
 
 ### 4.3 Key relationships
 
@@ -426,23 +426,13 @@ Jobs only find work and publish messages; consumers do the work.
 
 ## 8. AI chatbot
 
-```
-React chat ─SSE─► ChatController ─► Spring AI ChatClient
-                                     ├─ system prompt (language, role, shop rules)
-                                     ├─ ChatMemory (JDBC, per conversation)
-                                     ├─ QuestionAnswerAdvisor (PGVector RAG)
-                                     └─ Tools (@Tool) — chosen by user role
-```
+See the [Phase 11 assistant architecture](phase-11-architecture.md) for diagrams, data access, streaming, confirmation, retrieval and release tests. The [delivery plan](task/task11.md) defines the implementation milestones.
 
-| Role | Tools |
-|---|---|
-| CUSTOMER | searchProducts, getMyOrders, getOrderStatus, getMyPoints, getMySubscription, getActivePromotions |
-| MANAGER / ADMIN | + getLowStockProducts, getSalesSummary, proposePurchaseOrder |
-
-- Tools call existing services with the **current authenticated user**; every tool re-checks role and ownership.
-- Write actions create an `ai_pending_actions` row; the user confirms in the UI, then the normal service executes it and an `AI_ACTION` audit log is written.
-- RAG ingestion: upload PDF → `documents` (PROCESSING) → `document.uploaded` → split + embed → `vector_store` → READY.
-- API key only on the backend.
+- React uses authenticated POST requests and SSE for Khmer and English chat. Spring AI coordinates role-scoped tools inside the monolith. Gemini and local Ollama are explicit provider choices.
+- Use owned JDBC history, current permissions and minimal service DTOs. Tools call existing services as the authenticated user. Customers can read only their own account data. Staff default to public information.
+- Managers and admins can propose purchase orders. A separate private form collects unit costs. The decision service verifies the creator, locks the action and commits order creation and AI_ACTION audit together. Receiving stays in inventory.
+- Admin PDFs enter through the outbox and RabbitMQ. Publish complete versions atomically. Retrieve only authorized, current READY chunks matching the embedding model and cite their pages.
+- Keep provider credentials on the backend. The store remains usable with AI disabled.
 
 ---
 
