@@ -1,4 +1,6 @@
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
+import { DashboardPage } from '@/features/dashboard/DashboardPage'
+import { DASHBOARD_ROLES } from '@/lib/auth'
 import { AdminLayout } from '@/components/layout/AdminLayout'
 import { StorefrontLayout } from '@/components/layout/StorefrontLayout'
 import { NotFoundPage } from '@/components/NotFoundPage'
@@ -81,6 +83,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <Navigate to="/admin/orders" replace /> },
+      { path: 'dashboard', element: <RequireRole roles={DASHBOARD_ROLES}><DashboardPage /></RequireRole> },
       { path: 'orders', element: <AdminOrdersPage /> },
       { path: 'orders/:publicId', element: <AdminOrderDetailPage /> },
     ],

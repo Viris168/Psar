@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { AccountMenu } from '@/components/layout/AccountMenu'
 import { cn } from '@/components/ui/cn'
-import { useAuthState } from '@/lib/auth'
+import { DASHBOARD_ROLES, useAuthState } from '@/lib/auth'
 import type { Role } from '@/types/api'
 
 interface NavItem {
@@ -13,7 +13,10 @@ interface NavItem {
 }
 
 /** Admin pages visible per role. The backend checks every action again. Later admin phases add items here. */
-const NAV: NavItem[] = [{ to: '/admin/orders', label: 'admin.nav.orders', roles: ['ADMIN', 'MANAGER', 'STAFF'] }]
+const NAV: NavItem[] = [
+  { to: '/admin/dashboard', label: 'dashboard.title', roles: DASHBOARD_ROLES },
+  { to: '/admin/orders', label: 'admin.nav.orders', roles: ['ADMIN', 'MANAGER', 'STAFF'] },
+]
 
 export function AdminLayout() {
   const { t } = useTranslation()
