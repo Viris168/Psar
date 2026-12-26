@@ -35,7 +35,15 @@ public class MemoryManager {
         }
     }
 
-    record Snapshot(List<Pair> pairs) {}
+    record Snapshot(List<Pair> pairs) {
+        Snapshot {
+            // Jackson wraps invalid cached records as decoding failures, so JDBC can refill them.
+            if (pairs == null || pairs.stream().anyMatch(pair ->
+                    pair == null || pair.question() == null || pair.answer() == null)) {
+                throw new IllegalArgumentException("Incomplete history snapshot");
+            }
+        }
+    }
     public record Committed(Turn turn, String answer, long revision, int limit) {}
 
     private String scope(Turn t) {
@@ -58,7 +66,7 @@ public class MemoryManager {
         if (cache == null || t.attempt() > 1) return loader.get();
         String key = "psar:ai:history:" + scope(t) + ":" + revision;
         var hit = read(cache.get(key), Snapshot.class);
-        if (hit != null && hit.pairs() != null) return hit.pairs().stream().limit(limit).toList();
+        if (hit != null) return hit.pairs().stream().limit(limit).toList();
         var rows = loader.get();
         try {
             cache.put(key, mapper.writeValueAsString(new Snapshot(rows)));
@@ -95,7 +103,7 @@ public class MemoryManager {
         cache.delete(previous);
         if (revision(t) != event.revision()) return;
         try {
-            if (snapshot != null && snapshot.pairs() != null && t.attempt() == 1) {
+            if (snapshot != null && t.attempt() == 1) {
                 var pairs = new java.util.ArrayList<Pair>();
                 pairs.add(new Pair(t.input().text(), event.answer()));
                 pairs.addAll(snapshot.pairs().stream().limit(Math.max(0, event.limit() - 1)).toList());

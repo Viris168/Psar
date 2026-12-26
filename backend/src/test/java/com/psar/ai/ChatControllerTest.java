@@ -495,6 +495,32 @@ class ChatControllerTest {
     }
 
     @Test
+    void onlyCommittedRepliesAdvanceCachedHistory() throws Exception {
+        var chat = conversations.create(1);
+        var prefix = "psar:ai:history:1:CUSTOMER:" + chat.id() + ":";
+        var values = new java.util.HashMap<String,String>();
+        when(cache.get(anyString())).thenAnswer(i -> values.get(i.getArgument(0)));
+        doAnswer(i -> values.put(i.getArgument(0),i.getArgument(1))).when(cache).put(anyString(),anyString());
+        doAnswer(i -> values.remove(i.getArgument(0))).when(cache).delete(anyString());
+        for (int i = 1; i <= 3; i++) {
+            var turn = (ConversationService.Turn) conversations.reserve(1,chat.id(),
+                    new SendMessage(UUID.randomUUID(),"q"+i,"en"),budget());
+            memory.prompt(turn);
+            assertThat(conversations.complete(turn,"a"+i,budget())).isTrue();
+            assertThat(values).doesNotContainKey(prefix+(i-1)).containsKey(prefix+i);
+        }
+        var pairs = mapper.readTree(values.get(prefix+"3")).path("pairs");
+        assertThat(pairs.size()).isEqualTo(2);
+        assertThat(pairs.get(0).path("answer").asText()).isEqualTo("a3");
+        assertThat(pairs.get(1).path("answer").asText()).isEqualTo("a2");
+        var interrupted = (ConversationService.Turn) conversations.reserve(1,chat.id(),
+                new SendMessage(UUID.randomUUID(),"unfinished","en"),budget());
+        conversations.stop(interrupted,false);
+        assertThat(values).doesNotContainKey(prefix+"4");
+        assertThat(values.get(prefix+"3")).doesNotContain("unfinished");
+    }
+
+    @Test
     void semanticMemoryIsLocalScopedAndRevocable() throws Exception {
         String path = "/api/chat/memory";
         String owner = "Bearer user1";
