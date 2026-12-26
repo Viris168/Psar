@@ -315,8 +315,18 @@ Follow [the five-layer design](../phase-11-architecture.md#3-five-memory-layers)
 
 #### M1.4 · Conversation history cache
 
-- [ ] Add a Redis cache around the M1.2 JDBC reader. Use `psar:ai:history:{userId}:{role}:{conversationId}:{revision}` with a 30-minute TTL. Verify ownership and the durable revision before serving a hit. Populate only completed, authorized pairs and invalidate on changes.
-- [ ] Test cold and warm reads, expiry, eviction, Redis outage, account isolation and role changes. Full pagination still comes from PostgreSQL.
+- [x] Add a Redis cache around the M1.2 JDBC reader. Use `psar:ai:history:{userId}:{role}:{conversationId}:{revision}` with a 30-minute TTL. Verify ownership and the durable revision before serving a hit. Populate only completed, authorized pairs and invalidate on changes.
+- [x] Exercise cold and warm reads, the six-pair window, role and owner isolation, interrupted replies, invalid snapshots, revision changes and unavailable Redis in offline tests. Full pagination still comes from PostgreSQL.
+- [ ] Verify the 1,800-second TTL, accelerated expiry, LRU eviction, timeout fallback, recovery and deletion against Redis 7 and PostgreSQL 16 with pgvector.
+
+Run these checks from `backend` on `task11/agent-a-chat`. The second command starts isolated Testcontainers instances and requires Docker. It does not modify a running application cache.
+
+```sh
+./mvnw test -Dtest=MemoryTest,ChatControllerTest,HistoryCacheTest#offlineHistory
+./mvnw test -Dtest=HistoryCacheTest#liveRedisAndPostgres
+```
+
+PostgreSQL 16 standalone checks passed for the history query, source deletion and revision trigger. The live test could not start containers because Docker socket access was denied. Keep M1.4 open until it passes.
 
 #### M1.5 · Structured session state
 
