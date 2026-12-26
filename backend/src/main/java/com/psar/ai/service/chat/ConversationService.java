@@ -10,6 +10,7 @@ import com.psar.ai.service.memory.MemoryPolicyService;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.ApplicationEventPublisher;
 import com.psar.ai.service.tool.Actor;
+import com.psar.ai.service.tool.CatalogSearch;
 import com.psar.common.exception.BadRequestException;
 import com.psar.common.exception.ConflictException;
 import com.psar.common.exception.ForbiddenException;
@@ -189,15 +190,16 @@ public class ConversationService {
     @Transactional
     public boolean complete(Turn turn, String text, TurnBudget budget) {
         checkAccess(turn.actor());
+        boolean catalog = CatalogSearch.term(turn.input().text()).isPresent();
         if (jdbc.update("""
-                update chat_messages set status='COMPLETED', content=? where id=? and attempt=? and status='STREAMING'
-                """, text, turn.replyId(), turn.attempt()) == 0) return false;
-        policies.ifAvailable(policy -> policy.recordCompletedTurn(turn));
+                update chat_messages set status='COMPLETED', content=?, tool_name=? where id=? and attempt=? and status='STREAMING'
+                """, text, catalog ? CatalogSearch.NAME : null, turn.replyId(), turn.attempt()) == 0) return false;
+        if (!catalog) policies.ifAvailable(policy -> policy.recordCompletedTurn(turn));
         jdbc.update("update chat_conversations set updated_at=current_timestamp, memory_revision=memory_revision+1 where id=?",
                 turn.conversationId());
         long revision = jdbc.queryForObject("select memory_revision from chat_conversations where id=?",
                 Long.class, turn.conversationId());
-        events.publishEvent(new MemoryManager.Committed(turn, text, revision, settings.memoryTurns()));
+        events.publishEvent(new MemoryManager.Committed(turn, text, revision, settings.memoryTurns(), catalog));
         budget.remaining();
         return true;
     }

@@ -8,6 +8,10 @@ import com.psar.ai.service.memory.MemoryPolicyService;
 import com.psar.ai.service.memory.MemoryStores;
 import com.psar.ai.service.memory.MemoryWorker;
 import com.psar.ai.service.tool.Actor;
+import com.psar.ai.service.tool.CatalogSearch;
+import com.psar.catalog.dto.response.ProductResponse;
+import com.psar.catalog.service.ProductService;
+import com.psar.common.web.PageResponse;
 import com.psar.ai.service.memory.MemoryCache;
 import com.psar.ai.controller.MemoryController;
 import com.psar.messaging.outbox.OutboxPublisher;
@@ -68,7 +72,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "app.ai.max-output-tokens=100", "app.ai.requests-per-minute=100", "app.ai.max-concurrent-streams=2",
         "app.ai.enabled=true", "app.ai.provider=ollama", "app.ai.chat-model=test", "app.ai.embedding-model=test"
 })
-@Import({SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
+@Import({CatalogSearch.class, SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
         TurnRecoveryService.class, ChatStreamService.class, ChatMemory.class, MemoryManager.class, MemoryPolicyService.class, ActiveActorResolver.class, ChatControllerTest.Database.class})
 class ChatControllerTest {
     @TestConfiguration
@@ -135,6 +139,7 @@ class ChatControllerTest {
     @MockitoBean UserRepository users;
     @MockitoBean UserLookupService lookup;
     @MockitoBean ChatProvider provider;
+    @MockitoBean ProductService products;
 
     @BeforeEach
     void setup() {
@@ -173,6 +178,44 @@ class ChatControllerTest {
         result.getAsyncResult(5000);
         return mvc.perform(asyncDispatch(result)).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+    }
+
+    private String search(String url, UUID id, String text, String language) throws Exception {
+        return wire(mvc.perform(post(url).header("Authorization","Bearer user1").contentType("application/json")
+                .content(mapper.writeValueAsBytes(new SendMessage(id,text,language))))
+                .andExpect(request().asyncStarted()).andReturn());
+    }
+
+    @Test
+    void bilingualSearchUsesPublicFieldsAndReplaysWithoutRepeatingTheLookup() throws Exception {
+        var row = new ProductResponse(UUID.randomUUID(),"rice","Sticky Rice","អង្ករដំណើប",
+                new java.math.BigDecimal("4.20"),"bag",true,"hidden-image",null);
+        when(products.searchPublic(any(),eq(0),eq(5))).thenReturn(new PageResponse<>(List.of(row),0,5,1,1));
+        UUID chat = conversations.create(1).id();
+        String url = BASE + "/" + chat + "/messages";
+        UUID id = UUID.randomUUID();
+        String answer = search(url,id,"Find products rice","en");
+        assertThat(answer).contains("Sticky Rice","$4.20","in stock","event:done")
+                .doesNotContain("hidden-image",row.publicId().toString());
+        assertThat(search(url,id,"Find products rice","en")).contains("Sticky Rice");
+        assertThat(search(url,UUID.randomUUID(),"ស្វែងរកទំនិញ អង្ករ","km"))
+                .contains("អង្ករដំណើប","មានស្តុក");
+        verify(products).searchPublic(new ProductService.PublicFilter(null,"rice",null,null,null,"NAME"),0,5);
+        verify(products).searchPublic(new ProductService.PublicFilter(null,"អង្ករ",null,null,null,"NAME"),0,5);
+        verifyNoMoreInteractions(products);
+        assertThat(memory.prompt(reserve(chat,"hello","en"))).extracting(Message::getText)
+                .noneMatch(t -> t.contains("$4.20"));
+        verifyNoInteractions(provider,outbox);
+    }
+
+    @Test
+    void catalogMissAndMissingTermCannotInventProducts() throws Exception {
+        var url = create();
+        assertThat(search(url,UUID.randomUUID(),"Search products","en")).contains("Enter a product name");
+        verifyNoInteractions(products);
+        when(products.searchPublic(any(),eq(0),eq(5))).thenReturn(new PageResponse<>(List.of(),0,5,0,0));
+        assertThat(search(url,UUID.randomUUID(),"Search products missing","en")).contains("No matching products");
+        verifyNoInteractions(provider);
     }
 
     @Test

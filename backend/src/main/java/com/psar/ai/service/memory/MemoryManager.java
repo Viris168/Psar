@@ -55,7 +55,7 @@ public class MemoryManager {
             }
         }
     }
-    public record Committed(Turn turn, String answer, long revision, int limit) {}
+    public record Committed(Turn turn, String answer, long revision, int limit, boolean catalog) {}
 
     private String scope(Turn t) {
         return t.actor().userId() + ":" + t.actor().role() + ":" + t.conversationId();
@@ -147,7 +147,7 @@ public class MemoryManager {
         cache.delete(previous);
         if (revision(t) != event.revision()) return;
         try {
-            if (snapshot != null && t.attempt() == 1) {
+            if (!event.catalog() && snapshot != null && t.attempt() == 1) {
                 var pairs = new java.util.ArrayList<Pair>();
                 pairs.add(new Pair(t.input().text(), event.answer()));
                 pairs.addAll(snapshot.pairs().stream().limit(Math.max(0, event.limit() - 1)).toList());
@@ -157,7 +157,7 @@ public class MemoryManager {
             String previousState = cache.get(key);
             var prior = read(previousState, SessionState.class);
             if (prior != null && prior.revision() >= event.revision()) return;
-            var next = t.attempt() == 1 ? SessionState.advance(prior, workflow, t.input(),
+            var next = !event.catalog() && t.attempt() == 1 ? SessionState.advance(prior, workflow, t.input(),
                     event.revision(), t.clientMessageId()) : null;
             if (next != null || previousState != null) {
                 cache.replace(key, previousState, next == null ? null : mapper.writeValueAsString(next));

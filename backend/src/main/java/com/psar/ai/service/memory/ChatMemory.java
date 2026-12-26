@@ -66,7 +66,7 @@ public class ChatMemory {
                 join chat_messages u on u.conversation_id=c.id and u.role='USER'
                 join chat_messages a on a.conversation_id=c.id and a.client_message_id=u.client_message_id
                 where c.id=? and c.user_id=? and u.position>c.memory_floor and u.actor_role=? and a.actor_role=u.actor_role
-                  and a.role='ASSISTANT' and u.status='COMPLETED' and a.status='COMPLETED'
+                  and a.role='ASSISTANT' and a.tool_name is null and u.status='COMPLETED' and a.status='COMPLETED'
                   and cast(u.citations as varchar)='[]' and cast(a.citations as varchar)='[]'
                   and u.position < (select position from chat_messages where id=?)
                   and u.client_message_id<>?

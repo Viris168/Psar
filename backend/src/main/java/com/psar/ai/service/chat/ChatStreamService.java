@@ -6,6 +6,7 @@ import com.psar.ai.service.chat.ConversationService.Turn;
 import com.psar.ai.service.chat.ConversationService.Replay;
 import com.psar.ai.service.memory.ChatMemory;
 import com.psar.ai.service.tool.Actor;
+import com.psar.ai.service.tool.CatalogSearch;
 import com.psar.common.exception.ApiException;
 import com.psar.common.exception.ErrorCode;
 import com.psar.common.exception.NotFoundException;
@@ -28,10 +29,12 @@ public class ChatStreamService {
     private final AiProperties settings;
     private final ObjectProvider<ChatProvider> providers;
     private final ChatLimits limits;
+    private final CatalogSearch catalog;
     private final ConcurrentHashMap<Actor.Turn, Session> active = new ConcurrentHashMap<>();
 
     public ChatStreamService(ConversationService conversations, ChatMemory memory, AiProperties settings,
-                             ObjectProvider<ChatProvider> providers) {
+                             ObjectProvider<ChatProvider> providers, CatalogSearch catalog) {
+        this.catalog = catalog;
         this.conversations = conversations;
         this.memory = memory;
         this.settings = settings;
@@ -138,11 +141,20 @@ public class ChatStreamService {
             try {
                 if (terminal) return;
                 budget.remaining();
-                var messages = memory.prompt(turn);
-                conversations.checkAccess(turn.actor());
-                budget.remaining();
-                if (terminal) return;
-                provider.stream(messages, this::delta);
+                var term = CatalogSearch.term(turn.input().text());
+                if (term.isPresent()) {
+                    conversations.checkAccess(turn.actor());
+                    budget.remaining();
+                    if (terminal) return;
+                    new TurnBudget.Tools(settings).claim(1);
+                    delta(catalog.answer(turn.actor(),term.get(),turn.input().language()));
+                } else {
+                    var messages = memory.prompt(turn);
+                    conversations.checkAccess(turn.actor());
+                    budget.remaining();
+                    if (terminal) return;
+                    provider.stream(messages, this::delta);
+                }
                 if (reply.isEmpty() || reply.toString().isBlank()) throw new Unavailable();
                 if (finish()) {
                     try {
