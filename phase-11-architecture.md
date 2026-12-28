@@ -175,7 +175,7 @@ sequenceDiagram
 
 ## 5. Document publication and retrieval
 
-**M3 design, December 28, 2026.** PSAR will combine keyword and vector retrieval in Spring Boot. V14 already defines `documents`, `vector_store` and message citations. The chat branch defines `Retriever` and the document queue route. The [M3 backend preview](task/task11.md#m3-backend-preview) implements the first indexing and retrieval path on the chat branch. The diagrams show the target design. Live verification is pending. See the [engineering tasks](task/task11.md#agent-c--pdf-retrieval-and-chat-ui) and [delivery milestones](task/PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces).
+**M3 design, December 28, 2026.** PSAR will combine keyword and vector retrieval in Spring Boot. V14 already defines `documents`, `vector_store` and message citations. The chat branch defines `Retriever` and the document queue route. The chat branch connects [policy indexing and retrieval](task/task11.md#m3-backend-preview) to [both chat surfaces, administrative controls and an evaluation harness](task/task11.md#m3-chat-and-evaluation). For mixed order questions the server reads order facts with the current actor’s permissions and sends only the policy topic to retrieval. It combines the results after passage selection. The diagrams show the target design. Live verification is pending. See the [engineering tasks](task/task11.md#agent-c--pdf-retrieval-and-chat-ui) and [delivery milestones](task/PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces).
 
 ### Publish a policy
 

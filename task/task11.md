@@ -460,7 +460,7 @@ Implement [the combined RAG design](../phase-11-architecture.md#5-document-publi
 
 ### M3 backend preview
 
-The chat branch includes a first implementation of M3.1–M3.9. Unchecked tasks below track full acceptance. No model or broker runs during the offline tests.
+The chat branch includes M3.1–M3.12 and the M3.13 evaluation harness. Unchecked tasks below track full acceptance. No model or broker runs during the offline tests.
 
 1. On an isolated development database, apply Flyway through V19. Use PostgreSQL 16 with pgvector, RabbitMQ and a reachable Ollama server. Set `AI_ENABLED=true`, `AI_RAG_ENABLED=true`, `APP_MESSAGING_ENABLED=true`, `AI_PROVIDER=ollama`, `OLLAMA_BASE_URL`, `AI_CHAT_MODEL` and a pinned 768-dimensional `AI_EMBEDDING_MODEL` tag. The embedding adapter always calls Ollama. Chat uses the configured provider. Use synthetic policies only.
 2. Upload one text PDF as ADMIN with multipart fields `file` and `audience=PUBLIC`. The worker needs access to the same private POSIX directory as the API. Compose uses the policy-data volume. Local runs default to `~/.psar/policies`. The file and database require coordinated backup and cleanup. Keep the scheduler and outbox relay running. Poll the admin list until READY.
@@ -468,6 +468,15 @@ The chat branch includes a first implementation of M3.1–M3.9. Unchecked tasks 
 4. Run `./mvnw test -Dtest=PolicyTest,ChatControllerTest` from backend. With Docker available run `./mvnw test -Dtest=PolicyIntegrationTest,AiMigrationTest`. The publication test uses real pgvector and deterministic vectors, invokes the worker directly and does not certify broker delivery.
 
 **Remaining work.** The initial splitter uses PDFBox text layout heuristics and a JTokkit estimate. Ollama receives `truncate=false`. Check model-specific token limits, table fidelity and Khmer segmentation before rollout. The optional rewrite inherits a prior policy topic and the optional local reranker measures term overlap. Both default off. Evaluate the provisional 0.65 similarity floors independently for Khmer and English. Test multi-page exceptions, hostile inputs, model changes, stale worker recovery, real broker delivery and incorrect but plausible passage selections. Source checks verify provenance and visibility. Relevance still depends on the model. Review retention cleanup and operational rollback before production.
+
+### M3 chat and evaluation
+
+- **M3.10** Ask “Can I return order <UUID>?” or follow up immediately after a single order lookup. The server checks ownership through M2 and searches a predefined policy topic separately. It can show either verified part when the other is unavailable. It does not decide eligibility or authorize a refund.
+- **M3.11** Sign in and open `/chat` or use `/admin/chat` for staff, managers and admins. Test English and Khmer streaming, history, source excerpts, stop, retry, approval and logout. Customer order details can prefill a returns question.
+- **M3.12** Use the chat memory panel to manage consent and saved preferences. ADMIN can upload, replace, retry and withdraw public PDFs at `/admin/documents`. Administrative changes are audited.
+- **M3.13** Run `./scripts/verify-phase11-m3.sh` from the chat worktree with dependencies installed, Docker available and the Ollama model variables above exported. The benchmark indexes ten synthetic English PDFs directly through the worker. Each language has 50 answerable and 20 unanswerable questions. Ten additional mixed-language cases are diagnostic. Compare keyword, vector, fusion, reranking and configured retrieval. Inspect `backend/target/policy-results.jsonl` for citation support and missing exceptions.
+
+**Acceptance remains open.** Offline checks passed 115 focused backend tests and 112 frontend tests, lint and production build. Docker startup blocked the integration run and the models were unavailable. The 150 synthetic cases validate the scoring setup only until executed. Complete independent held-out document and hostile-input review, rewrite comparison, mobile and desktop walkthroughs, broker recovery, load and outage trials. For the retrieval outage rehearsal set `AI_RAG_ENABLED=false`, restart the application and check direct M2 tools and checkout before restoring the flag.
 
 ### M3.1–M3.4 · Ingest and publish
 
