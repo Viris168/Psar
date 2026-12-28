@@ -38,6 +38,33 @@ services:
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
 
+  # Opt in with --profile rag. The host benchmark uses the loopback port.
+  ollama:
+    image: &ollama-image ollama/ollama:0.40.26
+    profiles: ["rag"]
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  ollama-init:
+    image: *ollama-image
+    profiles: ["rag"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "${AI_EMBEDDING_MODEL:-embeddinggemma:300m}"]
+    restart: "no"
+
   backend:
     build: ./backend
     depends_on:
@@ -71,9 +98,9 @@ services:
       AI_ENABLED: ${AI_ENABLED:-false}
       AI_PROVIDER: ${AI_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-}
-      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-}
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://localhost:11434}
+      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-gemini-3.5-flash-lite}
+      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-embeddinggemma:300m}
+      OLLAMA_BASE_URL: ${OLLAMA_CONTAINER_URL:-http://ollama:11434}
       AI_TIMEOUT: ${AI_TIMEOUT:-PT45S}
       AI_MAX_OUTPUT_TOKENS: ${AI_MAX_OUTPUT_TOKENS:-1024}
       AI_MAX_INPUT_CHARS: ${AI_MAX_INPUT_CHARS:-4000}
@@ -100,6 +127,7 @@ services:
       - "3000:80"
 
 volumes:
+  ollama-data:
   policy-data:
   postgres-data:
   rabbitmq-data:

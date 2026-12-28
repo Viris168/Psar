@@ -12,10 +12,7 @@ import com.psar.messaging.outbox.OutboxPublisher;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.ollama.OllamaChatModel;
-import org.springframework.ai.ollama.api.OllamaApi;
-import org.springframework.ai.ollama.api.OllamaChatOptions;
+import com.psar.ai.config.BenchmarkProviders;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
@@ -34,7 +31,7 @@ import java.util.*;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/** Explicit opt-in only. A fresh disposable corpus, real Ollama inference and actual pgvector ranking. */
+/** Explicit opt-in only. A fresh disposable corpus, Ollama embeddings, Gemini passage selection and actual pgvector ranking. */
 class PolicyBenchmarkIT {
     private static class Stats {
         final double[] sums=new double[5];
@@ -64,14 +61,15 @@ class PolicyBenchmarkIT {
         double en=Double.parseDouble(System.getenv().getOrDefault("AI_RAG_MIN_EN","0.65"));
         double km=Double.parseDouble(System.getenv().getOrDefault("AI_RAG_MIN_KM","0.65"));
         boolean rerank=Boolean.parseBoolean(System.getenv("AI_RAG_RERANK"));
-        var ai=new AiProperties(true,AiProperties.Provider.OLLAMA,null,chat,model,URI.create(url),
+        String key=System.getenv("GEMINI_API_KEY");
+        if (key==null || key.isBlank()) throw new IllegalStateException("Set GEMINI_API_KEY");
+        var ai=new AiProperties(true,AiProperties.Provider.GEMINI,key,chat,model,URI.create(url),
                 Duration.ofSeconds(45),1024,4000,20,4,8,6,8192,16,2);
         var mapper=new ObjectMapper();
         var embeddings=new PolicyEmbeddings(ai,mapper);
-        var client=ChatClient.builder(OllamaChatModel.builder().ollamaApi(OllamaApi.builder().baseUrl(url).build())
-                .defaultOptions(OllamaChatOptions.builder().model(chat).temperature(0.0).numPredict(64).build()).build()).build();
-        ChatProvider provider=(messages,emit)->client.prompt().messages(messages).stream().content().doOnNext(emit).blockLast(ai.timeout());
-        try (var pg=new PostgreSQLContainer<>(DockerImageName.parse("pgvector/pgvector:pg16").asCompatibleSubstituteFor("postgres"))) {
+        try (var context=BenchmarkProviders.open(ai);
+             var pg=new PostgreSQLContainer<>(DockerImageName.parse("pgvector/pgvector:pg16").asCompatibleSubstituteFor("postgres"))) {
+            var provider=context.getBean(ChatProvider.class);
             pg.start();
             var db=new DriverManagerDataSource(pg.getJdbcUrl(),pg.getUsername(),pg.getPassword());
             Flyway.configure().dataSource(db).load().migrate();
@@ -93,7 +91,7 @@ class PolicyBenchmarkIT {
             ReflectionTestUtils.setField(search,"rerank",rerank);
             var answers=new PolicyAnswers(search,mapper,jdbc,ai);
             var report=new TreeMap<String,Stats>();
-            System.out.printf("Corpus v1, embedding=%s chat=%s thresholds=%f/%f rerank=%s%n",model,chat,en,km,rerank);
+            System.out.printf("Corpus v1, provider=gemini embedding=%s chat=%s thresholds=%f/%f rerank=%s%n",model,chat,en,km,rerank);
             try (var log=Files.newBufferedWriter(Path.of("target/policy-results.jsonl"))) {
                 for (var q:PolicyCases.cases()) {
                     var stats=report.computeIfAbsent(q.language(),x->new Stats());
