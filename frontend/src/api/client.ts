@@ -44,10 +44,11 @@ async function doRefresh(): Promise<string | null> {
   }
   try {
     const { data } = await api.post<AuthResponse>('/auth/refresh', { refreshToken }, { skipAuthRefresh: true })
+    if (getRefreshToken() !== refreshToken) return null
     saveTokens(data)
     return data.accessToken
   } catch {
-    clearAuth()
+    if (getRefreshToken() === refreshToken) clearAuth()
     return null
   }
 }

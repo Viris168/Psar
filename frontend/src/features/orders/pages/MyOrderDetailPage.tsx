@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
+import { useAuthState } from '@/lib/auth'
 import { fetchMyOrder } from '@/api/orders'
 import { queryKeys } from '@/api/queryKeys'
 import { Badge, Button, ErrorState, LoadingState, StatusBadge } from '@/components/ui'
@@ -18,6 +19,7 @@ const primaryLink =
 
 export function MyOrderDetailPage() {
   const { t } = useTranslation()
+  const { user } = useAuthState()
   const { dateTime } = useDateFormat()
   const { publicId = '' } = useParams()
   const [cancelling, setCancelling] = useState(false)
@@ -48,6 +50,10 @@ export function MyOrderDetailPage() {
           )}
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
+          {user && <Link to="/chat" state={{ order: data.publicId, owner: user.publicId }}
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-emerald-700 px-3 text-sm font-medium text-emerald-800">
+            {t('assistant.askOrder')}
+          </Link>}
           {canPayOrder(data) && (
             <Link to={`/orders/${data.publicId}/pay`} className={primaryLink}>
               {t('account.order.payNow')}

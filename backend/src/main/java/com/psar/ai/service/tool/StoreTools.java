@@ -111,7 +111,11 @@ public class StoreTools {
             case OWN_ORDERS -> {
                 if (!r.argument().isEmpty()) {
                     var order = orders.getMine(id,UUID.fromString(r.argument()));
-                    yield order.orderNo()+" — "+order.status();
+                    String summary=order.orderNo()+" — "+order.status();
+                    if (order.timeline()==null) yield summary;
+                    var delivered=order.timeline().stream().filter(step->"DELIVERED".equals(step.status()))
+                            .map(step->step.createdAt()).min(java.time.Instant::compareTo);
+                    yield delivered.map(at->summary+" · "+at.atZone(ReportRange.SHOP).toLocalDate()).orElse(summary);
                 }
                 var rows = orders.listMine(id,null,FIRST).content();
                 yield rows.isEmpty() ? empty : String.join("\n",rows.stream().map(o -> o.orderNo()+" — "+o.status()).toList());

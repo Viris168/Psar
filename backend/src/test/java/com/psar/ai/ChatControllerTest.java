@@ -245,6 +245,72 @@ class ChatControllerTest {
                 .content(mapper.writeValueAsBytes(new SendMessage(turn,"returns","en")))).andExpect(status().isNotFound());
     }
 
+    @Test
+    void orderFollowUpRefreshesOwnedStatusAndKeepsIdsOutOfPolicyQuery() throws Exception {
+        var url=create();
+        var id=UUID.randomUUID();
+        var order=mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        when(orders.getMine(1L,id)).thenReturn(order);
+        when(order.orderNo()).thenReturn("ORD-123");
+        when(order.status()).thenReturn("SHIPPED","DELIVERED");
+        search(url,UUID.randomUUID(),"order "+id,"en");
+        when(rag.answer(any(),eq("return policy eligibility, time limit and exceptions"),any()))
+                .thenReturn(new PolicyAnswers.Answer("Seven days",List.of()));
+        assertThat(search(url,UUID.randomUUID(),"Can I return it?","en"))
+                .contains("DELIVERED","Seven days").doesNotContain("SHIPPED");
+        verify(orders,times(2)).getMine(1L,id);
+        verifyNoInteractions(provider);
+    }
+
+    @Test
+    void mixedQuestionsKeepOnlyTheSupportedPartOnOutage() throws Exception {
+        var url=create();
+        var id=UUID.randomUUID();
+        when(orders.getMine(1L,id)).thenThrow(com.psar.common.exception.NotFoundException.of("Order"));
+        when(rag.answer(any(),eq("refund policy"),any())).thenReturn(new PolicyAnswers.Answer("Refund terms",List.of()));
+        assertThat(search(url,UUID.randomUUID(),"Order "+id+" and refund policy","en"))
+                .contains("could not verify that order","Refund terms");
+        var own=UUID.randomUUID();
+        var order=mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        when(orders.getMine(1L,own)).thenReturn(order);
+        when(order.orderNo()).thenReturn("ORD-777");
+        when(order.status()).thenReturn("SHIPPED");
+        when(rag.answer(any(),eq("warranty policy"),any())).thenThrow(new IllegalStateException());
+        assertThat(search(url,UUID.randomUUID(),"order "+own+" and warranty","en"))
+                .contains("SHIPPED","could not verify the policy");
+    }
+
+    @Test
+    void khmerOrderAndReturnsUseOnlyThePolicyTopicForSearch() throws Exception {
+        var url=create();
+        var id=UUID.randomUUID();
+        var order=mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        when(orders.getMine(1L,id)).thenReturn(order);
+        when(order.orderNo()).thenReturn("ORD-444");
+        when(order.status()).thenReturn("DELIVERED");
+        when(order.timeline()).thenReturn(List.of(new com.psar.order.dto.response.OrderTimelineEntryResponse(
+                "DELIVERED","private courier note",java.time.Instant.parse("2024-01-31T18:00:00Z"))));
+        when(rag.answer(any(),eq("គោលការណ៍បង្វិលទំនិញ និងករណីលើកលែង"),any()))
+                .thenReturn(new PolicyAnswers.Answer("ប្រាំពីរថ្ងៃ",List.of()));
+        assertThat(search(url,UUID.randomUUID(),"តើការបញ្ជាទិញ "+id+" អាចបង្វិលវិញបានទេ?","km"))
+                .contains("2024-02-01","ប្រាំពីរថ្ងៃ").doesNotContain("private courier note");
+        verify(orders).getMine(1L,id);
+    }
+
+    @Test
+    void unrelatedTurnStopsOrderCarryover() throws Exception {
+        var url=create();
+        var id=UUID.randomUUID();
+        var order=mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        when(orders.getMine(1L,id)).thenReturn(order);
+        search(url,UUID.randomUUID(),"order "+id,"en");
+        when(points.myPoints(1L)).thenReturn(new com.psar.loyalty.dto.response.MyPointsResponse(80,0,null,List.of()));
+        search(url,UUID.randomUUID(),"my points","en");
+        when(rag.answer(any(),any(),any())).thenReturn(new PolicyAnswers.Answer("Seven days",List.of()));
+        assertThat(search(url,UUID.randomUUID(),"Can I return it?","en")).contains("specify one order","Seven days");
+        verify(orders,times(1)).getMine(1L,id);
+    }
+
     private String create() throws Exception {
         var body = mvc.perform(post(BASE).header("Authorization", "Bearer user1"))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();

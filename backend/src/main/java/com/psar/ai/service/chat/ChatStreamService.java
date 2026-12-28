@@ -149,14 +149,54 @@ public class ChatStreamService {
             stop(ErrorCode.AI_TIMEOUT);
         }
 
+        private PolicyAnswers.Answer mixed(OrderQuestion request, PolicyAnswers service, ChatProvider provider) {
+            boolean km = turn.input().language().equals("km");
+            String fact = km ? "សូមបញ្ជាក់លេខសម្គាល់ការបញ្ជាទិញ។" : "Please specify one order ID to check its status.";
+            UUID id = request.followUp() ? conversations.previousOrder(turn) : request.order();
+            if (id != null) {
+                new TurnBudget.Tools(settings).claim(1);
+                try {
+                    fact = tools.answer(turn.actor(),new StoreTools.Request(Actor.Capability.OWN_ORDERS,
+                            id.toString(),null),turn.input().language());
+                } catch (com.psar.common.exception.ForbiddenException denied) {
+                    throw denied;
+                } catch (RuntimeException unavailable) {
+                    fact = km ? "មិនអាចផ្ទៀងផ្ទាត់ការបញ្ជាទិញបានទេ។" : "I could not verify that order.";
+                }
+            }
+            conversations.checkAccess(turn.actor());
+            budget.remaining();
+            var answer = new PolicyAnswers.Answer(km ? "មិនអាចផ្ទៀងផ្ទាត់គោលការណ៍បានទេ។"
+                    : "I could not verify the policy.",java.util.List.of());
+            if (service != null) {
+                try {
+                    var retrieved = service.answer(turn,request.topic(),provider);
+                    if (TurnBudget.tokens(fact + "\n\n" + retrieved.text()) <= settings.maxOutputTokens())
+                        answer = retrieved;
+                } catch (ApiException denied) {
+                    throw denied;
+                } catch (RuntimeException unavailable) {
+                    // Preserve the verified order fact. Never fall through to an ungrounded model.
+                    budget.remaining();
+                }
+            }
+            return new PolicyAnswers.Answer(fact + "\n\n" + answer.text(),answer.citations());
+        }
+
         private void run(ChatProvider provider) {
             try {
                 if (terminal) return;
                 budget.remaining();
                 var tool = StoreTools.parse(turn.input().text());
                 var service = tool == null ? rag.getIfAvailable() : null;
-                String query = service == null ? null : service.query(turn);
-                if (query != null) {
+                var order = tool == null && turn.actor().role()==Actor.Role.CUSTOMER
+                        ? OrderQuestion.parse(turn.input().text(),turn.input().language()) : null;
+                String query = service == null || order != null ? null : service.query(turn);
+                if (order != null) {
+                    policy = mixed(order,service,provider);
+                    if (!policy.citations().isEmpty()) service.check(turn.actor(),policy.citations());
+                    delta(policy.text());
+                } else if (query != null) {
                     conversations.checkAccess(turn.actor());
                     policy = service.answer(turn,query,provider);
                     service.check(turn.actor(),policy.citations());
@@ -177,7 +217,7 @@ public class ChatStreamService {
                 if (reply.isEmpty() || reply.toString().isBlank()) throw new Unavailable();
                 if (finish()) {
                     try {
-                        if (policy != null) {
+                        if (policy != null && !policy.citations().isEmpty()) {
                             service.check(turn.actor(),policy.citations());
                             for (var ref:policy.citations())
                                 send(emitter,new ChatEvent.Citation(turn.clientMessageId(),++seq,ref));

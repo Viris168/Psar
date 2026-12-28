@@ -1,6 +1,8 @@
 package com.psar.ai.service.rag;
 
 import com.psar.ai.config.AiProperties;
+import com.psar.audit.service.AuditService;
+import java.util.Map;
 import com.psar.ai.service.tool.Actor;
 import com.psar.common.exception.*;
 import com.psar.common.web.PageResponse;
@@ -30,6 +32,7 @@ public class PolicyDocuments {
     private final OutboxPublisher outbox;
     private final Actor.Resolver actors;
     private final AiProperties ai;
+    private final AuditService audit;
     @Value("${app.ai.rag.directory}") private Path directory;
 
     public record Document(UUID id,String fileName,int version,String audience,String status,String errorCode,boolean current) {}
@@ -76,6 +79,8 @@ public class PolicyDocuments {
                           embedding_model,pipeline,file_hash) values(?,?,?,?,?,?,'PUBLIC',?,?,?) returning indexing_id
                         """,Long.class,id,key,version,name,id+".pdf",user,ai.embeddingModel(),PolicyText.PIPELINE,PolicyText.hash(bytes));
                 enqueue(job);
+                audit.recordCreate("POLICY_DOCUMENT",id.toString(),Map.of(
+                        "operation",base==null?"UPLOAD":"REPLACE","version",version,"audience","PUBLIC"));
                 return new Document(id,name,version,"PUBLIC","PROCESSING",null,false);
             });
         } catch (RuntimeException | IOException e) {
@@ -103,6 +108,7 @@ public class PolicyDocuments {
                     update documents set withdrawn=true,is_current=false,attempt_id=null,lease_until=null
                     where document_key=?
                     """,key);
+            audit.recordDelete("POLICY_DOCUMENT",id.toString(),Map.of("operation","WITHDRAW"));
         });
     }
 
@@ -110,10 +116,13 @@ public class PolicyDocuments {
         admin(user);
         tx.executeWithoutResult(status -> {
             lock(id,false);
-            jdbc.queryForList("""
+            var jobs=jdbc.queryForList("""
                     update documents set status='PROCESSING',failures=0,error_code=null
                     where id=? and status='FAILED' and embedding_model=? and pipeline=? returning indexing_id
-                    """,Long.class,id,ai.embeddingModel(),PolicyText.PIPELINE).forEach(this::enqueue);
+                    """,Long.class,id,ai.embeddingModel(),PolicyText.PIPELINE);
+            if (jobs.isEmpty()) throw new ConflictException("Version cannot be retried");
+            enqueue(jobs.getFirst());
+            audit.recordDocumentRetry(user,id);
         });
     }
 

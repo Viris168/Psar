@@ -120,7 +120,7 @@ class PolicyTest {
 
     @Test void documentManagementChecksActorBeforeStorage() {
         when(ai.enabled()).thenReturn(true);
-        var docs=new PolicyDocuments(null,null,null,x->customer,ai);
+        var docs=new PolicyDocuments(null,null,null,x->customer,ai,mock(com.psar.audit.service.AuditService.class));
         assertThatThrownBy(()->docs.upload(2,new MockMultipartFile("file",new byte[0]),"PUBLIC",null))
                 .isInstanceOf(ForbiddenException.class);
     }
@@ -130,7 +130,7 @@ class PolicyTest {
         when(ai.enabled()).thenReturn(true);
         var tx=mock(org.springframework.transaction.support.TransactionTemplate.class);
         when(tx.execute(any())).thenThrow(new IllegalStateException("Outbox unavailable"));
-        var docs=new PolicyDocuments(null,tx,null,x->new Actor(x,Actor.Role.ADMIN),ai);
+        var docs=new PolicyDocuments(null,tx,null,x->new Actor(x,Actor.Role.ADMIN),ai,mock(com.psar.audit.service.AuditService.class));
         org.springframework.test.util.ReflectionTestUtils.setField(docs,"directory",dir);
         var file=new MockMultipartFile("file","Return Policy.pdf","application/pdf",pdf("Returns"));
         assertThatThrownBy(()->docs.upload(1,file,"PUBLIC",null)).isInstanceOf(IllegalStateException.class);

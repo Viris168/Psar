@@ -39,7 +39,7 @@ class PolicyIntegrationTest {
             var ai=mock(AiProperties.class);
             when(ai.enabled()).thenReturn(true);
             when(ai.embeddingModel()).thenReturn("fixture");
-            var docs=new PolicyDocuments(jdbc,tx,new OutboxPublisher(jdbc,mapper,Clock.systemUTC()),i->admin,ai);
+            var docs=new PolicyDocuments(jdbc,tx,new OutboxPublisher(jdbc,mapper,Clock.systemUTC()),i->admin,ai,mock(com.psar.audit.service.AuditService.class));
             ReflectionTestUtils.setField(docs,"directory",folder);
             float[] vector=new float[768];
             vector[0]=1;
@@ -61,7 +61,22 @@ class PolicyIntegrationTest {
             worker.process(two);
             assertThat(search.search(admin,"return policy").getFirst().text()).contains("Fourteen days");
             assertThat(jdbc.queryForObject("select count(*) from vector_store",Long.class)).isEqualTo(2);
-            docs.withdraw(user,v2.id());
+            // Queue two replacements, publish the latest first, then recover the stale worker.
+            var old=docs.upload(user,upload("Obsolete"),"PUBLIC",v2.id());
+            var latest=docs.upload(user,upload("Twenty days"),"PUBLIC",v2.id());
+            var stale=job(jdbc,old.id());
+            jdbc.update("update documents set attempt_id=gen_random_uuid(),lease_until=now()-interval '1 minute' where id=?",old.id());
+            worker.process(job(jdbc,latest.id()));
+            worker.recover();
+            worker.process(stale);
+            assertThat(jdbc.queryForObject("select error_code from documents where id=?",String.class,old.id())).isEqualTo("SUPERSEDED");
+            assertThat(search.search(admin,"return policy").getFirst().text()).contains("Twenty days");
+            when(ai.embeddingModel()).thenReturn("other-model");
+            assertThat(search.search(admin,"return policy")).isEmpty();
+            when(ai.embeddingModel()).thenReturn("fixture");
+            var queued=docs.upload(user,upload("Still queued"),"PUBLIC",latest.id());
+            docs.withdraw(user,latest.id());
+            worker.process(job(jdbc,queued.id()));
             worker.process(two);
             assertThat(search.search(admin,"return policy")).isEmpty();
         }

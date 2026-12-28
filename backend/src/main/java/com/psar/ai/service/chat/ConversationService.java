@@ -184,7 +184,9 @@ public class ConversationService {
         // Only validated UUID/quantity commands can be mistaken for card numbers.
         boolean idsOnly = requestTool != null && (requestTool.draft()!=null
                 || requestTool.capability()==Actor.Capability.OWN_ORDERS);
-        if ((!idsOnly && SENSITIVE.matcher(text).find()) || text.matches("(?is).*\\bunit[ _-]?costs?\\b.*")) {
+        String screened = OrderQuestion.parse(text,request.language()) == null
+                ? text : OrderQuestion.ID.matcher(text).replaceAll(" ");
+        if ((!idsOnly && SENSITIVE.matcher(screened).find()) || text.matches("(?is).*\\bunit[ _-]?costs?\\b.*")) {
             throw new BadRequestException("Remove sensitive information before sending");
         }
         var input = ChatMemory.prepare(text, request.language(), settings.maxContextTokens());
@@ -212,6 +214,28 @@ public class ConversationService {
         return new Turn(actor, id, clientId, replyId, 1, input);
     }
 
+    // Resolve a pronoun only against the immediately preceding completed, owned order turn.
+    public UUID previousOrder(Turn turn) {
+        checkAccess(turn.actor());
+        var previous = jdbc.queryForList("""
+                select u.content from chat_messages u join chat_messages a
+                  on u.conversation_id=a.conversation_id and u.client_message_id=a.client_message_id
+                join chat_conversations c on c.id=a.conversation_id
+                where c.id=? and c.user_id=? and u.actor_role=? and a.actor_role=u.actor_role
+                  and u.role='USER' and a.role='ASSISTANT' and u.status='COMPLETED'
+                  and a.status='COMPLETED' and a.tool_name in ('OWN_ORDERS','POLICY')
+                  and a.position=(select max(position) from chat_messages where conversation_id=c.id
+                    and role='ASSISTANT' and status='COMPLETED')
+                """,String.class,turn.conversationId(),turn.actor().userId(),turn.actor().role().name());
+        if (previous.size()!=1) return null;
+        String text=previous.getFirst();
+        var direct=StoreTools.parse(text);
+        if (direct!=null && direct.capability()==Actor.Capability.OWN_ORDERS && !direct.argument().isBlank())
+            return UUID.fromString(direct.argument());
+        var mixed=OrderQuestion.parse(text,turn.input().language());
+        return mixed==null ? null : mixed.order();
+    }
+
     public void checkAccess(Actor actor) {
         if (!actors.requireActive(actor.userId()).equals(actor)) {
             throw new ForbiddenException("Conversation access changed");
@@ -228,13 +252,12 @@ public class ConversationService {
         checkAccess(turn.actor());
         var tool = StoreTools.parse(turn.input().text());
         if (policy != null) {
-            var service = rag.getObject();
             if (tool != null || !text.equals(policy.text())) throw new IllegalArgumentException("Invalid policy turn");
-            service.check(turn.actor(),policy.citations());
+            if (!policy.citations().isEmpty()) rag.getObject().check(turn.actor(),policy.citations());
             if (jdbc.update("""
                     update chat_messages set status='COMPLETED', content=?,tool_name='POLICY',citations=cast(? as jsonb)
                     where id=? and attempt=? and status='STREAMING'
-                    """,text,service.encode(policy.citations()),turn.replyId(),turn.attempt())==0) return false;
+                    """,text,policy.citations().isEmpty() ? "[]" : rag.getObject().encode(policy.citations()),turn.replyId(),turn.attempt())==0) return false;
         } else if (jdbc.update("""
                 update chat_messages set status='COMPLETED', content=?, tool_name=? where id=? and attempt=? and status='STREAMING'
                 """, text, tool == null ? null : tool.capability().name(), turn.replyId(), turn.attempt()) == 0) return false;

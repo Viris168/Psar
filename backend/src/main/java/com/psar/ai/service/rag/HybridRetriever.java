@@ -71,16 +71,24 @@ public class HybridRetriever implements Retriever {
         check(actor);
         var terms=PolicyText.terms(query);
         if (terms.isEmpty() || terms.size()>256) return List.of();
+        var hits=candidates(actor,query,terms);
+        return withContext(fuse(hits,terms,PolicyText.khmer(query)?minKm:minEn,rerank));
+    }
+
+    List<Hit> candidates(Actor actor, String query, List<String> terms) {
+        check(actor);
         var args=parameters();
         args.put("vector",PolicyEmbeddings.vector(embeddings.embed(query)));
         args.put("query",String.join(" | ",terms));
         args.put("codes",String.join(",",PolicyText.codes(terms)));
         check(actor);
-        var hits=jdbc.query(SEARCH,args,(r,n)->new Hit(new Passage(
+        return jdbc.query(SEARCH,args,(r,n)->new Hit(new Passage(
                 new Citation(r.getObject("id",UUID.class),r.getInt("chunk_index"),
                         r.getString("file_name"),r.getInt("page")),r.getString("content")),
                 r.getDouble("similarity"),r.getBoolean("lexical")));
-        var ranked=fuse(hits,terms,PolicyText.khmer(query)?minKm:minEn,rerank);
+    }
+
+    private List<Passage> withContext(List<Passage> ranked) {
         if (ranked.isEmpty()) return ranked;
         // The next page can qualify a rule even when it shares no query terms.
         var anchor=ranked.getFirst().source();
