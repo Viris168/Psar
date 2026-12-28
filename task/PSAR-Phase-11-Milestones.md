@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. The M3 branch passed 115 focused backend tests and 112 frontend tests, lint and production build. M2.7 awaits live acceptance. Live Redis, RabbitMQ, pgvector, embedding calibration and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. The M3 branch passed 116 focused backend tests and 112 frontend tests, lint and production build. M2.7 awaits live acceptance. Live Redis, RabbitMQ, pgvector, embedding calibration and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
 
 [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md) covers the live checks, service contracts, estimates and demo. The revised M2 estimate is ten working days including the private review form and integration tests.
 
@@ -123,6 +123,10 @@ Compare keyword-only, vector-only, fused and reranked runs. Report first relevan
 
 ### M3 acceptance run
 
+**December 28, 2026 · 631b2cf · Gemini and Ollama retest.** 116 focused backend tests and 112 frontend tests passed. Lint, frontend build and Compose validation passed. The provider test constructed the application Gemini client without inference. Both Docker sockets denied access. The 13 integration checks and one benchmark ended in setup errors before assertions. A separate Gemini request failed DNS resolution. No model answers, vectors or hybrid metrics were collected. Leave M3 open.
+
+Use the [M3 setup](task11.md#m3-backend-preview) and [verification script](../scripts/verify-phase11-m3.sh) on a Docker-enabled host with Gemini access. The benchmark uses synthetic content only. Inspect the results before accepting any quality claim. The earlier keyword baseline follows.
+
 **December 28, 2026 · 90f0dc9 · Release on hold.** 115 focused backend and 112 frontend tests passed. Frontend lint, production build and Compose configuration passed. All 13 container tests stopped during setup because Docker access was denied. The benchmark failed its embedding model precondition. No Ollama server or configured chat model was available.
 
 **Keyword diagnostic only.** PostgreSQL 16.14 in standalone mode processed 150 synthetic questions from PolicyCases v1 against 10 English PDFs. The diagnostic used PolicyTest.pdf, PolicyText.parse, the worker's title and chunk tokenization, simple text search, exact identifiers and the lexical ranking clause from HybridRetriever.SEARCH. All 20 pages were included. Document IDs followed fixture order for tie breaks, so random production UUIDs can change tied results. No vector scoring, context expansion or answer generation ran.
@@ -133,7 +137,7 @@ Compare keyword-only, vector-only, fused and reranked runs. Report first relevan
 | Khmer | 20% | 10/50 | 0/20 |
 | Mixed | 70% | 4/10 | No unsupported cases |
 
-A keyword hit on an unsupported question measures candidate matching only. It does not show whether the assistant would invent an answer. Keep the 95% release threshold for the complete pipeline. Hybrid coverage, citation correctness, abstention, load latency, cost, isolation, recovery and browser acceptance remain unverified. Repeat with Docker, pgvector, RabbitMQ and approved Ollama models using `./scripts/verify-phase11-m3.sh`, then perform the independent review, load trial and acceptance demo above.
+A keyword hit on an unsupported question measures candidate matching only. It does not show whether the assistant would invent an answer. Keep the 95% release threshold for the complete pipeline. Hybrid coverage, citation correctness, abstention, load latency, cost, isolation, recovery and browser acceptance remain unverified. Repeat with Docker, pgvector, RabbitMQ and Ollama embeddings and Gemini reasoning using `./scripts/verify-phase11-m3.sh`, then perform the independent review, load trial and acceptance demo above.
 
 ## M4 · Prove readiness and roll out
 

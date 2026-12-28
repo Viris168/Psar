@@ -31,7 +31,8 @@ flowchart TD
       D -->|"Create and audit"| S
       C --> O["Validated response events"]
     end
-    M <-->|"One configured provider"| L["Gemini or local Ollama"]
+    M <-->|"Reasoning and passage selection"| L["Gemini"]
+    K <-->|"Query and document embeddings"| E["Ollama in Compose"]
     O -->|"SSE"| U
     classDef control fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef decision fill:#fef3c7,stroke:#b45309,color:#451a03
