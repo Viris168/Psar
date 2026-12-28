@@ -124,11 +124,11 @@ Paths are relative to `/api`. Controllers and runtime enforcement ship in M1–M
 | DELETE /chat/conversations/{id}/messages/{clientMessageId}/stream | Cancel the caller’s active stream on this server. Return 204 or 404 for an unknown or unowned stream. |
 | POST /chat/actions/{id}/confirm | Explicit authenticated decision on a reviewed proposal. Return its status and purchase order number. |
 | POST /chat/actions/{id}/reject | Reject a waiting proposal. Never create an order. |
-| GET /chat/conversations/{id}/messages/{messageId}/citations/{chunkIndex}?documentId={versionUuid} | Proposed M3.9 source view. Require a saved citation on the owned message and current document access. |
+| GET /chat/conversations/{id}/messages/{messageId}/citations/{chunkIndex}?documentId={versionUuid} | M3.9 source view. Require a saved citation on the owned message and current document access. |
 | POST /admin/ai/documents | ADMIN multipart PDF upload with audience. Return 202 and document UUID. |
-| POST /admin/ai/documents/{documentId}/replace | Proposed M3.12 ADMIN upload against a current version. Reuse its logical key and audience. Return 202 with a new UUID. Reject a stale base version. |
-| POST /admin/ai/documents/{documentId}/withdraw | Proposed M3.12 ADMIN operation. Remove current eligibility immediately and invalidate queued replacements. Repeated withdrawal has no additional effect. |
-| POST /admin/ai/documents/{documentId}/retry | Proposed M3.12 ADMIN retry of a failed, eligible version. Requeue its existing indexing ID once and return 202. |
+| POST /admin/ai/documents/{documentId}/replace | M3 ADMIN upload against a current version. Reuse its logical key and audience. Return 202 with a new UUID. Reject a stale base version. |
+| POST /admin/ai/documents/{documentId}/withdraw | M3 ADMIN operation. Remove current eligibility immediately and invalidate queued replacements. Repeated withdrawal has no additional effect. |
+| POST /admin/ai/documents/{documentId}/retry | M3 ADMIN retry of a failed, eligible version. Requeue its existing indexing ID once and return 202. |
 | GET /admin/ai/documents | ADMIN paginated list with processing state, version and safe error details. |
 
 Use authenticated fetch for streaming POSTs. Validate before opening the stream. Each event carries
@@ -456,7 +456,18 @@ See the [live checks](Phase-11-M2-Plan.md#run-the-live-checks) for the remaining
 
 ## Agent C — PDF retrieval and chat UI
 
-Implement [the combined RAG design](../phase-11-architecture.md#5-document-publication-and-retrieval) in the existing Spring Boot application. The [M3 milestones](PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces) track acceptance. All tasks below are open. Keep the existing `Retriever.search(Actor, String)`, `Passage` and `Citation` boundary. Implement ranking behind it. Use synthetic data until provider approval.
+Implement [the combined RAG design](../phase-11-architecture.md#5-document-publication-and-retrieval) in the existing Spring Boot application. The [M3 milestones](PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces) track acceptance. Acceptance checks remain open. Keep the existing `Retriever.search(Actor, String)`, `Passage` and `Citation` boundary. Implement ranking behind it. Use synthetic data until provider approval.
+
+### M3 backend preview
+
+The chat branch includes a first implementation of M3.1–M3.9. Unchecked tasks below track full acceptance. No model or broker runs during the offline tests.
+
+1. On an isolated development database, apply Flyway through V19. Use PostgreSQL 16 with pgvector, RabbitMQ and a reachable Ollama server. Set `AI_ENABLED=true`, `AI_RAG_ENABLED=true`, `APP_MESSAGING_ENABLED=true`, `AI_PROVIDER=ollama`, `OLLAMA_BASE_URL`, `AI_CHAT_MODEL` and a pinned 768-dimensional `AI_EMBEDDING_MODEL` tag. The embedding adapter always calls Ollama. Chat uses the configured provider. Use synthetic policies only.
+2. Upload one text PDF as ADMIN with multipart fields `file` and `audience=PUBLIC`. The worker needs access to the same private POSIX directory as the API. Compose uses the policy-data volume. Local runs default to `~/.psar/policies`. The file and database require coordinated backup and cleanup. Keep the scheduler and outbox relay running. Poll the admin list until READY.
+3. Ask “What is the return policy?” or “គោលការណ៍បង្វិលទំនិញ” through the existing chat POST. Supported policy phrases route to search after M2 command matching. The model selects passage numbers. The server returns labeled original excerpts and citation events, or an insufficient-evidence message. The excerpt stays in the PDF language. Use the saved assistant message UUID for source access. Withdraw the version and retry history, replay and source access.
+4. Run `./mvnw test -Dtest=PolicyTest,ChatControllerTest` from backend. With Docker available run `./mvnw test -Dtest=PolicyIntegrationTest,AiMigrationTest`. The publication test uses real pgvector and deterministic vectors, invokes the worker directly and does not certify broker delivery.
+
+**Remaining work.** The initial splitter uses PDFBox text layout heuristics and a JTokkit estimate. Ollama receives `truncate=false`. Check model-specific token limits, table fidelity and Khmer segmentation before rollout. The optional rewrite inherits a prior policy topic and the optional local reranker measures term overlap. Both default off. Evaluate the provisional 0.65 similarity floors independently for Khmer and English. Test multi-page exceptions, hostile inputs, model changes, stale worker recovery, real broker delivery and incorrect but plausible passage selections. Source checks verify provenance and visibility. Relevance still depends on the model. Review retention cleanup and operational rollback before production.
 
 ### M3.1–M3.4 · Ingest and publish
 
