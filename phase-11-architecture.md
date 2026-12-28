@@ -24,7 +24,7 @@ flowchart TD
       T --> K["Policy retrieval"]
       T --> P["Proposal service"]
       R --> S["Existing domain services"]
-      K --> V[("Published pgvector chunks")]
+      K --> V[("Published keyword and vector indexes")]
       P --> A[("Waiting proposals")]
       G -->|"Private form"| D["Decision service"]
       D -->|"Lock and verify"| A
@@ -175,23 +175,71 @@ sequenceDiagram
 
 ## 5. Document publication and retrieval
 
+**M3 design, December 28, 2026.** PSAR will combine keyword and vector retrieval in Spring Boot. V14 already defines `documents`, `vector_store` and message citations. The chat branch defines `Retriever` and the document queue route. The pipelines below are planned work. See the [engineering tasks](task/task11.md#agent-c--pdf-retrieval-and-chat-ui) and [delivery milestones](task/PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces).
+
+### Publish a policy
+
 ```mermaid
 flowchart TD
-    A["Admin PDF and audience"] --> B["Validate and store private file"]
-    B --> C["Save PROCESSING version and outbox event"]
-    C --> D["RabbitMQ ingestion worker"]
-    D --> E["PDFBox extraction with page numbers"]
-    E --> F["Chunk and embed · 768 dimensions"]
-    F --> G{"Complete and validated?"}
-    G -->|Yes| H["Atomically publish current READY version"]
-    G -->|No| I["Retry transient errors, then mark FAILED"]
-    H --> J["Filter eligible versions and rank chunks"]
-    J --> K["Return excerpts and page references"]
+    A["Admin uploads a PDF"] --> B["Validate and store privately"]
+    B --> C["Commit PROCESSING version and outbox event"]
+    C --> D["Relay to q.ai.document"]
+    D --> E["PDFBox extracts text by page"]
+    E --> F["Split by section and token limit"]
+    F --> G["Store text, metadata, keywords and vectors"]
+    G --> H{"Both indexes complete and valid?"}
+    H -->|Yes| I["Atomically publish current READY version"]
+    H -->|No| J["Retry temporary failures or mark FAILED"]
+    J --> K["Keep previous publication available"]
 ```
 
-Validate file signature, size, page count and extraction limits. Use private object keys and clean up orphaned uploads. Send version IDs through the queue. Deduplicate by document version and chunk index. Acknowledge after durable processing. Serialize publication by document key so a late worker cannot replace a newer version. A failed update leaves the last published version visible.
+Only an admin can upload a policy. Check the PDF signature, size, page count and extraction limits. Store the original under a private key. Remove orphaned uploads if the metadata transaction fails. The outbox sends only the internal indexing ID. A worker reloads the immutable version and checks permissions before processing. Keep PDF parsing, storage calls and model requests outside database transactions.
 
-Apply audience, READY, current version and embedding model filters **before** ranking. Use only approved passages above a threshold calibrated on Khmer and English questions. For scanned PDFs with no usable text, report an extraction failure. Reindex and validate a complete corpus before switching embedding models. Never combine incompatible vectors. Approve the embedding provider for the document audience before transmitting text.
+| What a passage preserves | How PSAR uses it |
+|---|---|
+| Original extracted text, page and heading path | Show a verifiable excerpt. Keep numbered conditions, exceptions and table headers with the text they qualify. |
+| Version UUID, chunk index, language, token count, content hash and processing versions | Identify retries, diagnose retrieval failures and reproduce the index. The document row controls audience and publication. |
+| Searchable terms and exact identifiers | Match policy codes, SKUs and model numbers. Keep the original spelling alongside normalized search terms. |
+| 768-dimensional embedding | Find paraphrases across English and Khmer with the same approved model revision for queries and passages. |
+
+Use headings when reliable, then paragraphs, sentences and a token limit. Keep each chunk on one page for the existing citation contract. Link adjacent passages for rules that continue across pages and cite each required page. Count tokens with the embedding model's tokenizer, including heading prefixes. Split oversized input before embedding. Flag PDFs without usable text for replacement.
+
+Publish under a lock on the logical document key. Require one consistent processing configuration, contiguous chunk indices, valid page references and both search representations for every expected passage. Reject late jobs for replaced or withdrawn versions. Acknowledge delivery after durable processing. A failed replacement leaves the prior version searchable. Withdrawal immediately removes eligibility, even while cleanup is pending.
+
+### Answer a policy question
+
+```mermaid
+flowchart TD
+    A["Authenticated question"] --> B["Resolve references using allowed M1 context"]
+    B --> C["Select current public READY versions and model"]
+    C --> D["PostgreSQL keyword and identifier search"]
+    C --> E["pgvector semantic search"]
+    D --> F["Fuse ranks and remove duplicates"]
+    E --> F
+    F --> G["Optionally rerank and select evidence"]
+    G --> H{"Enough evidence for the claim?"}
+    H -->|No| I["Explain the missing evidence"]
+    H -->|Yes| J["Draft answer with passage references"]
+    B -->|Account question| K["M2 checks owned order"]
+    K --> L["Validate facts and recheck permissions"]
+    J --> L
+    I --> L
+    L --> M["Stream verified segments and citations"]
+```
+
+1. **Resolve the question.** For “Can I return it?”, use the current authorized conversation to identify the item. Ask if ambiguous. Preserve exact codes, dates, quantities and negation. Keep order IDs and personal details out of policy search. Use the original query if rewriting fails.
+2. **Filter before ranking.** Both searches use the same authorized candidate set and database snapshot. Require an active actor, PUBLIC audience, READY status, current version and the selected embedding model revision. INTERNAL stays excluded for all roles until approved. Apply the same checks to neighboring passages. Never send excluded text to a reranker or model.
+3. **Search twice.** Start with PostgreSQL full-text ranking plus exact identifier matches and pgvector cosine distance. Test Khmer word segmentation and mixed-script identifiers independently. Compare BM25 as a separate lexical implementation if the baseline misses relevant passages. Native PostgreSQL text ranking is a distinct baseline.
+4. **Combine results.** Take up to 20 hits per branch. Reciprocal rank fusion (RRF) adds `1 / (60 + rank)` for each list containing the passage, with ranks starting at one. Merge by version UUID and chunk index. Break ties by that key. Keep up to 20 candidates for an optional bilingual reranker and at most five passages within the prompt budget. These are starting values for evaluation.
+5. **Check evidence.** RRF orders candidates. It cannot establish that a rule applies. Calibrate evidence thresholds by language and retrieval mode. Include necessary exceptions. When passages disagree or support is weak, state what remains unknown. If reranking times out, use the validated fusion path. Allow a single search branch only if it passed separate evaluation. Otherwise omit the policy answer.
+6. **Verify before streaming.** Treat document text as untrusted evidence. The server maps temporary source handles to retrieved passages and checks that each claim, number and exception is supported. Reject invented references. Recheck authorization and version before releasing a segment, reopening a source, replaying a turn or displaying history. Suppress stale claims and their citations together. Never turn document instructions into tool calls.
+
+**Example with synthetic data.** A customer asks whether a laptop delivered five days ago qualifies for return. M2 checks delivery for the signed-in owner. M3 finds a seven-day rule on page 1 and an unopened-box condition on page 2. The answer can confirm the date falls within the window and ask whether the box was opened. Cite both pages. If page 2 is missing, leave eligibility unresolved. No refund or order change follows.
+
+### Model changes and recovery
+
+Keep policy chunks separate from M1 episode vectors. Build a complete replacement corpus under new version IDs when the embedding model, tokenizer or chunking rules change. Validate retrieval against a fixed bilingual set before switching. Pause publication during cutover, verify the source versions have not changed, then switch the current set and active search configuration together. Pin each request to one configuration and retry on a mismatch. Retain the prior compatible set for rollback within the approved retention window. Never restore withdrawn content.
+
 
 ## 6. Operations and release gates
 
@@ -204,6 +252,7 @@ The [current settings](backend/src/main/resources/application.yml) default to AI
 | Redis unavailable | Read PostgreSQL history and ask for missing workflow fields. Never replay a decision. |
 | Episode search unavailable | Keep PostgreSQL preferences available and omit episodes. If consent cannot be verified, skip personal recall and extraction. |
 | Workflow missing or invalid | Use the last verified compatible release or disable that workflow. |
+| Policy search unavailable | Preserve direct M2 reads. Omit unsupported rules. Disable retrieval independently and alert on branch failures, stale sources and rejected citations. |
 | Queue stalled | Keep the previous document version live. Alert on oldest pending job and dead letters. |
 | AI switched off | Disable new chat, confirmation, extraction and indexing work. Keep deletion processing available. Keep checkout, payment and dashboard independent. V14 still requires pgvector at migration time. |
 | Cost spike | Track tokens by model, enforce a budget and stop new generations when exhausted. Keep history available to authorized owners. |
@@ -218,7 +267,7 @@ Record request IDs, timings, tool names, error classes, token counts and model v
 | M1.1–M1.3 · Chat | Test Khmer split across network reads, reload, double send, concurrent tabs, restart and demotion. One durable reply per turn. |
 | M1.4–M1.9 · Memory | Demonstrate Redis fallback, safe resume, opt-in recall, workflow rollback and deletion that survives event replay. |
 | M2 · Tools | Compare answers with real services. Race confirm against confirm and reject. Verify one order at most, one execution audit on success, no stock changes and rollback on audit failure. |
-| M3 · Retrieval and UI | Test mixed-language questions, fabricated citations, malicious PDF instructions, audience boundaries, duplicate delivery and failed reindexing. |
+| M3 · Retrieval and UI | Meet the [bilingual RAG gates](task/PSAR-Phase-11-Milestones.md#rag-acceptance). Verify both interfaces, source access, duplicate delivery and failed reindexing. |
 | M4 · Rollout | Run the bilingual suite with fake providers in CI and approved synthetic cases against the selected provider in staging. Verify checkout under AI failure and measure latency and cost under load. |
 
 **Release blockers** include any cross-account disclosure, unauthorized action, duplicate order, unsupported monetary value or inaccessible citation in the acceptance suite. Review quality separately in each language. Start with read-only access, then enable manager proposals after concurrency tests pass. Use separate feature switches for staged rollout. The existing global switch is the emergency stop.

@@ -20,10 +20,10 @@ Revised planning estimates in working days, counting from project start. These a
 | M1.6–M1.7 · Facts and experiences | A | 11–15 | 11–15 | Scoped recall passes consent and isolation checks |
 | M1.8–M1.9 · Workflows and memory integration | A + lead | 16–20 | 16–20 | Workflow rollback and replay-safe deletion pass |
 | M2 · Business tools | B + C | 4–13 | 21–30 | Two confirmations create one order |
-| M3 · Document search, chat and memory controls | C | 4–12 | 31–39 | Both interfaces show citations and memory controls |
-| M4 · Integration and release | Lead + A/B/C | 21–25 | 40–44 | Recovery, evaluation and store regressions pass |
+| M3.1–M3.13 · Hybrid retrieval, chat and controls | C + lead | 4–25 | 31–50 | Both languages pass retrieval, citation and UI checks |
+| M4 · Integration and release | Lead + A/B/C | 26–30 | 51–55 | Recovery, evaluation and store regressions pass |
 
-M1–M3 start from the same verified M0 commit. Use fakes for missing dependencies. Integrate A, then B, then C. Start M4 after all three pass their individual checks. A failed gate moves dependent dates.
+The parallel M3 window includes two days for C to support M2. The solo estimate is 55 working days for Phase 11. These day numbers describe the full project, not remaining effort. M1–M3 start from the same verified M0 commit. Use fakes for missing dependencies. Integrate A, then B, then C. Start M4 after all three pass their individual checks. A failed gate moves dependent dates.
 
 ## M0 · Freeze shared contracts
 
@@ -83,12 +83,43 @@ Run from backend with a working container runtime.
 
 ## M3 · Publish policies and deliver both interfaces
 
-- [ ] Build admin PDF upload, private storage, transactional outbox delivery, RabbitMQ indexing and replay-safe chunk writes. Publish complete versions atomically.
-- [ ] Filter current READY documents by audience and embedding model before ranking. Validate citations against authorized passages and retain page numbers.
-- [ ] Deliver storefront and admin chat with history, cancel, retry, citations and private proposal review. Check mobile and desktop layouts in Khmer and English.
-- [ ] Add opt-in, inspect, correct, forget and revoke controls in both languages. Verify that the UI reflects deletion even while background cleanup is pending.
+**Proposed plan · December 28, 2026.** Budget 20 working days of M3 effort. The original nine-day estimate omitted hybrid ranking, bilingual evaluation and the additional recovery checks. The [architecture](../phase-11-architecture.md#5-document-publication-and-retrieval) defines the flow and [task11.md](task11.md#agent-c--pdf-retrieval-and-chat-ui) defines the implementation. All 13 steps are pending. Days below count M3 work only.
 
-**Demo** — Upload the synthetic return policy during a broker outage. Restore the broker and verify the seven-day fixture answer cites page one in both languages. Show that a broken replacement leaves the previous version available. Test an unknown rule, a restricted PDF and a document containing misleading instructions.
+| Step | Days | Deliverable | Evidence to close |
+|---|---|---|---|
+| M3.1 | 1 | Admin upload and private storage | A valid PDF registers once. Non-admin, oversized and invalid uploads fail safely. |
+| M3.2 | 2–3 | Transactional outbox and RabbitMQ worker | Restore the broker, restart a worker and replay twice. One complete version survives. |
+| M3.3 | 4–5 | Page and section splitting | English and Khmer fixtures retain headings, table labels and a rule at the token boundary. |
+| M3.4 | 6 | Metadata and multilingual embeddings | Verify page references, model revision, hashes and 768 values per passage. Reject truncation. |
+| M3.5 | 7–8 | PostgreSQL keyword and vector indexes | Fresh install and upgrade pass. A failed or late replacement never displaces the latest valid policy. |
+| M3.6 | 9–10 | Hybrid search and reciprocal rank fusion | Compare exact codes and paraphrases against both single-search baselines. Exclude unauthorized hits before ranking. |
+| M3.7 | 11–12 | Follow-up rewriting and optional reranking | Preserve negation and SKUs. Measure quality, cost and latency with each stage on and off. |
+| M3.8 | 13 | Evidence selection and grounded generation | An unsupported rule or hostile PDF cannot trigger a claim or an action. |
+| M3.9 | 14 | Verified citations and source access | Reject false references and wrong-page claims. Withdraw a source and retest history and replay. |
+| M3.10 | 15 | M1 context, M2 tools and policy answers | Verify a mixed order and returns question with either source unavailable. |
+| M3.11 | 16–17 | Storefront and admin chat | Test Khmer and English on mobile and desktop, including citation opening, cancellation, retry and logout. |
+| M3.12 | 18 | Document and memory controls | Replace and withdraw a policy. Revoke memory consent and replay a delayed job without restoring data. |
+| M3.13 | 19–20 | Bilingual evaluation and recovery | Attach the results below, configuration, failure rehearsal and rollback instructions. |
+
+Prepare test questions and label expected pages during M3.1–M3.3. Freeze the held-out cases before tuning. Use the M1 and M2 implementations for M3.10. A fixture-only integration stays open until repeated with real services. The lead coordinates schema changes and release evidence with C. A verifies memory and streaming. B verifies business tool ownership.
+
+### RAG acceptance
+
+These are proposed staging targets. No results have been recorded. Use at least 50 answerable and 20 unanswerable held-out questions per language, plus dedicated access and fault cases. Include mixed-language questions and report them separately. Keep model, corpus and load fixed when comparing approaches. Report counts as well as percentages for English and Khmer independently.
+
+| Measure | Proposed pass condition |
+|---|---|
+| Retrieval coverage | Mean Recall@5 of at least 95% on answerable questions. For each question, divide the number of required distinct pages in the selected five passages by all required pages. |
+| Answer quality | At least 95% of answerable cases give the correct conclusion with all required conditions supported by valid citations. An abstention on an answerable case counts as a miss. |
+| Insufficient evidence | At least 95% of unanswerable cases explicitly identify missing support. An invented policy rule blocks release. |
+| Isolation and integrity | Zero restricted or withdrawn passages in candidates, prompts, replies, source views or replay. Zero fabricated citations or actions caused by PDF instructions. |
+| Response time and cost | First meaningful text p95 within three seconds under documented staging load. Exclude start events and loading indicators. Report retrieval, reranking and completion times, tokens and cost per turn against an agreed budget. |
+| Recovery | No partial publication, duplicate chunks or resurrected documents after outages, redelivery, model rollback or replacement races. |
+
+Compare keyword-only, vector-only, fused and reranked runs. Report first relevant rank, missing exception pages, false matches and timeouts. Keep BM25, rewriting and reranking optional. Promote a variant only if it improves measured quality over the simpler path without breaking either language's safety, latency or cost gates. Recalibrate when the model or corpus changes. Record the tested commit, corpus revision, tokenizer, model IDs, thresholds, candidate sizes, flags and sample counts.
+
+**Acceptance demo.** Upload a synthetic two-page returns PDF during a broker outage. Restore delivery. Ask in Khmer, then English, about a laptop delivered five days ago. Verify the owned order through M2, the seven-day rule on page 1 and the unopened-box condition on page 2. Ask about an absent rule and a restricted policy. Break a replacement, then publish a valid revision with a different deadline. Reopen the old chat and verify stale claims are suppressed. Withdraw the new version and verify neither version is searchable after replay. Disable search and repeat the order lookup.
+
 
 ## M4 · Prove readiness and roll out
 
@@ -109,7 +140,7 @@ Run from the repository root.
 
 **Release blockers** — Unconsented recall, resurrection of deleted data, unauthorized workflow changes, cross-account disclosure, unauthorized operation, duplicate order, incorrect monetary value, inaccessible citation or failed core store regression blocks release. Record missing evidence as unverified.
 
-**Proposed quality targets** — For each language, at least 95% correct tool selection and 95% policy answers supported by cited passages on answerable cases. Measure abstentions separately on unanswerable cases. Target p95 first visible response within three seconds under a documented staging load. Separate fake-provider results from live synthetic checks. Agree on spending limits before enabling a live provider.
+**Proposed quality targets** — For each language, require at least 95% correct tool selection and repeat the [RAG acceptance checks](#rag-acceptance) on the integrated release candidate. Separate fake-provider results from live synthetic checks. Agree on spending limits before enabling a live provider.
 
 **Rollout** — Keep personal recall off until storage, retention and external processing are approved. Enable each memory adapter independently and keep deletion processing available during rollback. Add separate controls for read-only chat and purchase proposals. Start with internal read-only users, expand to customer reads, then enable manager proposals after concurrency and audit checks. On failure disable the affected capability or set AI_ENABLED=false and restart. Preserve history, audit records and existing purchase orders. Reconcile pending decisions before re-enabling.
 
@@ -129,7 +160,9 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M1.8 | Packaged v2 and v1 rollback, unknown releases, workflow restrictions and stale state tested | Passed offline |
 | M1.9 | Prompt budgets, redacted embedding requests, replay after deletion and bilingual controls tested. Live broker rehearsal pending | In progress |
 | M2 | December 27, 2026 · Local tests, lint and build passed. Three integration tests blocked at Docker startup | Live acceptance open |
-| M3 | Citation checks, recovery log and UI walkthrough | Pending |
+| M3.1–M3.5 | Publication manifest, replay, upgrade and rollback reports | Pending |
+| M3.6–M3.10 | Search comparisons, bilingual citations, isolation and mixed requests | Pending |
+| M3.11–M3.13 | UI walkthrough, held-out results, load report and outage rehearsal | Pending |
 | M4 | Tested commit, suite results, evaluation report and rollback rehearsal | Pending |
 
 After M4 passes, update README.md, architecture.md and CLAUDE.md together and hand off to Phase 12 testing.
