@@ -105,7 +105,7 @@ Prepare test questions and label expected pages during M3.1–M3.3. Freeze the h
 
 ### RAG acceptance
 
-These are proposed staging targets. No results have been recorded. Use at least 50 answerable and 20 unanswerable held-out questions per language, plus dedicated access and fault cases. Include mixed-language questions and report them separately. Keep model, corpus and load fixed when comparing approaches. Report counts as well as percentages for English and Khmer independently.
+These are proposed staging targets. Full staging results are pending. See the [partial run](#m3-acceptance-run). Use at least 50 answerable and 20 unanswerable held-out questions per language, plus dedicated access and fault cases. Include mixed-language questions and report them separately. Keep model, corpus and load fixed when comparing approaches. Report counts as well as percentages for English and Khmer independently.
 
 | Measure | Proposed pass condition |
 |---|---|
@@ -120,6 +120,20 @@ Compare keyword-only, vector-only, fused and reranked runs. Report first relevan
 
 **Acceptance demo.** Upload a synthetic two-page returns PDF during a broker outage. Restore delivery. Ask in Khmer, then English, about a laptop delivered five days ago. Verify the owned order through M2, the seven-day rule on page 1 and the unopened-box condition on page 2. Ask about an absent rule and a restricted policy. Break a replacement, then publish a valid revision with a different deadline. Reopen the old chat and verify stale claims are suppressed. Withdraw the new version and verify neither version is searchable after replay. Disable search and repeat the order lookup.
 
+
+### M3 acceptance run
+
+**December 28, 2026 · 90f0dc9 · Release on hold.** 115 focused backend and 112 frontend tests passed. Frontend lint, production build and Compose configuration passed. All 13 container tests stopped during setup because Docker access was denied. The benchmark failed its embedding model precondition. No Ollama server or configured chat model was available.
+
+**Keyword diagnostic only.** PostgreSQL 16.14 in standalone mode processed 150 synthetic questions from PolicyCases v1 against 10 English PDFs. The diagnostic used PolicyTest.pdf, PolicyText.parse, the worker's title and chunk tokenization, simple text search, exact identifiers and the lexical ranking clause from HybridRetriever.SEARCH. All 20 pages were included. Document IDs followed fixture order for tie breaks, so random production UUIDs can change tied results. No vector scoring, context expansion or answer generation ran.
+
+| Language | Mean page Recall@5 | All required pages in top five | Unsupported questions with any hits |
+|---|---:|---:|---:|
+| English | 83% | 40/50 | 20/20 |
+| Khmer | 20% | 10/50 | 0/20 |
+| Mixed | 70% | 4/10 | No unsupported cases |
+
+A keyword hit on an unsupported question measures candidate matching only. It does not show whether the assistant would invent an answer. Keep the 95% release threshold for the complete pipeline. Hybrid coverage, citation correctness, abstention, load latency, cost, isolation, recovery and browser acceptance remain unverified. Repeat with Docker, pgvector, RabbitMQ and approved Ollama models using `./scripts/verify-phase11-m3.sh`, then perform the independent review, load trial and acceptance demo above.
 
 ## M4 · Prove readiness and roll out
 
