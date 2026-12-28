@@ -18,7 +18,7 @@ Keep checkout and the dashboard usable with AI disabled.
 
 ## Milestone plan
 
-Week 24 was the original chatbot target. Use the [revised estimates](PSAR-Phase-11-Milestones.md#delivery-calendar) for the expanded memory scope.
+Week 24 was the original chatbot target. Use the [revised estimates](PSAR-Phase-11-Milestones.md#delivery-calendar) for the expanded memory and hybrid retrieval scope.
 
 | Milestone | Owner | Exit check |
 |---|---|---|
@@ -26,7 +26,7 @@ Week 24 was the original chatbot target. Use the [revised estimates](PSAR-Phase-
 | M1.1–M1.3 — Streaming chat and recovery | A | English and Khmer replies stream, survive reload and stay private to the conversation owner. A failed stream can be retried safely. |
 | M1.4–M1.9 — Five memory layers | A + lead | Redis loss preserves history. Recall is opt-in, scoped and erasable. Approved workflows can roll back. |
 | M2 — Tools and confirmations | B | Answers match existing services. Unauthorized calls fail. Two simultaneous confirmations create one purchase order and one AI_ACTION execution record. |
-| M3 — PDF retrieval and chat UI | C | An admin uploads a PDF. Both chat surfaces show sourced answers, history and role-appropriate controls. Failed indexing exposes no partial results. |
+| M3.1–M3.13 — Hybrid retrieval and chat UI | C + lead | Both languages pass retrieval and citation checks. Both interfaces enforce ownership. Partial versions stay hidden. |
 | M4 — Integration and demo | Lead + A/B/C | Complete the bilingual walkthrough with real application services, test isolation and recovery, run regressions and document rollout. |
 
 M1–M3 start in parallel after M0. Integrate **A → B → C**. M4 requires all three.
@@ -124,7 +124,11 @@ Paths are relative to `/api`. Controllers and runtime enforcement ship in M1–M
 | DELETE /chat/conversations/{id}/messages/{clientMessageId}/stream | Cancel the caller’s active stream on this server. Return 204 or 404 for an unknown or unowned stream. |
 | POST /chat/actions/{id}/confirm | Explicit authenticated decision on a reviewed proposal. Return its status and purchase order number. |
 | POST /chat/actions/{id}/reject | Reject a waiting proposal. Never create an order. |
+| GET /chat/conversations/{id}/messages/{messageId}/citations/{chunkIndex}?documentId={versionUuid} | Proposed M3.9 source view. Require a saved citation on the owned message and current document access. |
 | POST /admin/ai/documents | ADMIN multipart PDF upload with audience. Return 202 and document UUID. |
+| POST /admin/ai/documents/{documentId}/replace | Proposed M3.12 ADMIN upload against a current version. Reuse its logical key and audience. Return 202 with a new UUID. Reject a stale base version. |
+| POST /admin/ai/documents/{documentId}/withdraw | Proposed M3.12 ADMIN operation. Remove current eligibility immediately and invalidate queued replacements. Repeated withdrawal has no additional effect. |
+| POST /admin/ai/documents/{documentId}/retry | Proposed M3.12 ADMIN retry of a failed, eligible version. Requeue its existing indexing ID once and return 202. |
 | GET /admin/ai/documents | ADMIN paginated list with processing state, version and safe error details. |
 
 Use authenticated fetch for streaming POSTs. Validate before opening the stream. Each event carries
@@ -452,29 +456,36 @@ See the [live checks](Phase-11-M2-Plan.md#run-the-live-checks) for the remaining
 
 ## Agent C — PDF retrieval and chat UI
 
-### Build
+Implement [the combined RAG design](../phase-11-architecture.md#5-document-publication-and-retrieval) in the existing Spring Boot application. The [M3 milestones](PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces) track acceptance. All tasks below are open. Keep the existing `Retriever.search(Actor, String)`, `Passage` and `Citation` boundary. Implement ranking behind it. Use synthetic data until provider approval.
 
-- Validate ADMIN uploads by file type, size and parseability. Store PDFs privately. Commit document
-  metadata and document.uploaded through the outbox. Send references only through RabbitMQ.
-- Process on q.ai.document. Extract text with page numbers, split, embed and store chunks in pgvector.
-  Use stable document/version/chunk keys. Mark READY only after complete indexing. Restrict retrieval
-  to READY, current, authorized versions before passing excerpts to the model.
-- Show PROCESSING, READY and FAILED. Handle unreadable or scanned PDFs without searchable text.
-  Document replay and replacement. Cite source title and page. Say when evidence is insufficient.
-- Add bilingual memory settings for consent, correction and deletion. Test withdrawal with a delayed extraction job and verify another account cannot inspect the items.
-- Add accessible chat to both layouts with saved threads, streaming text, stop, retry and citations.
-  Show authorized users a review card and explicit confirm/reject controls. Keep sensitive form
-  fields out of transcript storage. Add ADMIN upload and status views. Translate all UI text.
-- Use the existing API and auth conventions. Clear account-specific state and cancel streams on
-  logout. Support keyboard navigation, narrow screens and Khmer line wrapping.
+### M3.1–M3.4 · Ingest and publish
 
-### Tests (at least)
+- [ ] **M3.1 · Admin API.** Implement the two document endpoints above. Enforce ADMIN, one PDF, 10 MiB and 100 pages by default. Bound parser time and extracted bytes. Generate private keys, log safe errors and clean up orphaned files. Return HTTP 202 only after durable registration. Test invalid signatures, unreadable files, image-only scans and non-admin access.
+- [ ] **M3.2 · Delivery.** Reuse the M0 outbox, indexing ID and retry contract. Register the consumer on `q.ai.document`. Claim a version with an attempt token and expiry. Check uploader access, state and attempt before saving progress or publishing. Test a broker outage, crashed worker, duplicate delivery, dead-letter replay and withdrawal during processing.
+- [ ] **M3.3 · Extraction.** Use PDFBox per page. Preserve headings, numbered rules, table labels and list context. Drop repetitive headers only from the search copy. Prefer paragraph boundaries and fall back to tokenizer windows when layout is unclear. Start with 500 tokens and 75 overlap, capped below the model limit after reserved tokens. Reduce overlap for short windows and guarantee forward progress. Test a rule at the end of an oversized section, a two-page exception, broken layout and Khmer text without spaces.
+- [ ] **M3.4 · Metadata and embeddings.** Pin the model, tokenizer, parser and normalization revisions for each job. Store original extracted text in `content`. Require a version UUID in `documentId`, zero-based `chunkIndex`, one-based `page`, title, heading path, language, token count, content hash and processing revision in JSONB. Use a stable order per immutable version. Validate finite, nonzero, 768-dimensional vectors and model identity. Reject silent truncation, missing pages and inconsistent retries.
 
-- Test upload permissions, invalid files, broker outage, partial embeddings, duplicate delivery,
-  replay and removal of superseded chunks from search. Verify restricted documents never leak.
-- Test citations, insufficient evidence, hostile PDF instructions and both languages with fake embeddings.
-- Verify split SSE frames, retry after token expiry, history reload, logout, role guards and repeated
-  confirmation clicks. Run UI tests with mocks only in test code.
+### M3.5–M3.7 · Search and rank
+
+- [ ] **M3.5 · Storage.** Add the next free Flyway migration after integration. Preserve V14 and its unique version/chunk key. Add a searchable `tsvector` with a GIN index, indexed normalized identifiers, and durable version processing state for expected counts, attempt ownership and withdrawal. Backfill existing rows before enabling retrieval. Keep text, terms and vector aligned per chunk. Verify fresh and upgraded databases. Use exact cosine search as the reference and evaluate an approximate index against it with permission filters in place.
+- [ ] **M3.5 · Publication.** Verify the complete manifest and both indexes before changing the current version under a per-document lock. Never publish a partial or older replacement over a newer one. Test concurrent publishers, model cutover, rollback, withdrawal and cleanup. Block late jobs from reviving withdrawn versions.
+- [ ] **M3.6 · Hybrid search.** Define one eligible relation joined to authoritative document rows. Filter actor, audience, READY, current, withdrawal and model before either branch applies a limit. Resolve external query embeddings first, then run bounded database reads against one snapshot. Rank exact identifiers before full-text matches in the lexical list. Apply identical normalization at query and index time. Compare segmented Khmer, English and mixed queries against expected page IDs.
+- [ ] **M3.6 · Fusion.** Deduplicate each list before ranking. Use the architecture's RRF formula and stable tie break. Test overlap, ties, empty lists, an unauthorized closest match and duplicate passages. Preserve distinct pages with exceptions. Compare PostgreSQL text ranking with an optional BM25 adapter on identical inputs. Ensure every reranker result references a unique candidate ID from the authorized input. Record any extension, deployment and rollback requirements before adopting BM25.
+- [ ] **M3.7 · Rewrite and rerank.** Resolve follow-ups from authorized M1 state only. Preserve identifiers and language. Use the original request on rewrite failure and clarify unresolved references. Bound the reranker by time, candidate count, provider approval and cost. Compare raw fusion and reranked results. Keep optional stages disabled unless measured benefits justify their cost. Test timeout, malformed rankings and loss of one search branch.
+
+### M3.8–M3.10 · Ground the response
+
+- [ ] **M3.8 · Evidence.** Assemble a token-bounded set of passages with local source handles. Calibrate minimum support separately for each language and fallback mode. Never treat RRF scores as probabilities. Fetch authorized adjacent pages when needed, within the same budget. Delimit evidence as untrusted text and prevent retrieved instructions from changing tools, roles or policy. Abstain on unresolved conflicts.
+- [ ] **M3.9 · Citations.** Validate each policy claim against retrieved text, including deadlines and exceptions. For uncertain support, quote a short verified excerpt or withhold the claim. Build `{documentId, chunkIndex, title, page}` server-side. Buffer each policy segment until verified, emit the existing SSE events and save references with the completed message. Recheck eligibility before output, history, replay and source access. Hide stale text with its source. Test a real page cited for the wrong claim, fake IDs and withdrawal midstream.
+- [ ] **M3.9 · Source access.** Add an authenticated, owner-scoped passage endpoint from the API table. Resolve the exact saved citation through the owned message. Recheck role and publication, return only the cited excerpt, title and page, and deny missing or unauthorized references uniformly. Keep object keys and raw PDFs private.
+- [ ] **M3.10 · Orchestration.** Preserve M2 direct reads and separate purchase confirmation. For mixed questions, split current account facts from policy evidence. Validate ownership through M2 and combine only safe fields after retrieval. Cover unavailable tools, unavailable policies, unrelated prior memory and role changes. Keep raw tool output and policy passages out of long-term memory.
+
+### M3.11–M3.13 · Interfaces and verification
+
+- [ ] **M3.11 · Chat.** Add accessible English and Khmer chat in storefront and admin layouts. Cover mobile wrapping, keyboard navigation, source excerpts, history, stop, retry, split UTF-8 frames and token expiry. Reuse private approval controls with repeat-click protection. Clear account data and cancel streams at logout.
+- [ ] **M3.12 · Controls.** Use existing auth and API conventions. Keep UI mocks in tests only. Add admin upload, progress, safe failures, replacement, withdrawal and replay controls. Record administrative changes. Add opt-in, inspection, correction, forget and revoke in both languages. Verify immediate disappearance during cleanup and isolation after delayed jobs or account switches.
+- [ ] **M3.13 · Evaluation.** Build labeled fixtures before tuning. Separate development and held-out cases by document family. Record expected version, relevant page sets, required exceptions, forbidden sources and expected abstentions. Include exact codes, paraphrases, cross-language questions, hostile text and unanswerable requests. Compare keyword-only, vector-only, RRF, rewrite and rerank on the same corpus. Run fake-provider contract tests in CI and real pgvector, broker and approved model trials in staging. Attach the comparison and recovery evidence to the [release gates](PSAR-Phase-11-Milestones.md#rag-acceptance). Rehearse disabling retrieval while chat tools and checkout remain available.
+
 
 ## Rules for every agent
 
@@ -498,7 +509,7 @@ Run affected suites and commit only owned files before handoff.
 2. Sign in as customer B. Try A's conversation and order references. Check both API denial and
    the absence of A's details in generated output. Verify STAFF can ask public questions only.
 3. Upload the demo policy as ADMIN while the broker is unavailable. Restore delivery, wait for READY
-   and verify the seven-day answer cites page one. Ask about an unknown rule and a restricted document.
+   and run the [two-page returns demo](PSAR-Phase-11-Milestones.md#rag-acceptance) in both languages, including replacement and withdrawal.
 4. As MANAGER, reconcile both sales periods and low stock. Propose five units of A, reject once,
    then review a new proposal and confirm from two tabs. Verify one order, one execution audit and
    unchanged stock. Repeat after role removal and verify denial.
@@ -523,6 +534,6 @@ Run affected suites and commit only owned files before handoff.
 - [x] M1.1–M1.3 — Bilingual streaming, history, isolation and safe retries pass.
 - [ ] M1.4–M1.9 — Five memory layers, fallback, consent, correction and replay-safe deletion pass.
 - [ ] M2 — Role-scoped tools and confirmed purchase creation pass concurrency and audit checks.
-- [ ] M3 — Both chat surfaces, document ingestion, retrieval and citations pass.
+- [ ] M3.1–M3.13 — Both chat surfaces, hybrid retrieval, citations, controls and the bilingual acceptance report pass.
 - [ ] M4 — Integrated walkthrough, recovery and regression results recorded.
 - [ ] Update README.md, architecture.md and CLAUDE.md to Phase 11 done, next Phase 12 (Testing).
