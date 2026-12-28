@@ -123,6 +123,15 @@ Compare keyword-only, vector-only, fused and reranked runs. Report first relevan
 
 ### M3 acceptance run
 
+**December 28, 2026 · e7af6ed · Partial verification.** Both Docker sockets denied access on retry, the Gemini endpoint timed out and no running PSAR or Ollama service was reachable. No hybrid quality or latency measurements were produced.
+
+| Check | Result | Scope |
+|---|---|---|
+| Chromium 159 production frontend | 8/8 passed | Customer and admin chat × English and Khmer × 375×812 and 1440×900. Synthetic HTTP responses. Checked keyboard citation open and Escape close, long text wrapping without page overflow, language on submit, a 401 refresh with one retry and saved response rendering. |
+| PostgreSQL 16.14 standalone | 10/10 passed | Disposable metadata schema from V14 and V19 with the vector column omitted and a minimal users table. Exercised worker and visibility SQL with simulated transaction boundaries. Partial publication, duplicate insert, lease expiry, rollback, replacement, late worker, model mismatch, internal audience, withdrawal replay and cleared leases passed. |
+
+These checks cover frontend behavior and SQL invariants in isolation. Still required are authenticated browser checks with live data, actual broker interruption and recovery, concurrent worker tests, pgvector and Ollama retrieval, Gemini citation review, abstention and latency under load.
+
 **December 28, 2026 · 631b2cf · Gemini and Ollama retest.** 116 focused backend tests and 112 frontend tests passed. Lint, frontend build and Compose validation passed. The provider test constructed the application Gemini client without inference. Both Docker sockets denied access. The 13 integration checks and one benchmark ended in setup errors before assertions. A separate Gemini request failed DNS resolution. No model answers, vectors or hybrid metrics were collected. Leave M3 open.
 
 Use the [M3 setup](task11.md#m3-backend-preview) and [verification script](../scripts/verify-phase11-m3.sh) on a Docker-enabled host with Gemini access. The benchmark uses synthetic content only. Inspect the results before accepting any quality claim. The earlier keyword baseline follows.
