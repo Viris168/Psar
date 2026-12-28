@@ -1,6 +1,7 @@
 package com.psar.ai.service.chat;
 
 import com.psar.ai.config.AiProperties;
+import com.psar.ai.service.rag.PolicyAnswers;
 import com.psar.ai.dto.request.SendMessage;
 import com.psar.ai.service.chat.ConversationService.Turn;
 import com.psar.ai.service.chat.ConversationService.Replay;
@@ -32,10 +33,13 @@ public class ChatStreamService {
     private final ChatLimits limits;
     private final StoreTools tools;
     private final PurchaseActions actions;
+    private final ObjectProvider<PolicyAnswers> rag;
     private final ConcurrentHashMap<Actor.Turn, Session> active = new ConcurrentHashMap<>();
 
     public ChatStreamService(ConversationService conversations, ChatMemory memory, AiProperties settings,
-                             ObjectProvider<ChatProvider> providers, StoreTools tools, PurchaseActions actions) {
+                             ObjectProvider<ChatProvider> providers, StoreTools tools, PurchaseActions actions,
+                             ObjectProvider<PolicyAnswers> rag) {
+        this.rag = rag;
         this.tools = tools;
         this.actions = actions;
         this.conversations = conversations;
@@ -81,9 +85,12 @@ public class ChatStreamService {
         conversations.checkAccess(saved.actor());
         var emitter = new SseEmitter(Math.max(1, TimeUnit.NANOSECONDS.toMillis(budget.remaining())));
         send(emitter, new ChatEvent.Start(saved.clientMessageId(), 1));
+        if (!saved.citations().isEmpty()) rag.getObject().check(saved.actor(),saved.citations());
         send(emitter, new ChatEvent.Delta(saved.clientMessageId(), 2, saved.text()));
-        if (saved.proposal()!=null) send(emitter,new ChatEvent.Proposal(saved.clientMessageId(),3,saved.proposal()));
-        send(emitter, new ChatEvent.Done(saved.clientMessageId(), saved.proposal()==null ? 3 : 4));
+        int seq=2;
+        for (var c:saved.citations()) send(emitter,new ChatEvent.Citation(saved.clientMessageId(),++seq,c));
+        if (saved.proposal()!=null) send(emitter,new ChatEvent.Proposal(saved.clientMessageId(),++seq,saved.proposal()));
+        send(emitter, new ChatEvent.Done(saved.clientMessageId(), ++seq));
         emitter.complete();
         return emitter;
     }
@@ -109,6 +116,7 @@ public class ChatStreamService {
         // The deadline thread can race a provider callback. Serialize sequence numbers with event writes.
         private final Object output = new Object();
         private int seq = 1;
+        private PolicyAnswers.Answer policy;
 
         Session(Turn turn, TurnBudget budget, ChatLimits.Permit permit) {
             this.turn = turn;
@@ -146,7 +154,14 @@ public class ChatStreamService {
                 if (terminal) return;
                 budget.remaining();
                 var tool = StoreTools.parse(turn.input().text());
-                if (tool != null) {
+                var service = tool == null ? rag.getIfAvailable() : null;
+                String query = service == null ? null : service.query(turn);
+                if (query != null) {
+                    conversations.checkAccess(turn.actor());
+                    policy = service.answer(turn,query,provider);
+                    service.check(turn.actor(),policy.citations());
+                    delta(policy.text());
+                } else if (tool != null) {
                     conversations.checkAccess(turn.actor());
                     budget.remaining();
                     if (terminal) return;
@@ -162,11 +177,19 @@ public class ChatStreamService {
                 if (reply.isEmpty() || reply.toString().isBlank()) throw new Unavailable();
                 if (finish()) {
                     try {
+                        if (policy != null) {
+                            service.check(turn.actor(),policy.citations());
+                            for (var ref:policy.citations())
+                                send(emitter,new ChatEvent.Citation(turn.clientMessageId(),++seq,ref));
+                        }
                         if (tool != null && tool.draft()!=null) {
                             var proposal = actions.lookup(key);
                             send(emitter,new ChatEvent.Proposal(turn.clientMessageId(),++seq,proposal));
                         }
                         send(emitter, new ChatEvent.Done(turn.clientMessageId(), ++seq));
+                    } catch (ApiException revoked) {
+                        send(emitter, new ChatEvent.Error(turn.clientMessageId(), ++seq,
+                                ErrorResponse.of(revoked.getErrorCode(), "Source unavailable")));
                     } finally {
                         emitter.complete();
                     }
@@ -208,7 +231,7 @@ public class ChatStreamService {
         private synchronized boolean finish() {
             if (terminal) return false;
             budget.remaining();
-            if (!conversations.complete(turn, reply.toString(), budget)) throw new Unavailable();
+            if (!conversations.complete(turn, reply.toString(), budget, policy)) throw new Unavailable();
             terminal = true;
             return true;
         }

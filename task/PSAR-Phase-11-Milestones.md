@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. 92 focused backend tests and 101 frontend tests passed. M2.7 awaits live acceptance. Live Redis, RabbitMQ, pgvector, embedding calibration and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. The M3 preview passed 109 focused backend tests. The prior M2 frontend run passed 101 tests. M2.7 awaits live acceptance. Live Redis, RabbitMQ, pgvector, embedding calibration and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
 
 [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md) covers the live checks, service contracts, estimates and demo. The revised M2 estimate is ten working days including the private review form and integration tests.
 
@@ -83,7 +83,7 @@ Run from backend with a working container runtime.
 
 ## M3 · Publish policies and deliver both interfaces
 
-**Proposed plan · December 28, 2026.** Budget 20 working days of M3 effort. The original nine-day estimate omitted hybrid ranking, bilingual evaluation and the additional recovery checks. The [architecture](../phase-11-architecture.md#5-document-publication-and-retrieval) defines the flow and [task11.md](task11.md#agent-c--pdf-retrieval-and-chat-ui) defines the implementation. All 13 steps are pending. Days below count M3 work only.
+**Proposed plan · December 28, 2026.** Budget 20 working days of M3 effort. The original nine-day estimate omitted hybrid ranking, bilingual evaluation and the additional recovery checks. The [architecture](../phase-11-architecture.md#5-document-publication-and-retrieval) defines the flow and [task11.md](task11.md#agent-c--pdf-retrieval-and-chat-ui) defines the implementation. The [M3.1–M3.9 backend preview](task11.md#m3-backend-preview) is on the chat branch. Live acceptance remains open. M3.10–M3.13 are pending. Days below count M3 work only.
 
 | Step | Days | Deliverable | Evidence to close |
 |---|---|---|---|
@@ -160,8 +160,8 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M1.8 | Packaged v2 and v1 rollback, unknown releases, workflow restrictions and stale state tested | Passed offline |
 | M1.9 | Prompt budgets, redacted embedding requests, replay after deletion and bilingual controls tested. Live broker rehearsal pending | In progress |
 | M2 | December 27, 2026 · Local tests, lint and build passed. Three integration tests blocked at Docker startup | Live acceptance open |
-| M3.1–M3.5 | Publication manifest, replay, upgrade and rollback reports | Pending |
-| M3.6–M3.10 | Search comparisons, bilingual citations, isolation and mixed requests | Pending |
+| M3.1–M3.5 | PDF and access tests passed. PostgreSQL 16 rehearsal used scalar similarity. Docker blocked the pgvector and migration tests. | In progress |
+| M3.6–M3.10 | M3.6–M3.9 offline ranking, original excerpts and citation replay tested. Bilingual model validation and M3.10 remain open. | In progress |
 | M3.11–M3.13 | UI walkthrough, held-out results, load report and outage rehearsal | Pending |
 | M4 | Tested commit, suite results, evaluation report and rollback rehearsal | Pending |
 

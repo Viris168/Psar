@@ -2,6 +2,8 @@ package com.psar.ai;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.config.AiConfig;
+import com.psar.ai.service.rag.PolicyAnswers;
+import com.psar.ai.service.rag.Retriever.Citation;
 import com.psar.ai.service.memory.ChatMemory;
 import com.psar.ai.service.memory.MemoryManager;
 import com.psar.ai.service.memory.MemoryPolicyService;
@@ -12,6 +14,10 @@ import com.psar.ai.service.tool.CatalogSearch;
 import com.psar.ai.service.tool.StoreTools;
 import com.psar.ai.service.action.PurchaseActions;
 import com.psar.ai.controller.ActionController;
+import com.psar.ai.controller.DocumentController;
+import com.psar.ai.controller.CitationController;
+import com.psar.ai.service.rag.PolicyDocuments;
+import org.springframework.mock.web.MockMultipartFile;
 import com.psar.ai.service.action.Proposals;
 import com.psar.audit.service.AuditService;
 import com.psar.inventory.service.PurchaseOrderService;
@@ -80,8 +86,8 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = {ActionController.class, ChatController.class, MemoryController.class}, properties = {
-        "app.ai.memory.personal-enabled=true", "app.messaging.enabled=true",
+@WebMvcTest(controllers = {ActionController.class, ChatController.class, MemoryController.class, DocumentController.class, CitationController.class}, properties = {
+        "app.ai.rag.enabled=true", "app.ai.memory.personal-enabled=true", "app.messaging.enabled=true",
         "app.ai.timeout=PT3S", "app.ai.memory-turns=2", "app.ai.max-context-tokens=300",
         "app.ai.max-output-tokens=100", "app.ai.requests-per-minute=100", "app.ai.max-concurrent-streams=2",
         "app.ai.enabled=true", "app.ai.provider=ollama", "app.ai.chat-model=test", "app.ai.embedding-model=test"
@@ -191,6 +197,52 @@ class ChatControllerTest {
             when(users.findByPublicId(publicId)).thenReturn(Optional.of(user));
             when(lookup.activeRole(id)).thenReturn(Optional.of("CUSTOMER"));
         }
+    }
+
+    @MockitoBean PolicyAnswers rag;
+    @MockitoBean PolicyDocuments documents;
+
+    @Test
+    void adminUploadsOneFileAndCustomerCannotReadTheQueue() throws Exception {
+        String path="/api/admin/ai/documents";
+        var file=new MockMultipartFile("file","Returns.pdf","application/pdf",new byte[]{1});
+        mvc.perform(get(path).header("Authorization","Bearer user1")).andExpect(status().isForbidden());
+        mvc.perform(multipart(path).file(file).header("Authorization","Bearer user1")).andExpect(status().isForbidden());
+        verifyNoInteractions(documents);
+        role(1,Role.ADMIN);
+        var doc=new PolicyDocuments.Document(UUID.randomUUID(),"Returns.pdf",1,"PUBLIC","PROCESSING",null,false);
+        when(documents.upload(eq(1L),any(),eq("PUBLIC"),isNull())).thenReturn(doc);
+        mvc.perform(multipart(path).file(file).header("Authorization","Bearer user1"))
+                .andExpect(status().isAccepted()).andExpect(jsonPath("$.status").value("PROCESSING"));
+        mvc.perform(multipart(path).file(file).file(file).header("Authorization","Bearer user1"))
+                .andExpect(status().isBadRequest());
+    }
+
+
+    @Test
+    void citationsSurviveReplayAndDisappearAfterWithdrawal() throws Exception {
+        var ref=new Citation(UUID.randomUUID(),0,"Returns",1);
+        var refs=List.of(ref);
+        String json=mapper.writeValueAsString(refs);
+        when(rag.query(any())).thenReturn("returns");
+        when(rag.answer(any(),any(),any())).thenReturn(new PolicyAnswers.Answer("seven days",refs));
+        when(rag.encode(refs)).thenReturn(json);
+        when(rag.decode(json)).thenReturn(refs);
+        when(rag.visible(any(),eq(refs))).thenReturn(true);
+        var url=create();
+        var turn=UUID.randomUUID();
+        for (int i=0;i<2;i++) {
+            assertThat(search(url,turn,"returns","en")).contains("event:citation","seven days",ref.documentId().toString(),"event:done");
+        }
+        verify(rag).answer(any(),any(),any());
+        mvc.perform(get(url).header("Authorization","Bearer user1"))
+                .andExpect(jsonPath("$.content[1].citations[0].page").value(1));
+        when(rag.visible(any(),eq(refs))).thenReturn(false);
+        doThrow(com.psar.common.exception.NotFoundException.of("Source")).when(rag).check(any(),eq(refs));
+        mvc.perform(get(url).header("Authorization","Bearer user1")).andExpect(jsonPath("$.content[1].text").value(""))
+                .andExpect(jsonPath("$.content[1].citations").isEmpty());
+        mvc.perform(post(url).header("Authorization","Bearer user1").contentType("application/json")
+                .content(mapper.writeValueAsBytes(new SendMessage(turn,"returns","en")))).andExpect(status().isNotFound());
     }
 
     private String create() throws Exception {

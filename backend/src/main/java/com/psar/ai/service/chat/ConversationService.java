@@ -1,6 +1,8 @@
 package com.psar.ai.service.chat;
 
 import com.psar.ai.config.AiProperties;
+import com.psar.ai.service.rag.PolicyAnswers;
+import com.psar.ai.service.rag.Retriever.Citation;
 import com.psar.ai.dto.request.SendMessage;
 import com.psar.ai.dto.response.ChatMessage;
 import com.psar.ai.dto.response.Conversation;
@@ -43,6 +45,7 @@ public class ConversationService {
 
     private final JdbcTemplate jdbc;
     private final PurchaseActions actions;
+    private final ObjectProvider<PolicyAnswers> rag;
     private final Actor.Resolver actors;
     private final AiProperties settings;
 
@@ -51,12 +54,12 @@ public class ConversationService {
     private final ObjectProvider<MemoryPolicyService> policies;
 
     public sealed interface Reservation permits Turn, Replay {}
-    public record Replay(Actor actor, UUID clientMessageId, String text, Proposals.Summary proposal) implements Reservation {}
+    public record Replay(Actor actor, UUID clientMessageId, String text, List<Citation> citations, Proposals.Summary proposal) implements Reservation {}
     public record Turn(Actor actor, UUID conversationId, UUID clientMessageId,
                        UUID replyId, long attempt, ChatMemory.Input input) implements Reservation {}
 
     private record Existing(UUID id, String text, String language, String role, String status,
-                            String answer, long attempt, boolean visible) {}
+                            String answer, long attempt, boolean visible, String sources) {}
 
     @Transactional
     public Conversation create(long userId) {
@@ -103,21 +106,31 @@ public class ConversationService {
     // Never expose tool rows or partial output. Sourced replies require M3 visibility checks.
     private static final String VISIBLE = """
              from chat_messages where conversation_id=? and actor_role=? and role in ('USER','ASSISTANT')
-             and cast(citations as varchar)='[]'
             """;
 
     @Transactional(readOnly = true)
     public PageResponse<ChatMessage> history(long userId, UUID id, Pageable requested) {
-        var role = owner(userId, id, false).role().name();
+        var actor = owner(userId, id, false);
+        var role = actor.role().name();
         var page = page(requested);
         long count = jdbc.queryForObject("select count(*)" + VISIBLE, Long.class, id, role);
-        var rows = jdbc.query("select id,client_message_id,position,role,language,status,content,tool_name" + VISIBLE
-                + " order by position limit ? offset ?", (rs, n) -> new ChatMessage(
+        var rows = jdbc.query("select id,client_message_id,position,role,language,status,content,tool_name,cast(citations as varchar) as sources" + VISIBLE
+                + " order by position limit ? offset ?", (rs, n) -> {
+            String json = rs.getString("sources");
+            List<Citation> refs = List.of();
+            boolean visible = "COMPLETED".equals(rs.getString("status"));
+            if (!"[]".equals(json)) {
+                var service = rag.getIfAvailable();
+                if (service != null) refs = service.decode(json);
+                visible = visible && !refs.isEmpty() && service != null && service.visible(actor,refs);
+            }
+            return new ChatMessage(
                 rs.getObject("id", UUID.class), rs.getObject("client_message_id", UUID.class),
                 rs.getLong("position"), rs.getString("role"), rs.getString("language"),
-                rs.getString("status"), "COMPLETED".equals(rs.getString("status")) ? rs.getString("content") : "",
-                List.of(), "PURCHASE_PROPOSAL".equals(rs.getString("tool_name"))
-                        ? actions.lookup(new Actor.Turn(userId,id,rs.getObject(2,UUID.class))) : null), id, role, page.getPageSize(), page.getOffset());
+                rs.getString("status"), visible ? rs.getString("content") : "",
+                visible ? refs : List.of(), "PURCHASE_PROPOSAL".equals(rs.getString("tool_name"))
+                        ? actions.lookup(new Actor.Turn(userId,id,rs.getObject(2,UUID.class))) : null);
+        }, id, role, page.getPageSize(), page.getOffset());
         return PageResponse.from(new PageImpl<>(rows, page, count));
     }
 
@@ -132,12 +145,12 @@ public class ConversationService {
         recovery.recoverConversation(id);
         var existing = jdbc.query("""
                 select a.id, u.content, u.language, u.actor_role, a.status, a.content, a.attempt,
-                       a.actor_role=u.actor_role and cast(a.citations as varchar)='[]'
+                       a.actor_role=u.actor_role, cast(a.citations as varchar)
                 from chat_messages u join chat_messages a
                   on a.conversation_id=u.conversation_id and a.client_message_id=u.client_message_id
                 where u.conversation_id=? and u.client_message_id=? and u.role='USER' and a.role='ASSISTANT'
                 """, (rs, n) -> new Existing(rs.getObject(1, UUID.class), rs.getString(2), rs.getString(3),
-                rs.getString(4), rs.getString(5), rs.getString(6), rs.getLong(7), rs.getBoolean(8)),
+                rs.getString(4), rs.getString(5), rs.getString(6), rs.getLong(7), rs.getBoolean(8),rs.getString(9)),
                 id, clientId).stream().findFirst().orElse(null);
 
         if (existing != null) {
@@ -148,7 +161,15 @@ public class ConversationService {
                 throw new ConflictException("Message ID already used with different input");
             }
             if ("COMPLETED".equals(existing.status())) {
-                return new Replay(actor, clientId, existing.answer(),requestTool != null && requestTool.draft()!=null
+                List<Citation> refs = List.of();
+                if (!"[]".equals(existing.sources())) {
+                    var service = rag.getIfAvailable();
+                    if (service == null) throw NotFoundException.of("Message");
+                    refs = service.decode(existing.sources());
+                    if (refs.isEmpty()) throw NotFoundException.of("Message");
+                    service.check(actor,refs);
+                }
+                return new Replay(actor, clientId, existing.answer(),refs,requestTool != null && requestTool.draft()!=null
                         ? actions.lookup(new Actor.Turn(userId,id,clientId)) : null);
             }
         }
@@ -199,20 +220,33 @@ public class ConversationService {
 
     @Transactional
     public boolean complete(Turn turn, String text, TurnBudget budget) {
+        return complete(turn,text,budget,null);
+    }
+
+    @Transactional
+    public boolean complete(Turn turn, String text, TurnBudget budget, PolicyAnswers.Answer policy) {
         checkAccess(turn.actor());
         var tool = StoreTools.parse(turn.input().text());
-        if (jdbc.update("""
+        if (policy != null) {
+            var service = rag.getObject();
+            if (tool != null || !text.equals(policy.text())) throw new IllegalArgumentException("Invalid policy turn");
+            service.check(turn.actor(),policy.citations());
+            if (jdbc.update("""
+                    update chat_messages set status='COMPLETED', content=?,tool_name='POLICY',citations=cast(? as jsonb)
+                    where id=? and attempt=? and status='STREAMING'
+                    """,text,service.encode(policy.citations()),turn.replyId(),turn.attempt())==0) return false;
+        } else if (jdbc.update("""
                 update chat_messages set status='COMPLETED', content=?, tool_name=? where id=? and attempt=? and status='STREAMING'
                 """, text, tool == null ? null : tool.capability().name(), turn.replyId(), turn.attempt()) == 0) return false;
         if (tool != null && tool.draft()!=null) {
             actions.propose(new Actor.Turn(turn.actor().userId(),turn.conversationId(),turn.clientMessageId()),tool.draft());
         }
-        if (tool == null) policies.ifAvailable(policy -> policy.recordCompletedTurn(turn));
+        if (tool == null && policy == null) policies.ifAvailable(memory -> memory.recordCompletedTurn(turn));
         jdbc.update("update chat_conversations set updated_at=current_timestamp, memory_revision=memory_revision+1 where id=?",
                 turn.conversationId());
         long revision = jdbc.queryForObject("select memory_revision from chat_conversations where id=?",
                 Long.class, turn.conversationId());
-        events.publishEvent(new MemoryManager.Committed(turn, text, revision, settings.memoryTurns(), tool != null));
+        events.publishEvent(new MemoryManager.Committed(turn, text, revision, settings.memoryTurns(), tool != null || policy != null));
         budget.remaining();
         return true;
     }
