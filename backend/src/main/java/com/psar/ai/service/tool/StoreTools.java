@@ -97,6 +97,30 @@ public class StoreTools {
         }).execute(identity,request);
     }
 
+    public record OrderFact(String summary, Optional<String> publicProduct) {}
+
+    public OrderFact ownedOrder(Actor identity, UUID id) {
+        return Tool.<UUID,OrderFact>guarded(actors,OWN_ORDERS,(actor,orderId)->{
+            if (!actor.equals(identity)) throw new ForbiddenException("Conversation access changed");
+            return orderFact(actor,orderId);
+        }).execute(identity,id);
+    }
+
+    private OrderFact orderFact(Actor actor, UUID id) {
+        var order=orders.getMine(actor.userId(),id);
+        String summary=order.orderNo()+" — "+order.status();
+        if (order.timeline()!=null) {
+            var delivered=order.timeline().stream().filter(step->"DELIVERED".equals(step.status()))
+                    .map(step->step.createdAt()).min(java.time.Instant::compareTo);
+            if (delivered.isPresent()) summary+=" · "+delivered.get().atZone(ReportRange.SHOP).toLocalDate();
+        }
+        var items=order.items();
+        var product=items!=null && items.size()==1
+                ?com.psar.ai.service.rag.PolicyVocabulary.publicProduct(items.getFirst().productName())
+                :Optional.<String>empty();
+        return new OrderFact(summary,product);
+    }
+
     private String read(Actor actor, Request r, boolean km) {
         var id = actor.userId();
         String empty = km ? "មិនមានលទ្ធផលទេ។" : "No matching results.";
@@ -110,12 +134,7 @@ public class StoreTools {
             }
             case OWN_ORDERS -> {
                 if (!r.argument().isEmpty()) {
-                    var order = orders.getMine(id,UUID.fromString(r.argument()));
-                    String summary=order.orderNo()+" — "+order.status();
-                    if (order.timeline()==null) yield summary;
-                    var delivered=order.timeline().stream().filter(step->"DELIVERED".equals(step.status()))
-                            .map(step->step.createdAt()).min(java.time.Instant::compareTo);
-                    yield delivered.map(at->summary+" · "+at.atZone(ReportRange.SHOP).toLocalDate()).orElse(summary);
+                    yield orderFact(actor,UUID.fromString(r.argument())).summary();
                 }
                 var rows = orders.listMine(id,null,FIRST).content();
                 yield rows.isEmpty() ? empty : String.join("\n",rows.stream().map(o -> o.orderNo()+" — "+o.status()).toList());

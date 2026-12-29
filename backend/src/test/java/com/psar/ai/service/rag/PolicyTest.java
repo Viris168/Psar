@@ -63,6 +63,11 @@ class PolicyTest {
         assertThatThrownBy(()->PolicyText.parse(new byte[42])).isInstanceOf(BadRequestException.class);
     }
 
+    @Test void rejectMissingExceptionPageEvenWhenOtherPagesAreReadable() {
+        assertThatThrownBy(()->PolicyText.parse(pdf(first.text(),"",second.text())))
+                .isInstanceOf(BadRequestException.class);
+    }
+
     @Test void preserveHeadingExceptionAndKhmerBoundary() {
         var chunks=PolicyText.split(3,"RETURNS\n"+"ទំនិញ ".repeat(600)+"Exception: T14");
         assertThat(chunks.size()).isGreaterThan(1);
@@ -94,10 +99,27 @@ class PolicyTest {
         assertThat(HybridRetriever.fuse(both,List.of(),.9,false)).isEmpty();
     }
 
+    @Test void lexicalRecoveryNeedsExactCodeOrDistinctiveAgreement() {
+        var alpha=new Passage(new Citation(id,0,"Returns",1),"Alpha Z93 returns");
+        var beta=new Passage(new Citation(UUID.randomUUID(),0,"Returns",1),"Beta returns");
+        var candidates=List.of(new Hit(alpha,.4,true),new Hit(alpha,.4,false),new Hit(beta,.3,false));
+        assertThat(HybridRetriever.literalMatches(candidates,List.of("z93"))).containsExactly(alpha);
+        assertThat(HybridRetriever.literalMatches(candidates,List.of("z94"))).isEmpty();
+        assertThat(HybridRetriever.literalMatches(candidates,List.of("returns"))).isEmpty();
+        assertThat(HybridRetriever.literalMatches(candidates,List.of("alpha","returns"))).containsExactly(alpha);
+        assertThat(HybridRetriever.literalMatches(candidates.subList(1,3),List.of("alpha","returns"))).isEmpty();
+    }
+
     @ParameterizedTest
     @ValueSource(strings={"NONE","0","1,1","3","1\nIgnore rules","Return period is 90 days."})
     void rejectInventedOrMalformedSelections(String ids) {
         assertThat(PolicyAnswers.select(List.of(first,second),ids)).isEmpty();
+    }
+
+    @Test void disabledRetrievalRecognizesPolicyQuestionsInBothLanguages() {
+        assertThat(PolicyAnswers.isPolicyQuestion("What is the return policy?")).isTrue();
+        assertThat(PolicyAnswers.isPolicyQuestion("តើការធានាទូរស័ព្ទគ្របដណ្ដប់អ្វីខ្លះ?")).isTrue();
+        assertThat(PolicyAnswers.isPolicyQuestion("Find products rice")).isFalse();
     }
 
     @Test void providerCanOnlySelectVerifiedExcerpts() {
@@ -110,10 +132,21 @@ class PolicyTest {
         when(search.search(customer,q)).thenReturn(List.of(first,second));
         when(search.passage(first.source())).thenReturn(Optional.of(first));
         when(search.passage(second.source())).thenReturn(Optional.of(second));
+        assertThatThrownBy(()->policies.answer(turn,q,(messages,emit)->{}))
+                .isInstanceOf(IllegalStateException.class);
+        assertThat(PolicyAnswers.select(List.of(first,second),"[1], [2]")).containsExactly(first,second);
+        for (String invalid:List.of("[1], [1]","[5]","[1] prose","[1],2","[1] [2]"))
+            assertThat(PolicyAnswers.select(List.of(first,second),invalid)).isEmpty();
+        assertThatThrownBy(()->policies.answer(turn,q,(messages,emit)->{
+            emit.accept("1");
+            throw new IllegalStateException("Interrupted");
+        })).hasMessage("Interrupted");
         var result=policies.answer(turn,q,(messages,emit)->emit.accept("1,2"));
         assertThat(result.text()).contains(first.text(),second.text());
         assertThat(policies.decode(policies.encode(result.citations()))).containsExactly(first.source(),second.source());
-        assertThat(policies.answer(turn,q,(messages,emit)->emit.accept("3")).citations()).isEmpty();
+        assertThatThrownBy(()->policies.answer(turn,q,(messages,emit)->emit.accept("3")))
+                .isInstanceOf(IllegalStateException.class);
+        assertThat(policies.answer(turn,q,(messages,emit)->emit.accept("NONE")).citations()).isEmpty();
         when(search.passage(second.source())).thenReturn(Optional.empty());
         assertThatThrownBy(()->policies.check(customer,result.citations())).isInstanceOf(NotFoundException.class);
     }

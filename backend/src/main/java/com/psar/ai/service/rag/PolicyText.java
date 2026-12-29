@@ -98,7 +98,10 @@ final class PolicyText {
                 stripper.setEndPage(page);
                 buffer.setLength(0);
                 stripper.writeText(doc,sink);
-                chunks.addAll(split(page,buffer.toString().replace("\0","")));
+                var pageChunks=split(page,buffer.toString().replace("\0",""));
+                // A scanned exception page would otherwise silently disappear from a valid policy.
+                if (pageChunks.isEmpty()) throw new IOException();
+                chunks.addAll(pageChunks);
                 if (chunks.size()>500) throw new IOException();
             }
             if (chunks.isEmpty()) throw new IOException();

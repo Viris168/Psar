@@ -1,0 +1,10 @@
+family,catalog_label,policy,question,expected_evidence
+kettle,,SteamPro warranty excludes scale. Term is 12 months.,What is the SteamPro warranty period?,12 months
+kettle,,SteamPro warranty excludes scale. Term is 12 months.,តើ SteamPro ធានាប៉ុន្មានខែ?,12 months
+kettle,,SteamPro warranty excludes scale. Term is 12 months.,SteamPro exchange deadline?,NONE
+scooter,,RiderJet exchanges require the manual.,What do RiderJet exchanges require?,manual
+scooter,,RiderJet exchanges require the manual.,តើត្រូវយកអ្វីមកប្តូរ RiderJet ?,manual
+scooter,,RiderJet exchanges require the manual.,RiderJet return deadline?,NONE
+mugs,,CupSet returns require two mugs.,What is required for CupSet returns?,two mugs
+mugs,,CupSet returns require two mugs.,តើបង្វិល CupSet ត្រូវការប៉ុន្មាន?,two mugs
+mugs,,CupSet returns require two mugs.,តើ CupSet មានការធានាទេ?,NONE

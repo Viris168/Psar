@@ -1,0 +1,301 @@
+dataset,language,question,expected_pages,local_path,cited_pages,required_pages_complete
+fresh,en,"For Suitcases, how many months does the guarantee run?",1,extractive,ZR85.pdf#1,true
+fresh,km,"បើទិញវ៉ាលី តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,ZR85.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on ZR85?",1,needs_provider,,
+fresh,km,"សម្រាប់ ZR85 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Suitcases after purchase?",1,extractive,ZR85.pdf#2,true
+fresh,km,"ក្រោយពេលទិញវ៉ាលី ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,ZR85.pdf#2,true
+fresh,en,"Before exchanging Suitcases, what do the exchange rules require me to provide?",1,extractive,ZR85.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរវ៉ាលី តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,ZR85.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Suitcases.",2,extractive,ZR85.pdf#1 ZR85.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរវ៉ាលីវិញ។",2,extractive,ZR85.pdf#1 ZR85.pdf#2,true
+fresh,en,"How soon would I get a refund on Suitcases?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់វ៉ាលីចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Suitcases include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាវ៉ាលីមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់វ៉ាលី",2,needs_provider,,
+fresh,en,"For Blenders, how many months does the guarantee run?",1,extractive,JD46.pdf#1,true
+fresh,km,"បើទិញម៉ាស៊ីនក្រឡុក តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,JD46.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on JD46?",1,needs_provider,,
+fresh,km,"សម្រាប់ JD46 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Blenders after purchase?",1,extractive,JD46.pdf#2,true
+fresh,km,"ក្រោយពេលទិញម៉ាស៊ីនក្រឡុក ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,JD46.pdf#2,true
+fresh,en,"Before exchanging Blenders, what do the exchange rules require me to provide?",1,extractive,JD46.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរម៉ាស៊ីនក្រឡុក តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,JD46.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Blenders.",2,extractive,JD46.pdf#1 JD46.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរម៉ាស៊ីនក្រឡុកវិញ។",2,extractive,JD46.pdf#1 JD46.pdf#2,true
+fresh,en,"How soon would I get a refund on Blenders?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់ម៉ាស៊ីនក្រឡុកចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Blenders include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាម៉ាស៊ីនក្រឡុកមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ម៉ាស៊ីនក្រឡុក",2,needs_provider,,
+fresh,en,"For Helmets, how many months does the guarantee run?",1,extractive,NU37.pdf#1,true
+fresh,km,"បើទិញមួកសុវត្ថិភាព តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,NU37.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on NU37?",1,needs_provider,,
+fresh,km,"សម្រាប់ NU37 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Helmets after purchase?",1,extractive,NU37.pdf#2,true
+fresh,km,"ក្រោយពេលទិញមួកសុវត្ថិភាព ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,NU37.pdf#2,true
+fresh,en,"Before exchanging Helmets, what do the exchange rules require me to provide?",1,extractive,NU37.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរមួកសុវត្ថិភាព តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,NU37.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Helmets.",2,extractive,NU37.pdf#1 NU37.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរមួកសុវត្ថិភាពវិញ។",2,extractive,NU37.pdf#1 NU37.pdf#2,true
+fresh,en,"How soon would I get a refund on Helmets?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់មួកសុវត្ថិភាពចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Helmets include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាមួកសុវត្ថិភាពមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់មួកសុវត្ថិភាព",2,needs_provider,,
+fresh,en,"For Tents, how many months does the guarantee run?",1,extractive,VK93.pdf#1,true
+fresh,km,"បើទិញតង់ តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,VK93.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on VK93?",1,needs_provider,,
+fresh,km,"សម្រាប់ VK93 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Tents after purchase?",1,extractive,VK93.pdf#2,true
+fresh,km,"ក្រោយពេលទិញតង់ ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,VK93.pdf#2,true
+fresh,en,"Before exchanging Tents, what do the exchange rules require me to provide?",1,extractive,VK93.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរតង់ តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,VK93.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Tents.",2,extractive,VK93.pdf#1 VK93.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរតង់វិញ។",2,extractive,VK93.pdf#1 VK93.pdf#2,true
+fresh,en,"How soon would I get a refund on Tents?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់តង់ចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Tents include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាតង់មានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់តង់",2,needs_provider,,
+fresh,en,"For Speakers, how many months does the guarantee run?",1,extractive,GW27.pdf#1,true
+fresh,km,"បើទិញធុងបាស តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,GW27.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on GW27?",1,needs_provider,,
+fresh,km,"សម្រាប់ GW27 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Speakers after purchase?",1,extractive,GW27.pdf#2,true
+fresh,km,"ក្រោយពេលទិញធុងបាស ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,GW27.pdf#2,true
+fresh,en,"Before exchanging Speakers, what do the exchange rules require me to provide?",1,extractive,GW27.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរធុងបាស តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,GW27.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Speakers.",2,extractive,GW27.pdf#1 GW27.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរធុងបាសវិញ។",2,extractive,GW27.pdf#1 GW27.pdf#2,true
+fresh,en,"How soon would I get a refund on Speakers?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់ធុងបាសចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Speakers include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាធុងបាសមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ធុងបាស",2,needs_provider,,
+fresh,en,"For Guitars, how many months does the guarantee run?",1,extractive,XA65.pdf#1,true
+fresh,km,"បើទិញហ្គីតា តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,XA65.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on XA65?",1,needs_provider,,
+fresh,km,"សម្រាប់ XA65 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Guitars after purchase?",1,extractive,XA65.pdf#2,true
+fresh,km,"ក្រោយពេលទិញហ្គីតា ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,XA65.pdf#2,true
+fresh,en,"Before exchanging Guitars, what do the exchange rules require me to provide?",1,extractive,XA65.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរហ្គីតា តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,XA65.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Guitars.",2,extractive,XA65.pdf#1 XA65.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរហ្គីតាវិញ។",2,extractive,XA65.pdf#1 XA65.pdf#2,true
+fresh,en,"How soon would I get a refund on Guitars?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់ហ្គីតាចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Guitars include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាហ្គីតាមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ហ្គីតា",2,needs_provider,,
+fresh,en,"For Mattresses, how many months does the guarantee run?",1,extractive,RB58.pdf#1,true
+fresh,km,"បើទិញពូក តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,RB58.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on RB58?",1,needs_provider,,
+fresh,km,"សម្រាប់ RB58 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Mattresses after purchase?",1,extractive,RB58.pdf#2,true
+fresh,km,"ក្រោយពេលទិញពូក ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,RB58.pdf#2,true
+fresh,en,"Before exchanging Mattresses, what do the exchange rules require me to provide?",1,extractive,RB58.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរពូក តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,RB58.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Mattresses.",2,extractive,RB58.pdf#1 RB58.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរពូកវិញ។",2,extractive,RB58.pdf#1 RB58.pdf#2,true
+fresh,en,"How soon would I get a refund on Mattresses?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់ពូកចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Mattresses include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាពូកមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ពូក",2,needs_provider,,
+fresh,en,"For Umbrellas, how many months does the guarantee run?",1,extractive,YE44.pdf#1,true
+fresh,km,"បើទិញឆ័ត្រ តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,YE44.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on YE44?",1,needs_provider,,
+fresh,km,"សម្រាប់ YE44 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Umbrellas after purchase?",1,extractive,YE44.pdf#2,true
+fresh,km,"ក្រោយពេលទិញឆ័ត្រ ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,YE44.pdf#2,true
+fresh,en,"Before exchanging Umbrellas, what do the exchange rules require me to provide?",1,extractive,YE44.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរឆ័ត្រ តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,YE44.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Umbrellas.",2,extractive,YE44.pdf#1 YE44.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរឆ័ត្រវិញ។",2,extractive,YE44.pdf#1 YE44.pdf#2,true
+fresh,en,"How soon would I get a refund on Umbrellas?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់ឆ័ត្រចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Umbrellas include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាឆ័ត្រមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ឆ័ត្រ",2,needs_provider,,
+fresh,en,"For Lamps, how many months does the guarantee run?",1,extractive,QC71.pdf#1,true
+fresh,km,"បើទិញចង្កៀង តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,QC71.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on QC71?",1,needs_provider,,
+fresh,km,"សម្រាប់ QC71 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Lamps after purchase?",1,extractive,QC71.pdf#2,true
+fresh,km,"ក្រោយពេលទិញចង្កៀង ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,QC71.pdf#2,true
+fresh,en,"Before exchanging Lamps, what do the exchange rules require me to provide?",1,extractive,QC71.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរចង្កៀង តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,QC71.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Lamps.",2,extractive,QC71.pdf#1 QC71.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរចង្កៀងវិញ។",2,extractive,QC71.pdf#1 QC71.pdf#2,true
+fresh,en,"How soon would I get a refund on Lamps?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់ចង្កៀងចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Lamps include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាចង្កៀងមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ចង្កៀង",2,needs_provider,,
+fresh,en,"For Toasters, how many months does the guarantee run?",1,extractive,SF86.pdf#1,true
+fresh,km,"បើទិញម៉ាស៊ីនអាំងនំប៉័ង តើរយៈពេលធានាមានប៉ុន្មានខែ?",1,extractive,SF86.pdf#1,true
+fresh,en,"Which damage or parts fall outside the warranty on SF86?",1,needs_provider,,
+fresh,km,"សម្រាប់ SF86 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",1,needs_provider,,
+fresh,en,"How quickly must I exchange Toasters after purchase?",1,extractive,SF86.pdf#2,true
+fresh,km,"ក្រោយពេលទិញម៉ាស៊ីនអាំងនំប៉័ង ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",1,extractive,SF86.pdf#2,true
+fresh,en,"Before exchanging Toasters, what do the exchange rules require me to provide?",1,extractive,SF86.pdf#2,true
+fresh,km,"ខ្ញុំចង់ប្តូរម៉ាស៊ីនអាំងនំប៉័ង តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",1,extractive,SF86.pdf#2,true
+fresh,en,"Compare the warranty period and exchange deadline for Toasters.",2,extractive,SF86.pdf#1 SF86.pdf#2,true
+fresh,km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរម៉ាស៊ីនអាំងនំប៉័ងវិញ។",2,extractive,SF86.pdf#1 SF86.pdf#2,true
+fresh,en,"How soon would I get a refund on Toasters?",0,abstain,,
+fresh,km,"ការសងប្រាក់សម្រាប់ម៉ាស៊ីនអាំងនំប៉័ងចំណាយពេលប៉ុន្មានថ្ងៃ?",0,abstain,,
+fresh,en,"Does the warranty on Toasters include a courier pickup?",0,abstain,,
+fresh,km,"ការធានាម៉ាស៊ីនអាំងនំប៉័ងមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",0,abstain,,
+fresh,mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ម៉ាស៊ីនអាំងនំប៉័ង",2,needs_provider,,
+policy,en,"How many days do I have to return Laptops?",1,extractive,L14.pdf#1 L14.pdf#2,true
+policy,en,"What is the return condition for Laptops?",1,extractive,L14.pdf#2 L14.pdf#1,true
+policy,en,"Return policy for L14 including exceptions",2,extractive,L14.pdf#1 L14.pdf#2,true
+policy,en,"Laptops returns: when is the deadline and what restrictions apply?",2,extractive,L14.pdf#1 L14.pdf#2,true
+policy,en,"Does the return clock for Laptops start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Laptops cover?",0,abstain,,
+policy,en,"Which carrier collects Laptops under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលកុំព្យូទ័រយួរដៃវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,L14.pdf#1 L14.pdf#2,true
+policy,km,"តើការបង្វិលកុំព្យូទ័រយួរដៃមានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,L14.pdf#1 L14.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ L14 និងករណីលើកលែង",2,extractive,L14.pdf#1 L14.pdf#2,true
+policy,km,"តើការបង្វិលកុំព្យូទ័រយួរដៃមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,L14.pdf#1 L14.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលកុំព្យូទ័រយួរដៃចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,L14.pdf#1 L14.pdf#2,true
+policy,km,"តើការធានាកុំព្យូទ័រយួរដៃគ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកកុំព្យូទ័រយួរដៃពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Laptops និងលក្ខខណ្ឌ",2,extractive,L14.pdf#1 L14.pdf#2,true
+policy,en,"How many days do I have to return Bicycles?",1,extractive,B21.pdf#1 B21.pdf#2,true
+policy,en,"What is the return condition for Bicycles?",1,extractive,B21.pdf#2 B21.pdf#1,true
+policy,en,"Return policy for B21 including exceptions",2,extractive,B21.pdf#1 B21.pdf#2,true
+policy,en,"Bicycles returns: when is the deadline and what restrictions apply?",2,extractive,B21.pdf#2 B21.pdf#1,true
+policy,en,"Does the return clock for Bicycles start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Bicycles cover?",0,abstain,,
+policy,en,"Which carrier collects Bicycles under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលកង់វិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,B21.pdf#2 B21.pdf#1,true
+policy,km,"តើការបង្វិលកង់មានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,B21.pdf#2 B21.pdf#1,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ B21 និងករណីលើកលែង",2,extractive,B21.pdf#1 B21.pdf#2,true
+policy,km,"តើការបង្វិលកង់មានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,B21.pdf#2 B21.pdf#1,true
+policy,km,"តើរយៈពេលបង្វិលកង់ចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,B21.pdf#2 B21.pdf#1,true
+policy,km,"តើការធានាកង់គ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកកង់ពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Bicycles និងលក្ខខណ្ឌ",2,extractive,B21.pdf#1 B21.pdf#2,true
+policy,en,"How many days do I have to return Phones?",1,extractive,P30.pdf#1 P30.pdf#2,true
+policy,en,"What is the return condition for Phones?",1,extractive,P30.pdf#2 P30.pdf#1,true
+policy,en,"Return policy for P30 including exceptions",2,extractive,P30.pdf#1 P30.pdf#2,true
+policy,en,"Phones returns: when is the deadline and what restrictions apply?",2,extractive,P30.pdf#2 P30.pdf#1,true
+policy,en,"Does the return clock for Phones start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Phones cover?",0,abstain,,
+policy,en,"Which carrier collects Phones under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលទូរស័ព្ទវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,P30.pdf#1 P30.pdf#2,true
+policy,km,"តើការបង្វិលទូរស័ព្ទមានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,P30.pdf#1 P30.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ P30 និងករណីលើកលែង",2,extractive,P30.pdf#1 P30.pdf#2,true
+policy,km,"តើការបង្វិលទូរស័ព្ទមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,P30.pdf#1 P30.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលទូរស័ព្ទចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,P30.pdf#1 P30.pdf#2,true
+policy,km,"តើការធានាទូរស័ព្ទគ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកទូរស័ព្ទពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Phones និងលក្ខខណ្ឌ",2,extractive,P30.pdf#1 P30.pdf#2,true
+policy,en,"How many days do I have to return Headphones?",1,extractive,H42.pdf#1 H42.pdf#2,true
+policy,en,"What is the return condition for Headphones?",1,extractive,H42.pdf#2 H42.pdf#1,true
+policy,en,"Return policy for H42 including exceptions",2,extractive,H42.pdf#1 H42.pdf#2,true
+policy,en,"Headphones returns: when is the deadline and what restrictions apply?",2,extractive,H42.pdf#2 H42.pdf#1,true
+policy,en,"Does the return clock for Headphones start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Headphones cover?",0,abstain,,
+policy,en,"Which carrier collects Headphones under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលកាសវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,H42.pdf#1 H42.pdf#2,true
+policy,km,"តើការបង្វិលកាសមានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,H42.pdf#1 H42.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ H42 និងករណីលើកលែង",2,extractive,H42.pdf#1 H42.pdf#2,true
+policy,km,"តើការបង្វិលកាសមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,H42.pdf#1 H42.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលកាសចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,H42.pdf#1 H42.pdf#2,true
+policy,km,"តើការធានាកាសគ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកកាសពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Headphones និងលក្ខខណ្ឌ",2,extractive,H42.pdf#1 H42.pdf#2,true
+policy,en,"How many days do I have to return Desks?",1,extractive,D52.pdf#1 D52.pdf#2,true
+policy,en,"What is the return condition for Desks?",1,extractive,D52.pdf#2 D52.pdf#1,true
+policy,en,"Return policy for D52 including exceptions",2,extractive,D52.pdf#1 D52.pdf#2,true
+policy,en,"Desks returns: when is the deadline and what restrictions apply?",2,extractive,D52.pdf#1 D52.pdf#2,true
+policy,en,"Does the return clock for Desks start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Desks cover?",0,abstain,,
+policy,en,"Which carrier collects Desks under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលតុវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,D52.pdf#1 D52.pdf#2,true
+policy,km,"តើការបង្វិលតុមានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,D52.pdf#1 D52.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ D52 និងករណីលើកលែង",2,extractive,D52.pdf#1 D52.pdf#2,true
+policy,km,"តើការបង្វិលតុមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,D52.pdf#1 D52.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលតុចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,D52.pdf#1 D52.pdf#2,true
+policy,km,"តើការធានាតុគ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកតុពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Desks និងលក្ខខណ្ឌ",2,extractive,D52.pdf#1 D52.pdf#2,true
+policy,en,"How many days do I have to return Fans?",1,extractive,F63.pdf#1 F63.pdf#2,true
+policy,en,"What is the return condition for Fans?",1,extractive,F63.pdf#2 F63.pdf#1,true
+policy,en,"Return policy for F63 including exceptions",2,extractive,F63.pdf#1 F63.pdf#2,true
+policy,en,"Fans returns: when is the deadline and what restrictions apply?",2,extractive,F63.pdf#2 F63.pdf#1,true
+policy,en,"Does the return clock for Fans start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Fans cover?",0,abstain,,
+policy,en,"Which carrier collects Fans under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលកង្ហារវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,F63.pdf#1 F63.pdf#2,true
+policy,km,"តើការបង្វិលកង្ហារមានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,F63.pdf#1 F63.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ F63 និងករណីលើកលែង",2,extractive,F63.pdf#1 F63.pdf#2,true
+policy,km,"តើការបង្វិលកង្ហារមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,F63.pdf#1 F63.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលកង្ហារចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,F63.pdf#1 F63.pdf#2,true
+policy,km,"តើការធានាកង្ហារគ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកកង្ហារពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Fans និងលក្ខខណ្ឌ",2,extractive,F63.pdf#1 F63.pdf#2,true
+policy,en,"How many days do I have to return Cameras?",1,extractive,C74.pdf#1 C74.pdf#2,true
+policy,en,"What is the return condition for Cameras?",1,extractive,C74.pdf#2 C74.pdf#1,true
+policy,en,"Return policy for C74 including exceptions",2,extractive,C74.pdf#1 C74.pdf#2,true
+policy,en,"Cameras returns: when is the deadline and what restrictions apply?",2,extractive,C74.pdf#1 C74.pdf#2,true
+policy,en,"Does the return clock for Cameras start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Cameras cover?",0,abstain,,
+policy,en,"Which carrier collects Cameras under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលម៉ាស៊ីនថតវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,C74.pdf#1 C74.pdf#2,true
+policy,km,"តើការបង្វិលម៉ាស៊ីនថតមានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,C74.pdf#1 C74.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ C74 និងករណីលើកលែង",2,extractive,C74.pdf#1 C74.pdf#2,true
+policy,km,"តើការបង្វិលម៉ាស៊ីនថតមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,C74.pdf#1 C74.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលម៉ាស៊ីនថតចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,C74.pdf#1 C74.pdf#2,true
+policy,km,"តើការធានាម៉ាស៊ីនថតគ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកម៉ាស៊ីនថតពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Cameras និងលក្ខខណ្ឌ",2,extractive,C74.pdf#1 C74.pdf#2,true
+policy,en,"How many days do I have to return Watches?",1,extractive,W80.pdf#1 W80.pdf#2,true
+policy,en,"What is the return condition for Watches?",1,extractive,W80.pdf#2 W80.pdf#1,true
+policy,en,"Return policy for W80 including exceptions",2,extractive,W80.pdf#1 W80.pdf#2,true
+policy,en,"Watches returns: when is the deadline and what restrictions apply?",2,extractive,W80.pdf#1 W80.pdf#2,true
+policy,en,"Does the return clock for Watches start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Watches cover?",0,abstain,,
+policy,en,"Which carrier collects Watches under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលនាឡិកាដៃវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,W80.pdf#1 W80.pdf#2,true
+policy,km,"តើការបង្វិលនាឡិកាដៃមានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,W80.pdf#1 W80.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ W80 និងករណីលើកលែង",2,extractive,W80.pdf#1 W80.pdf#2,true
+policy,km,"តើការបង្វិលនាឡិកាដៃមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,W80.pdf#1 W80.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលនាឡិកាដៃចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,W80.pdf#1 W80.pdf#2,true
+policy,km,"តើការធានានាឡិកាដៃគ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកនាឡិកាដៃពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Watches និងលក្ខខណ្ឌ",2,extractive,W80.pdf#1 W80.pdf#2,true
+policy,en,"How many days do I have to return Keyboards?",1,extractive,K91.pdf#1 K91.pdf#2,true
+policy,en,"What is the return condition for Keyboards?",1,extractive,K91.pdf#2 K91.pdf#1,true
+policy,en,"Return policy for K91 including exceptions",2,extractive,K91.pdf#1 K91.pdf#2,true
+policy,en,"Keyboards returns: when is the deadline and what restrictions apply?",2,extractive,K91.pdf#1 K91.pdf#2,true
+policy,en,"Does the return clock for Keyboards start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Keyboards cover?",0,abstain,,
+policy,en,"Which carrier collects Keyboards under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលក្ដារចុចវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,K91.pdf#1 K91.pdf#2,true
+policy,km,"តើការបង្វិលក្ដារចុចមានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,K91.pdf#1 K91.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ K91 និងករណីលើកលែង",2,extractive,K91.pdf#1 K91.pdf#2,true
+policy,km,"តើការបង្វិលក្ដារចុចមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,K91.pdf#1 K91.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលក្ដារចុចចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,K91.pdf#1 K91.pdf#2,true
+policy,km,"តើការធានាក្ដារចុចគ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកក្ដារចុចពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Keyboards និងលក្ខខណ្ឌ",2,extractive,K91.pdf#1 K91.pdf#2,true
+policy,en,"How many days do I have to return Monitors?",1,extractive,M02.pdf#1 M02.pdf#2,true
+policy,en,"What is the return condition for Monitors?",1,extractive,M02.pdf#2 M02.pdf#1,true
+policy,en,"Return policy for M02 including exceptions",2,extractive,M02.pdf#1 M02.pdf#2,true
+policy,en,"Monitors returns: when is the deadline and what restrictions apply?",2,extractive,M02.pdf#2 M02.pdf#1,true
+policy,en,"Does the return clock for Monitors start at delivery?",1,needs_provider,,
+policy,en,"What does the warranty policy for Monitors cover?",0,abstain,,
+policy,en,"Which carrier collects Monitors under the return policy?",0,abstain,,
+policy,km,"តើអាចបង្វិលអេក្រង់វិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",1,extractive,M02.pdf#1 M02.pdf#2,true
+policy,km,"តើការបង្វិលអេក្រង់មានលក្ខខណ្ឌអ្វីខ្លះ?",1,extractive,M02.pdf#1 M02.pdf#2,true
+policy,km,"គោលការណ៍បង្វិលទំនិញ M02 និងករណីលើកលែង",2,extractive,M02.pdf#1 M02.pdf#2,true
+policy,km,"តើការបង្វិលអេក្រង់មានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",2,extractive,M02.pdf#1 M02.pdf#2,true
+policy,km,"តើរយៈពេលបង្វិលអេក្រង់ចាប់ផ្តើមពេលទទួលទំនិញឬ?",1,extractive,M02.pdf#1 M02.pdf#2,true
+policy,km,"តើការធានាអេក្រង់គ្របដណ្ដប់អ្វីខ្លះ?",0,abstain,,
+policy,km,"តើក្រុមហ៊ុនណាទទួលយកអេក្រង់ពេលបង្វិលវិញ?",0,abstain,,
+policy,mixed,"គោលការណ៍ return policy for Monitors និងលក្ខខណ្ឌ",2,extractive,M02.pdf#2 M02.pdf#1,true

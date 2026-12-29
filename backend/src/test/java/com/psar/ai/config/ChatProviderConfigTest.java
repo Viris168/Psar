@@ -28,6 +28,42 @@ class ChatProviderConfigTest {
         }
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints={401,403,429,503})
+    void providerErrorMakesOneRequestAndNoText(int status) throws Exception {
+        var server=com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1",0),0);
+        var count=new java.util.concurrent.atomic.AtomicInteger();
+        server.createContext("/",exchange->{
+            count.incrementAndGet();
+            try (exchange) {
+                exchange.getRequestBody().readAllBytes();
+                var bytes=("{\"error\":{\"code\":"+status+",\"message\":\"fixture\"}}")
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type","application/json");
+                exchange.sendResponseHeaders(status,bytes.length);
+                exchange.getResponseBody().write(bytes);
+            }
+        });
+        server.start();
+        var settings=new AiProperties(true,AiProperties.Provider.GEMINI,"fixture","gemini-3.5-flash-lite",
+                "fixture",java.net.URI.create("http://localhost"),java.time.Duration.ofSeconds(3),
+                1024,4000,20,4,8,6,8192,16,2);
+        var options=ChatProviderConfig.geminiHttp(settings).toBuilder()
+                .baseUrl("http://127.0.0.1:"+server.getAddress().getPort()+"/").build();
+        try (var client=com.google.genai.Client.builder().apiKey("fixture").httpOptions(options).build()) {
+            var config=new ChatProviderConfig();
+            var provider=config.chatProvider(config.geminiChat(settings,client,config.boundedTools()),settings);
+            var text=new StringBuilder();
+            org.assertj.core.api.Assertions.assertThatThrownBy(()->provider.stream(
+                    java.util.List.of(new org.springframework.ai.chat.messages.UserMessage("fixture")),text::append))
+                    .isInstanceOf(RuntimeException.class);
+            assertThat(count.get()).isOne();
+            assertThat(text).isEmpty();
+        } finally {
+            server.stop(0);
+        }
+    }
+
     @Test
     void disabledDoesNotCreateProviders() {
         runner.withPropertyValues("app.ai.enabled=false").run(context ->

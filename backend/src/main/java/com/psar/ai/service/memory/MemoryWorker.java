@@ -26,7 +26,7 @@ public class MemoryWorker {
 
     private record Job(UUID item, long user, String role, String value, long revision, boolean eligible) {}
 
-    @RabbitListener(queues="q.ai.memory", autoStartup="${app.ai.memory.listener-enabled:true}")
+    @RabbitListener(queues="q.ai.memory", autoStartup="${app.ai.memory.listener-enabled:${spring.rabbitmq.listener.simple.auto-startup:true}}")
     public void receive(Message message) throws IOException {
         var event = mapper.readValue(message.getBody(), EventEnvelope.class);
         if (!Route.MEMORY_EXTRACT.key().equals(event.routingKey())

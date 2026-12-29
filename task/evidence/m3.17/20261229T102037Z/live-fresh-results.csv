@@ -1,0 +1,491 @@
+id,language,question,document,required,retrieved,path,answer,citations,source_verified,required_coverage,exception_coverage,answer_correct,content_screen,abstention_correct,calls,input,output,total,ms,failure,signature
+1,en,"For Suitcases, how many months does the guarantee run?",ZR85.pdf,ZR85.pdf#1,ZR85.pdf#1 ZR85.pdf#2,extractive,"Policy excerpts
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.",ZR85.pdf#1,1,1,,1,1,,0,,,,261,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+2,km,បើទិញវ៉ាលី តើរយៈពេលធានាមានប៉ុន្មានខែ?,ZR85.pdf,ZR85.pdf#1,ZR85.pdf#1 ZR85.pdf#2,extractive,"រយៈពេលធានាគឺ 18 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.",ZR85.pdf#1,1,1,,1,1,,0,,,,190,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+3,en,Which damage or parts fall outside the warranty on ZR85?,ZR85.pdf,ZR85.pdf#1,ZR85.pdf#1 ZR85.pdf#2,gemini,"Policy excerpts
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.",ZR85.pdf#1,1,1,,1,1,,1,194,1,195,1340,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+4,km,សម្រាប់ ZR85 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,ZR85.pdf,ZR85.pdf#1,ZR85.pdf#1 ZR85.pdf#2,gemini,"រយៈពេលធានាគឺ 18 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.",ZR85.pdf#1,1,1,,1,1,,1,202,1,203,1438,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+5,en,How quickly must I exchange Suitcases after purchase?,ZR85.pdf,ZR85.pdf#2,ZR85.pdf#2 ZR85.pdf#1,extractive,"Policy excerpts
+
+[1] Suitcases exchange within 9 days. Requires the tags.",ZR85.pdf#2,1,1,1,1,1,,0,,,,317,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+6,km,ក្រោយពេលទិញវ៉ាលី ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,ZR85.pdf,ZR85.pdf#2,ZR85.pdf#2 ZR85.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases exchange within 9 days. Requires the tags.",ZR85.pdf#2,1,1,1,1,1,,0,,,,194,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+7,en,"Before exchanging Suitcases, what do the exchange rules require me to provide?",ZR85.pdf,ZR85.pdf#2,ZR85.pdf#2 ZR85.pdf#1,extractive,"Policy excerpts
+
+[1] Suitcases exchange within 9 days. Requires the tags.",ZR85.pdf#2,1,1,1,1,1,,0,,,,165,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+8,km,ខ្ញុំចង់ប្តូរវ៉ាលី តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,ZR85.pdf,ZR85.pdf#2,ZR85.pdf#2 ZR85.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases exchange within 9 days. Requires the tags.",ZR85.pdf#2,1,1,1,1,1,,0,,,,184,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+9,en,Compare the warranty period and exchange deadline for Suitcases.,ZR85.pdf,ZR85.pdf#1 ZR85.pdf#2,ZR85.pdf#1 ZR85.pdf#2,extractive,"Policy excerpts
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.
+
+[2] Suitcases exchange within 9 days. Requires the tags.",ZR85.pdf#1 ZR85.pdf#2,2,1,1,1,1,,0,,,,162,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+10,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរវ៉ាលីវិញ។,ZR85.pdf,ZR85.pdf#1 ZR85.pdf#2,ZR85.pdf#1 ZR85.pdf#2,extractive,"រយៈពេលធានាគឺ 18 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.
+
+[2] Suitcases exchange within 9 days. Requires the tags.",ZR85.pdf#1 ZR85.pdf#2,2,1,1,1,1,,0,,,,136,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+11,en,How soon would I get a refund on Suitcases?,ZR85.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,44,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+12,km,ការសងប្រាក់សម្រាប់វ៉ាលីចំណាយពេលប៉ុន្មានថ្ងៃ?,ZR85.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,49,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+13,en,Does the warranty on Suitcases include a courier pickup?,ZR85.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,48,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+14,km,ការធានាវ៉ាលីមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,ZR85.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,93,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+15,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់វ៉ាលី,ZR85.pdf,ZR85.pdf#1 ZR85.pdf#2,ZR85.pdf#1 ZR85.pdf#2,gemini,"Policy excerpts
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.
+
+[2] Suitcases exchange within 9 days. Requires the tags.",ZR85.pdf#1 ZR85.pdf#2,2,1,1,1,1,,1,195,3,198,838,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+16,en,"For Blenders, how many months does the guarantee run?",JD46.pdf,JD46.pdf#1,JD46.pdf#1 JD46.pdf#2,extractive,"Policy excerpts
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.",JD46.pdf#1,1,1,,1,1,,0,,,,169,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+17,km,បើទិញម៉ាស៊ីនក្រឡុក តើរយៈពេលធានាមានប៉ុន្មានខែ?,JD46.pdf,JD46.pdf#1,JD46.pdf#1 JD46.pdf#2,extractive,"រយៈពេលធានាគឺ 12 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.",JD46.pdf#1,1,1,,1,1,,0,,,,123,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+18,en,Which damage or parts fall outside the warranty on JD46?,JD46.pdf,JD46.pdf#1,JD46.pdf#1 JD46.pdf#2,gemini,"Policy excerpts
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.",JD46.pdf#1,1,1,,1,1,,1,195,1,196,717,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+19,km,សម្រាប់ JD46 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,JD46.pdf,JD46.pdf#1,JD46.pdf#1 JD46.pdf#2,gemini,"រយៈពេលធានាគឺ 12 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.",JD46.pdf#1,1,1,,1,1,,1,203,1,204,1310,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+20,en,How quickly must I exchange Blenders after purchase?,JD46.pdf,JD46.pdf#2,JD46.pdf#2 JD46.pdf#1,extractive,"Policy excerpts
+
+[1] Blenders exchange within 6 days. Requires the lid.",JD46.pdf#2,1,1,1,1,1,,0,,,,217,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+21,km,ក្រោយពេលទិញម៉ាស៊ីនក្រឡុក ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,JD46.pdf,JD46.pdf#2,JD46.pdf#2 JD46.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders exchange within 6 days. Requires the lid.",JD46.pdf#2,1,1,1,1,1,,0,,,,153,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+22,en,"Before exchanging Blenders, what do the exchange rules require me to provide?",JD46.pdf,JD46.pdf#2,JD46.pdf#2 JD46.pdf#1,extractive,"Policy excerpts
+
+[1] Blenders exchange within 6 days. Requires the lid.",JD46.pdf#2,1,1,1,1,1,,0,,,,121,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+23,km,ខ្ញុំចង់ប្តូរម៉ាស៊ីនក្រឡុក តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,JD46.pdf,JD46.pdf#2,JD46.pdf#2 JD46.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders exchange within 6 days. Requires the lid.",JD46.pdf#2,1,1,1,1,1,,0,,,,163,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+24,en,Compare the warranty period and exchange deadline for Blenders.,JD46.pdf,JD46.pdf#1 JD46.pdf#2,JD46.pdf#2 JD46.pdf#1,extractive,"Policy excerpts
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.
+
+[2] Blenders exchange within 6 days. Requires the lid.",JD46.pdf#1 JD46.pdf#2,2,1,1,1,1,,0,,,,246,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+25,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរម៉ាស៊ីនក្រឡុកវិញ។,JD46.pdf,JD46.pdf#1 JD46.pdf#2,JD46.pdf#1 JD46.pdf#2,extractive,"រយៈពេលធានាគឺ 12 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.
+
+[2] Blenders exchange within 6 days. Requires the lid.",JD46.pdf#1 JD46.pdf#2,2,1,1,1,1,,0,,,,175,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+26,en,How soon would I get a refund on Blenders?,JD46.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,46,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+27,km,ការសងប្រាក់សម្រាប់ម៉ាស៊ីនក្រឡុកចំណាយពេលប៉ុន្មានថ្ងៃ?,JD46.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,62,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+28,en,Does the warranty on Blenders include a courier pickup?,JD46.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,41,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+29,km,ការធានាម៉ាស៊ីនក្រឡុកមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,JD46.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,76,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+30,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់ម៉ាស៊ីនក្រឡុក,JD46.pdf,JD46.pdf#1 JD46.pdf#2,JD46.pdf#1 JD46.pdf#2,gemini,"Policy excerpts
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.
+
+[2] Blenders exchange within 6 days. Requires the lid.",JD46.pdf#1 JD46.pdf#2,2,1,1,1,1,,1,199,3,202,781,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+31,en,"For Helmets, how many months does the guarantee run?",NU37.pdf,NU37.pdf#1,NU37.pdf#1 NU37.pdf#2,extractive,"Policy excerpts
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.",NU37.pdf#1,1,1,,1,1,,0,,,,98,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+32,km,បើទិញមួកសុវត្ថិភាព តើរយៈពេលធានាមានប៉ុន្មានខែ?,NU37.pdf,NU37.pdf#1,NU37.pdf#1 NU37.pdf#2,extractive,"រយៈពេលធានាគឺ 8 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.",NU37.pdf#1,1,1,,1,1,,0,,,,110,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+33,en,Which damage or parts fall outside the warranty on NU37?,NU37.pdf,NU37.pdf#1,NU37.pdf#1 NU37.pdf#2,gemini,"Policy excerpts
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.",NU37.pdf#1,1,1,,1,1,,1,194,1,195,924,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+34,km,សម្រាប់ NU37 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,NU37.pdf,NU37.pdf#1,NU37.pdf#1 NU37.pdf#2,gemini,"រយៈពេលធានាគឺ 8 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.",NU37.pdf#1,1,1,,1,1,,1,202,1,203,814,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+35,en,How quickly must I exchange Helmets after purchase?,NU37.pdf,NU37.pdf#2,NU37.pdf#2 NU37.pdf#1,extractive,"Policy excerpts
+
+[1] Helmets exchange within 4 days. Requires the visor.",NU37.pdf#2,1,1,1,1,1,,0,,,,146,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+36,km,ក្រោយពេលទិញមួកសុវត្ថិភាព ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,NU37.pdf,NU37.pdf#2,NU37.pdf#2 NU37.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 4 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets exchange within 4 days. Requires the visor.",NU37.pdf#2,1,1,1,1,1,,0,,,,142,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+37,en,"Before exchanging Helmets, what do the exchange rules require me to provide?",NU37.pdf,NU37.pdf#2,NU37.pdf#2 NU37.pdf#1,extractive,"Policy excerpts
+
+[1] Helmets exchange within 4 days. Requires the visor.",NU37.pdf#2,1,1,1,1,1,,0,,,,151,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+38,km,ខ្ញុំចង់ប្តូរមួកសុវត្ថិភាព តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,NU37.pdf,NU37.pdf#2,NU37.pdf#2 NU37.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 4 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets exchange within 4 days. Requires the visor.",NU37.pdf#2,1,1,1,1,1,,0,,,,122,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+39,en,Compare the warranty period and exchange deadline for Helmets.,NU37.pdf,NU37.pdf#1 NU37.pdf#2,NU37.pdf#1 NU37.pdf#2,extractive,"Policy excerpts
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.
+
+[2] Helmets exchange within 4 days. Requires the visor.",NU37.pdf#1 NU37.pdf#2,2,1,1,1,1,,0,,,,104,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+40,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរមួកសុវត្ថិភាពវិញ។,NU37.pdf,NU37.pdf#1 NU37.pdf#2,NU37.pdf#1 NU37.pdf#2,extractive,"រយៈពេលធានាគឺ 8 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 4 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.
+
+[2] Helmets exchange within 4 days. Requires the visor.",NU37.pdf#1 NU37.pdf#2,2,1,1,1,1,,0,,,,110,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+41,en,How soon would I get a refund on Helmets?,NU37.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,40,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+42,km,ការសងប្រាក់សម្រាប់មួកសុវត្ថិភាពចំណាយពេលប៉ុន្មានថ្ងៃ?,NU37.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,100,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+43,en,Does the warranty on Helmets include a courier pickup?,NU37.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,37,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+44,km,ការធានាមួកសុវត្ថិភាពមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,NU37.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,53,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+45,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់មួកសុវត្ថិភាព,NU37.pdf,NU37.pdf#1 NU37.pdf#2,NU37.pdf#1 NU37.pdf#2,gemini,"Policy excerpts
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.
+
+[2] Helmets exchange within 4 days. Requires the visor.",NU37.pdf#1 NU37.pdf#2,2,1,1,1,1,,1,198,3,201,765,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+46,en,"For Tents, how many months does the guarantee run?",VK93.pdf,VK93.pdf#1,VK93.pdf#1 VK93.pdf#2,extractive,"Policy excerpts
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.",VK93.pdf#1,1,1,,1,1,,0,,,,194,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+47,km,បើទិញតង់ តើរយៈពេលធានាមានប៉ុន្មានខែ?,VK93.pdf,VK93.pdf#1,VK93.pdf#1 VK93.pdf#2,extractive,"រយៈពេលធានាគឺ 24 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.",VK93.pdf#1,1,1,,1,1,,0,,,,112,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+48,en,Which damage or parts fall outside the warranty on VK93?,VK93.pdf,VK93.pdf#1,VK93.pdf#1 VK93.pdf#2,gemini,"Policy excerpts
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.",VK93.pdf#1,1,1,,1,1,,1,196,1,197,876,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+49,km,សម្រាប់ VK93 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,VK93.pdf,VK93.pdf#1,VK93.pdf#1 VK93.pdf#2,gemini,"រយៈពេលធានាគឺ 24 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.",VK93.pdf#1,1,1,,1,1,,1,204,1,205,4114,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+50,en,How quickly must I exchange Tents after purchase?,VK93.pdf,VK93.pdf#2,VK93.pdf#2 VK93.pdf#1,extractive,"Policy excerpts
+
+[1] Tents exchange within 11 days. Requires all poles.",VK93.pdf#2,1,1,1,1,1,,0,,,,127,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+51,km,ក្រោយពេលទិញតង់ ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,VK93.pdf,VK93.pdf#2,VK93.pdf#2 VK93.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 11 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Tents exchange within 11 days. Requires all poles.",VK93.pdf#2,1,1,1,1,1,,0,,,,291,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+52,en,"Before exchanging Tents, what do the exchange rules require me to provide?",VK93.pdf,VK93.pdf#2,VK93.pdf#2 VK93.pdf#1,extractive,"Policy excerpts
+
+[1] Tents exchange within 11 days. Requires all poles.",VK93.pdf#2,1,1,1,1,1,,0,,,,96,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+53,km,ខ្ញុំចង់ប្តូរតង់ តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,VK93.pdf,VK93.pdf#2,VK93.pdf#2 VK93.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 11 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Tents exchange within 11 days. Requires all poles.",VK93.pdf#2,1,1,1,1,1,,0,,,,116,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+54,en,Compare the warranty period and exchange deadline for Tents.,VK93.pdf,VK93.pdf#1 VK93.pdf#2,VK93.pdf#2 VK93.pdf#1,extractive,"Policy excerpts
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.
+
+[2] Tents exchange within 11 days. Requires all poles.",VK93.pdf#1 VK93.pdf#2,2,1,1,1,1,,0,,,,123,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+55,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរតង់វិញ។,VK93.pdf,VK93.pdf#1 VK93.pdf#2,VK93.pdf#1 VK93.pdf#2,extractive,"រយៈពេលធានាគឺ 24 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 11 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.
+
+[2] Tents exchange within 11 days. Requires all poles.",VK93.pdf#1 VK93.pdf#2,2,1,1,1,1,,0,,,,118,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+56,en,How soon would I get a refund on Tents?,VK93.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,39,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+57,km,ការសងប្រាក់សម្រាប់តង់ចំណាយពេលប៉ុន្មានថ្ងៃ?,VK93.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,38,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+58,en,Does the warranty on Tents include a courier pickup?,VK93.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,53,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+59,km,ការធានាតង់មានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,VK93.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,183,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+60,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់តង់,VK93.pdf,VK93.pdf#1 VK93.pdf#2,VK93.pdf#1 VK93.pdf#2,gemini,"Policy excerpts
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.
+
+[2] Tents exchange within 11 days. Requires all poles.",VK93.pdf#1 VK93.pdf#2,2,1,1,1,1,,1,195,3,198,5065,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+61,en,"For Speakers, how many months does the guarantee run?",GW27.pdf,GW27.pdf#1,GW27.pdf#1 GW27.pdf#2,extractive,"Policy excerpts
+
+[1] Speakers (GW27) warranty: 9 months. Excludes moisture.",GW27.pdf#1,1,1,,1,1,,0,,,,141,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+62,km,បើទិញធុងបាស តើរយៈពេលធានាមានប៉ុន្មានខែ?,GW27.pdf,GW27.pdf#1,GW27.pdf#1 GW27.pdf#2,extractive,"រយៈពេលធានាគឺ 9 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Speakers (GW27) warranty: 9 months. Excludes moisture.",GW27.pdf#1,1,1,,1,1,,0,,,,127,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+63,en,Which damage or parts fall outside the warranty on GW27?,GW27.pdf,GW27.pdf#1,GW27.pdf#1 GW27.pdf#2,gemini,"Policy excerpts
+
+[1] Speakers (GW27) warranty: 9 months. Excludes moisture.",GW27.pdf#1,1,1,,1,1,,1,191,1,192,10241,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+64,km,សម្រាប់ GW27 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,GW27.pdf,GW27.pdf#1,GW27.pdf#1 GW27.pdf#2,gemini,"រយៈពេលធានាគឺ 9 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Speakers (GW27) warranty: 9 months. Excludes moisture.",GW27.pdf#1,1,1,,1,1,,1,199,1,200,2170,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+65,en,How quickly must I exchange Speakers after purchase?,GW27.pdf,GW27.pdf#2,GW27.pdf#2 GW27.pdf#1,extractive,"Policy excerpts
+
+[1] Speakers exchange within 5 days. Requires the cable.",GW27.pdf#2,1,1,1,1,1,,0,,,,171,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+66,km,ក្រោយពេលទិញធុងបាស ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,GW27.pdf,GW27.pdf#2,GW27.pdf#2 GW27.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 5 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Speakers exchange within 5 days. Requires the cable.",GW27.pdf#2,1,1,1,1,1,,0,,,,164,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+67,en,"Before exchanging Speakers, what do the exchange rules require me to provide?",GW27.pdf,GW27.pdf#2,GW27.pdf#2 GW27.pdf#1,extractive,"Policy excerpts
+
+[1] Speakers exchange within 5 days. Requires the cable.",GW27.pdf#2,1,1,1,1,1,,0,,,,186,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+68,km,ខ្ញុំចង់ប្តូរធុងបាស តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,GW27.pdf,GW27.pdf#2,GW27.pdf#2 GW27.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 5 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Speakers exchange within 5 days. Requires the cable.",GW27.pdf#2,1,1,1,1,1,,0,,,,232,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+69,en,Compare the warranty period and exchange deadline for Speakers.,GW27.pdf,GW27.pdf#1 GW27.pdf#2,GW27.pdf#2 GW27.pdf#1,extractive,"Policy excerpts
+
+[1] Speakers (GW27) warranty: 9 months. Excludes moisture.
+
+[2] Speakers exchange within 5 days. Requires the cable.",GW27.pdf#1 GW27.pdf#2,2,1,1,1,1,,0,,,,180,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+70,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរធុងបាសវិញ។,GW27.pdf,GW27.pdf#1 GW27.pdf#2,GW27.pdf#1 GW27.pdf#2,extractive,"រយៈពេលធានាគឺ 9 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 5 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Speakers (GW27) warranty: 9 months. Excludes moisture.
+
+[2] Speakers exchange within 5 days. Requires the cable.",GW27.pdf#1 GW27.pdf#2,2,1,1,1,1,,0,,,,120,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+71,en,How soon would I get a refund on Speakers?,GW27.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,51,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+72,km,ការសងប្រាក់សម្រាប់ធុងបាសចំណាយពេលប៉ុន្មានថ្ងៃ?,GW27.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,142,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+73,en,Does the warranty on Speakers include a courier pickup?,GW27.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,36,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+74,km,ការធានាធុងបាសមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,GW27.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,45,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+75,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់ធុងបាស,GW27.pdf,GW27.pdf#1 GW27.pdf#2,GW27.pdf#1 GW27.pdf#2,gemini,"Policy excerpts
+
+[1] Speakers (GW27) warranty: 9 months. Excludes moisture.
+
+[2] Speakers exchange within 5 days. Requires the cable.",GW27.pdf#1 GW27.pdf#2,2,1,1,1,1,,1,192,3,195,4845,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+76,en,"For Guitars, how many months does the guarantee run?",XA65.pdf,XA65.pdf#1,XA65.pdf#1 XA65.pdf#2,extractive,"Policy excerpts
+
+[1] Guitars (XA65) warranty: 15 months. Excludes strings.",XA65.pdf#1,1,1,,1,1,,0,,,,221,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+77,km,បើទិញហ្គីតា តើរយៈពេលធានាមានប៉ុន្មានខែ?,XA65.pdf,XA65.pdf#1,XA65.pdf#1 XA65.pdf#2,extractive,"រយៈពេលធានាគឺ 15 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Guitars (XA65) warranty: 15 months. Excludes strings.",XA65.pdf#1,1,1,,1,1,,0,,,,176,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+78,en,Which damage or parts fall outside the warranty on XA65?,XA65.pdf,XA65.pdf#1,XA65.pdf#1 XA65.pdf#2,gemini,"Policy excerpts
+
+[1] Guitars (XA65) warranty: 15 months. Excludes strings.",XA65.pdf#1,1,1,,1,1,,1,195,1,196,11587,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+79,km,សម្រាប់ XA65 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,XA65.pdf,XA65.pdf#1,XA65.pdf#1 XA65.pdf#2,gemini,"រយៈពេលធានាគឺ 15 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Guitars (XA65) warranty: 15 months. Excludes strings.",XA65.pdf#1,1,1,,1,1,,1,203,1,204,1180,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+80,en,How quickly must I exchange Guitars after purchase?,XA65.pdf,XA65.pdf#2,XA65.pdf#2 XA65.pdf#1,extractive,"Policy excerpts
+
+[1] Guitars exchange within 8 days. Requires the case.",XA65.pdf#2,1,1,1,1,1,,0,,,,129,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+81,km,ក្រោយពេលទិញហ្គីតា ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,XA65.pdf,XA65.pdf#2,XA65.pdf#2 XA65.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 8 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Guitars exchange within 8 days. Requires the case.",XA65.pdf#2,1,1,1,1,1,,0,,,,136,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+82,en,"Before exchanging Guitars, what do the exchange rules require me to provide?",XA65.pdf,XA65.pdf#2,XA65.pdf#2 XA65.pdf#1,extractive,"Policy excerpts
+
+[1] Guitars exchange within 8 days. Requires the case.",XA65.pdf#2,1,1,1,1,1,,0,,,,131,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+83,km,ខ្ញុំចង់ប្តូរហ្គីតា តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,XA65.pdf,XA65.pdf#2,XA65.pdf#2 XA65.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 8 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Guitars exchange within 8 days. Requires the case.",XA65.pdf#2,1,1,1,1,1,,0,,,,110,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+84,en,Compare the warranty period and exchange deadline for Guitars.,XA65.pdf,XA65.pdf#1 XA65.pdf#2,XA65.pdf#2 XA65.pdf#1,extractive,"Policy excerpts
+
+[1] Guitars (XA65) warranty: 15 months. Excludes strings.
+
+[2] Guitars exchange within 8 days. Requires the case.",XA65.pdf#1 XA65.pdf#2,2,1,1,1,1,,0,,,,125,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+85,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរហ្គីតាវិញ។,XA65.pdf,XA65.pdf#1 XA65.pdf#2,XA65.pdf#1 XA65.pdf#2,extractive,"រយៈពេលធានាគឺ 15 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 8 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Guitars (XA65) warranty: 15 months. Excludes strings.
+
+[2] Guitars exchange within 8 days. Requires the case.",XA65.pdf#1 XA65.pdf#2,2,1,1,1,1,,0,,,,117,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+86,en,How soon would I get a refund on Guitars?,XA65.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,65,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+87,km,ការសងប្រាក់សម្រាប់ហ្គីតាចំណាយពេលប៉ុន្មានថ្ងៃ?,XA65.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,45,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+88,en,Does the warranty on Guitars include a courier pickup?,XA65.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,49,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+89,km,ការធានាហ្គីតាមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,XA65.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,56,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+90,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់ហ្គីតា,XA65.pdf,XA65.pdf#1 XA65.pdf#2,XA65.pdf#1 XA65.pdf#2,gemini,"Policy excerpts
+
+[1] Guitars (XA65) warranty: 15 months. Excludes strings.
+
+[2] Guitars exchange within 8 days. Requires the case.",XA65.pdf#1 XA65.pdf#2,2,1,1,1,1,,1,196,3,199,468,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+91,en,"For Mattresses, how many months does the guarantee run?",RB58.pdf,RB58.pdf#1,RB58.pdf#1 RB58.pdf#2,extractive,"Policy excerpts
+
+[1] Mattresses (RB58) warranty: 36 months. Excludes stains.",RB58.pdf#1,1,1,,1,1,,0,,,,134,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+92,km,បើទិញពូក តើរយៈពេលធានាមានប៉ុន្មានខែ?,RB58.pdf,RB58.pdf#1,RB58.pdf#1 RB58.pdf#2,extractive,"រយៈពេលធានាគឺ 36 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Mattresses (RB58) warranty: 36 months. Excludes stains.",RB58.pdf#1,1,1,,1,1,,0,,,,125,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+93,en,Which damage or parts fall outside the warranty on RB58?,RB58.pdf,RB58.pdf#1,RB58.pdf#1 RB58.pdf#2,gemini,"Policy excerpts
+
+[1] Mattresses (RB58) warranty: 36 months. Excludes stains.",RB58.pdf#1,1,1,,1,1,,1,196,1,197,4846,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+94,km,សម្រាប់ RB58 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,RB58.pdf,RB58.pdf#1,RB58.pdf#1 RB58.pdf#2,gemini,"រយៈពេលធានាគឺ 36 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Mattresses (RB58) warranty: 36 months. Excludes stains.",RB58.pdf#1,1,1,,1,1,,1,204,1,205,4420,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+95,en,How quickly must I exchange Mattresses after purchase?,RB58.pdf,RB58.pdf#2,RB58.pdf#2 RB58.pdf#1,extractive,"Policy excerpts
+
+[1] Mattresses exchange within 14 days. Requires an intact seal.",RB58.pdf#2,1,1,1,1,1,,0,,,,213,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+96,km,ក្រោយពេលទិញពូក ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,RB58.pdf,RB58.pdf#2,RB58.pdf#2 RB58.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 14 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Mattresses exchange within 14 days. Requires an intact seal.",RB58.pdf#2,1,1,1,1,1,,0,,,,105,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+97,en,"Before exchanging Mattresses, what do the exchange rules require me to provide?",RB58.pdf,RB58.pdf#2,RB58.pdf#2 RB58.pdf#1,extractive,"Policy excerpts
+
+[1] Mattresses exchange within 14 days. Requires an intact seal.",RB58.pdf#2,1,1,1,1,1,,0,,,,127,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+98,km,ខ្ញុំចង់ប្តូរពូក តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,RB58.pdf,RB58.pdf#2,RB58.pdf#2 RB58.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 14 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Mattresses exchange within 14 days. Requires an intact seal.",RB58.pdf#2,1,1,1,1,1,,0,,,,119,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+99,en,Compare the warranty period and exchange deadline for Mattresses.,RB58.pdf,RB58.pdf#1 RB58.pdf#2,RB58.pdf#2 RB58.pdf#1,extractive,"Policy excerpts
+
+[1] Mattresses (RB58) warranty: 36 months. Excludes stains.
+
+[2] Mattresses exchange within 14 days. Requires an intact seal.",RB58.pdf#1 RB58.pdf#2,2,1,1,1,1,,0,,,,171,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+100,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរពូកវិញ។,RB58.pdf,RB58.pdf#1 RB58.pdf#2,RB58.pdf#1 RB58.pdf#2,extractive,"រយៈពេលធានាគឺ 36 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 14 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Mattresses (RB58) warranty: 36 months. Excludes stains.
+
+[2] Mattresses exchange within 14 days. Requires an intact seal.",RB58.pdf#1 RB58.pdf#2,2,1,1,1,1,,0,,,,135,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+101,en,How soon would I get a refund on Mattresses?,RB58.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,39,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+102,km,ការសងប្រាក់សម្រាប់ពូកចំណាយពេលប៉ុន្មានថ្ងៃ?,RB58.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,55,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+103,en,Does the warranty on Mattresses include a courier pickup?,RB58.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,61,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+104,km,ការធានាពូកមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,RB58.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,48,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+105,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់ពូក,RB58.pdf,RB58.pdf#1 RB58.pdf#2,RB58.pdf#1 RB58.pdf#2,gemini,"Policy excerpts
+
+[1] Mattresses (RB58) warranty: 36 months. Excludes stains.
+
+[2] Mattresses exchange within 14 days. Requires an intact seal.",RB58.pdf#1 RB58.pdf#2,2,1,1,1,1,,1,196,3,199,887,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+106,en,"For Umbrellas, how many months does the guarantee run?",YE44.pdf,YE44.pdf#1,YE44.pdf#1 YE44.pdf#2,extractive,"Policy excerpts
+
+[1] Umbrellas (YE44) warranty: 4 months. Excludes strong winds.",YE44.pdf#1,1,1,,1,1,,0,,,,112,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+107,km,បើទិញឆ័ត្រ តើរយៈពេលធានាមានប៉ុន្មានខែ?,YE44.pdf,YE44.pdf#1,YE44.pdf#1 YE44.pdf#2,extractive,"រយៈពេលធានាគឺ 4 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Umbrellas (YE44) warranty: 4 months. Excludes strong winds.",YE44.pdf#1,1,1,,1,1,,0,,,,158,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+108,en,Which damage or parts fall outside the warranty on YE44?,YE44.pdf,YE44.pdf#1,YE44.pdf#1 YE44.pdf#2,gemini,"Policy excerpts
+
+[1] Umbrellas (YE44) warranty: 4 months. Excludes strong winds.",YE44.pdf#1,1,1,,1,1,,1,194,1,195,2949,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+109,km,សម្រាប់ YE44 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,YE44.pdf,YE44.pdf#1,YE44.pdf#1 YE44.pdf#2,gemini,"រយៈពេលធានាគឺ 4 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Umbrellas (YE44) warranty: 4 months. Excludes strong winds.",YE44.pdf#1,1,1,,1,1,,1,202,1,203,8813,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+110,en,How quickly must I exchange Umbrellas after purchase?,YE44.pdf,YE44.pdf#2,YE44.pdf#2 YE44.pdf#1,extractive,"Policy excerpts
+
+[1] Umbrellas exchange within 7 days. Requires the sleeve.",YE44.pdf#2,1,1,1,1,1,,0,,,,197,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+111,km,ក្រោយពេលទិញឆ័ត្រ ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,YE44.pdf,YE44.pdf#2,YE44.pdf#2 YE44.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 7 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Umbrellas exchange within 7 days. Requires the sleeve.",YE44.pdf#2,1,1,1,1,1,,0,,,,154,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+112,en,"Before exchanging Umbrellas, what do the exchange rules require me to provide?",YE44.pdf,YE44.pdf#2,YE44.pdf#2 YE44.pdf#1,extractive,"Policy excerpts
+
+[1] Umbrellas exchange within 7 days. Requires the sleeve.",YE44.pdf#2,1,1,1,1,1,,0,,,,117,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+113,km,ខ្ញុំចង់ប្តូរឆ័ត្រ តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,YE44.pdf,YE44.pdf#2,YE44.pdf#2 YE44.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 7 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Umbrellas exchange within 7 days. Requires the sleeve.",YE44.pdf#2,1,1,1,1,1,,0,,,,100,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+114,en,Compare the warranty period and exchange deadline for Umbrellas.,YE44.pdf,YE44.pdf#1 YE44.pdf#2,YE44.pdf#2 YE44.pdf#1,extractive,"Policy excerpts
+
+[1] Umbrellas (YE44) warranty: 4 months. Excludes strong winds.
+
+[2] Umbrellas exchange within 7 days. Requires the sleeve.",YE44.pdf#1 YE44.pdf#2,2,1,1,1,1,,0,,,,128,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+115,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរឆ័ត្រវិញ។,YE44.pdf,YE44.pdf#1 YE44.pdf#2,YE44.pdf#1 YE44.pdf#2,extractive,"រយៈពេលធានាគឺ 4 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 7 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Umbrellas (YE44) warranty: 4 months. Excludes strong winds.
+
+[2] Umbrellas exchange within 7 days. Requires the sleeve.",YE44.pdf#1 YE44.pdf#2,2,1,1,1,1,,0,,,,95,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+116,en,How soon would I get a refund on Umbrellas?,YE44.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,54,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+117,km,ការសងប្រាក់សម្រាប់ឆ័ត្រចំណាយពេលប៉ុន្មានថ្ងៃ?,YE44.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,152,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+118,en,Does the warranty on Umbrellas include a courier pickup?,YE44.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,37,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+119,km,ការធានាឆ័ត្រមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,YE44.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,43,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+120,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់ឆ័ត្រ,YE44.pdf,YE44.pdf#1 YE44.pdf#2,YE44.pdf#1 YE44.pdf#2,gemini,"Policy excerpts
+
+[1] Umbrellas (YE44) warranty: 4 months. Excludes strong winds.
+
+[2] Umbrellas exchange within 7 days. Requires the sleeve.",YE44.pdf#1 YE44.pdf#2,2,1,1,1,1,,1,194,3,197,828,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+121,en,"For Lamps, how many months does the guarantee run?",QC71.pdf,QC71.pdf#1,QC71.pdf#1 QC71.pdf#2,extractive,"Policy excerpts
+
+[1] Lamps (QC71) warranty: 10 months. Excludes bulbs.",QC71.pdf#1,1,1,,1,1,,0,,,,120,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+122,km,បើទិញចង្កៀង តើរយៈពេលធានាមានប៉ុន្មានខែ?,QC71.pdf,QC71.pdf#1,QC71.pdf#1 QC71.pdf#2,extractive,"រយៈពេលធានាគឺ 10 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Lamps (QC71) warranty: 10 months. Excludes bulbs.",QC71.pdf#1,1,1,,1,1,,0,,,,86,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+123,en,Which damage or parts fall outside the warranty on QC71?,QC71.pdf,QC71.pdf#1,QC71.pdf#1 QC71.pdf#2,gemini,"Policy excerpts
+
+[1] Lamps (QC71) warranty: 10 months. Excludes bulbs.",QC71.pdf#1,1,1,,1,1,,1,192,1,193,656,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+124,km,សម្រាប់ QC71 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,QC71.pdf,QC71.pdf#1,QC71.pdf#1 QC71.pdf#2,gemini,"រយៈពេលធានាគឺ 10 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Lamps (QC71) warranty: 10 months. Excludes bulbs.",QC71.pdf#1,1,1,,1,1,,1,200,1,201,923,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+125,en,How quickly must I exchange Lamps after purchase?,QC71.pdf,QC71.pdf#2,QC71.pdf#2 QC71.pdf#1,extractive,"Policy excerpts
+
+[1] Lamps exchange within 3 days. Requires the shade.",QC71.pdf#2,1,1,1,1,1,,0,,,,89,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+126,km,ក្រោយពេលទិញចង្កៀង ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,QC71.pdf,QC71.pdf#2,QC71.pdf#2 QC71.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 3 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Lamps exchange within 3 days. Requires the shade.",QC71.pdf#2,1,1,1,1,1,,0,,,,206,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+127,en,"Before exchanging Lamps, what do the exchange rules require me to provide?",QC71.pdf,QC71.pdf#2,QC71.pdf#2 QC71.pdf#1,extractive,"Policy excerpts
+
+[1] Lamps exchange within 3 days. Requires the shade.",QC71.pdf#2,1,1,1,1,1,,0,,,,137,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+128,km,ខ្ញុំចង់ប្តូរចង្កៀង តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,QC71.pdf,QC71.pdf#2,QC71.pdf#2 QC71.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 3 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Lamps exchange within 3 days. Requires the shade.",QC71.pdf#2,1,1,1,1,1,,0,,,,123,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+129,en,Compare the warranty period and exchange deadline for Lamps.,QC71.pdf,QC71.pdf#1 QC71.pdf#2,QC71.pdf#1 QC71.pdf#2,extractive,"Policy excerpts
+
+[1] Lamps (QC71) warranty: 10 months. Excludes bulbs.
+
+[2] Lamps exchange within 3 days. Requires the shade.",QC71.pdf#1 QC71.pdf#2,2,1,1,1,1,,0,,,,113,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+130,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរចង្កៀងវិញ។,QC71.pdf,QC71.pdf#1 QC71.pdf#2,QC71.pdf#1 QC71.pdf#2,extractive,"រយៈពេលធានាគឺ 10 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 3 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Lamps (QC71) warranty: 10 months. Excludes bulbs.
+
+[2] Lamps exchange within 3 days. Requires the shade.",QC71.pdf#1 QC71.pdf#2,2,1,1,1,1,,0,,,,182,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+131,en,How soon would I get a refund on Lamps?,QC71.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,147,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+132,km,ការសងប្រាក់សម្រាប់ចង្កៀងចំណាយពេលប៉ុន្មានថ្ងៃ?,QC71.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,47,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+133,en,Does the warranty on Lamps include a courier pickup?,QC71.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,35,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+134,km,ការធានាចង្កៀងមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,QC71.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,47,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+135,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់ចង្កៀង,QC71.pdf,QC71.pdf#1 QC71.pdf#2,QC71.pdf#1 QC71.pdf#2,gemini,"Policy excerpts
+
+[1] Lamps (QC71) warranty: 10 months. Excludes bulbs.
+
+[2] Lamps exchange within 3 days. Requires the shade.",QC71.pdf#1 QC71.pdf#2,2,1,1,1,1,,1,193,3,196,755,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+136,en,"For Toasters, how many months does the guarantee run?",SF86.pdf,SF86.pdf#1,SF86.pdf#1 SF86.pdf#2,extractive,"Policy excerpts
+
+[1] Toasters (SF86) warranty: 20 months. Excludes crumb trays.",SF86.pdf#1,1,1,,1,1,,0,,,,236,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+137,km,បើទិញម៉ាស៊ីនអាំងនំប៉័ង តើរយៈពេលធានាមានប៉ុន្មានខែ?,SF86.pdf,SF86.pdf#1,SF86.pdf#1 SF86.pdf#2,extractive,"រយៈពេលធានាគឺ 20 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Toasters (SF86) warranty: 20 months. Excludes crumb trays.",SF86.pdf#1,1,1,,1,1,,0,,,,105,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+138,en,Which damage or parts fall outside the warranty on SF86?,SF86.pdf,SF86.pdf#1,SF86.pdf#1 SF86.pdf#2,gemini,"Policy excerpts
+
+[1] Toasters (SF86) warranty: 20 months. Excludes crumb trays.",SF86.pdf#1,1,1,,1,1,,1,196,1,197,940,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+139,km,សម្រាប់ SF86 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,SF86.pdf,SF86.pdf#1,SF86.pdf#1 SF86.pdf#2,gemini,"រយៈពេលធានាគឺ 20 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Toasters (SF86) warranty: 20 months. Excludes crumb trays.",SF86.pdf#1,1,1,,1,1,,1,204,1,205,1480,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+140,en,How quickly must I exchange Toasters after purchase?,SF86.pdf,SF86.pdf#2,SF86.pdf#2 SF86.pdf#1,extractive,"Policy excerpts
+
+[1] Toasters exchange within 12 days. Requires the box.",SF86.pdf#2,1,1,1,1,1,,0,,,,254,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+141,km,ក្រោយពេលទិញម៉ាស៊ីនអាំងនំប៉័ង ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,SF86.pdf,SF86.pdf#2,SF86.pdf#2 SF86.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 12 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Toasters exchange within 12 days. Requires the box.",SF86.pdf#2,1,1,1,1,1,,0,,,,213,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+142,en,"Before exchanging Toasters, what do the exchange rules require me to provide?",SF86.pdf,SF86.pdf#2,SF86.pdf#2 SF86.pdf#1,extractive,"Policy excerpts
+
+[1] Toasters exchange within 12 days. Requires the box.",SF86.pdf#2,1,1,1,1,1,,0,,,,160,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+143,km,ខ្ញុំចង់ប្តូរម៉ាស៊ីនអាំងនំប៉័ង តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,SF86.pdf,SF86.pdf#2,SF86.pdf#2 SF86.pdf#1,extractive,"រយៈពេលប្តូរទំនិញគឺ 12 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Toasters exchange within 12 days. Requires the box.",SF86.pdf#2,1,1,1,1,1,,0,,,,165,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+144,en,Compare the warranty period and exchange deadline for Toasters.,SF86.pdf,SF86.pdf#1 SF86.pdf#2,SF86.pdf#2 SF86.pdf#1,extractive,"Policy excerpts
+
+[1] Toasters (SF86) warranty: 20 months. Excludes crumb trays.
+
+[2] Toasters exchange within 12 days. Requires the box.",SF86.pdf#1 SF86.pdf#2,2,1,1,1,1,,0,,,,158,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+145,km,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរម៉ាស៊ីនអាំងនំប៉័ងវិញ។,SF86.pdf,SF86.pdf#1 SF86.pdf#2,SF86.pdf#1 SF86.pdf#2,extractive,"រយៈពេលធានាគឺ 20 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 12 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Toasters (SF86) warranty: 20 months. Excludes crumb trays.
+
+[2] Toasters exchange within 12 days. Requires the box.",SF86.pdf#1 SF86.pdf#2,2,1,1,1,1,,0,,,,261,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+146,en,How soon would I get a refund on Toasters?,SF86.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,39,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+147,km,ការសងប្រាក់សម្រាប់ម៉ាស៊ីនអាំងនំប៉័ងចំណាយពេលប៉ុន្មានថ្ងៃ?,SF86.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,72,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+148,en,Does the warranty on Toasters include a courier pickup?,SF86.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,68,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+149,km,ការធានាម៉ាស៊ីនអាំងនំប៉័ងមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,SF86.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,70,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4
+150,mixed,សូមពន្យល់ warranty និង exchange សម្រាប់ម៉ាស៊ីនអាំងនំប៉័ង,SF86.pdf,SF86.pdf#1 SF86.pdf#2,SF86.pdf#1 SF86.pdf#2,gemini,"Policy excerpts
+
+[1] Toasters (SF86) warranty: 20 months. Excludes crumb trays.
+
+[2] Toasters exchange within 12 days. Requires the box.",SF86.pdf#1 SF86.pdf#2,2,1,1,1,1,,1,204,3,207,881,,3dbaecd90988f058893f758337d3a82d9f4620ae6762b4c38917ddce22af56a4

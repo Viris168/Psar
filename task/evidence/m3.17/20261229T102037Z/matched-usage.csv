@@ -1,0 +1,5 @@
+dataset,sample,n,calls,input,output,estimated_usd
+fresh,historical,65,49,6126,69,0.0020103
+fresh,current,65,14,2767,22,0.0008851
+original,historical,25,19,2430,31,0.0008065
+original,current,25,2,392,2,0.0001226

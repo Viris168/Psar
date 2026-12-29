@@ -1,0 +1,46 @@
+fixture,run,language,question,answerable,expected,retrieved,recall_at_5
+alias-dev,before,en,What is the SteamPro warranty period?,True,kettle.pdf,kettle.pdf,1
+alias-dev,before,km,តើ SteamPro ធានាប៉ុន្មានខែ?,True,kettle.pdf,,0
+alias-dev,before,en,SteamPro exchange deadline?,False,,,
+alias-dev,before,en,What do RiderJet exchanges require?,True,scooter.pdf,scooter.pdf,1
+alias-dev,before,km,តើត្រូវយកអ្វីមកប្តូរ RiderJet ?,True,scooter.pdf,,0
+alias-dev,before,en,RiderJet return deadline?,False,,,
+alias-dev,before,en,What is required for CupSet returns?,True,mugs.pdf,mugs.pdf,1
+alias-dev,before,km,តើបង្វិល CupSet ត្រូវការប៉ុន្មាន?,True,mugs.pdf,,0
+alias-dev,before,km,តើ CupSet មានការធានាទេ?,False,,,
+alias-dev,after,en,What is the SteamPro warranty period?,True,kettle.pdf,kettle.pdf,1
+alias-dev,after,km,តើ SteamPro ធានាប៉ុន្មានខែ?,True,kettle.pdf,kettle.pdf,1
+alias-dev,after,en,SteamPro exchange deadline?,False,,,
+alias-dev,after,en,What do RiderJet exchanges require?,True,scooter.pdf,scooter.pdf,1
+alias-dev,after,km,តើត្រូវយកអ្វីមកប្តូរ RiderJet ?,True,scooter.pdf,scooter.pdf,1
+alias-dev,after,en,RiderJet return deadline?,False,,,
+alias-dev,after,en,What is required for CupSet returns?,True,mugs.pdf,mugs.pdf,1
+alias-dev,after,km,តើបង្វិល CupSet ត្រូវការប៉ុន្មាន?,True,mugs.pdf,mugs.pdf,1
+alias-dev,after,km,តើ CupSet មានការធានាទេ?,False,,,
+independent,before,en,What do I need for a FrostBox exchange?,True,coolers.pdf,,0
+independent,before,km,តើអាចប្តូរ FrostBox បានដល់ថ្ងៃណា?,True,coolers.pdf,,0
+independent,before,en,What is the ice chest warranty?,False,,,
+independent,before,en,Is a bent leg under warranty for TriPodium?,True,tripods.pdf,tripods.pdf,1
+independent,before,km,តើការធានា TriPodium មានរយៈពេលប៉ុន្មានថ្ងៃ?,True,tripods.pdf,,0
+independent,before,km,តើខ្ញុំអាចប្តូរ TriPodium ឬទេ?,False,,,
+independent,before,en,NestAway return policy for missing straps?,True,hammocks.pdf,hammocks.pdf,1
+independent,before,km,តើការបង្វិល NestAway ត្រូវមានអ្វីខ្លះ?,True,hammocks.pdf,,0
+independent,before,en,NestAway warranty for broken straps?,False,,,
+independent,after,en,What do I need for a FrostBox exchange?,True,coolers.pdf,coolers.pdf,1
+independent,after,km,តើអាចប្តូរ FrostBox បានដល់ថ្ងៃណា?,True,coolers.pdf,coolers.pdf,1
+independent,after,en,What is the ice chest warranty?,False,,,
+independent,after,en,Is a bent leg under warranty for TriPodium?,True,tripods.pdf,tripods.pdf,1
+independent,after,km,តើការធានា TriPodium មានរយៈពេលប៉ុន្មានថ្ងៃ?,True,tripods.pdf,tripods.pdf,1
+independent,after,km,តើខ្ញុំអាចប្តូរ TriPodium ឬទេ?,False,,,
+independent,after,en,NestAway return policy for missing straps?,True,hammocks.pdf,hammocks.pdf,1
+independent,after,km,តើការបង្វិល NestAway ត្រូវមានអ្វីខ្លះ?,True,hammocks.pdf,hammocks.pdf,1
+independent,after,en,NestAway warranty for broken straps?,False,,,
+blind,after,en,Which weather events are outside the WaveLoom warranty?,True,sailcloth.pdf,sailcloth.pdf,1
+blind,after,km,រយៈពេលធានារបស់ WaveLoom ប៉ុន្មានសប្តាហ៍?,True,sailcloth.pdf,sailcloth.pdf,1
+blind,after,en,How are WaveLoom returns shipped?,False,,,
+blind,after,en,Which slip is needed under the KilnWare exchange policy?,True,pots.pdf,pots.pdf,1
+blind,after,km,បើប្រើ KilnWare រួចហើយតើអាចប្ដូរទេ?,True,pots.pdf,pots.pdf,1
+blind,after,km,តើ KilnWare មានការធានាទេ?,False,,,
+blind,after,en,What paperwork authorizes a riverWing refund?,True,paddles.pdf,paddles.pdf,1
+blind,after,km,ត្រូវមានឯកសារអ្វីដើម្បីសងប្រាក់ riverWing ?,True,paddles.pdf,paddles.pdf,1
+blind,after,en,Does riverWing have a warranty?,False,,,

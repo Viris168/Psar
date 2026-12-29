@@ -40,7 +40,7 @@ services:
 
   # Opt in with --profile rag. The host benchmark uses the loopback port.
   ollama:
-    image: &ollama-image ollama/ollama:0.40.26
+    image: &ollama-image ${OLLAMA_IMAGE:-ollama/ollama:0.40.26}
     profiles: ["rag"]
     environment:
       OLLAMA_HOST: "0.0.0.0:11434"
@@ -93,7 +93,11 @@ services:
       AI_RAG_DIRECTORY: /var/lib/psar/policies
       AI_RAG_MIN_EN: ${AI_RAG_MIN_EN:-0.65}
       AI_RAG_MIN_KM: ${AI_RAG_MIN_KM:-0.65}
+      AI_RAG_LEXICAL_FALLBACK: ${AI_RAG_LEXICAL_FALLBACK:-false}
       AI_RAG_RERANK: ${AI_RAG_RERANK:-false}
+      AI_RAG_CACHE: ${AI_RAG_CACHE:-false}
+      AI_RAG_PARALLEL: ${AI_RAG_PARALLEL:-false}
+      AI_RAG_WARMUP: ${AI_RAG_WARMUP:-true}
       AI_RAG_REWRITE: ${AI_RAG_REWRITE:-false}
       AI_ENABLED: ${AI_ENABLED:-false}
       AI_PROVIDER: ${AI_PROVIDER:-gemini}

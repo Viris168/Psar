@@ -1,0 +1,159 @@
+id,question,path,ms,input,output,answer,signature
+1,"For Suitcases, how many months does the guarantee run?",extractive,242,,,"Policy excerpts
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+2,បើទិញវ៉ាលី តើរយៈពេលធានាមានប៉ុន្មានខែ?,extractive,239,,,"រយៈពេលធានាគឺ 18 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+3,Which damage or parts fall outside the warranty on ZR85?,gemini,7417,172,1,"Policy excerpts
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+4,សម្រាប់ ZR85 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,gemini,777,180,1,"រយៈពេលធានាគឺ 18 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+5,How quickly must I exchange Suitcases after purchase?,extractive,223,,,"Policy excerpts
+
+[1] Suitcases exchange within 9 days. Requires the tags.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+6,ក្រោយពេលទិញវ៉ាលី ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,extractive,166,,,"រយៈពេលប្តូរទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases exchange within 9 days. Requires the tags.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+7,"Before exchanging Suitcases, what do the exchange rules require me to provide?",extractive,204,,,"Policy excerpts
+
+[1] Suitcases exchange within 9 days. Requires the tags.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+8,ខ្ញុំចង់ប្តូរវ៉ាលី តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,extractive,262,,,"រយៈពេលប្តូរទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases exchange within 9 days. Requires the tags.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+9,Compare the warranty period and exchange deadline for Suitcases.,extractive,306,,,"Policy excerpts
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.
+
+[2] Suitcases exchange within 9 days. Requires the tags.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+10,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរវ៉ាលីវិញ។,extractive,136,,,"រយៈពេលធានាគឺ 18 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.
+
+[2] Suitcases exchange within 9 days. Requires the tags.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+11,How soon would I get a refund on Suitcases?,no-evidence,48,,,I could not verify this policy.,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+12,ការសងប្រាក់សម្រាប់វ៉ាលីចំណាយពេលប៉ុន្មានថ្ងៃ?,no-evidence,69,,,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+13,Does the warranty on Suitcases include a courier pickup?,no-evidence,177,,,I could not verify this policy.,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+14,ការធានាវ៉ាលីមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,no-evidence,191,,,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+15,សូមពន្យល់ warranty និង exchange សម្រាប់វ៉ាលី,gemini,583,173,3,"Policy excerpts
+
+[1] Suitcases (ZR85) warranty: 18 months. Excludes scratches.
+
+[2] Suitcases exchange within 9 days. Requires the tags.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+16,"For Blenders, how many months does the guarantee run?",extractive,116,,,"Policy excerpts
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+17,បើទិញម៉ាស៊ីនក្រឡុក តើរយៈពេលធានាមានប៉ុន្មានខែ?,extractive,140,,,"រយៈពេលធានាគឺ 12 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+18,Which damage or parts fall outside the warranty on JD46?,gemini,564,173,1,"Policy excerpts
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+19,សម្រាប់ JD46 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,gemini,1037,181,1,"រយៈពេលធានាគឺ 12 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+20,How quickly must I exchange Blenders after purchase?,extractive,260,,,"Policy excerpts
+
+[1] Blenders exchange within 6 days. Requires the lid.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+21,ក្រោយពេលទិញម៉ាស៊ីនក្រឡុក ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,extractive,556,,,"រយៈពេលប្តូរទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders exchange within 6 days. Requires the lid.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+22,"Before exchanging Blenders, what do the exchange rules require me to provide?",extractive,192,,,"Policy excerpts
+
+[1] Blenders exchange within 6 days. Requires the lid.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+23,ខ្ញុំចង់ប្តូរម៉ាស៊ីនក្រឡុក តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,extractive,198,,,"រយៈពេលប្តូរទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders exchange within 6 days. Requires the lid.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+24,Compare the warranty period and exchange deadline for Blenders.,extractive,332,,,"Policy excerpts
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.
+
+[2] Blenders exchange within 6 days. Requires the lid.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+25,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរម៉ាស៊ីនក្រឡុកវិញ។,extractive,209,,,"រយៈពេលធានាគឺ 12 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.
+
+[2] Blenders exchange within 6 days. Requires the lid.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+26,How soon would I get a refund on Blenders?,no-evidence,79,,,I could not verify this policy.,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+27,ការសងប្រាក់សម្រាប់ម៉ាស៊ីនក្រឡុកចំណាយពេលប៉ុន្មានថ្ងៃ?,no-evidence,105,,,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+28,Does the warranty on Blenders include a courier pickup?,no-evidence,85,,,I could not verify this policy.,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+29,ការធានាម៉ាស៊ីនក្រឡុកមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,no-evidence,79,,,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+30,សូមពន្យល់ warranty និង exchange សម្រាប់ម៉ាស៊ីនក្រឡុក,gemini,1695,177,3,"Policy excerpts
+
+[1] Blenders (JD46) warranty: 12 months. Excludes the jar.
+
+[2] Blenders exchange within 6 days. Requires the lid.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+31,"For Helmets, how many months does the guarantee run?",extractive,160,,,"Policy excerpts
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+32,បើទិញមួកសុវត្ថិភាព តើរយៈពេលធានាមានប៉ុន្មានខែ?,extractive,226,,,"រយៈពេលធានាគឺ 8 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+33,Which damage or parts fall outside the warranty on NU37?,gemini,2330,172,1,"Policy excerpts
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+34,សម្រាប់ NU37 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,gemini,1868,180,1,"រយៈពេលធានាគឺ 8 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+35,How quickly must I exchange Helmets after purchase?,extractive,238,,,"Policy excerpts
+
+[1] Helmets exchange within 4 days. Requires the visor.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+36,ក្រោយពេលទិញមួកសុវត្ថិភាព ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?,extractive,219,,,"រយៈពេលប្តូរទំនិញគឺ 4 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets exchange within 4 days. Requires the visor.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+37,"Before exchanging Helmets, what do the exchange rules require me to provide?",extractive,411,,,"Policy excerpts
+
+[1] Helmets exchange within 4 days. Requires the visor.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+38,ខ្ញុំចង់ប្តូរមួកសុវត្ថិភាព តើត្រូវភ្ជាប់អ្វីមកជាមួយ?,extractive,239,,,"រយៈពេលប្តូរទំនិញគឺ 4 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets exchange within 4 days. Requires the visor.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+39,Compare the warranty period and exchange deadline for Helmets.,extractive,187,,,"Policy excerpts
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.
+
+[2] Helmets exchange within 4 days. Requires the visor.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+40,សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរមួកសុវត្ថិភាពវិញ។,extractive,290,,,"រយៈពេលធានាគឺ 8 ខែ។
+រយៈពេលប្តូរទំនិញគឺ 4 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.
+
+[2] Helmets exchange within 4 days. Requires the visor.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+41,How soon would I get a refund on Helmets?,no-evidence,71,,,I could not verify this policy.,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+42,ការសងប្រាក់សម្រាប់មួកសុវត្ថិភាពចំណាយពេលប៉ុន្មានថ្ងៃ?,no-evidence,98,,,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+43,Does the warranty on Helmets include a courier pickup?,no-evidence,109,,,I could not verify this policy.,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+44,ការធានាមួកសុវត្ថិភាពមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?,no-evidence,67,,,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+45,សូមពន្យល់ warranty និង exchange សម្រាប់មួកសុវត្ថិភាព,gemini,931,176,3,"Policy excerpts
+
+[1] Helmets (NU37) warranty: 8 months. Excludes impact damage.
+
+[2] Helmets exchange within 4 days. Requires the visor.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+46,"For Tents, how many months does the guarantee run?",extractive,121,,,"Policy excerpts
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+47,បើទិញតង់ តើរយៈពេលធានាមានប៉ុន្មានខែ?,extractive,180,,,"រយៈពេលធានាគឺ 24 ខែ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+48,Which damage or parts fall outside the warranty on VK93?,gemini,778,174,1,"Policy excerpts
+
+[1] Tents (VK93) warranty: 24 months. Excludes sun fading.",b4bc1251c7986ca046b7644cae30b4f956eb893c112087ceb957d5dd5ffbad27
+49,សម្រាប់ VK93 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?,provider_error,,182,3,,

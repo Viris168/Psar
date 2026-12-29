@@ -1,0 +1,151 @@
+language,question,baseline_recall,replayed_recall,candidate_pages
+en,"How many days do I have to return Laptops?",1.0,1.0,L14.pdf#1 L14.pdf#2
+en,"What is the return condition for Laptops?",1.0,1.0,L14.pdf#2 L14.pdf#1
+en,"Return policy for L14 including exceptions",1.0,1.0,L14.pdf#1 L14.pdf#2
+en,"Laptops returns: when is the deadline and what restrictions apply?",1.0,1.0,L14.pdf#1 L14.pdf#2
+en,"Does the return clock for Laptops start at delivery?",1.0,1.0,L14.pdf#1 L14.pdf#2
+en,"What does the warranty policy for Laptops cover?",,,
+en,"Which carrier collects Laptops under the return policy?",,,
+km,"តើអាចបង្វិលកុំព្យូទ័រយួរដៃវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,L14.pdf#1 L14.pdf#2
+km,"តើការបង្វិលកុំព្យូទ័រយួរដៃមានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,L14.pdf#1 L14.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ L14 និងករណីលើកលែង",0.0,1.0,L14.pdf#1 L14.pdf#2
+km,"តើការបង្វិលកុំព្យូទ័រយួរដៃមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,L14.pdf#1 L14.pdf#2
+km,"តើរយៈពេលបង្វិលកុំព្យូទ័រយួរដៃចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,L14.pdf#1 L14.pdf#2
+km,"តើការធានាកុំព្យូទ័រយួរដៃគ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកកុំព្យូទ័រយួរដៃពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Laptops និងលក្ខខណ្ឌ",1.0,1.0,L14.pdf#1 L14.pdf#2
+en,"How many days do I have to return Bicycles?",1.0,1.0,B21.pdf#1 B21.pdf#2
+en,"What is the return condition for Bicycles?",1.0,1.0,B21.pdf#2 B21.pdf#1
+en,"Return policy for B21 including exceptions",1.0,1.0,B21.pdf#1 B21.pdf#2
+en,"Bicycles returns: when is the deadline and what restrictions apply?",0.0,1.0,B21.pdf#2 B21.pdf#1
+en,"Does the return clock for Bicycles start at delivery?",0.0,1.0,B21.pdf#2 B21.pdf#1
+en,"What does the warranty policy for Bicycles cover?",,,
+en,"Which carrier collects Bicycles under the return policy?",,,
+km,"តើអាចបង្វិលកង់វិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,B21.pdf#2 B21.pdf#1
+km,"តើការបង្វិលកង់មានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,B21.pdf#2 B21.pdf#1
+km,"គោលការណ៍បង្វិលទំនិញ B21 និងករណីលើកលែង",0.0,1.0,B21.pdf#1 B21.pdf#2
+km,"តើការបង្វិលកង់មានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,B21.pdf#2 B21.pdf#1
+km,"តើរយៈពេលបង្វិលកង់ចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,B21.pdf#2 B21.pdf#1
+km,"តើការធានាកង់គ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកកង់ពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Bicycles និងលក្ខខណ្ឌ",1.0,1.0,B21.pdf#1 B21.pdf#2
+en,"How many days do I have to return Phones?",1.0,1.0,P30.pdf#1 P30.pdf#2
+en,"What is the return condition for Phones?",1.0,1.0,P30.pdf#2 P30.pdf#1
+en,"Return policy for P30 including exceptions",1.0,1.0,P30.pdf#1 P30.pdf#2
+en,"Phones returns: when is the deadline and what restrictions apply?",0.0,1.0,P30.pdf#2 P30.pdf#1
+en,"Does the return clock for Phones start at delivery?",0.0,1.0,P30.pdf#1 P30.pdf#2
+en,"What does the warranty policy for Phones cover?",,,
+en,"Which carrier collects Phones under the return policy?",,,
+km,"តើអាចបង្វិលទូរស័ព្ទវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,P30.pdf#1 P30.pdf#2
+km,"តើការបង្វិលទូរស័ព្ទមានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,P30.pdf#1 P30.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ P30 និងករណីលើកលែង",0.0,1.0,P30.pdf#1 P30.pdf#2
+km,"តើការបង្វិលទូរស័ព្ទមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,P30.pdf#1 P30.pdf#2
+km,"តើរយៈពេលបង្វិលទូរស័ព្ទចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,P30.pdf#1 P30.pdf#2
+km,"តើការធានាទូរស័ព្ទគ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកទូរស័ព្ទពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Phones និងលក្ខខណ្ឌ",1.0,1.0,P30.pdf#1 P30.pdf#2
+en,"How many days do I have to return Headphones?",1.0,1.0,H42.pdf#1 H42.pdf#2
+en,"What is the return condition for Headphones?",1.0,1.0,H42.pdf#2 H42.pdf#1
+en,"Return policy for H42 including exceptions",1.0,1.0,H42.pdf#1 H42.pdf#2
+en,"Headphones returns: when is the deadline and what restrictions apply?",0.0,1.0,H42.pdf#2 H42.pdf#1
+en,"Does the return clock for Headphones start at delivery?",0.0,1.0,H42.pdf#1 H42.pdf#2
+en,"What does the warranty policy for Headphones cover?",,,
+en,"Which carrier collects Headphones under the return policy?",,,
+km,"តើអាចបង្វិលកាសវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,H42.pdf#1 H42.pdf#2
+km,"តើការបង្វិលកាសមានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,H42.pdf#1 H42.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ H42 និងករណីលើកលែង",0.0,1.0,H42.pdf#1 H42.pdf#2
+km,"តើការបង្វិលកាសមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,H42.pdf#1 H42.pdf#2
+km,"តើរយៈពេលបង្វិលកាសចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,H42.pdf#1 H42.pdf#2
+km,"តើការធានាកាសគ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកកាសពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Headphones និងលក្ខខណ្ឌ",1.0,1.0,H42.pdf#1 H42.pdf#2
+en,"How many days do I have to return Desks?",1.0,1.0,D52.pdf#1 D52.pdf#2
+en,"What is the return condition for Desks?",1.0,1.0,D52.pdf#2 D52.pdf#1
+en,"Return policy for D52 including exceptions",1.0,1.0,D52.pdf#1 D52.pdf#2
+en,"Desks returns: when is the deadline and what restrictions apply?",0.0,1.0,D52.pdf#1 D52.pdf#2
+en,"Does the return clock for Desks start at delivery?",0.0,1.0,D52.pdf#1 D52.pdf#2
+en,"What does the warranty policy for Desks cover?",,,
+en,"Which carrier collects Desks under the return policy?",,,
+km,"តើអាចបង្វិលតុវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,D52.pdf#1 D52.pdf#2
+km,"តើការបង្វិលតុមានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,D52.pdf#1 D52.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ D52 និងករណីលើកលែង",0.0,1.0,D52.pdf#1 D52.pdf#2
+km,"តើការបង្វិលតុមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,D52.pdf#1 D52.pdf#2
+km,"តើរយៈពេលបង្វិលតុចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,D52.pdf#1 D52.pdf#2
+km,"តើការធានាតុគ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកតុពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Desks និងលក្ខខណ្ឌ",1.0,1.0,D52.pdf#1 D52.pdf#2
+en,"How many days do I have to return Fans?",1.0,1.0,F63.pdf#1 F63.pdf#2
+en,"What is the return condition for Fans?",1.0,1.0,F63.pdf#2 F63.pdf#1
+en,"Return policy for F63 including exceptions",1.0,1.0,F63.pdf#1 F63.pdf#2
+en,"Fans returns: when is the deadline and what restrictions apply?",0.0,1.0,F63.pdf#2 F63.pdf#1
+en,"Does the return clock for Fans start at delivery?",1.0,1.0,F63.pdf#1 F63.pdf#2
+en,"What does the warranty policy for Fans cover?",,,
+en,"Which carrier collects Fans under the return policy?",,,
+km,"តើអាចបង្វិលកង្ហារវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,F63.pdf#1 F63.pdf#2
+km,"តើការបង្វិលកង្ហារមានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,F63.pdf#1 F63.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ F63 និងករណីលើកលែង",0.0,1.0,F63.pdf#1 F63.pdf#2
+km,"តើការបង្វិលកង្ហារមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,F63.pdf#1 F63.pdf#2
+km,"តើរយៈពេលបង្វិលកង្ហារចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,F63.pdf#1 F63.pdf#2
+km,"តើការធានាកង្ហារគ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកកង្ហារពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Fans និងលក្ខខណ្ឌ",1.0,1.0,F63.pdf#1 F63.pdf#2
+en,"How many days do I have to return Cameras?",1.0,1.0,C74.pdf#1 C74.pdf#2
+en,"What is the return condition for Cameras?",1.0,1.0,C74.pdf#2 C74.pdf#1
+en,"Return policy for C74 including exceptions",1.0,1.0,C74.pdf#1 C74.pdf#2
+en,"Cameras returns: when is the deadline and what restrictions apply?",1.0,1.0,C74.pdf#1 C74.pdf#2
+en,"Does the return clock for Cameras start at delivery?",0.0,1.0,C74.pdf#1 C74.pdf#2
+en,"What does the warranty policy for Cameras cover?",,,
+en,"Which carrier collects Cameras under the return policy?",,,
+km,"តើអាចបង្វិលម៉ាស៊ីនថតវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,C74.pdf#1 C74.pdf#2
+km,"តើការបង្វិលម៉ាស៊ីនថតមានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,C74.pdf#1 C74.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ C74 និងករណីលើកលែង",0.0,1.0,C74.pdf#1 C74.pdf#2
+km,"តើការបង្វិលម៉ាស៊ីនថតមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,C74.pdf#1 C74.pdf#2
+km,"តើរយៈពេលបង្វិលម៉ាស៊ីនថតចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,C74.pdf#1 C74.pdf#2
+km,"តើការធានាម៉ាស៊ីនថតគ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកម៉ាស៊ីនថតពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Cameras និងលក្ខខណ្ឌ",1.0,1.0,C74.pdf#1 C74.pdf#2
+en,"How many days do I have to return Watches?",1.0,1.0,W80.pdf#1 W80.pdf#2
+en,"What is the return condition for Watches?",1.0,1.0,W80.pdf#2 W80.pdf#1
+en,"Return policy for W80 including exceptions",1.0,1.0,W80.pdf#1 W80.pdf#2
+en,"Watches returns: when is the deadline and what restrictions apply?",0.0,1.0,W80.pdf#1 W80.pdf#2
+en,"Does the return clock for Watches start at delivery?",1.0,1.0,W80.pdf#1 W80.pdf#2
+en,"What does the warranty policy for Watches cover?",,,
+en,"Which carrier collects Watches under the return policy?",,,
+km,"តើអាចបង្វិលនាឡិកាដៃវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,W80.pdf#1 W80.pdf#2
+km,"តើការបង្វិលនាឡិកាដៃមានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,W80.pdf#1 W80.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ W80 និងករណីលើកលែង",0.0,1.0,W80.pdf#1 W80.pdf#2
+km,"តើការបង្វិលនាឡិកាដៃមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,W80.pdf#1 W80.pdf#2
+km,"តើរយៈពេលបង្វិលនាឡិកាដៃចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,W80.pdf#1 W80.pdf#2
+km,"តើការធានានាឡិកាដៃគ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកនាឡិកាដៃពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Watches និងលក្ខខណ្ឌ",1.0,1.0,W80.pdf#1 W80.pdf#2
+en,"How many days do I have to return Keyboards?",1.0,1.0,K91.pdf#1 K91.pdf#2
+en,"What is the return condition for Keyboards?",1.0,1.0,K91.pdf#2 K91.pdf#1
+en,"Return policy for K91 including exceptions",1.0,1.0,K91.pdf#1 K91.pdf#2
+en,"Keyboards returns: when is the deadline and what restrictions apply?",0.0,1.0,K91.pdf#1 K91.pdf#2
+en,"Does the return clock for Keyboards start at delivery?",1.0,1.0,K91.pdf#1 K91.pdf#2
+en,"What does the warranty policy for Keyboards cover?",,,
+en,"Which carrier collects Keyboards under the return policy?",,,
+km,"តើអាចបង្វិលក្ដារចុចវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,K91.pdf#1 K91.pdf#2
+km,"តើការបង្វិលក្ដារចុចមានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,K91.pdf#1 K91.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ K91 និងករណីលើកលែង",0.0,1.0,K91.pdf#1 K91.pdf#2
+km,"តើការបង្វិលក្ដារចុចមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,K91.pdf#1 K91.pdf#2
+km,"តើរយៈពេលបង្វិលក្ដារចុចចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,K91.pdf#1 K91.pdf#2
+km,"តើការធានាក្ដារចុចគ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកក្ដារចុចពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Keyboards និងលក្ខខណ្ឌ",1.0,1.0,K91.pdf#1 K91.pdf#2
+en,"How many days do I have to return Monitors?",1.0,1.0,M02.pdf#1 M02.pdf#2
+en,"What is the return condition for Monitors?",1.0,1.0,M02.pdf#2 M02.pdf#1
+en,"Return policy for M02 including exceptions",1.0,1.0,M02.pdf#1 M02.pdf#2
+en,"Monitors returns: when is the deadline and what restrictions apply?",0.0,1.0,M02.pdf#2 M02.pdf#1
+en,"Does the return clock for Monitors start at delivery?",0.0,1.0,M02.pdf#1 M02.pdf#2
+en,"What does the warranty policy for Monitors cover?",,,
+en,"Which carrier collects Monitors under the return policy?",,,
+km,"តើអាចបង្វិលអេក្រង់វិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",0.0,1.0,M02.pdf#1 M02.pdf#2
+km,"តើការបង្វិលអេក្រង់មានលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,M02.pdf#1 M02.pdf#2
+km,"គោលការណ៍បង្វិលទំនិញ M02 និងករណីលើកលែង",0.0,1.0,M02.pdf#1 M02.pdf#2
+km,"តើការបង្វិលអេក្រង់មានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?",0.0,1.0,M02.pdf#1 M02.pdf#2
+km,"តើរយៈពេលបង្វិលអេក្រង់ចាប់ផ្តើមពេលទទួលទំនិញឬ?",0.0,1.0,M02.pdf#1 M02.pdf#2
+km,"តើការធានាអេក្រង់គ្របដណ្ដប់អ្វីខ្លះ?",,,
+km,"តើក្រុមហ៊ុនណាទទួលយកអេក្រង់ពេលបង្វិលវិញ?",,,
+mixed,"គោលការណ៍ return policy for Monitors និងលក្ខខណ្ឌ",1.0,1.0,M02.pdf#2 M02.pdf#1

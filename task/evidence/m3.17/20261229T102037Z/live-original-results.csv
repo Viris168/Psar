@@ -1,0 +1,621 @@
+id,language,question,document,required,retrieved,path,answer,citations,source_verified,required_coverage,exception_coverage,answer_correct,content_screen,abstention_correct,calls,input,output,total,ms,failure,signature
+1,en,How many days do I have to return Laptops?,L14.pdf,L14.pdf#1,L14.pdf#1 L14.pdf#2,extractive,"Policy excerpts
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,,1,1,,0,,,,231,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+2,en,What is the return condition for Laptops?,L14.pdf,L14.pdf#2,L14.pdf#2 L14.pdf#1,extractive,"Policy excerpts
+
+[1] Laptops (L14) return condition: the box must remain unopened.
+
+[2] Laptops (L14) returns are accepted within 7 days of delivery.",L14.pdf#2 L14.pdf#1,2,1,1,1,1,,0,,,,340,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+3,en,Return policy for L14 including exceptions,L14.pdf,L14.pdf#1 L14.pdf#2,L14.pdf#1 L14.pdf#2,extractive,"Policy excerpts
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,1,1,1,,0,,,,533,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+4,en,Laptops returns: when is the deadline and what restrictions apply?,L14.pdf,L14.pdf#1 L14.pdf#2,L14.pdf#1 L14.pdf#2,extractive,"Policy excerpts
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,1,1,1,,0,,,,112,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+5,en,Does the return clock for Laptops start at delivery?,L14.pdf,L14.pdf#1,L14.pdf#1 L14.pdf#2,gemini,"Policy excerpts
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.",L14.pdf#1,1,1,,1,1,,1,195,1,196,1074,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+6,en,What does the warranty policy for Laptops cover?,L14.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,47,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+7,en,Which carrier collects Laptops under the return policy?,L14.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,76,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+8,km,តើអាចបង្វិលកុំព្យូទ័រយួរដៃវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,L14.pdf,L14.pdf#1,L14.pdf#1 L14.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 7 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,,1,1,,0,,,,131,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+9,km,តើការបង្វិលកុំព្យូទ័រយួរដៃមានលក្ខខណ្ឌអ្វីខ្លះ?,L14.pdf,L14.pdf#2,L14.pdf#1 L14.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 7 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,1,1,1,,0,,,,200,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+10,km,គោលការណ៍បង្វិលទំនិញ L14 និងករណីលើកលែង,L14.pdf,L14.pdf#1 L14.pdf#2,L14.pdf#1 L14.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 7 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,1,1,1,,0,,,,154,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+11,km,តើការបង្វិលកុំព្យូទ័រយួរដៃមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,L14.pdf,L14.pdf#1 L14.pdf#2,L14.pdf#1 L14.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 7 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,1,1,1,,0,,,,135,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+12,km,តើរយៈពេលបង្វិលកុំព្យូទ័រយួរដៃចាប់ផ្តើមពេលទទួលទំនិញឬ?,L14.pdf,L14.pdf#1,L14.pdf#1 L14.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 7 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,,1,1,,0,,,,130,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+13,km,តើការធានាកុំព្យូទ័រយួរដៃគ្របដណ្ដប់អ្វីខ្លះ?,L14.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,54,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+14,km,តើក្រុមហ៊ុនណាទទួលយកកុំព្យូទ័រយួរដៃពេលបង្វិលវិញ?,L14.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,60,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+15,mixed,គោលការណ៍ return policy for Laptops និងលក្ខខណ្ឌ,L14.pdf,L14.pdf#1 L14.pdf#2,L14.pdf#1 L14.pdf#2,extractive,"Policy excerpts
+
+[1] Laptops (L14) returns are accepted within 7 days of delivery.
+
+[2] Laptops (L14) return condition: the box must remain unopened.",L14.pdf#1 L14.pdf#2,2,1,1,1,1,,0,,,,143,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+16,en,How many days do I have to return Bicycles?,B21.pdf,B21.pdf#1,B21.pdf#1 B21.pdf#2,extractive,"Policy excerpts
+
+[1] Bicycles (B21) returns are accepted within 14 days of delivery.
+
+[2] Bicycles (B21) return condition: the bicycle must be unassembled.",B21.pdf#1 B21.pdf#2,2,1,,1,1,,0,,,,139,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+17,en,What is the return condition for Bicycles?,B21.pdf,B21.pdf#2,B21.pdf#2 B21.pdf#1,extractive,"Policy excerpts
+
+[1] Bicycles (B21) return condition: the bicycle must be unassembled.
+
+[2] Bicycles (B21) returns are accepted within 14 days of delivery.",B21.pdf#2 B21.pdf#1,2,1,1,1,1,,0,,,,169,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+18,en,Return policy for B21 including exceptions,B21.pdf,B21.pdf#1 B21.pdf#2,B21.pdf#1 B21.pdf#2,extractive,"Policy excerpts
+
+[1] Bicycles (B21) returns are accepted within 14 days of delivery.
+
+[2] Bicycles (B21) return condition: the bicycle must be unassembled.",B21.pdf#1 B21.pdf#2,2,1,1,1,1,,0,,,,142,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+19,en,Bicycles returns: when is the deadline and what restrictions apply?,B21.pdf,B21.pdf#1 B21.pdf#2,B21.pdf#2 B21.pdf#1,extractive,"Policy excerpts
+
+[1] Bicycles (B21) return condition: the bicycle must be unassembled.
+
+[2] Bicycles (B21) returns are accepted within 14 days of delivery.",B21.pdf#2 B21.pdf#1,2,1,1,1,1,,0,,,,136,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+20,en,Does the return clock for Bicycles start at delivery?,B21.pdf,B21.pdf#1,B21.pdf#2 B21.pdf#1,gemini,"Policy excerpts
+
+[1] Bicycles (B21) returns are accepted within 14 days of delivery.",B21.pdf#1,1,1,,1,1,,1,197,1,198,14344,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+21,en,What does the warranty policy for Bicycles cover?,B21.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,49,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+22,en,Which carrier collects Bicycles under the return policy?,B21.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,65,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+23,km,តើអាចបង្វិលកង់វិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,B21.pdf,B21.pdf#1,B21.pdf#2 B21.pdf#1,extractive,"រយៈពេលបង្វិលទំនិញគឺ 14 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Bicycles (B21) return condition: the bicycle must be unassembled.
+
+[2] Bicycles (B21) returns are accepted within 14 days of delivery.",B21.pdf#2 B21.pdf#1,2,1,,1,1,,0,,,,198,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+24,km,តើការបង្វិលកង់មានលក្ខខណ្ឌអ្វីខ្លះ?,B21.pdf,B21.pdf#2,B21.pdf#2 B21.pdf#1,extractive,"រយៈពេលបង្វិលទំនិញគឺ 14 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Bicycles (B21) return condition: the bicycle must be unassembled.
+
+[2] Bicycles (B21) returns are accepted within 14 days of delivery.",B21.pdf#2 B21.pdf#1,2,1,1,1,1,,0,,,,149,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+25,km,គោលការណ៍បង្វិលទំនិញ B21 និងករណីលើកលែង,B21.pdf,B21.pdf#1 B21.pdf#2,B21.pdf#1 B21.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 14 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Bicycles (B21) returns are accepted within 14 days of delivery.
+
+[2] Bicycles (B21) return condition: the bicycle must be unassembled.",B21.pdf#1 B21.pdf#2,2,1,1,1,1,,0,,,,153,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+26,km,តើការបង្វិលកង់មានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,B21.pdf,B21.pdf#1 B21.pdf#2,B21.pdf#2 B21.pdf#1,extractive,"រយៈពេលបង្វិលទំនិញគឺ 14 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Bicycles (B21) return condition: the bicycle must be unassembled.
+
+[2] Bicycles (B21) returns are accepted within 14 days of delivery.",B21.pdf#2 B21.pdf#1,2,1,1,1,1,,0,,,,167,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+27,km,តើរយៈពេលបង្វិលកង់ចាប់ផ្តើមពេលទទួលទំនិញឬ?,B21.pdf,B21.pdf#1,B21.pdf#2 B21.pdf#1,extractive,"រយៈពេលបង្វិលទំនិញគឺ 14 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Bicycles (B21) return condition: the bicycle must be unassembled.
+
+[2] Bicycles (B21) returns are accepted within 14 days of delivery.",B21.pdf#2 B21.pdf#1,2,1,,1,1,,0,,,,138,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+28,km,តើការធានាកង់គ្របដណ្ដប់អ្វីខ្លះ?,B21.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,79,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+29,km,តើក្រុមហ៊ុនណាទទួលយកកង់ពេលបង្វិលវិញ?,B21.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,63,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+30,mixed,គោលការណ៍ return policy for Bicycles និងលក្ខខណ្ឌ,B21.pdf,B21.pdf#1 B21.pdf#2,B21.pdf#1 B21.pdf#2,extractive,"Policy excerpts
+
+[1] Bicycles (B21) returns are accepted within 14 days of delivery.
+
+[2] Bicycles (B21) return condition: the bicycle must be unassembled.",B21.pdf#1 B21.pdf#2,2,1,1,1,1,,0,,,,121,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+31,en,How many days do I have to return Phones?,P30.pdf,P30.pdf#1,P30.pdf#1 P30.pdf#2,extractive,"Policy excerpts
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.
+
+[2] Phones (P30) return condition: activation voids the return.",P30.pdf#1 P30.pdf#2,2,1,,1,1,,0,,,,167,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+32,en,What is the return condition for Phones?,P30.pdf,P30.pdf#2,P30.pdf#2 P30.pdf#1,extractive,"Policy excerpts
+
+[1] Phones (P30) return condition: activation voids the return.
+
+[2] Phones (P30) returns are accepted within 5 days of delivery.",P30.pdf#2 P30.pdf#1,2,1,1,1,1,,0,,,,180,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+33,en,Return policy for P30 including exceptions,P30.pdf,P30.pdf#1 P30.pdf#2,P30.pdf#1 P30.pdf#2,extractive,"Policy excerpts
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.
+
+[2] Phones (P30) return condition: activation voids the return.",P30.pdf#1 P30.pdf#2,2,1,1,1,1,,0,,,,123,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+34,en,Phones returns: when is the deadline and what restrictions apply?,P30.pdf,P30.pdf#1 P30.pdf#2,P30.pdf#2 P30.pdf#1,extractive,"Policy excerpts
+
+[1] Phones (P30) return condition: activation voids the return.
+
+[2] Phones (P30) returns are accepted within 5 days of delivery.",P30.pdf#2 P30.pdf#1,2,1,1,1,1,,0,,,,111,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+35,en,Does the return clock for Phones start at delivery?,P30.pdf,P30.pdf#1,P30.pdf#1 P30.pdf#2,gemini,"Policy excerpts
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.",P30.pdf#1,1,1,,1,1,,1,191,1,192,3029,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+36,en,What does the warranty policy for Phones cover?,P30.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,120,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+37,en,Which carrier collects Phones under the return policy?,P30.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,36,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+38,km,តើអាចបង្វិលទូរស័ព្ទវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,P30.pdf,P30.pdf#1,P30.pdf#1 P30.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 5 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.
+
+[2] Phones (P30) return condition: activation voids the return.",P30.pdf#1 P30.pdf#2,2,1,,1,1,,0,,,,187,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+39,km,តើការបង្វិលទូរស័ព្ទមានលក្ខខណ្ឌអ្វីខ្លះ?,P30.pdf,P30.pdf#2,P30.pdf#1 P30.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 5 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.
+
+[2] Phones (P30) return condition: activation voids the return.",P30.pdf#1 P30.pdf#2,2,1,1,1,1,,0,,,,182,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+40,km,គោលការណ៍បង្វិលទំនិញ P30 និងករណីលើកលែង,P30.pdf,P30.pdf#1 P30.pdf#2,P30.pdf#1 P30.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 5 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.
+
+[2] Phones (P30) return condition: activation voids the return.",P30.pdf#1 P30.pdf#2,2,1,1,1,1,,0,,,,134,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+41,km,តើការបង្វិលទូរស័ព្ទមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,P30.pdf,P30.pdf#1 P30.pdf#2,P30.pdf#1 P30.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 5 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.
+
+[2] Phones (P30) return condition: activation voids the return.",P30.pdf#1 P30.pdf#2,2,1,1,1,1,,0,,,,190,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+42,km,តើរយៈពេលបង្វិលទូរស័ព្ទចាប់ផ្តើមពេលទទួលទំនិញឬ?,P30.pdf,P30.pdf#1,P30.pdf#1 P30.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 5 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.
+
+[2] Phones (P30) return condition: activation voids the return.",P30.pdf#1 P30.pdf#2,2,1,,1,1,,0,,,,176,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+43,km,តើការធានាទូរស័ព្ទគ្របដណ្ដប់អ្វីខ្លះ?,P30.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,89,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+44,km,តើក្រុមហ៊ុនណាទទួលយកទូរស័ព្ទពេលបង្វិលវិញ?,P30.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,54,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+45,mixed,គោលការណ៍ return policy for Phones និងលក្ខខណ្ឌ,P30.pdf,P30.pdf#1 P30.pdf#2,P30.pdf#1 P30.pdf#2,extractive,"Policy excerpts
+
+[1] Phones (P30) returns are accepted within 5 days of delivery.
+
+[2] Phones (P30) return condition: activation voids the return.",P30.pdf#1 P30.pdf#2,2,1,1,1,1,,0,,,,109,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+46,en,How many days do I have to return Headphones?,H42.pdf,H42.pdf#1,H42.pdf#1 H42.pdf#2,extractive,"Policy excerpts
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.
+
+[2] Headphones (H42) return condition: the hygiene seal must be intact.",H42.pdf#1 H42.pdf#2,2,1,,1,1,,0,,,,104,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+47,en,What is the return condition for Headphones?,H42.pdf,H42.pdf#2,H42.pdf#2 H42.pdf#1,extractive,"Policy excerpts
+
+[1] Headphones (H42) return condition: the hygiene seal must be intact.
+
+[2] Headphones (H42) returns are accepted within 3 days of delivery.",H42.pdf#2 H42.pdf#1,2,1,1,1,1,,0,,,,145,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+48,en,Return policy for H42 including exceptions,H42.pdf,H42.pdf#1 H42.pdf#2,H42.pdf#1 H42.pdf#2,extractive,"Policy excerpts
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.
+
+[2] Headphones (H42) return condition: the hygiene seal must be intact.",H42.pdf#1 H42.pdf#2,2,1,1,1,1,,0,,,,112,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+49,en,Headphones returns: when is the deadline and what restrictions apply?,H42.pdf,H42.pdf#1 H42.pdf#2,H42.pdf#2 H42.pdf#1,extractive,"Policy excerpts
+
+[1] Headphones (H42) return condition: the hygiene seal must be intact.
+
+[2] Headphones (H42) returns are accepted within 3 days of delivery.",H42.pdf#2 H42.pdf#1,2,1,1,1,1,,0,,,,146,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+50,en,Does the return clock for Headphones start at delivery?,H42.pdf,H42.pdf#1,H42.pdf#1 H42.pdf#2,gemini,"Policy excerpts
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.",H42.pdf#1,1,1,,1,1,,1,193,1,194,876,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+51,en,What does the warranty policy for Headphones cover?,H42.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,58,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+52,en,Which carrier collects Headphones under the return policy?,H42.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,56,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+53,km,តើអាចបង្វិលកាសវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,H42.pdf,H42.pdf#1,H42.pdf#1 H42.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 3 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.
+
+[2] Headphones (H42) return condition: the hygiene seal must be intact.",H42.pdf#1 H42.pdf#2,2,1,,1,1,,0,,,,134,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+54,km,តើការបង្វិលកាសមានលក្ខខណ្ឌអ្វីខ្លះ?,H42.pdf,H42.pdf#2,H42.pdf#1 H42.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 3 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.
+
+[2] Headphones (H42) return condition: the hygiene seal must be intact.",H42.pdf#1 H42.pdf#2,2,1,1,1,1,,0,,,,114,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+55,km,គោលការណ៍បង្វិលទំនិញ H42 និងករណីលើកលែង,H42.pdf,H42.pdf#1 H42.pdf#2,H42.pdf#1 H42.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 3 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.
+
+[2] Headphones (H42) return condition: the hygiene seal must be intact.",H42.pdf#1 H42.pdf#2,2,1,1,1,1,,0,,,,176,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+56,km,តើការបង្វិលកាសមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,H42.pdf,H42.pdf#1 H42.pdf#2,H42.pdf#1 H42.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 3 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.
+
+[2] Headphones (H42) return condition: the hygiene seal must be intact.",H42.pdf#1 H42.pdf#2,2,1,1,1,1,,0,,,,227,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+57,km,តើរយៈពេលបង្វិលកាសចាប់ផ្តើមពេលទទួលទំនិញឬ?,H42.pdf,H42.pdf#1,H42.pdf#1 H42.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 3 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.
+
+[2] Headphones (H42) return condition: the hygiene seal must be intact.",H42.pdf#1 H42.pdf#2,2,1,,1,1,,0,,,,216,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+58,km,តើការធានាកាសគ្របដណ្ដប់អ្វីខ្លះ?,H42.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,74,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+59,km,តើក្រុមហ៊ុនណាទទួលយកកាសពេលបង្វិលវិញ?,H42.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,41,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+60,mixed,គោលការណ៍ return policy for Headphones និងលក្ខខណ្ឌ,H42.pdf,H42.pdf#1 H42.pdf#2,H42.pdf#1 H42.pdf#2,extractive,"Policy excerpts
+
+[1] Headphones (H42) returns are accepted within 3 days of delivery.
+
+[2] Headphones (H42) return condition: the hygiene seal must be intact.",H42.pdf#1 H42.pdf#2,2,1,1,1,1,,0,,,,146,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+61,en,How many days do I have to return Desks?,D52.pdf,D52.pdf#1,D52.pdf#1 D52.pdf#2,extractive,"Policy excerpts
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,,1,1,,0,,,,105,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+62,en,What is the return condition for Desks?,D52.pdf,D52.pdf#2,D52.pdf#2 D52.pdf#1,extractive,"Policy excerpts
+
+[1] Desks (D52) return condition: custom sizes are excluded.
+
+[2] Desks (D52) returns are accepted within 10 days of delivery.",D52.pdf#2 D52.pdf#1,2,1,1,1,1,,0,,,,142,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+63,en,Return policy for D52 including exceptions,D52.pdf,D52.pdf#1 D52.pdf#2,D52.pdf#1 D52.pdf#2,extractive,"Policy excerpts
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,1,1,1,,0,,,,105,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+64,en,Desks returns: when is the deadline and what restrictions apply?,D52.pdf,D52.pdf#1 D52.pdf#2,D52.pdf#1 D52.pdf#2,extractive,"Policy excerpts
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,1,1,1,,0,,,,118,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+65,en,Does the return clock for Desks start at delivery?,D52.pdf,D52.pdf#1,D52.pdf#1 D52.pdf#2,gemini,"Policy excerpts
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.",D52.pdf#1,1,1,,1,1,,1,195,1,196,1241,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+66,en,What does the warranty policy for Desks cover?,D52.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,37,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+67,en,Which carrier collects Desks under the return policy?,D52.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,67,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+68,km,តើអាចបង្វិលតុវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,D52.pdf,D52.pdf#1,D52.pdf#1 D52.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 10 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,,1,1,,0,,,,103,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+69,km,តើការបង្វិលតុមានលក្ខខណ្ឌអ្វីខ្លះ?,D52.pdf,D52.pdf#2,D52.pdf#1 D52.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 10 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,1,1,1,,0,,,,128,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+70,km,គោលការណ៍បង្វិលទំនិញ D52 និងករណីលើកលែង,D52.pdf,D52.pdf#1 D52.pdf#2,D52.pdf#1 D52.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 10 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,1,1,1,,0,,,,143,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+71,km,តើការបង្វិលតុមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,D52.pdf,D52.pdf#1 D52.pdf#2,D52.pdf#1 D52.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 10 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,1,1,1,,0,,,,144,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+72,km,តើរយៈពេលបង្វិលតុចាប់ផ្តើមពេលទទួលទំនិញឬ?,D52.pdf,D52.pdf#1,D52.pdf#1 D52.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 10 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,,1,1,,0,,,,126,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+73,km,តើការធានាតុគ្របដណ្ដប់អ្វីខ្លះ?,D52.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,44,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+74,km,តើក្រុមហ៊ុនណាទទួលយកតុពេលបង្វិលវិញ?,D52.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,68,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+75,mixed,គោលការណ៍ return policy for Desks និងលក្ខខណ្ឌ,D52.pdf,D52.pdf#1 D52.pdf#2,D52.pdf#1 D52.pdf#2,extractive,"Policy excerpts
+
+[1] Desks (D52) returns are accepted within 10 days of delivery.
+
+[2] Desks (D52) return condition: custom sizes are excluded.",D52.pdf#1 D52.pdf#2,2,1,1,1,1,,0,,,,180,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+76,en,How many days do I have to return Fans?,F63.pdf,F63.pdf#1,F63.pdf#1 F63.pdf#2,extractive,"Policy excerpts
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.
+
+[2] Fans (F63) return condition: include the remote.",F63.pdf#1 F63.pdf#2,2,1,,1,1,,0,,,,120,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+77,en,What is the return condition for Fans?,F63.pdf,F63.pdf#2,F63.pdf#2 F63.pdf#1,extractive,"Policy excerpts
+
+[1] Fans (F63) return condition: include the remote.
+
+[2] Fans (F63) returns are accepted within 12 days of delivery.",F63.pdf#2 F63.pdf#1,2,1,1,1,1,,0,,,,181,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+78,en,Return policy for F63 including exceptions,F63.pdf,F63.pdf#1 F63.pdf#2,F63.pdf#1 F63.pdf#2,extractive,"Policy excerpts
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.
+
+[2] Fans (F63) return condition: include the remote.",F63.pdf#1 F63.pdf#2,2,1,1,1,1,,0,,,,142,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+79,en,Fans returns: when is the deadline and what restrictions apply?,F63.pdf,F63.pdf#1 F63.pdf#2,F63.pdf#2 F63.pdf#1,extractive,"Policy excerpts
+
+[1] Fans (F63) return condition: include the remote.
+
+[2] Fans (F63) returns are accepted within 12 days of delivery.",F63.pdf#2 F63.pdf#1,2,1,1,1,1,,0,,,,162,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+80,en,Does the return clock for Fans start at delivery?,F63.pdf,F63.pdf#1,F63.pdf#1 F63.pdf#2,gemini,"Policy excerpts
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.",F63.pdf#1,1,1,,1,1,,1,191,1,192,841,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+81,en,What does the warranty policy for Fans cover?,F63.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,40,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+82,en,Which carrier collects Fans under the return policy?,F63.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,59,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+83,km,តើអាចបង្វិលកង្ហារវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,F63.pdf,F63.pdf#1,F63.pdf#1 F63.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 12 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.
+
+[2] Fans (F63) return condition: include the remote.",F63.pdf#1 F63.pdf#2,2,1,,1,1,,0,,,,128,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+84,km,តើការបង្វិលកង្ហារមានលក្ខខណ្ឌអ្វីខ្លះ?,F63.pdf,F63.pdf#2,F63.pdf#1 F63.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 12 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.
+
+[2] Fans (F63) return condition: include the remote.",F63.pdf#1 F63.pdf#2,2,1,1,1,1,,0,,,,108,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+85,km,គោលការណ៍បង្វិលទំនិញ F63 និងករណីលើកលែង,F63.pdf,F63.pdf#1 F63.pdf#2,F63.pdf#1 F63.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 12 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.
+
+[2] Fans (F63) return condition: include the remote.",F63.pdf#1 F63.pdf#2,2,1,1,1,1,,0,,,,109,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+86,km,តើការបង្វិលកង្ហារមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,F63.pdf,F63.pdf#1 F63.pdf#2,F63.pdf#1 F63.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 12 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.
+
+[2] Fans (F63) return condition: include the remote.",F63.pdf#1 F63.pdf#2,2,1,1,1,1,,0,,,,117,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+87,km,តើរយៈពេលបង្វិលកង្ហារចាប់ផ្តើមពេលទទួលទំនិញឬ?,F63.pdf,F63.pdf#1,F63.pdf#1 F63.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 12 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.
+
+[2] Fans (F63) return condition: include the remote.",F63.pdf#1 F63.pdf#2,2,1,,1,1,,0,,,,158,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+88,km,តើការធានាកង្ហារគ្របដណ្ដប់អ្វីខ្លះ?,F63.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,45,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+89,km,តើក្រុមហ៊ុនណាទទួលយកកង្ហារពេលបង្វិលវិញ?,F63.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,44,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+90,mixed,គោលការណ៍ return policy for Fans និងលក្ខខណ្ឌ,F63.pdf,F63.pdf#1 F63.pdf#2,F63.pdf#1 F63.pdf#2,extractive,"Policy excerpts
+
+[1] Fans (F63) returns are accepted within 12 days of delivery.
+
+[2] Fans (F63) return condition: include the remote.",F63.pdf#1 F63.pdf#2,2,1,1,1,1,,0,,,,144,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+91,en,How many days do I have to return Cameras?,C74.pdf,C74.pdf#1,C74.pdf#1 C74.pdf#2,extractive,"Policy excerpts
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,,1,1,,0,,,,119,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+92,en,What is the return condition for Cameras?,C74.pdf,C74.pdf#2,C74.pdf#2 C74.pdf#1,extractive,"Policy excerpts
+
+[1] Cameras (C74) return condition: include the lens cap.
+
+[2] Cameras (C74) returns are accepted within 8 days of delivery.",C74.pdf#2 C74.pdf#1,2,1,1,1,1,,0,,,,188,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+93,en,Return policy for C74 including exceptions,C74.pdf,C74.pdf#1 C74.pdf#2,C74.pdf#1 C74.pdf#2,extractive,"Policy excerpts
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,1,1,1,,0,,,,174,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+94,en,Cameras returns: when is the deadline and what restrictions apply?,C74.pdf,C74.pdf#1 C74.pdf#2,C74.pdf#1 C74.pdf#2,extractive,"Policy excerpts
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,1,1,1,,0,,,,132,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+95,en,Does the return clock for Cameras start at delivery?,C74.pdf,C74.pdf#1,C74.pdf#1 C74.pdf#2,gemini,"Policy excerpts
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.",C74.pdf#1,1,1,,1,1,,1,191,1,192,14332,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+96,en,What does the warranty policy for Cameras cover?,C74.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,46,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+97,en,Which carrier collects Cameras under the return policy?,C74.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,36,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+98,km,តើអាចបង្វិលម៉ាស៊ីនថតវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,C74.pdf,C74.pdf#1,C74.pdf#1 C74.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 8 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,,1,1,,0,,,,122,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+99,km,តើការបង្វិលម៉ាស៊ីនថតមានលក្ខខណ្ឌអ្វីខ្លះ?,C74.pdf,C74.pdf#2,C74.pdf#1 C74.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 8 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,1,1,1,,0,,,,156,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+100,km,គោលការណ៍បង្វិលទំនិញ C74 និងករណីលើកលែង,C74.pdf,C74.pdf#1 C74.pdf#2,C74.pdf#1 C74.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 8 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,1,1,1,,0,,,,133,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+101,km,តើការបង្វិលម៉ាស៊ីនថតមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,C74.pdf,C74.pdf#1 C74.pdf#2,C74.pdf#1 C74.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 8 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,1,1,1,,0,,,,114,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+102,km,តើរយៈពេលបង្វិលម៉ាស៊ីនថតចាប់ផ្តើមពេលទទួលទំនិញឬ?,C74.pdf,C74.pdf#1,C74.pdf#1 C74.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 8 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,,1,1,,0,,,,128,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+103,km,តើការធានាម៉ាស៊ីនថតគ្របដណ្ដប់អ្វីខ្លះ?,C74.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,41,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+104,km,តើក្រុមហ៊ុនណាទទួលយកម៉ាស៊ីនថតពេលបង្វិលវិញ?,C74.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,52,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+105,mixed,គោលការណ៍ return policy for Cameras និងលក្ខខណ្ឌ,C74.pdf,C74.pdf#1 C74.pdf#2,C74.pdf#1 C74.pdf#2,extractive,"Policy excerpts
+
+[1] Cameras (C74) returns are accepted within 8 days of delivery.
+
+[2] Cameras (C74) return condition: include the lens cap.",C74.pdf#1 C74.pdf#2,2,1,1,1,1,,0,,,,116,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+106,en,How many days do I have to return Watches?,W80.pdf,W80.pdf#1,W80.pdf#1 W80.pdf#2,extractive,"Policy excerpts
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,,1,1,,0,,,,94,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+107,en,What is the return condition for Watches?,W80.pdf,W80.pdf#2,W80.pdf#2 W80.pdf#1,extractive,"Policy excerpts
+
+[1] Watches (W80) return condition: engraved items are excluded.
+
+[2] Watches (W80) returns are accepted within 15 days of delivery.",W80.pdf#2 W80.pdf#1,2,1,1,1,1,,0,,,,135,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+108,en,Return policy for W80 including exceptions,W80.pdf,W80.pdf#1 W80.pdf#2,W80.pdf#1 W80.pdf#2,extractive,"Policy excerpts
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,1,1,1,,0,,,,114,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+109,en,Watches returns: when is the deadline and what restrictions apply?,W80.pdf,W80.pdf#1 W80.pdf#2,W80.pdf#1 W80.pdf#2,extractive,"Policy excerpts
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,1,1,1,,0,,,,120,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+110,en,Does the return clock for Watches start at delivery?,W80.pdf,W80.pdf#1,W80.pdf#1 W80.pdf#2,gemini,"Policy excerpts
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.",W80.pdf#1,1,1,,1,1,,1,192,1,193,4041,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+111,en,What does the warranty policy for Watches cover?,W80.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,50,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+112,en,Which carrier collects Watches under the return policy?,W80.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,54,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+113,km,តើអាចបង្វិលនាឡិកាដៃវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,W80.pdf,W80.pdf#1,W80.pdf#1 W80.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 15 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,,1,1,,0,,,,121,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+114,km,តើការបង្វិលនាឡិកាដៃមានលក្ខខណ្ឌអ្វីខ្លះ?,W80.pdf,W80.pdf#2,W80.pdf#1 W80.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 15 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,1,1,1,,0,,,,141,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+115,km,គោលការណ៍បង្វិលទំនិញ W80 និងករណីលើកលែង,W80.pdf,W80.pdf#1 W80.pdf#2,W80.pdf#1 W80.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 15 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,1,1,1,,0,,,,147,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+116,km,តើការបង្វិលនាឡិកាដៃមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,W80.pdf,W80.pdf#1 W80.pdf#2,W80.pdf#1 W80.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 15 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,1,1,1,,0,,,,131,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+117,km,តើរយៈពេលបង្វិលនាឡិកាដៃចាប់ផ្តើមពេលទទួលទំនិញឬ?,W80.pdf,W80.pdf#1,W80.pdf#1 W80.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 15 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,,1,1,,0,,,,120,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+118,km,តើការធានានាឡិកាដៃគ្របដណ្ដប់អ្វីខ្លះ?,W80.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,59,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+119,km,តើក្រុមហ៊ុនណាទទួលយកនាឡិកាដៃពេលបង្វិលវិញ?,W80.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,47,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+120,mixed,គោលការណ៍ return policy for Watches និងលក្ខខណ្ឌ,W80.pdf,W80.pdf#1 W80.pdf#2,W80.pdf#1 W80.pdf#2,extractive,"Policy excerpts
+
+[1] Watches (W80) returns are accepted within 15 days of delivery.
+
+[2] Watches (W80) return condition: engraved items are excluded.",W80.pdf#1 W80.pdf#2,2,1,1,1,1,,0,,,,138,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+121,en,How many days do I have to return Keyboards?,K91.pdf,K91.pdf#1,K91.pdf#1 K91.pdf#2,extractive,"Policy excerpts
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,,1,1,,0,,,,107,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+122,en,What is the return condition for Keyboards?,K91.pdf,K91.pdf#2,K91.pdf#2 K91.pdf#1,extractive,"Policy excerpts
+
+[1] Keyboards (K91) return condition: all keycaps must be present.
+
+[2] Keyboards (K91) returns are accepted within 6 days of delivery.",K91.pdf#2 K91.pdf#1,2,1,1,1,1,,0,,,,129,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+123,en,Return policy for K91 including exceptions,K91.pdf,K91.pdf#1 K91.pdf#2,K91.pdf#1 K91.pdf#2,extractive,"Policy excerpts
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,1,1,1,,0,,,,125,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+124,en,Keyboards returns: when is the deadline and what restrictions apply?,K91.pdf,K91.pdf#1 K91.pdf#2,K91.pdf#1 K91.pdf#2,extractive,"Policy excerpts
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,1,1,1,,0,,,,101,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+125,en,Does the return clock for Keyboards start at delivery?,K91.pdf,K91.pdf#1,K91.pdf#1 K91.pdf#2,gemini,"Policy excerpts
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.",K91.pdf#1,1,1,,1,1,,1,196,1,197,786,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+126,en,What does the warranty policy for Keyboards cover?,K91.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,62,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+127,en,Which carrier collects Keyboards under the return policy?,K91.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,42,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+128,km,តើអាចបង្វិលក្ដារចុចវិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,K91.pdf,K91.pdf#1,K91.pdf#1 K91.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,,1,1,,0,,,,213,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+129,km,តើការបង្វិលក្ដារចុចមានលក្ខខណ្ឌអ្វីខ្លះ?,K91.pdf,K91.pdf#2,K91.pdf#1 K91.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,1,1,1,,0,,,,106,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+130,km,គោលការណ៍បង្វិលទំនិញ K91 និងករណីលើកលែង,K91.pdf,K91.pdf#1 K91.pdf#2,K91.pdf#1 K91.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,1,1,1,,0,,,,149,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+131,km,តើការបង្វិលក្ដារចុចមានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,K91.pdf,K91.pdf#1 K91.pdf#2,K91.pdf#1 K91.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,1,1,1,,0,,,,165,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+132,km,តើរយៈពេលបង្វិលក្ដារចុចចាប់ផ្តើមពេលទទួលទំនិញឬ?,K91.pdf,K91.pdf#1,K91.pdf#1 K91.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,,1,1,,0,,,,151,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+133,km,តើការធានាក្ដារចុចគ្របដណ្ដប់អ្វីខ្លះ?,K91.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,72,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+134,km,តើក្រុមហ៊ុនណាទទួលយកក្ដារចុចពេលបង្វិលវិញ?,K91.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,46,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+135,mixed,គោលការណ៍ return policy for Keyboards និងលក្ខខណ្ឌ,K91.pdf,K91.pdf#1 K91.pdf#2,K91.pdf#1 K91.pdf#2,extractive,"Policy excerpts
+
+[1] Keyboards (K91) returns are accepted within 6 days of delivery.
+
+[2] Keyboards (K91) return condition: all keycaps must be present.",K91.pdf#1 K91.pdf#2,2,1,1,1,1,,0,,,,163,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+136,en,How many days do I have to return Monitors?,M02.pdf,M02.pdf#1,M02.pdf#1 M02.pdf#2,extractive,"Policy excerpts
+
+[1] Monitors (M02) returns are accepted within 9 days of delivery.
+
+[2] Monitors (M02) return condition: return the original stand.",M02.pdf#1 M02.pdf#2,2,1,,1,1,,0,,,,237,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+137,en,What is the return condition for Monitors?,M02.pdf,M02.pdf#2,M02.pdf#2 M02.pdf#1,extractive,"Policy excerpts
+
+[1] Monitors (M02) return condition: return the original stand.
+
+[2] Monitors (M02) returns are accepted within 9 days of delivery.",M02.pdf#2 M02.pdf#1,2,1,1,1,1,,0,,,,165,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+138,en,Return policy for M02 including exceptions,M02.pdf,M02.pdf#1 M02.pdf#2,M02.pdf#1 M02.pdf#2,extractive,"Policy excerpts
+
+[1] Monitors (M02) returns are accepted within 9 days of delivery.
+
+[2] Monitors (M02) return condition: return the original stand.",M02.pdf#1 M02.pdf#2,2,1,1,1,1,,0,,,,103,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+139,en,Monitors returns: when is the deadline and what restrictions apply?,M02.pdf,M02.pdf#1 M02.pdf#2,M02.pdf#2 M02.pdf#1,extractive,"Policy excerpts
+
+[1] Monitors (M02) return condition: return the original stand.
+
+[2] Monitors (M02) returns are accepted within 9 days of delivery.",M02.pdf#2 M02.pdf#1,2,1,1,1,1,,0,,,,110,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+140,en,Does the return clock for Monitors start at delivery?,M02.pdf,M02.pdf#1,M02.pdf#1 M02.pdf#2,gemini,"Policy excerpts
+
+[1] Monitors (M02) returns are accepted within 9 days of delivery.",M02.pdf#1,1,1,,1,1,,1,191,1,192,507,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+141,en,What does the warranty policy for Monitors cover?,M02.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,131,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+142,en,Which carrier collects Monitors under the return policy?,M02.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,65,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+143,km,តើអាចបង្វិលអេក្រង់វិញក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?,M02.pdf,M02.pdf#1,M02.pdf#1 M02.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Monitors (M02) returns are accepted within 9 days of delivery.
+
+[2] Monitors (M02) return condition: return the original stand.",M02.pdf#1 M02.pdf#2,2,1,,1,1,,0,,,,138,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+144,km,តើការបង្វិលអេក្រង់មានលក្ខខណ្ឌអ្វីខ្លះ?,M02.pdf,M02.pdf#2,M02.pdf#1 M02.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Monitors (M02) returns are accepted within 9 days of delivery.
+
+[2] Monitors (M02) return condition: return the original stand.",M02.pdf#1 M02.pdf#2,2,1,1,1,1,,0,,,,210,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+145,km,គោលការណ៍បង្វិលទំនិញ M02 និងករណីលើកលែង,M02.pdf,M02.pdf#1 M02.pdf#2,M02.pdf#1 M02.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Monitors (M02) returns are accepted within 9 days of delivery.
+
+[2] Monitors (M02) return condition: return the original stand.",M02.pdf#1 M02.pdf#2,2,1,1,1,1,,0,,,,169,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+146,km,តើការបង្វិលអេក្រង់មានកាលកំណត់និងលក្ខខណ្ឌអ្វីខ្លះ?,M02.pdf,M02.pdf#1 M02.pdf#2,M02.pdf#1 M02.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Monitors (M02) returns are accepted within 9 days of delivery.
+
+[2] Monitors (M02) return condition: return the original stand.",M02.pdf#1 M02.pdf#2,2,1,1,1,1,,0,,,,148,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+147,km,តើរយៈពេលបង្វិលអេក្រង់ចាប់ផ្តើមពេលទទួលទំនិញឬ?,M02.pdf,M02.pdf#1,M02.pdf#1 M02.pdf#2,extractive,"រយៈពេលបង្វិលទំនិញគឺ 9 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Monitors (M02) returns are accepted within 9 days of delivery.
+
+[2] Monitors (M02) return condition: return the original stand.",M02.pdf#1 M02.pdf#2,2,1,,1,1,,0,,,,188,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+148,km,តើការធានាអេក្រង់គ្របដណ្ដប់អ្វីខ្លះ?,M02.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,80,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+149,km,តើក្រុមហ៊ុនណាទទួលយកអេក្រង់ពេលបង្វិលវិញ?,M02.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,57,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf
+150,mixed,គោលការណ៍ return policy for Monitors និងលក្ខខណ្ឌ,M02.pdf,M02.pdf#1 M02.pdf#2,M02.pdf#2 M02.pdf#1,extractive,"Policy excerpts
+
+[1] Monitors (M02) return condition: return the original stand.
+
+[2] Monitors (M02) returns are accepted within 9 days of delivery.",M02.pdf#2 M02.pdf#1,2,1,1,1,1,,0,,,,161,,8ac6430e901fafebb666b32a0015ac73ff18d9c393bb69180aa6d441868125bf

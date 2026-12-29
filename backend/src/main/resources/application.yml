@@ -66,7 +66,11 @@ app:
     rag:
       enabled: ${AI_RAG_ENABLED:false}
       directory: ${AI_RAG_DIRECTORY:${user.home}/.psar/policies}
+      lexical-fallback: ${AI_RAG_LEXICAL_FALLBACK:false}
       rerank: ${AI_RAG_RERANK:false}
+      cache: ${AI_RAG_CACHE:false}
+      parallel: ${AI_RAG_PARALLEL:false}
+      warmup: ${AI_RAG_WARMUP:true}
       rewrite: ${AI_RAG_REWRITE:false}
       min-en: ${AI_RAG_MIN_EN:0.65}
       min-km: ${AI_RAG_MIN_KM:0.65}

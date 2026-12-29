@@ -1,0 +1,24 @@
+ .env.example                                       |   4 +
+ .../com/psar/ai/config/ChatProviderConfig.java     |  17 +-
+ .../psar/ai/service/chat/ChatStreamService.java    |  13 +-
+ .../com/psar/ai/service/memory/MemoryWorker.java   |   2 +-
+ .../com/psar/ai/service/rag/HybridRetriever.java   | 169 +++++++++++-
+ .../com/psar/ai/service/rag/PolicyAnswers.java     |  59 +++-
+ .../com/psar/ai/service/rag/PolicyEmbeddings.java  |  17 +-
+ .../java/com/psar/ai/service/rag/PolicyText.java   |   5 +-
+ .../java/com/psar/ai/service/tool/StoreTools.java  |  31 ++-
+ backend/src/main/resources/application.yml         |   4 +
+ .../src/test/java/com/psar/ai/AiMigrationTest.java |  13 +
+ .../com/psar/ai/CatalogSearchIntegrationTest.java  |   5 +
+ .../test/java/com/psar/ai/ChatControllerTest.java  |  50 ++++
+ .../com/psar/ai/config/BenchmarkProviders.java     |  25 ++
+ .../com/psar/ai/config/ChatProviderConfigTest.java |  36 +++
+ .../com/psar/ai/service/rag/PolicyBenchmarkIT.java | 307 ++++++++++++++++++---
+ .../psar/ai/service/rag/PolicyIntegrationTest.java |  89 +++++-
+ .../java/com/psar/ai/service/rag/PolicyTest.java   |  35 ++-
+ docker-compose.yml                                 |   6 +-
+ phase-11-architecture.md                           |  22 +-
+ scripts/verify-phase11-m3.sh                       |  47 +++-
+ task/PSAR-Phase-11-Milestones.md                   |  72 ++++-
+ task/task11.md                                     |  31 ++-
+ 23 files changed, 963 insertions(+), 96 deletions(-)

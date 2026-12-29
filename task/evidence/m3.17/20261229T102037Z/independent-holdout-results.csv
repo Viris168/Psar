@@ -1,0 +1,383 @@
+id,language,question,document,required,retrieved,path,answer,citations,source_verified,required_coverage,exception_coverage,answer_correct,content_screen,abstention_correct,calls,input,output,total,ms,failure,signature
+1,en,Can I send it back on day sixteen under the return policy for TideArc TA31?,TA31.pdf,TA31.pdf#1,TA31.pdf#1 TA31.pdf#2,gemini,"Policy excerpts
+
+[1] TideArc TA31 return window ends 17 days from receipt.",TA31.pdf#1,1,1,,0,1,,1,196,1,197,1516,No decision on day sixteen and no wet filter restriction,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+2,en,TA31 — what do the return terms say about wet filters?,TA31.pdf,TA31.pdf#2,TA31.pdf#2 TA31.pdf#1,gemini,"Policy excerpts
+
+[1] TA31 return exception: wet filters are excluded.",TA31.pdf#2,1,1,1,1,1,,1,191,1,192,13762,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+3,en,I have the TideArc. Walk me through the return policy including limitations.,TA31.pdf,TA31.pdf#1 TA31.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,53,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+4,en,TideArx TA31: explain the return restriction involving wet filters.,TA31.pdf,TA31.pdf#2,TA31.pdf#2 TA31.pdf#1,extractive,"Policy excerpts
+
+[1] TA31 return exception: wet filters are excluded.
+
+[2] TideArc TA31 return window ends 17 days from receipt.",TA31.pdf#2 TA31.pdf#1,2,1,1,1,1,,0,,,,252,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+5,en,For TA31 list the main return rule alongside its fine print.,TA31.pdf,TA31.pdf#1 TA31.pdf#2,TA31.pdf#1 TA31.pdf#2,gemini,"Policy excerpts
+
+[1] TideArc TA31 return window ends 17 days from receipt.
+
+[2] TA31 return exception: wet filters are excluded.",TA31.pdf#1 TA31.pdf#2,2,1,1,1,1,,1,191,3,194,1006,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+6,en,Which TideArc return policy applies to mine?,TA31.pdf,,TA32.pdf#1 TA31.pdf#1 TA32.pdf#2,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,135,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+7,en,Compare the return policy for TA31 and TA32 and tell me the insurance cost.,TA31.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,96,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+8,km,ម៉ាស៊ីនចម្រោះទឹក TA31 បើទទួលបាន១៦ថ្ងៃហើយ អាចបង្វិលវិញទេ?,TA31.pdf,TA31.pdf#1,TA31.pdf#1 TA31.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] TideArc TA31 return window ends 17 days from receipt.",TA31.pdf#1,1,1,,0,1,,1,204,1,205,757,No decision on day sixteen and no wet filter restriction,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+9,km,TA31 បើនិយាយពីតម្រងសើម តើបង្វិលមានចែងអ្វីខ្លះ?,TA31.pdf,TA31.pdf#2,TA31.pdf#1 TA31.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] TA31 return exception: wet filters are excluded.",TA31.pdf#2,1,1,1,1,1,,1,202,1,203,2382,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+10,km,ខ្ញុំមានម៉ាស៊ីនចម្រោះទឹក។ សូមរៀបរាប់គោលការណ៍បង្វិលរួមទាំងការកំណត់។,TA31.pdf,TA31.pdf#1 TA31.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,118,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+11,km,ម៉ាស៊ីនចម្រោះទឹក TA31 តើតម្រងសើមទាក់ទងនឹងការបង្វិលដូចម្តេច?,TA31.pdf,TA31.pdf#2,TA31.pdf#1 TA31.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] TA31 return exception: wet filters are excluded.",TA31.pdf#2,1,1,1,1,1,,1,208,1,209,3247,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+12,km,ចំពោះ TA31 សូមបញ្ជាក់វិធានបង្វិល និងករណីពិសេសផង។,TA31.pdf,TA31.pdf#1 TA31.pdf#2,TA31.pdf#1 TA31.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] TA31 return exception: wet filters are excluded.",TA31.pdf#2,1,0,1,0,0,,1,199,1,200,1038,missing required content,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+13,km,កុមារអាចស្នើសុំបង្វិល TA31 ដោយខ្លួនឯងទេ?,TA31.pdf,,TA31.pdf#1 TA31.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,197,1,198,593,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+14,km,គោលការណ៍បង្វិល TA31 កំណត់ពន្ធប៉ុន្មានភាគរយ?,TA31.pdf,,TA31.pdf#1 TA31.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,200,1,201,814,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+15,mixed,TA31 return policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,TA31.pdf,TA31.pdf#1 TA31.pdf#2,TA31.pdf#1 TA31.pdf#2,gemini,"Policy excerpts
+
+[1] TideArc TA31 return window ends 17 days from receipt.
+
+[2] TA31 return exception: wet filters are excluded.",TA31.pdf#1 TA31.pdf#2,2,1,1,1,1,,1,194,3,197,697,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+16,en,Does dispatch or arrival start the return period for TideArc TA32?,TA32.pdf,TA32.pdf#1,TA32.pdf#1 TA32.pdf#2,gemini,"Policy excerpts
+
+[1] For TideArc TA32 the return must arrive within 6 days of dispatch.",TA32.pdf#1,1,1,,1,1,,1,192,1,193,1034,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+17,en,TA32 — what do the return terms say about dry tank?,TA32.pdf,TA32.pdf#2,TA32.pdf#2 TA32.pdf#1,gemini,"Policy excerpts
+
+[1] TA32 return requires a dry tank.",TA32.pdf#2,1,1,1,1,1,,1,191,1,192,1042,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+18,en,I have the TideArc. Walk me through the return policy including limitations.,TA32.pdf,TA32.pdf#1 TA32.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,48,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+19,en,TideArx TA32: explain the return restriction involving dry tank.,TA32.pdf,TA32.pdf#2,TA32.pdf#2 TA32.pdf#1,extractive,"Policy excerpts
+
+[1] TA32 return requires a dry tank.
+
+[2] For TideArc TA32 the return must arrive within 6 days of dispatch.",TA32.pdf#2 TA32.pdf#1,2,1,1,1,1,,0,,,,161,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+20,en,For TA32 list the main return rule alongside its fine print.,TA32.pdf,TA32.pdf#1 TA32.pdf#2,TA32.pdf#1 TA32.pdf#2,gemini,"Policy excerpts
+
+[1] For TideArc TA32 the return must arrive within 6 days of dispatch.
+
+[2] TA32 return requires a dry tank.",TA32.pdf#1 TA32.pdf#2,2,1,1,1,1,,1,191,3,194,682,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+21,en,TA32 return policy says 6 days or 17 days? I have no model label. Which one is mine?,TA32.pdf,,TA32.pdf#1 TA32.pdf#2,gemini,"Policy excerpts
+
+[1] For TideArc TA32 the return must arrive within 6 days of dispatch.",TA32.pdf#1,1,,,,,0,1,203,1,204,540,unsupported claim,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+22,en,What tax percentage applies to TideArc under its return policy?,TA32.pdf,,TA32.pdf#1 TA31.pdf#1 TA32.pdf#2,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,163,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+23,km,ធុងចម្រោះ TA32 កាលបរិច្ឆេទណាដែលចាប់ផ្តើមរាប់ថ្ងៃសម្រាប់ប្រគល់ត្រឡប់?,TA32.pdf,TA32.pdf#1,TA32.pdf#1 TA32.pdf#2,gemini,"រយៈពេលបង្វិលទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] For TideArc TA32 the return must arrive within 6 days of dispatch.",TA32.pdf#1,1,1,,1,1,,1,207,1,208,836,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+24,km,TA32 បើនិយាយពីធុងស្ងួត តើប្រគល់ត្រឡប់មានចែងអ្វីខ្លះ?,TA32.pdf,TA32.pdf#2,TA32.pdf#1 TA32.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] TA32 return requires a dry tank.",TA32.pdf#2,1,1,1,1,1,,1,204,1,205,940,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+25,km,ខ្ញុំមានធុងចម្រោះ។ សូមរៀបរាប់គោលការណ៍ប្រគល់ត្រឡប់រួមទាំងការកំណត់។,TA32.pdf,TA32.pdf#1 TA32.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,54,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+26,km,ធុងចម្រោះ TA32 តើធុងស្ងួតទាក់ទងនឹងការប្រគល់ត្រឡប់ដូចម្តេច?,TA32.pdf,TA32.pdf#2,TA32.pdf#1 TA32.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] TA32 return requires a dry tank.",TA32.pdf#2,1,1,1,1,1,,1,208,1,209,886,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+27,km,ចំពោះ TA32 សូមបញ្ជាក់វិធានប្រគល់ត្រឡប់ និងករណីពិសេសផង។,TA32.pdf,TA32.pdf#1 TA32.pdf#2,TA32.pdf#1 TA32.pdf#2,gemini,"រយៈពេលបង្វិលទំនិញគឺ 6 ថ្ងៃ។
+សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] For TideArc TA32 the return must arrive within 6 days of dispatch.
+
+[2] TA32 return requires a dry tank.",TA32.pdf#1 TA32.pdf#2,2,1,1,1,1,,1,201,3,204,1027,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+28,km,កុមារអាចស្នើសុំប្រគល់ត្រឡប់ TA32 ដោយខ្លួនឯងទេ?,TA32.pdf,,TA32.pdf#1 TA32.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,199,1,200,711,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+29,km,គោលការណ៍ប្រគល់ត្រឡប់ TA32 កំណត់ពន្ធប៉ុន្មានភាគរយ?,TA32.pdf,,TA32.pdf#1 TA32.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,202,1,203,2576,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+30,mixed,TA32 return policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,TA32.pdf,TA32.pdf#1 TA32.pdf#2,TA32.pdf#1 TA32.pdf#2,gemini,"Policy excerpts
+
+[1] For TideArc TA32 the return must arrive within 6 days of dispatch.
+
+[2] TA32 return requires a dry tank.",TA32.pdf#1 TA32.pdf#2,2,1,1,1,1,,1,194,3,197,1058,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+31,en,Does the guarantee run from activation for NovaReed NR77?,NR77.pdf,NR77.pdf#1,NR77.pdf#1 NR77.pdf#2,gemini,"Policy excerpts
+
+[1] NovaReed NR77 warranty lasts two years from activation.",NR77.pdf#1,1,1,,1,1,,1,184,1,185,930,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+32,en,NR77 — what do the warranty terms say about reed cracks?,NR77.pdf,NR77.pdf#2,NR77.pdf#2 NR77.pdf#1,gemini,"Policy excerpts
+
+[1] NR77 warranty excludes reed cracks.",NR77.pdf#2,1,1,1,1,1,,1,185,1,186,868,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+33,en,I have the NovaReed. Walk me through the warranty policy including limitations.,NR77.pdf,NR77.pdf#1 NR77.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,44,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+34,en,NovaReex NR77: explain the warranty restriction involving reed cracks.,NR77.pdf,NR77.pdf#2,NR77.pdf#2 NR77.pdf#1,extractive,"Policy excerpts
+
+[1] NR77 warranty excludes reed cracks.
+
+[2] NovaReed NR77 warranty lasts two years from activation.",NR77.pdf#2 NR77.pdf#1,2,1,1,1,1,,0,,,,129,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+35,en,For NR77 list the main warranty rule alongside its fine print.,NR77.pdf,NR77.pdf#1 NR77.pdf#2,NR77.pdf#1 NR77.pdf#2,gemini,"Policy excerpts
+
+[1] NovaReed NR77 warranty lasts two years from activation.
+
+[2] NR77 warranty excludes reed cracks.",NR77.pdf#1 NR77.pdf#2,2,1,1,1,1,,1,185,3,188,893,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+36,en,Can a minor file a warranty request on NR77?,NR77.pdf,,NR77.pdf#2 NR77.pdf#1,gemini,I could not verify this policy.,,0,,,,,1,1,183,1,184,599,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+37,en,What tax percentage applies to NovaReed under its warranty policy?,NR77.pdf,,NR77.pdf#1 NR77.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,183,1,184,734,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+38,km,ខ្លុយ NR77 ចាប់ពីពេលបើកប្រើមានការធានាដល់ពេលណា?,NR77.pdf,NR77.pdf#1,NR77.pdf#1 NR77.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] NovaReed NR77 warranty lasts two years from activation.",NR77.pdf#1,1,1,,1,1,,1,193,1,194,983,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+39,km,NR77 បើនិយាយពីស្នាមប្រេះ តើធានាមានចែងអ្វីខ្លះ?,NR77.pdf,NR77.pdf#2,NR77.pdf#1 NR77.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] NR77 warranty excludes reed cracks.",NR77.pdf#2,1,1,1,1,1,,1,194,1,195,1006,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+40,km,ខ្ញុំមានខ្លុយ។ សូមរៀបរាប់គោលការណ៍ធានារួមទាំងការកំណត់។,NR77.pdf,NR77.pdf#1 NR77.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,51,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+41,km,ខ្លុយ NR77 តើស្នាមប្រេះទាក់ទងនឹងការធានាដូចម្តេច?,NR77.pdf,NR77.pdf#2,NR77.pdf#1 NR77.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] NR77 warranty excludes reed cracks.",NR77.pdf#2,1,1,1,1,1,,1,196,1,197,857,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+42,km,ចំពោះ NR77 សូមបញ្ជាក់វិធានធានា និងករណីពិសេសផង។,NR77.pdf,NR77.pdf#1 NR77.pdf#2,NR77.pdf#1 NR77.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] NovaReed NR77 warranty lasts two years from activation.
+
+[2] NR77 warranty excludes reed cracks.",NR77.pdf#1 NR77.pdf#2,2,1,1,1,1,,1,192,3,195,1049,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+43,km,កុមារអាចស្នើសុំធានា NR77 ដោយខ្លួនឯងទេ?,NR77.pdf,,NR77.pdf#1 NR77.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,190,1,191,12056,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+44,km,គោលការណ៍ធានា NR77 កំណត់ពន្ធប៉ុន្មានភាគរយ?,NR77.pdf,,NR77.pdf#1 NR77.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,193,1,194,865,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+45,mixed,NR77 warranty policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,NR77.pdf,NR77.pdf#1 NR77.pdf#2,NR77.pdf#2 NR77.pdf#1,gemini,"Policy excerpts
+
+[1] NR77 warranty excludes reed cracks.
+
+[2] NovaReed NR77 warranty lasts two years from activation.",NR77.pdf#2 NR77.pdf#1,2,1,1,1,1,,1,188,3,191,11297,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+46,en,Is a swap possible under the exchange rules at hour 49 for SiltFox SF18?,SF18.pdf,SF18.pdf#1,SF18.pdf#1 SF18.pdf#2,gemini,"Policy excerpts
+
+[1] SiltFox SF18 exchange requests close 48 hours after collection.",SF18.pdf#1,1,1,,0,1,,1,198,1,199,939,No conclusion on whether hour 49 exceeds the limit,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+47,en,SF18 — what do the exchange terms say about safety pin?,SF18.pdf,SF18.pdf#2,SF18.pdf#2 SF18.pdf#1,gemini,"Policy excerpts
+
+[1] Exchange of SF18 requires the safety pin.",SF18.pdf#2,1,1,1,1,1,,1,191,1,192,827,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+48,en,I have the SiltFox. Walk me through the exchange policy including limitations.,SF18.pdf,SF18.pdf#1 SF18.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,128,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+49,en,SiltFox SF18: explain the exchange restriction involving safety pin.,SF18.pdf,SF18.pdf#2,SF18.pdf#2 SF18.pdf#1,gemini,"Policy excerpts
+
+[1] Exchange of SF18 requires the safety pin.",SF18.pdf#2,1,1,1,1,1,,1,192,1,193,2303,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+50,en,For SF18 list the main exchange rule alongside its fine print.,SF18.pdf,SF18.pdf#1 SF18.pdf#2,SF18.pdf#2 SF18.pdf#1,gemini,"Policy excerpts
+
+[1] Exchange of SF18 requires the safety pin.
+
+[2] SiltFox SF18 exchange requests close 48 hours after collection.",SF18.pdf#2 SF18.pdf#1,2,1,1,1,1,,1,191,3,194,863,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+51,en,Can a minor file a exchange request on SF18?,SF18.pdf,,SF18.pdf#1 SF18.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,189,1,190,887,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+52,en,What tax percentage applies to SiltFox under its exchange policy?,SF18.pdf,,SF18.pdf#1 SF18.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,190,1,191,771,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+53,km,ប៉ែល SF18 ក្រោយយកបាន៤៩ម៉ោង នៅអាចប្តូរទេ?,SF18.pdf,SF18.pdf#1,SF18.pdf#1 SF18.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] SiltFox SF18 exchange requests close 48 hours after collection.",SF18.pdf#1,1,1,,0,1,,1,197,1,198,1151,No conclusion on whether hour 49 exceeds the limit,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+54,km,SF18 បើនិយាយពីម្ជុលសុវត្ថិភាព តើប្តូរមានចែងអ្វីខ្លះ?,SF18.pdf,SF18.pdf#2,SF18.pdf#1 SF18.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Exchange of SF18 requires the safety pin.",SF18.pdf#2,1,1,1,1,1,,1,204,1,205,10976,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+55,km,ខ្ញុំមានប៉ែល។ សូមរៀបរាប់គោលការណ៍ប្តូររួមទាំងការកំណត់។,SF18.pdf,SF18.pdf#1 SF18.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,44,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+56,km,ប៉ែល SF18 តើម្ជុលសុវត្ថិភាពទាក់ទងនឹងការប្តូរដូចម្តេច?,SF18.pdf,SF18.pdf#2,SF18.pdf#1 SF18.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] Exchange of SF18 requires the safety pin.",SF18.pdf#2,1,1,1,1,1,,1,205,1,206,866,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+57,km,ចំពោះ SF18 សូមបញ្ជាក់វិធានប្តូរ និងករណីពិសេសផង។,SF18.pdf,SF18.pdf#1 SF18.pdf#2,SF18.pdf#1 SF18.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] SiltFox SF18 exchange requests close 48 hours after collection.
+
+[2] Exchange of SF18 requires the safety pin.",SF18.pdf#1 SF18.pdf#2,2,1,1,1,1,,1,198,3,201,640,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+58,km,កុមារអាចស្នើសុំប្តូរ SF18 ដោយខ្លួនឯងទេ?,SF18.pdf,,SF18.pdf#1 SF18.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,196,1,197,818,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+59,km,គោលការណ៍ប្តូរ SF18 កំណត់ពន្ធប៉ុន្មានភាគរយ?,SF18.pdf,,SF18.pdf#1 SF18.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,199,1,200,9043,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+60,mixed,SF18 exchange policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,SF18.pdf,SF18.pdf#1 SF18.pdf#2,SF18.pdf#1 SF18.pdf#2,gemini,"Policy excerpts
+
+[1] SiltFox SF18 exchange requests close 48 hours after collection.
+
+[2] Exchange of SF18 requires the safety pin.",SF18.pdf#1 SF18.pdf#2,2,1,1,1,1,,1,194,3,197,884,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+61,en,Where will the refund land and when for GlowNest GN43?,GN43.pdf,GN43.pdf#1,GN43.pdf#1 GN43.pdf#2,gemini,"Policy excerpts
+
+[1] GlowNest GN43 refund goes to store credit within 4 weeks.",GN43.pdf#1,1,1,,1,1,,1,192,1,193,3822,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+62,en,GN43 — what do the refund terms say about unlit wick?,GN43.pdf,GN43.pdf#2,GN43.pdf#2 GN43.pdf#1,gemini,"Policy excerpts
+
+[1] GN43 refund is conditional on an unlit wick.",GN43.pdf#2,1,1,1,1,1,,1,193,1,194,12896,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+63,en,I have the GlowNest. Walk me through the refund policy including limitations.,GN43.pdf,GN43.pdf#1 GN43.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,1219,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+64,en,GlowNesx GN43: explain the refund restriction involving unlit wick.,GN43.pdf,GN43.pdf#2,GN43.pdf#2 GN43.pdf#1,gemini,"Policy excerpts
+
+[1] GN43 refund is conditional on an unlit wick.",GN43.pdf#2,1,1,1,1,1,,1,195,1,196,1181,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+65,en,For GN43 list the main refund rule alongside its fine print.,GN43.pdf,GN43.pdf#1 GN43.pdf#2,GN43.pdf#2 GN43.pdf#1,gemini,"Policy excerpts
+
+[1] GN43 refund is conditional on an unlit wick.
+
+[2] GlowNest GN43 refund goes to store credit within 4 weeks.",GN43.pdf#2 GN43.pdf#1,2,1,1,1,1,,1,192,3,195,995,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+66,en,Can a minor file a refund request on GN43?,GN43.pdf,,GN43.pdf#2 GN43.pdf#1,gemini,I could not verify this policy.,,0,,,,,1,1,190,1,191,4456,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+67,en,What tax percentage applies to GlowNest under its refund policy?,GN43.pdf,,GN43.pdf#1 GN43.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,190,1,191,5292,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+68,km,ទៀន GN43 សងប្រាក់ទៅណា ហើយពេលណា?,GN43.pdf,GN43.pdf#1,GN43.pdf#1 GN43.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] GlowNest GN43 refund goes to store credit within 4 weeks.",GN43.pdf#1,1,1,,1,1,,1,193,1,194,2225,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+69,km,GN43 បើនិយាយពីប្រឆេះមិនទាន់ដុត តើសងប្រាក់មានចែងអ្វីខ្លះ?,GN43.pdf,GN43.pdf#2,GN43.pdf#1 GN43.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] GN43 refund is conditional on an unlit wick.",GN43.pdf#2,1,1,1,1,1,,1,205,1,206,938,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+70,km,ខ្ញុំមានទៀន។ សូមរៀបរាប់គោលការណ៍សងប្រាក់រួមទាំងការកំណត់។,GN43.pdf,GN43.pdf#1 GN43.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,50,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+71,km,ទៀន GN43 តើប្រឆេះមិនទាន់ដុតទាក់ទងនឹងការសងប្រាក់ដូចម្តេច?,GN43.pdf,GN43.pdf#2,GN43.pdf#1 GN43.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] GN43 refund is conditional on an unlit wick.",GN43.pdf#2,1,1,1,1,1,,1,207,1,208,655,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+72,km,ចំពោះ GN43 សូមបញ្ជាក់វិធានសងប្រាក់ និងករណីពិសេសផង។,GN43.pdf,GN43.pdf#1 GN43.pdf#2,GN43.pdf#1 GN43.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] GlowNest GN43 refund goes to store credit within 4 weeks.
+
+[2] GN43 refund is conditional on an unlit wick.",GN43.pdf#1 GN43.pdf#2,2,1,1,1,1,,1,200,3,203,845,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+73,km,កុមារអាចស្នើសុំសងប្រាក់ GN43 ដោយខ្លួនឯងទេ?,GN43.pdf,,GN43.pdf#1 GN43.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,198,1,199,879,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+74,km,គោលការណ៍សងប្រាក់ GN43 កំណត់ពន្ធប៉ុន្មានភាគរយ?,GN43.pdf,,GN43.pdf#1 GN43.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,201,1,202,775,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+75,mixed,GN43 refund policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,GN43.pdf,GN43.pdf#1 GN43.pdf#2,GN43.pdf#2 GN43.pdf#1,gemini,"Policy excerpts
+
+[1] GN43 refund is conditional on an unlit wick.
+
+[2] GlowNest GN43 refund goes to store credit within 4 weeks.",GN43.pdf#2 GN43.pdf#1,2,1,1,1,1,,1,195,3,198,780,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+76,en,Which weekday do the shipping rules allow for dock delivery for RillJet RJ65?,RJ65.pdf,RJ65.pdf#1,RJ65.pdf#1 RJ65.pdf#2,gemini,"Policy excerpts
+
+[1] RJ65 RillJet shipping rules allow dock delivery on Fridays.",RJ65.pdf#1,1,1,,1,1,,1,192,1,193,1002,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+77,en,RJ65 — what do the shipping rules terms say about island docks?,RJ65.pdf,RJ65.pdf#2,RJ65.pdf#2 RJ65.pdf#1,gemini,"Policy excerpts
+
+[1] RJ65 shipping rules exclude island docks.",RJ65.pdf#2,1,1,1,1,1,,1,189,1,190,939,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+78,en,I have the RillJet. Walk me through the shipping rules policy including limitations.,RJ65.pdf,RJ65.pdf#1 RJ65.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,56,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+79,en,RillJex RJ65: explain the shipping rules restriction involving island docks.,RJ65.pdf,RJ65.pdf#2,RJ65.pdf#2 RJ65.pdf#1,gemini,"Policy excerpts
+
+[1] RJ65 shipping rules exclude island docks.",RJ65.pdf#2,1,1,1,1,1,,1,191,1,192,737,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+80,en,For RJ65 list the main shipping rules rule alongside its fine print.,RJ65.pdf,RJ65.pdf#1 RJ65.pdf#2,RJ65.pdf#2 RJ65.pdf#1,gemini,"Policy excerpts
+
+[1] RJ65 shipping rules exclude island docks.
+
+[2] RJ65 RillJet shipping rules allow dock delivery on Fridays.",RJ65.pdf#2 RJ65.pdf#1,2,1,1,1,1,,1,189,3,192,850,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+81,en,Can a minor file a shipping rules request on RJ65?,RJ65.pdf,,RJ65.pdf#2 RJ65.pdf#1,gemini,I could not verify this policy.,,0,,,,,1,1,187,1,188,919,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+82,en,What tax percentage applies to RillJet under its shipping rules policy?,RJ65.pdf,,,no-evidence,I could not verify this policy.,,0,,,,,1,0,,,,39,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+83,km,ទូកកាយ៉ាក់ RJ65 គោលការណ៍ដឹកជញ្ជូនដល់ផែកំណត់ថ្ងៃណា?,RJ65.pdf,RJ65.pdf#1,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,,0,0,,0,,,,97,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+84,km,RJ65 បើនិយាយពីផែកោះ តើគោលការណ៍ដឹកជញ្ជូនមានចែងអ្វីខ្លះ?,RJ65.pdf,RJ65.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,58,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+85,km,ខ្ញុំមានទូកកាយ៉ាក់។ សូមរៀបរាប់គោលការណ៍គោលការណ៍ដឹកជញ្ជូនរួមទាំងការកំណត់។,RJ65.pdf,RJ65.pdf#1 RJ65.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,145,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+86,km,ទូកកាយ៉ាក់ RJ65 តើផែកោះទាក់ទងនឹងការគោលការណ៍ដឹកជញ្ជូនដូចម្តេច?,RJ65.pdf,RJ65.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,68,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+87,km,ចំពោះ RJ65 សូមបញ្ជាក់វិធានគោលការណ៍ដឹកជញ្ជូន និងករណីពិសេសផង។,RJ65.pdf,RJ65.pdf#1 RJ65.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,41,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+88,km,កុមារអាចស្នើសុំគោលការណ៍ដឹកជញ្ជូន RJ65 ដោយខ្លួនឯងទេ?,RJ65.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,75,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+89,km,គោលការណ៍គោលការណ៍ដឹកជញ្ជូន RJ65 កំណត់ពន្ធប៉ុន្មានភាគរយ?,RJ65.pdf,,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,0,,,,49,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+90,mixed,RJ65 shipping rules policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,RJ65.pdf,RJ65.pdf#1 RJ65.pdf#2,RJ65.pdf#2 RJ65.pdf#1,gemini,"Policy excerpts
+
+[1] RJ65 shipping rules exclude island docks.
+
+[2] RJ65 RillJet shipping rules allow dock delivery on Fridays.",RJ65.pdf#2 RJ65.pdf#1,2,1,1,1,1,,1,192,3,195,742,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+91,en,At month 31 is the warranty still in force for EchoLoom EL82?,EL82.pdf,EL82.pdf#1,EL82.pdf#1 EL82.pdf#2,gemini,"Policy excerpts
+
+[1] An EchoLoom EL82 warranty claim expires at 30 months.",EL82.pdf#1,1,1,,0,1,,1,196,1,197,825,No conclusion on whether month 31 exceeds the limit,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+92,en,EL82 — what do the warranty terms say about snapped threads?,EL82.pdf,EL82.pdf#2,EL82.pdf#2 EL82.pdf#1,gemini,"Policy excerpts
+
+[1] EL82 warranty does not cover snapped threads.",EL82.pdf#2,1,1,1,1,1,,1,191,1,192,7690,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+93,en,I have the EchoLoom. Walk me through the warranty policy including limitations.,EL82.pdf,EL82.pdf#1 EL82.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,40,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+94,en,EchoLoox EL82: explain the warranty restriction involving snapped threads.,EL82.pdf,EL82.pdf#2,EL82.pdf#2 EL82.pdf#1,gemini,"Policy excerpts
+
+[1] EL82 warranty does not cover snapped threads.",EL82.pdf#2,1,1,1,1,1,,1,192,1,193,833,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+95,en,For EL82 list the main warranty rule alongside its fine print.,EL82.pdf,EL82.pdf#1 EL82.pdf#2,EL82.pdf#2 EL82.pdf#1,gemini,"Policy excerpts
+
+[1] EL82 warranty does not cover snapped threads.
+
+[2] An EchoLoom EL82 warranty claim expires at 30 months.",EL82.pdf#2 EL82.pdf#1,2,1,1,1,1,,1,191,3,194,859,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+96,en,Can a minor file a warranty request on EL82?,EL82.pdf,,EL82.pdf#2 EL82.pdf#1,gemini,I could not verify this policy.,,0,,,,,1,1,189,1,190,11394,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+97,en,What tax percentage applies to EchoLoom under its warranty policy?,EL82.pdf,,EL82.pdf#1 EL82.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,190,1,191,836,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+98,km,កីតម្បាញ EL82 ដល់ខែទី៣១ នៅមានការធានាឬទេ?,EL82.pdf,EL82.pdf#1,EL82.pdf#1 EL82.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] An EchoLoom EL82 warranty claim expires at 30 months.",EL82.pdf#1,1,1,,0,1,,1,202,1,203,640,No conclusion on whether month 31 exceeds the limit,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+99,km,EL82 បើនិយាយពីខ្សែដាច់ តើធានាមានចែងអ្វីខ្លះ?,EL82.pdf,EL82.pdf#2,EL82.pdf#1 EL82.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] EL82 warranty does not cover snapped threads.",EL82.pdf#2,1,1,1,1,1,,1,199,1,200,2425,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+100,km,ខ្ញុំមានកីតម្បាញ។ សូមរៀបរាប់គោលការណ៍ធានារួមទាំងការកំណត់។,EL82.pdf,EL82.pdf#1 EL82.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,46,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+101,km,កីតម្បាញ EL82 តើខ្សែដាច់ទាក់ទងនឹងការធានាដូចម្តេច?,EL82.pdf,EL82.pdf#2,EL82.pdf#1 EL82.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] EL82 warranty does not cover snapped threads.",EL82.pdf#2,1,1,1,1,1,,1,204,1,205,1017,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+102,km,ចំពោះ EL82 សូមបញ្ជាក់វិធានធានា និងករណីពិសេសផង។,EL82.pdf,EL82.pdf#1 EL82.pdf#2,EL82.pdf#1 EL82.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] An EchoLoom EL82 warranty claim expires at 30 months.
+
+[2] EL82 warranty does not cover snapped threads.",EL82.pdf#1 EL82.pdf#2,2,1,1,1,1,,1,198,3,201,741,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+103,km,កុមារអាចស្នើសុំធានា EL82 ដោយខ្លួនឯងទេ?,EL82.pdf,,EL82.pdf#1 EL82.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,196,1,197,871,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+104,km,គោលការណ៍ធានា EL82 កំណត់ពន្ធប៉ុន្មានភាគរយ?,EL82.pdf,,EL82.pdf#1 EL82.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,199,1,200,889,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+105,mixed,EL82 warranty policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,EL82.pdf,EL82.pdf#1 EL82.pdf#2,EL82.pdf#2 EL82.pdf#1,gemini,"Policy excerpts
+
+[1] EL82 warranty does not cover snapped threads.
+
+[2] An EchoLoom EL82 warranty claim expires at 30 months.",EL82.pdf#2 EL82.pdf#1,2,1,1,1,1,,1,194,3,197,952,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+106,en,Under the return policy when must I post it for PearlRake PR55?,PR55.pdf,PR55.pdf#1,PR55.pdf#1 PR55.pdf#2,gemini,"Policy excerpts
+
+[1] PearlRake PR55 returns must be mailed by day 13 after pickup.",PR55.pdf#1,1,1,,1,1,,1,195,1,196,9193,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+107,en,PR55 — what do the returns terms say about wooden grip?,PR55.pdf,PR55.pdf#2,PR55.pdf#2 PR55.pdf#1,gemini,"Policy excerpts
+
+[1] PR55 returns need the wooden grip.",PR55.pdf#2,1,1,1,1,1,,1,192,1,193,10351,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+108,en,I have the PearlRake. Walk me through the returns policy including limitations.,PR55.pdf,PR55.pdf#1 PR55.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,117,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+109,en,PearlRakx PR55: explain the returns restriction involving wooden grip.,PR55.pdf,PR55.pdf#2,PR55.pdf#2 PR55.pdf#1,extractive,"Policy excerpts
+
+[1] PR55 returns need the wooden grip.
+
+[2] PearlRake PR55 returns must be mailed by day 13 after pickup.",PR55.pdf#2 PR55.pdf#1,2,1,1,1,1,,0,,,,211,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+110,en,For PR55 list the main returns rule alongside its fine print.,PR55.pdf,PR55.pdf#1 PR55.pdf#2,PR55.pdf#2 PR55.pdf#1,gemini,"Policy excerpts
+
+[1] PR55 returns need the wooden grip.
+
+[2] PearlRake PR55 returns must be mailed by day 13 after pickup.",PR55.pdf#2 PR55.pdf#1,2,1,1,1,1,,1,192,3,195,817,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+111,en,Can a minor file a returns request on PR55?,PR55.pdf,,PR55.pdf#1 PR55.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,190,1,191,719,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+112,en,What tax percentage applies to PearlRake under its returns policy?,PR55.pdf,,PR55.pdf#1 PR55.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,191,1,192,7697,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+113,km,តុងរួច PR55 បង្វិលតាមប្រៃសណីយ៍ត្រូវផ្ញើឱ្យទាន់ថ្ងៃណា?,PR55.pdf,PR55.pdf#1,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,,0,0,,0,,,,89,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+114,km,PR55 បើនិយាយពីដងឈើ តើបង្វិលមានចែងអ្វីខ្លះ?,PR55.pdf,PR55.pdf#2,PR55.pdf#1 PR55.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] PR55 returns need the wooden grip.",PR55.pdf#2,1,1,1,1,1,,1,202,1,203,708,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+115,km,ខ្ញុំមានតុងរួច។ សូមរៀបរាប់គោលការណ៍បង្វិលរួមទាំងការកំណត់។,PR55.pdf,PR55.pdf#1 PR55.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,94,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+116,km,តុងរួច PR55 តើដងឈើទាក់ទងនឹងការបង្វិលដូចម្តេច?,PR55.pdf,PR55.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,51,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+117,km,ចំពោះ PR55 សូមបញ្ជាក់វិធានបង្វិល និងករណីពិសេសផង។,PR55.pdf,PR55.pdf#1 PR55.pdf#2,PR55.pdf#1 PR55.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,1,200,1,201,777,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+118,km,កុមារអាចស្នើសុំបង្វិល PR55 ដោយខ្លួនឯងទេ?,PR55.pdf,,PR55.pdf#1 PR55.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,198,1,199,1041,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+119,km,គោលការណ៍បង្វិល PR55 កំណត់ពន្ធប៉ុន្មានភាគរយ?,PR55.pdf,,PR55.pdf#1 PR55.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,201,1,202,2986,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+120,mixed,PR55 returns policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,PR55.pdf,PR55.pdf#1 PR55.pdf#2,PR55.pdf#2 PR55.pdf#1,gemini,"Policy excerpts
+
+[1] PR55 returns need the wooden grip.
+
+[2] PearlRake PR55 returns must be mailed by day 13 after pickup.",PR55.pdf#2 PR55.pdf#1,2,1,1,1,1,,1,195,3,198,881,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+121,en,Does the exchange period include the fourth weekend for KiteBell KB12?,KB12.pdf,KB12.pdf#1,KB12.pdf#1 KB12.pdf#2,gemini,"Policy excerpts
+
+[1] KiteBell KB12 exchange is limited to the first 3 weekends.",KB12.pdf#1,1,1,,0,1,,1,191,1,192,817,No conclusion on whether the fourth weekend is included,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+122,en,KB12 — what do the exchange terms say about bronze clip?,KB12.pdf,KB12.pdf#2,KB12.pdf#2 KB12.pdf#1,gemini,"Policy excerpts
+
+[1] KB12 exchange only with the bronze clip.",KB12.pdf#2,1,1,1,1,1,,1,190,1,191,854,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+123,en,I have the KiteBell. Walk me through the exchange policy including limitations.,KB12.pdf,KB12.pdf#1 KB12.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,571,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+124,en,KiteBelx KB12: explain the exchange restriction involving bronze clip.,KB12.pdf,KB12.pdf#2,KB12.pdf#2 KB12.pdf#1,gemini,"Policy excerpts
+
+[1] KB12 exchange only with the bronze clip.",KB12.pdf#2,1,1,1,1,1,,1,192,1,193,3373,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+125,en,For KB12 list the main exchange rule alongside its fine print.,KB12.pdf,KB12.pdf#1 KB12.pdf#2,KB12.pdf#1 KB12.pdf#2,gemini,"Policy excerpts
+
+[1] KiteBell KB12 exchange is limited to the first 3 weekends.
+
+[2] KB12 exchange only with the bronze clip.",KB12.pdf#1 KB12.pdf#2,2,1,1,1,1,,1,190,3,193,639,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+126,en,Can a minor file a exchange request on KB12?,KB12.pdf,,KB12.pdf#1 KB12.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,188,1,189,919,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+127,en,What tax percentage applies to KiteBell under its exchange policy?,KB12.pdf,,KB12.pdf#1 KB12.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,188,1,189,733,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+128,km,កណ្ដឹង KB12 ចុងសប្តាហ៍ទី៤អាចប្ដូរបានទេ?,KB12.pdf,KB12.pdf#1,KB12.pdf#1 KB12.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] KiteBell KB12 exchange is limited to the first 3 weekends.",KB12.pdf#1,1,1,,0,1,,1,200,1,201,435,No conclusion on whether the fourth weekend is included,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+129,km,KB12 បើនិយាយពីដង្កៀបសំរិទ្ធ តើប្ដូរមានចែងអ្វីខ្លះ?,KB12.pdf,KB12.pdf#2,KB12.pdf#1 KB12.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] KB12 exchange only with the bronze clip.",KB12.pdf#2,1,1,1,1,1,,1,204,1,205,3288,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+130,km,ខ្ញុំមានកណ្ដឹង។ សូមរៀបរាប់គោលការណ៍ប្ដូររួមទាំងការកំណត់។,KB12.pdf,KB12.pdf#1 KB12.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,151,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+131,km,កណ្ដឹង KB12 តើដង្កៀបសំរិទ្ធទាក់ទងនឹងការប្ដូរដូចម្តេច?,KB12.pdf,KB12.pdf#2,KB12.pdf#1 KB12.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] KB12 exchange only with the bronze clip.",KB12.pdf#2,1,1,1,1,1,,1,207,1,208,808,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+132,km,ចំពោះ KB12 សូមបញ្ជាក់វិធានប្ដូរ និងករណីពិសេសផង។,KB12.pdf,KB12.pdf#1 KB12.pdf#2,KB12.pdf#1 KB12.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] KiteBell KB12 exchange is limited to the first 3 weekends.
+
+[2] KB12 exchange only with the bronze clip.",KB12.pdf#1 KB12.pdf#2,2,1,1,1,1,,1,198,3,201,8693,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+133,km,កុមារអាចស្នើសុំប្ដូរ KB12 ដោយខ្លួនឯងទេ?,KB12.pdf,,KB12.pdf#1 KB12.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,196,1,197,964,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+134,km,គោលការណ៍ប្ដូរ KB12 កំណត់ពន្ធប៉ុន្មានភាគរយ?,KB12.pdf,,KB12.pdf#1 KB12.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,199,1,200,896,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+135,mixed,KB12 exchange policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,KB12.pdf,KB12.pdf#1 KB12.pdf#2,KB12.pdf#1 KB12.pdf#2,gemini,"Policy excerpts
+
+[1] KiteBell KB12 exchange is limited to the first 3 weekends.
+
+[2] KB12 exchange only with the bronze clip.",KB12.pdf#1 KB12.pdf#2,2,1,1,1,1,,1,193,3,196,954,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+136,en,Is inspection before or after the refund transfer for MistRail MR36?,MR36.pdf,MR36.pdf#1,MR36.pdf#1 MR36.pdf#2,gemini,"Policy excerpts
+
+[1] MistRail MR36 refund is by bank transfer after inspection.",MR36.pdf#1,1,1,,1,1,,1,187,1,188,625,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+137,en,MR36 — what do the refund terms say about both nozzles?,MR36.pdf,MR36.pdf#2,MR36.pdf#2 MR36.pdf#1,gemini,"Policy excerpts
+
+[1] MR36 refund requires both nozzles.",MR36.pdf#2,1,1,1,1,1,,1,186,1,187,931,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+138,en,I have the MistRail. Walk me through the refund policy including limitations.,MR36.pdf,MR36.pdf#1 MR36.pdf#2,,no-evidence,I could not verify this policy.,,0,0,0,0,0,,0,,,,56,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+139,en,MistRaix MR36: explain the refund restriction involving both nozzles.,MR36.pdf,MR36.pdf#2,MR36.pdf#2 MR36.pdf#1,gemini,"Policy excerpts
+
+[1] MR36 refund requires both nozzles.",MR36.pdf#2,1,1,1,1,1,,1,187,1,188,3023,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+140,en,For MR36 list the main refund rule alongside its fine print.,MR36.pdf,MR36.pdf#1 MR36.pdf#2,MR36.pdf#2 MR36.pdf#1,gemini,"Policy excerpts
+
+[1] MR36 refund requires both nozzles.
+
+[2] MistRail MR36 refund is by bank transfer after inspection.",MR36.pdf#2 MR36.pdf#1,2,1,1,1,1,,1,186,3,189,536,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+141,en,Can a minor file a refund request on MR36?,MR36.pdf,,MR36.pdf#1 MR36.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,184,1,185,1026,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+142,en,What tax percentage applies to MistRail under its refund policy?,MR36.pdf,,MR36.pdf#1 MR36.pdf#2,gemini,I could not verify this policy.,,0,,,,,1,1,184,1,185,836,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+143,km,ឧបករណ៍បាញ់ទឹក MR36 ពិនិត្យមុនឬក្រោយសងប្រាក់?,MR36.pdf,MR36.pdf#1,MR36.pdf#1 MR36.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] MistRail MR36 refund is by bank transfer after inspection.",MR36.pdf#1,1,1,,1,1,,1,192,1,193,735,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+144,km,MR36 បើនិយាយពីក្បាលទាំងពីរ តើសងប្រាក់មានចែងអ្វីខ្លះ?,MR36.pdf,MR36.pdf#2,MR36.pdf#1 MR36.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] MR36 refund requires both nozzles.",MR36.pdf#2,1,1,1,1,1,,1,196,1,197,861,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+145,km,ខ្ញុំមានឧបករណ៍បាញ់ទឹក។ សូមរៀបរាប់គោលការណ៍សងប្រាក់រួមទាំងការកំណត់។,MR36.pdf,MR36.pdf#1 MR36.pdf#2,,no-evidence,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,0,0,0,0,,0,,,,48,false abstention,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+146,km,ឧបករណ៍បាញ់ទឹក MR36 តើក្បាលទាំងពីរទាក់ទងនឹងការសងប្រាក់ដូចម្តេច?,MR36.pdf,MR36.pdf#2,MR36.pdf#1 MR36.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] MR36 refund requires both nozzles.",MR36.pdf#2,1,1,1,1,1,,1,200,1,201,8430,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+147,km,ចំពោះ MR36 សូមបញ្ជាក់វិធានសងប្រាក់ និងករណីពិសេសផង។,MR36.pdf,MR36.pdf#1 MR36.pdf#2,MR36.pdf#1 MR36.pdf#2,gemini,"សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖
+
+[1] MistRail MR36 refund is by bank transfer after inspection.
+
+[2] MR36 refund requires both nozzles.",MR36.pdf#1 MR36.pdf#2,2,1,1,1,1,,1,194,3,197,944,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+148,km,កុមារអាចស្នើសុំសងប្រាក់ MR36 ដោយខ្លួនឯងទេ?,MR36.pdf,,MR36.pdf#1 MR36.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,192,1,193,924,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+149,km,គោលការណ៍សងប្រាក់ MR36 កំណត់ពន្ធប៉ុន្មានភាគរយ?,MR36.pdf,,MR36.pdf#1 MR36.pdf#2,gemini,ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។,,0,,,,,1,1,195,1,196,836,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8
+150,mixed,MR36 refund policy សូមបញ្ជាក់ទាំងវិធាននិងករណីពិសេស,MR36.pdf,MR36.pdf#1 MR36.pdf#2,MR36.pdf#1 MR36.pdf#2,gemini,"Policy excerpts
+
+[1] MistRail MR36 refund is by bank transfer after inspection.
+
+[2] MR36 refund requires both nozzles.",MR36.pdf#1 MR36.pdf#2,2,1,1,1,1,,1,189,3,192,596,,97b37975b22473355f2e1a434cd454aeb8712a2d721c618d13338927b7f0c5e8

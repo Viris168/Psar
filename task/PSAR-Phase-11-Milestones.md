@@ -4,13 +4,13 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. The M3 branch passed 116 focused backend tests and 112 frontend tests, lint and production build. M2.7 awaits live acceptance. Live Redis, RabbitMQ, pgvector, embedding calibration and production policy approval remain open. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. See the [M3 acceptance run](#m3-acceptance-run) for live Docker and authenticated browser evidence. M2.7 and M3 remain open. M3.17 is deferred as of 29 December 2026. [M4.1–M4.4](#m4--prove-readiness-and-roll-out) can start independently. M4.5 and rollout remain blocked. See [handoff](task11.md#step-0-handoff).
 
 [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md) covers the live checks, service contracts, estimates and demo. The revised M2 estimate is ten working days including the private review form and integration tests.
 
 ## Delivery calendar
 
-Revised planning estimates in working days, counting from project start. These are estimates for the expanded scope, not committed dates. The parallel schedule assumes three independent workstreams and lead integration time. For one developer, follow the solo column. Reserve the final two days of M4 for fixes and retesting.
+Revised planning estimates in working days, counting from project start. These are estimates for the expanded scope, not committed dates. The parallel schedule assumes three independent workstreams and lead integration time. For one developer, follow the solo column. The original M4 window excludes the deferral. Reschedule final integration and retesting once prerequisites pass.
 
 | Milestone | Owner | Parallel days | Solo days | Ready when |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Revised planning estimates in working days, counting from project start. These a
 | M3.1–M3.13 · Hybrid retrieval, chat and controls | C + lead | 4–25 | 31–50 | Both languages pass retrieval, citation and UI checks |
 | M4 · Integration and release | Lead + A/B/C | 26–30 | 51–55 | Recovery, evaluation and store regressions pass |
 
-The parallel M3 window includes two days for C to support M2. The solo estimate is 55 working days for Phase 11. These day numbers describe the full project, not remaining effort. M1–M3 start from the same verified M0 commit. Use fakes for missing dependencies. Integrate A, then B, then C. Start M4 after all three pass their individual checks. A failed gate moves dependent dates.
+The parallel M3 window includes two days for C to support M2. The solo estimate is 55 working days for Phase 11. These day numbers describe the full project, not remaining effort. M1–M3 start from the same verified M0 commit. Use fakes for missing dependencies. Integrate A, then B, then C. Start M4.5 after all three pass their individual checks. A failed gate moves dependent dates.
 
 ## M0 · Freeze shared contracts
 
@@ -123,6 +123,77 @@ Compare keyword-only, vector-only, fused and reranked runs. Report first relevan
 
 ### M3 acceptance run
 
+**M3.17 deferred · Last live run FAILED.** [Timestamped evidence](evidence/m3.17/20261229T102037Z/final-summary.md) supersedes the connectivity blocker below. Independent quality and latency gates remain open. M3 is incomplete. Independent M4 preparation may proceed under the revised plan. Freeze RAG changes and full reruns until work resumes.
+
+| Independent measure | Last live result | Retrieval-only retest | Required |
+|---|---|---|---|
+| Recall@5, English / Khmer | 80% / 68% | 99% / 76% | ≥95% each |
+| Answer correctness, English / Khmer | 72% / 56% | Unmeasured | ≥95% each |
+| Required citation coverage | 74.5% | Unmeasured | ≥95% |
+| Gemini first meaningful SSE P95 | 6,999 ms | Unmeasured | ≤3,000 ms |
+
+**Resumption plan.** Start with 10–20 known failures covering bilingual aliases, numerical conclusions and missing citations. Measure Gemini latency separately. Expand to 50 development cases before repeating all 450 live cases and a new untouched bilingual set. Preserve the two ambiguous fixture cases in the historical score and review them separately. Verify hostile inputs, mixed orders, Khmer readability and representative load against the [unchanged gates](#rag-acceptance). Reuse compatible evidence and rerun affected checks after fixes.
+
+### Historical M3 runs
+
+The entries below describe earlier builds and superseded blockers.
+
+**M3.14–M3.17 update · 29 December 2026.** [Follow-up verification](PSAR-Phase-11-M3-Final-Acceptance.md) recorded 180 locally answered cases, 80 unsupported cases and 40 deferred for inference in a 300-case replay. M3.14–M3.16 have implementation and focused test coverage. M3.17 is blocked by Docker and provider connectivity. M3 stays open. The last live quality and latency failures remain release blockers.
+
+**December 29, 2026 · FAILED · [Acceptance record](PSAR-Phase-11-M3-Final-Acceptance.md).** The complete hybrid pipeline achieved 100% mean Recall@5 on both datasets in all three language groups. The live answer runs completed only 65 fresh and 25 original turns before quota errors. Fresh English returned full evidence in 17 of 23 completed answerable cases. Original Khmer returned it in 5 of 8. First meaningful SSE text reached 7.91 seconds at P95 in three grounded responses. The sample is too small for staging certification. Live security and recovery checks remain open. Earlier runs below are historical.
+
+**December 29, 2026 · Fresh lexical evaluation · HOLD.** The new fixture was frozen before changes (FreshPolicies.java SHA-256 `285b8b9a1d0a41ce3b6bf988db22b91b82b98db3a80f777d06388f180a814e36`). The [development baseline](evidence/phase11-m3-fresh-dev-before.csv) and [retest](evidence/phase11-m3-fresh-dev-after.csv) used two categories and 30 questions. Required-page Recall@5 improved from 20% to 100% in each language. Four missed routes per language fell to zero.
+
+[Fresh holdout results](evidence/phase11-m3-fresh-holdout.csv) use ten different two-page English warranty and exchange PDFs and ten synthetic bilingual storefront labels. The 150 distinct questions share templates within this set. None occur in the original benchmark. Standalone PostgreSQL 16 ranked keywords extracted from the PDFs. The application then checked exact evidence. All 50 English, 50 Khmer and 10 mixed answerable questions matched their expected pages. Zero of 20 unsupported questions per language had exact matches. This measures a constrained catalog with matching product labels, not unrestricted paraphrase quality, live hybrid recall or model abstention.
+
+134 focused backend checks and 112 frontend tests passed, including the original capture replay. Frontend lint and production build passed. Both Docker sockets denied access, local Ollama was unreachable and the Gemini request failed DNS lookup. The fresh Testcontainers benchmark stopped before inference. Recheck hybrid retrieval and provider behavior on a service-enabled host. Preserve the earlier acceptance thresholds. Review citation support, hostile documents, first meaningful response under load, provider costs and failures separately.
+
+**December 29, 2026 · Diagnostic replay · HOLD.** [150 replay results](evidence/phase11-m3-replay.csv). The updated retrieval path matched required pages on 50/50 English, 50/50 Khmer and 10/10 mixed questions. English Recall@5 moved from 72% to 100%, Khmer from 0% to 100% and mixed stayed at 100%. Unsupported questions with candidates dropped from 4/20 to 0/20 English and stayed at 0/20 Khmer. Empty retrieval does not measure Gemini abstention.
+
+The first replay reused the previously captured candidate lists. A second run rebuilt lexical ranks with the expanded queries in standalone PostgreSQL 16 and substituted recorded cosine scores for vector computation. All 20 pages were available in each recorded vector pool. Both runs selected the same page sets, sometimes in different order. The CSV records the second run. This is development data used during diagnosis. The small corpus and bilingual vocabulary overlap limit generalization.
+
+131 focused backend tests and 112 frontend tests passed, along with lint and the frontend build. Docker denied access and the Gemini endpoint failed DNS lookup. Live pgvector and Ollama retesting, new document families, provider authentication, answer and citation review, latency and cost remain open. The project key now takes precedence in the verification script. Key rotation and revocation have not been verified.
+
+#### Previous live run
+
+**December 28, 2026 · task11/agent-a-chat · 658be23 plus working tree changes · HOLD.** Tests used only synthetic records in isolated services. Existing database volumes were preserved. The Gemini preflight returned HTTP 403 because Google flagged the configured key as leaked. Rotate it before the next run. No Gemini answers or provider costs were measured. The 95% retrieval, answer and abstention thresholds, zero integrity violations and three-second p95 target remain in force.
+
+| Check | Observed result |
+|---|---|
+| Automated checks | 133 backend tests passed, with zero skips. 112 frontend tests passed. Lint, production build and Compose validation passed. |
+| Infrastructure | Docker Desktop, PostgreSQL 16 with pgvector 0.8.7, Redis 7 and RabbitMQ 4. Fresh schema and populated V13 upgrade through V19 passed. Testcontainers ran with Ryuk disabled after a startup timeout. |
+| Document outage | During a RabbitMQ stop, customer upload returned 403, malformed PDF 400 and admin upload 202. The outbox retained the job with no chunks. On restart, delivery succeeded on attempt three. With Ollama unavailable, four attempts led to FAILED and one dead letter, still with no chunks. |
+| Recovery with Ollama | Admin retry returned 202. Version 1 became READY with two 768-dimensional chunks. Publishing the dead letter twice produced no duplicates. A broken replacement returned 400 and left version 1 current. Version 2 replaced it. Withdrawal and two more replay deliveries left both versions withdrawn, no current version and four retained chunks. Both document and dead-letter queues drained. |
+| Worker and isolation | Real pgvector, deterministic vectors. Concurrent duplicate delivery exposed no partial version. INTERNAL candidates and direct source lookup returned nothing. Replacement failure, expired lease, superseded job, model mismatch and withdrawal replay passed. |
+| Broker and memory | Outbox broker stop/start, unroutable delivery, timeout, NACK, poison message and replay passed. Redis history, session expiry and episode deletion during broker interruption passed. |
+| Authenticated Chromium 159 | 8/8 catalog cases passed. Customer and admin × English and Khmer × 375×812 and 1440×900. Checked login, localized result, horizontal overflow, reload, logout and protected route redirect. |
+| Saved citations | Seeded owned transcripts from the two indexed pages. All eight browser combinations opened each page by keyboard and dismissed it with Escape. The owner could replay both citations. A second customer received 404. After replacement and withdrawal, stale text and references were hidden and both source reads and replay returned 404. No model selection was involved. |
+| Memory controls | Mobile customer enabled memory, corrected a seeded source-linked brand, reloaded, forgot the brand and revoked consent. PostgreSQL confirmed disabled consent and a deleted item with an empty payload. |
+| Stop and retry | Paused Docker Ollama mid-request on mobile customer chat. Stop returned 204. After unpause, Retry reused the message ID and reload showed one question and one answer. |
+| Retrieval enabled, empty corpus | Two concurrent customers, 10 English and 10 Khmer unsupported requests, all explicit abstentions with no citations. First nonblank SSE delta p95 180.7 ms and completion p95 213.3 ms overall. English 202.7/223.8 ms and Khmer 180.7/207.2 ms. This measured Spring, Redis, PostgreSQL and Ollama with no eligible evidence. No Gemini call was required. |
+| Retrieval disabled | Verified a delivered order dated December 23 for its owner, including mixed policy questions in English and Khmer. Another account received no order status. Checkout and fulfilment passed separately in the integration suite. |
+| Disabled-search timing | Two concurrent synthetic customers, ten unsupported warranty requests each. All 20 streamed explicit abstentions without citations. First nonblank SSE delta p95 was 25.7 ms overall, completion p95 45.6 ms. This path bypasses both models. |
+
+
+#### Live retrieval results
+
+[150 individual results](evidence/phase11-m3-retrieval.csv) · PolicyCases v1, ten English two-page PDFs. Each language has 50 answerable and 20 unsupported questions. Mixed has ten answerable questions. Local Docker Ollama 0.40.26 CPU build, `embeddinggemma:300m` ID `85462619ee72`, nonzero finite 768-dimensional output, truncation disabled. PDFBox 3 and JTokkit v1, 500/75 token windows. Sequential warm runs, 20 candidates per branch, RRF constant 60, top five, 0.65 floors, rewriting and reranking off in the configured path. Random document UUIDs can change tied lexical ranks. Each trial rebuilt the same corpus. These results are diagnostic after inspecting failures. Reserve new document families for independent validation.
+
+| Group | Keyword | Vector | RRF | Reranked | Default with context | Complete page sets | Retrieval p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| English | 93% | 100% | 70% | 70% | 72% | 36/50 | 262 ms |
+| Khmer | 20% | 50% | 0% | 0% | 0% | 0/50 | 210 ms |
+| Mixed | 70% | 100% | 70% | 70% | 100% | 10/10 | 403 ms |
+
+Default first relevant rank was one on all 46 complete cases. The remaining 64 answerable cases had no hits. Required page 2 was absent in 8/30 English, 30/30 Khmer and 0/10 mixed cases. Candidates appeared for 4/20 unsupported English and 0/20 unsupported Khmer questions. Retrieval p95 was 246 ms across 150 requests. Local fusion with reranking took 0.291 ms p95. Neither measures time to a grounded model answer.
+
+- The optional lexical fallback recovered 50/50 English, 10/50 Khmer and 10/10 mixed page sets. It returned candidates on 8/20 unsupported English and 0/20 unsupported Khmer cases. Overall retrieval p95 was 242 ms. Keep it off. Candidate matches alone do not establish correct abstention.
+- A separate [EmbeddingGemma prompt trial](https://huggingface.co/google/embeddinggemma-300m) used the search-result query and untitled document prefixes. The first attempt hit an embedding error after 109 rows. The harness now captures the same candidate list used in the measured search instead of embedding again for scoring. The complete rerun scored 74% English, 0% Khmer and 40% mixed, with 226 ms overall retrieval p95. The prefixes were not adopted.
+
+**Blockers.** Both primary languages fail the default retrieval gate. Khmer vector-only recall is 50% even before the floor. Validate bilingual indexing or query translation on separate development documents. Repeat with a valid Gemini key for supported conclusions, correct exceptions, hostile instructions, unsupported requests, fabricated citations, loaded first meaningful text, completion, tokens and cost against an agreed budget. No provider failure is an abstention. At that time all M4 work was on hold.
+
+#### Earlier runs
+
 **December 28, 2026 · e7af6ed · Partial verification.** Both Docker sockets denied access on retry, the Gemini endpoint timed out and no running PSAR or Ollama service was reachable. No hybrid quality or latency measurements were produced.
 
 | Check | Result | Scope |
@@ -150,15 +221,17 @@ A keyword hit on an unsupported question measures candidate matching only. It do
 
 ## M4 · Prove readiness and roll out
 
-| Day within M4 | Deliverable | Required evidence |
-|---|---|---|
-| 1 | Integrated build | Run the [full walkthrough](task11.md#end-to-end-walkthrough) with real services and controlled providers |
-| 2 | Quality and cost report | Record tool accuracy, supported policy answers, first visible response p95, tokens and cost by language, model and sample size |
-| 3 | Recovery rehearsal | Interrupt provider, broker, worker and Redis. Verify JSONB recall during broker downtime and replay a deleted episode job. Disable AI and verify checkout, payments, staff orders and dashboard |
-| 4 | Fixes and regression | Rerun affected checks and full suites. Attach results to the tested commit |
-| 5 | Release decision | Review evidence, document rollback and update phase status only on approval |
+**Independent preparation.** Start with M4.1. M4.2–M4.4 can proceed separately where their services are available. Use the [verification checklist](task11.md#m4-verification) with synthetic data, controlled providers and RAG disabled. Run focused tests only. Save results per task without repeating the live benchmark.
 
-Run from the repository root.
+| Step | Scope | Evidence needed |
+|---|---|---|
+| M4.1 | M2.7 and bilingual business tools | Compare order and manager answers with real services, deny foreign access and verify exactly one audited purchase under concurrent confirmation |
+| M4.2 | Chat and memory recovery | Reload across languages, interrupt streams, expire Redis and prove revoked memory stays deleted after replay |
+| M4.3 | Store resilience | Exercise controlled outages and AI-off checkout, sandbox payments, staff orders and dashboard. Verify recovery and no duplicate writes |
+| M4.4 | Release preparation | Prepare rollback and monitoring instructions, cost limits and an evidence table by language, provider and revision |
+| M4.5 | **Blocked** · Integrated acceptance and release decision | Require M0–M3 acceptance including M2.7 and M3.17, plus M4.1–M4.4 evidence. Run the [full walkthrough](task11.md#end-to-end-walkthrough), bilingual staging evaluation, service outage and rollback rehearsals, load checks and full regression. Review results before approving rollout |
+
+Run the full suites from the repository root during M4.5.
 
 ```sh
 (cd backend && ./mvnw test && ./mvnw verify)
@@ -180,16 +253,19 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M0 | `3515c52` · 10 offline tests passed · 13 Docker checks blocked at setup | Verification and approval pending |
 | M1.1–M1.2 | Chat branch `7183965` and `183e5e3` · 56 focused tests passed at M1.2 | Offline checks passed |
 | M1.3 | 61 focused tests passed, including retry races and disconnect. PostgreSQL 16 standalone restart and V15 checked separately. | Offline checks passed |
-| M1.4 | Offline history checks and PostgreSQL 16 query checks passed. [Live Redis and PostgreSQL test](task11.md#m14--conversation-history-cache) pending Docker access | In progress |
-| M1.5 | Bilingual laptop search, stale updates, role changes and read-only proposal recovery tested offline. [Live Redis race and expiry checks](task11.md#m15--structured-session-state) pending Docker access | In progress |
+| M1.4 | Offline history checks and PostgreSQL 16 query checks passed. [Live Redis and PostgreSQL test](task11.md#m14--conversation-history-cache) passed | In progress |
+| M1.5 | Bilingual laptop search, stale updates, role changes and read-only proposal recovery tested offline. [Live Redis race and expiry checks](task11.md#m15--structured-session-state) passed | In progress |
 | M1.6 | JSONB migration, correction, expiry, one-turn override, isolation and deletion checked | Passed offline |
 | M1.7 | V18 lifecycle SQL checked on PostgreSQL 16 with a substitute vector column. Real ranking and model calibration remain open | In progress |
 | M1.8 | Packaged v2 and v1 rollback, unknown releases, workflow restrictions and stale state tested | Passed offline |
-| M1.9 | Prompt budgets, redacted embedding requests, replay after deletion and bilingual controls tested. Live broker rehearsal pending | In progress |
-| M2 | December 27, 2026 · Local tests, lint and build passed. Three integration tests blocked at Docker startup | Live acceptance open |
-| M3.1–M3.5 | PDF and access tests passed. PostgreSQL 16 rehearsal used scalar similarity. Docker blocked the pgvector and migration tests. | In progress |
+| M1.9 | Prompt budgets, redacted embedding requests, replay after deletion and bilingual controls tested. Episode delivery and replay tested with RabbitMQ | In progress |
+| M2 | M2DeliveryTest, catalog lookup and checkout passed in the M3 run | Live acceptance open |
+| M3.1–M3.5 | PDF, role, migration, pgvector and concurrent worker checks passed. | In progress |
 | M3.6–M3.10 | Offline ranking, original excerpts, citation replay and mixed order routing tested. Bilingual model validation remains open. | In progress |
-| M3.11–M3.13 | UI tests and synthetic evaluation harness available. Docker and Ollama trials, UI walkthrough, held-out results, load report and outage rehearsal remain open. | In progress |
-| M4 | Tested commit, suite results, evaluation report and rollback rehearsal | Pending |
+| M3.11–M3.13 | Authenticated chat checks passed. See [remaining gates](#m3-acceptance-run). | In progress |
+| M3.14–M3.16 | Local selection, retrieval options and provider controls | Implemented |
+| M3.17 | [Latest failed live run](#m3-acceptance-run) | Deferred, release blocked |
+| M4.1–M4.4 | Scoped reports and rollback instructions | Ready to start independently |
+| M4.5 | Tested commit, suite results, evaluation report and rollback rehearsal | Blocked by open acceptance gates |
 
 After M4 passes, update README.md, architecture.md and CLAUDE.md together and hand off to Phase 12 testing.

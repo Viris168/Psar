@@ -1,0 +1,160 @@
+package com.psar.ai.service.rag;
+
+import com.psar.catalog.dto.response.CategoryTreeResponse;
+import java.text.Normalizer;
+import java.util.*;
+import java.util.regex.Pattern;
+
+/** Bilingual storefront terms for lexical retrieval. No document IDs, policy values or page labels. */
+public final class PolicyVocabulary {
+    private PolicyVocabulary() {}
+
+    // Whole tokens in English. Khmer product names often touch the surrounding words.
+    private record Concept(Set<String> words, Pattern pattern, boolean catalog) {
+        Concept(String words, String khmer) { this(Set.of(words.split(" ")), Pattern.compile(khmer),false); }
+
+        boolean present(Set<String> tokens, String text) {
+            return (!catalog && !Collections.disjoint(tokens, words)) || pattern.matcher(text).find();
+        }
+    }
+
+    // A mixed-case trade name can be a literal identifier even without a catalog entry.
+    // Require an internal lower-to-upper transition and a full token, never a substring.
+    private static final Pattern TRADE_NAME = Pattern.compile(
+            "(?<![a-zA-Z0-9.-])[a-zA-Z]*[a-z][A-Z][a-zA-Z]+(?![a-zA-Z0-9-]|[.][a-zA-Z0-9])");
+
+    private static final List<Concept> PRODUCTS = List.of(
+            new Concept("laptop laptops notebook notebooks", "កុំព្យូទ័រយួរដៃ|ឡេបថប"),
+            new Concept("phone phones smartphone smartphones", "ទូរស័ព្ទ"),
+            new Concept("tablet tablets", "ថេប្លេត"),
+            new Concept("headphone headphones earphones headset headsets", "កាស(?!ែត)"),
+            new Concept("camera cameras", "ម៉ាស៊ីនថត|កាមេរ៉ា"),
+            new Concept("monitor monitors", "អេក្រង់"),
+            new Concept("keyboard keyboards", "ក្ដារចុច|ក្តារចុច"),
+            new Concept("printer printers", "ម៉ាស៊ីនបោះពុម្ព"),
+            new Concept("charger chargers", "ឆ្នាំងសាក"),
+            new Concept("watch watches smartwatch smartwatches", "នាឡិកាដៃ"),
+            new Concept("bike bikes bicycle bicycles", "(?<!ម៉ូតូ)កង់"),
+            new Concept("desk desks", "(?<!វត្)តុ(?!ក្កតា)"),
+            new Concept("chair chairs", "កៅអី"),
+            new Concept("fan fans", "កង្ហារ"),
+            new Concept("refrigerator refrigerators fridge fridges", "ទូទឹកកក"),
+            new Concept("shoe shoes", "ស្បែកជើង"),
+            new Concept("backpack backpacks", "កាបូបស្ពាយ"));
+
+    /** Only a fixed public vocabulary term may leave the order tool. */
+    public static Optional<String> publicProduct(String name) {
+        if (name==null) return Optional.empty();
+        var tokens=new HashSet<>(PolicyText.terms(name));
+        var matches=PRODUCTS.stream().filter(c->c.present(tokens,name)).toList();
+        if (matches.size()!=1) return Optional.empty();
+        return matches.getFirst().words().stream().sorted().findFirst();
+    }
+
+    private static final List<Concept> TOPICS = List.of(
+            new Concept("return returns returning returned", "បង្វិល(?!ប្រាក់)|ប្រគល់ត្រឡប់"),
+            new Concept("warranty warranties guarantee guarantees", "ធានា"),
+            new Concept("refund refunds refunded", "សងប្រាក់|បង្វិលប្រាក់"),
+            new Concept("exchange exchanges exchanging replacement", "ដូរទំនិញ|ប្តូរ|ប្ដូរ"),
+            new Concept("shipping", "គោលការណ៍ដឹកជញ្ជូន|វិធានដឹកជញ្ជូន"),
+            new Concept("carrier carriers courier couriers pickup collection", "ក្រុមហ៊ុន.{0,32}ទទួលយក|ក្រុមហ៊ុនដឹកជញ្ជូន"),
+            new Concept("fee fees cost costs charge charges", "ថ្លៃ|ចំណាយ"));
+
+    record Match(Set<String> codes, List<Concept> products, List<Concept> topics) {
+        boolean scoped() {
+            return (!codes.isEmpty() || !products.isEmpty()) && !topics.isEmpty();
+        }
+
+        List<String> expand(List<String> original) {
+            if (!scoped()) return original;
+            var expanded = new LinkedHashSet<>(original);
+            for (var product : products) expanded.addAll(product.words());
+            for (var topic : topics) expanded.addAll(topic.words());
+            return expanded.size() <= 256 ? List.copyOf(expanded) : original;
+        }
+
+        // A related page is insufficient for a compound request. Verify coverage
+        // after expansion so neighbouring exception pages can supply missing terms.
+        boolean coversRequest(List<Retriever.Passage> passages) {
+            if (!scoped() || passages.isEmpty()) return true;
+            return !evidence(passages).isEmpty();
+        }
+
+        // A question about two rules may require two pages. Never assemble a
+        // match from different policies, unrelated chunks or document versions.
+        List<Retriever.Passage> evidence(List<Retriever.Passage> pool) {
+            if (!scoped()) return List.of();
+            var result=new LinkedHashSet<Retriever.Passage>();
+            for (var page:pool) {
+                if (supports(page.text())) result.add(page);
+            }
+            if (result.isEmpty() && topics.size()>1) {
+                for (var page:pool) for (var next:pool) {
+                    if (page.source().documentId().equals(next.source().documentId())
+                            && next.source().chunkIndex()==page.source().chunkIndex()+1
+                            && supports(page.text()+"\n"+next.text())) {
+                        result.add(page);
+                        result.add(next);
+                        return List.copyOf(result);
+                    }
+                }
+            }
+            return result.stream().limit(5).toList();
+        }
+
+        boolean supports(String passage) {
+            String text = Normalizer.normalize(passage, Normalizer.Form.NFC);
+            var tokens = new HashSet<>(PolicyText.terms(text));
+            return tokens.containsAll(codes)
+                    && products.stream().allMatch(c -> c.present(tokens, text))
+                    && topics.stream().allMatch(c -> c.present(tokens, text));
+        }
+    }
+
+    static Match match(String query, List<String> terms) {
+        return match(query,terms,List.of());
+    }
+
+    static Match match(String query, List<String> terms, List<CategoryTreeResponse> categories) {
+        var tokens = new HashSet<>(terms);
+        String text = Normalizer.normalize(query, Normalizer.Form.NFC);
+        var codes = new HashSet<String>();
+        for (String code : PolicyText.codes(terms)) {
+            if (code.matches(".*[a-z].*")) codes.add(code);
+        }
+        var products=PRODUCTS.stream().filter(c -> c.present(tokens,text)).toList();
+        if (products.isEmpty()) {
+            var labels=new ArrayList<CategoryTreeResponse>();
+            for (var root:categories) {
+                labels.add(root);
+                labels.addAll(root.children());
+            }
+            // Treat catalog values as literal text. Prefer a specific label over
+            // a shorter parent label embedded within the same Khmer word.
+            var matches=new TreeMap<Integer,List<Concept>>();
+            for (var label:labels) {
+                String en=Normalizer.normalize(label.name().strip(),Normalizer.Form.NFC);
+                String km=label.nameKh()==null?"":Normalizer.normalize(label.nameKh().strip(),Normalizer.Form.NFC);
+                if (en.length()<2) continue;
+                String regex="(?iu)(?<![a-z0-9])"+Pattern.quote(en)+"(?![a-z0-9])";
+                if (km.length()>=2) regex+="|"+Pattern.quote(km);
+                var pattern=Pattern.compile(regex);
+                var found=pattern.matcher(text);
+                if (!found.find()) continue;
+                var words=Set.copyOf(PolicyText.terms(en));
+                matches.computeIfAbsent(found.group().length(),n->new ArrayList<>())
+                        .add(new Concept(words,pattern,true));
+            }
+            if (!matches.isEmpty()) products=List.copyOf(matches.lastEntry().getValue());
+        }
+        if (products.isEmpty() && codes.isEmpty()) {
+            var names=TRADE_NAME.matcher(text);
+            while (names.find()) {
+                String name=names.group().toLowerCase(Locale.ROOT);
+                if (name.length()>=4 && tokens.contains(name)
+                        && TOPICS.stream().noneMatch(topic->topic.words().contains(name))) codes.add(name);
+            }
+        }
+        return new Match(codes,products,TOPICS.stream().filter(c -> c.present(tokens,text)).toList());
+    }
+}

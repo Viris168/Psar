@@ -1,6 +1,9 @@
 package com.psar.ai.config;
 
 import com.google.genai.Client;
+import com.google.genai.types.HttpOptions;
+import com.google.genai.types.HttpRetryOptions;
+import org.springframework.retry.support.RetryTemplate;
 import com.psar.ai.service.chat.ChatProvider;
 import com.psar.ai.service.chat.TurnBudget;
 import org.springframework.ai.model.tool.ToolCallingManager;
@@ -28,13 +31,20 @@ class ChatProviderConfig {
     @Bean(destroyMethod = "close")
     @ConditionalOnProperty(prefix = "app.ai", name = "provider", havingValue = "gemini", matchIfMissing = true)
     Client geminiClient(AiProperties settings) {
-        return Client.builder().apiKey(settings.geminiApiKey()).build();
+        // A quota or authentication failure must reach the caller immediately.
+        return Client.builder().apiKey(settings.geminiApiKey()).httpOptions(geminiHttp(settings)).build();
+    }
+
+    static HttpOptions geminiHttp(AiProperties settings) {
+        return HttpOptions.builder().timeout(Math.toIntExact(settings.timeout().toMillis()))
+                .retryOptions(HttpRetryOptions.builder().attempts(1)).build();
     }
 
     @Bean
     @ConditionalOnProperty(prefix = "app.ai", name = "provider", havingValue = "gemini", matchIfMissing = true)
     ChatModel geminiChat(AiProperties settings, Client client, ToolCallingManager tools) {
         return GoogleGenAiChatModel.builder().genAiClient(client)
+                .retryTemplate(RetryTemplate.builder().maxAttempts(1).build())
                 .toolCallingManager(tools)
                 .defaultOptions(GoogleGenAiChatOptions.builder().model(settings.chatModel())
                         .maxOutputTokens(settings.maxOutputTokens()).build()).build();
@@ -53,7 +63,7 @@ class ChatProviderConfig {
     @Bean
     ChatProvider chatProvider(ChatModel model, AiProperties settings) {
         var client = ChatClient.builder(model).build();
-        return (messages, delta) -> {
+        ChatProvider delegate = (messages, delta) -> {
             var tools = new TurnBudget.Tools(settings);
             try {
                 client.prompt().messages(messages).toolContext(Map.of(BoundedToolCallingManager.BUDGET, tools))
@@ -63,5 +73,8 @@ class ChatProviderConfig {
                 tools.close();
             }
         };
+        return settings.provider()==AiProperties.Provider.GEMINI
+                ? new ProviderGuard(java.time.Clock.systemUTC(),settings.requestsPerMinute()).wrap(delegate)
+                : delegate;
     }
 }

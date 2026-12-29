@@ -1,0 +1,12 @@
+{"group": "own", "first": 1942.6, "complete": 1997.5, "status": "done", "pages": [1, 2], "verified": true, "abstained": false}
+own delivery date True order number True
+{"group": "follow", "first": 898.4, "complete": 919.6, "status": "done", "pages": [1, 2], "verified": true, "abstained": false}
+follow delivery date True order number True
+{"group": "km", "first": 1945.5, "complete": 2014.5, "status": "done", "pages": [1, 2], "verified": true, "abstained": false}
+km delivery date True order number True
+{"group": "other", "first": 151.2, "complete": 216.8, "status": "done", "pages": [], "verified": false, "abstained": true}
+other delivery date False order number False
+{"group": "missing", "first": 1265.5, "complete": 1310.8, "status": "done", "pages": [], "verified": false, "abstained": true}
+missing delivery date False order number False
+{"group": "ambiguous", "first": 235.7, "complete": 337.2, "status": "done", "pages": [], "verified": false, "abstained": true}
+ambiguous delivery date False order number False

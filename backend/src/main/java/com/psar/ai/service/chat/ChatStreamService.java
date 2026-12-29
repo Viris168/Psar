@@ -152,12 +152,14 @@ public class ChatStreamService {
         private PolicyAnswers.Answer mixed(OrderQuestion request, PolicyAnswers service, ChatProvider provider) {
             boolean km = turn.input().language().equals("km");
             String fact = km ? "សូមបញ្ជាក់លេខសម្គាល់ការបញ្ជាទិញ។" : "Please specify one order ID to check its status.";
+            String topic=request.topic();
             UUID id = request.followUp() ? conversations.previousOrder(turn) : request.order();
             if (id != null) {
                 new TurnBudget.Tools(settings).claim(1);
                 try {
-                    fact = tools.answer(turn.actor(),new StoreTools.Request(Actor.Capability.OWN_ORDERS,
-                            id.toString(),null),turn.input().language());
+                    var owned=tools.ownedOrder(turn.actor(),id);
+                    fact=owned.summary();
+                    if (owned.publicProduct().isPresent()) topic+=" "+owned.publicProduct().get();
                 } catch (com.psar.common.exception.ForbiddenException denied) {
                     throw denied;
                 } catch (RuntimeException unavailable) {
@@ -170,7 +172,7 @@ public class ChatStreamService {
                     : "I could not verify the policy.",java.util.List.of());
             if (service != null) {
                 try {
-                    var retrieved = service.answer(turn,request.topic(),provider);
+                    var retrieved = service.answer(turn,topic,provider);
                     if (TurnBudget.tokens(fact + "\n\n" + retrieved.text()) <= settings.maxOutputTokens())
                         answer = retrieved;
                 } catch (ApiException denied) {
@@ -195,6 +197,11 @@ public class ChatStreamService {
                 if (order != null) {
                     policy = mixed(order,service,provider);
                     if (!policy.citations().isEmpty()) service.check(turn.actor(),policy.citations());
+                    delta(policy.text());
+                } else if (tool == null && service == null && PolicyAnswers.isPolicyQuestion(turn.input().text())) {
+                    // Disabling retrieval must not route policy questions to ungrounded chat.
+                    conversations.checkAccess(turn.actor());
+                    policy = PolicyAnswers.unsupported(turn);
                     delta(policy.text());
                 } else if (query != null) {
                     conversations.checkAccess(turn.actor());

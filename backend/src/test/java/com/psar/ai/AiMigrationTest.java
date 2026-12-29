@@ -83,6 +83,19 @@ class AiMigrationTest {
                     .isInstanceOf(DataIntegrityViolationException.class);
             assertThat(jdbc.queryForObject("select vector_dims(embedding) from vector_store where document_id=?",
                     Integer.class, doc)).isEqualTo(768);
+
+            var publication = Flyway.configure().dataSource(db).target("19").load();
+            assertThat(publication.migrate().migrationsExecuted).isEqualTo(2);
+            assertThat(publication.migrate().migrationsExecuted).isZero();
+            assertThat(jdbc.queryForObject("""
+                    select v.terms @@ to_tsquery('simple','demo') and vector_dims(v.embedding)=768
+                      and d.pipeline is null and not d.is_current
+                    from vector_store v join documents d on d.id=v.document_id where d.id=?
+                    """, Boolean.class, doc)).isTrue();
+            assertThat(jdbc.queryForObject("""
+                    select count(*) from pg_indexes where tablename='vector_store'
+                      and indexname in ('idx_policy_terms','idx_policy_codes') and indexdef like '%USING gin%'
+                    """, Integer.class)).isEqualTo(2);
         }
     }
 }

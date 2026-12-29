@@ -20,11 +20,26 @@ class PolicyEmbeddings implements Retriever.Embeddings {
     private final ObjectMapper mapper;
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(1)).build();
 
+    @org.springframework.beans.factory.annotation.Value("${app.ai.rag.warmup:false}")
+    private boolean warmup;
+
+    @org.springframework.context.event.EventListener(org.springframework.boot.context.event.ApplicationReadyEvent.class)
+    void warm() {
+        if (!warmup) return;
+        Thread.startVirtualThread(()->{
+            try { vector(embed("Public store policy")); }
+            catch (RuntimeException unavailable) {
+                System.getLogger(getClass().getName()).log(System.Logger.Level.WARNING,"Policy embedding warmup unavailable");
+            }
+        });
+    }
+
     @Override public float[] embed(String text) {
         try {
             var json = mapper.writeValueAsString(Map.of("model",ai.embeddingModel(),"input",text,"truncate",false));
+            Duration timeout = ai.timeout().compareTo(Duration.ofSeconds(15)) < 0 ? ai.timeout() : Duration.ofSeconds(15);
             var request = HttpRequest.newBuilder(ai.ollamaBaseUrl().resolve("/api/embed"))
-                    .timeout(Duration.ofSeconds(5)).header("Content-Type","application/json")
+                    .timeout(timeout).header("Content-Type","application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(json)).build();
             var response = http.send(request,HttpResponse.BodyHandlers.ofString());
             if (response.statusCode()!=200) throw new IllegalStateException("Embedding unavailable");

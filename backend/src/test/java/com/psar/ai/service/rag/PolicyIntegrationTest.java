@@ -20,14 +20,19 @@ import org.testcontainers.utility.DockerImageName;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class PolicyIntegrationTest {
     @Test void publishReplayFailReplaceAndWithdraw(@TempDir Path folder) throws Exception {
-        try (var postgres=new PostgreSQLContainer<>(
+        try (var redis=new org.testcontainers.containers.GenericContainer<>("redis:7-alpine").withExposedPorts(6379);
+             var postgres=new PostgreSQLContainer<>(
                 DockerImageName.parse("pgvector/pgvector:pg16").asCompatibleSubstituteFor("postgres"))) {
+            redis.start();
             postgres.start();
             var db=new DriverManagerDataSource(postgres.getJdbcUrl(),postgres.getUsername(),postgres.getPassword());
             Flyway.configure().dataSource(db).load().migrate();
@@ -44,12 +49,84 @@ class PolicyIntegrationTest {
             float[] vector=new float[768];
             vector[0]=1;
             var worker=new PolicyWorker(docs,mapper,jdbc,s->vector,ai,tx);
-            var search=new HybridRetriever(new NamedParameterJdbcTemplate(jdbc),i->admin,s->vector,ai);
+            var catalog=mock(com.psar.catalog.service.CategoryService.class);
+            var calls=new java.util.concurrent.atomic.AtomicInteger();
+            var search=new HybridRetriever(new NamedParameterJdbcTemplate(jdbc),i->admin,
+                    s->{ calls.incrementAndGet(); return vector; },ai,catalog);
             var v1=docs.upload(user,upload("Seven days"),"PUBLIC",null);
             long one=job(jdbc,v1.id());
             assertThat(search.search(admin,"return policy")).isEmpty();
+            // Keep one worker inside the external call while another receives the same event.
+            var claimed=new CountDownLatch(1);
+            var release=new CountDownLatch(1);
+            var slow=new PolicyWorker(docs,mapper,jdbc,text->{
+                claimed.countDown();
+                try {
+                    if (!release.await(10,TimeUnit.SECONDS)) throw new IllegalStateException("Worker timed out");
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException(e);
+                }
+                return vector;
+            },ai,tx);
+            try (var pool=Executors.newSingleThreadExecutor()) {
+                var first=pool.submit(()->slow.process(one));
+                try {
+                    assertThat(claimed.await(10,TimeUnit.SECONDS)).isTrue();
+                    worker.process(one);
+                    assertThat(search.search(admin,"return policy")).isEmpty();
+                } finally {
+                    release.countDown();
+                }
+                first.get(10,TimeUnit.SECONDS);
+            }
             worker.process(one);
-            worker.process(one);
+            var ref=search.search(admin,"return policy").getFirst().source();
+            ReflectionTestUtils.setField(search,"parallel",true);
+            assertThat(search.search(admin,"return policy").getFirst().source()).isEqualTo(ref);
+            ReflectionTestUtils.setField(search,"parallel",false);
+            var store=new com.psar.ai.service.memory.MemoryCache.Redis(redis.getHost(),redis.getFirstMappedPort());
+            search.configureCache(store,mapper,true);
+            String query="return policy";
+            String key=PolicyCache.key(admin,ai.embeddingModel(),query);
+            var expected=search.search(admin,query);
+            int cold=calls.get();
+            try (var client=new redis.clients.jedis.Jedis(redis.getHost(),redis.getFirstMappedPort())) {
+                assertThat(client.ttl(key+":embedding")).isPositive();
+                assertThat(client.keys(key+":refs:*")).hasSize(1);
+                assertThat(search.search(admin,query)).isEqualTo(expected);
+                assertThat(calls.get()).isEqualTo(cold);
+                assertThatThrownBy(()->search.search(new Actor(user,Actor.Role.STAFF),query))
+                        .isInstanceOf(com.psar.common.exception.ForbiddenException.class);
+                assertThatThrownBy(()->search.search(new Actor(user+1,Actor.Role.ADMIN),query))
+                        .isInstanceOf(com.psar.common.exception.ForbiddenException.class);
+                when(catalog.activeTree()).thenReturn(java.util.List.of(
+                        new com.psar.catalog.dto.response.CategoryTreeResponse("N","Notebook","",null,java.util.List.of())));
+                assertThat(search.search(admin,query)).isEqualTo(expected);
+                assertThat(client.keys(key+":refs:*")).hasSize(2);
+                assertThat(calls.get()).isEqualTo(cold);
+                for (String k:client.keys(key+"*")) client.setex(k,10,"{broken");
+                assertThat(search.search(admin,query)).isEqualTo(expected);
+                assertThat(calls.get()).isEqualTo(cold+1);
+                for (String k:client.keys(key+"*")) client.expire(k,0);
+                try (var pool=Executors.newVirtualThreadPerTaskExecutor()) {
+                    var requests=java.util.stream.IntStream.range(0,6)
+                            .mapToObj(i->pool.submit(()->search.search(admin,query))).toList();
+                    for (var request:requests) assertThat(request.get()).isEqualTo(expected);
+                }
+                assertThat(calls.get()).isGreaterThan(cold+1);
+            }
+            redis.stop();
+            assertThat(search.search(admin,query)).isEqualTo(expected);
+            redis.start();
+            search.configureCache(new com.psar.ai.service.memory.MemoryCache.Redis(
+                    redis.getHost(),redis.getFirstMappedPort()),mapper,true);
+            assertThat(search.search(admin,query)).isEqualTo(expected);
+            jdbc.update("update documents set audience='INTERNAL' where id=?",v1.id());
+            assertThat(search.search(admin,query)).isEmpty();
+            assertThat(search.candidates(admin,"return policy",PolicyText.terms("return policy"))).isEmpty();
+            assertThat(search.passage(ref)).isEmpty();
+            jdbc.update("update documents set audience='PUBLIC' where id=?",v1.id());
             assertThat(search.search(admin,"return policy")).singleElement()
                     .satisfies(p->assertThat(p.text()).contains("Seven days"));
             var v2=docs.upload(user,upload("Fourteen days"),"PUBLIC",v1.id());
@@ -71,9 +148,15 @@ class PolicyIntegrationTest {
             worker.process(stale);
             assertThat(jdbc.queryForObject("select error_code from documents where id=?",String.class,old.id())).isEqualTo("SUPERSEDED");
             assertThat(search.search(admin,"return policy").getFirst().text()).contains("Twenty days");
+            var mismatch=docs.upload(user,upload("Wrong model"),"PUBLIC",latest.id());
             when(ai.embeddingModel()).thenReturn("other-model");
+            worker.process(job(jdbc,mismatch.id()));
+            assertThat(jdbc.queryForObject("select error_code from documents where id=?",String.class,mismatch.id()))
+                    .isEqualTo("MODEL_CHANGED");
             assertThat(search.search(admin,"return policy")).isEmpty();
             when(ai.embeddingModel()).thenReturn("fixture");
+            assertThat(search.passage(ref)).isEmpty();
+            assertThat(search.search(admin,"return policy").getFirst().source().documentId()).isEqualTo(latest.id());
             var queued=docs.upload(user,upload("Still queued"),"PUBLIC",latest.id());
             docs.withdraw(user,latest.id());
             worker.process(job(jdbc,queued.id()));

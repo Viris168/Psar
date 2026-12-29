@@ -29,7 +29,7 @@ Week 24 was the original chatbot target. Use the [revised estimates](PSAR-Phase-
 | M3.1–M3.13 — Hybrid retrieval and chat UI | C + lead | Both languages pass retrieval and citation checks. Both interfaces enforce ownership. Partial versions stay hidden. |
 | M4 — Integration and demo | Lead + A/B/C | Complete the bilingual walkthrough with real application services, test isolation and recovery, run regressions and document rollout. |
 
-M1–M3 start in parallel after M0. Integrate **A → B → C**. M4 requires all three.
+M1–M3 start in parallel after M0. Integrate **A → B → C**. M4.1–M4.4 may proceed independently. M4.5 requires all three to pass.
 
 ## How the work is split
 
@@ -460,10 +460,14 @@ Implement [the combined RAG design](../phase-11-architecture.md#5-document-publi
 
 ### M3 backend preview
 
+**December 29 · M3 failed acceptance.** See [live results, reproduction and outstanding gates](PSAR-Phase-11-M3-Final-Acceptance.md). The full retrieval runs cover both datasets. HTTP 429 interrupted the live answers at fresh case 66 and original case 26. Provider errors and missing rows are excluded from abstention counts. Keep M3 open.
+
+Run only one live benchmark at a time with other API traffic paused. The benchmark now spaces provider calls and archives prior JSONL captures. Use `-Dpolicy.dev=true` on PolicyBenchmarkIT for development. The additional no-catalog diagnostics use `-Dpolicy.retrievalOnly=true` and one of `-Dpolicy.fixture=alias-dev`, `independent` or `blind`. Preserve the frozen questions and keep answer gates separate from retrieval-only scores.
+
 The chat branch includes M3.1–M3.12 and the M3.13 evaluation harness. Unchecked tasks below track full acceptance. No model or broker runs during the offline tests.
 
 1. On an isolated development database, apply Flyway through V19. Use PostgreSQL 16 with pgvector, RabbitMQ and a reachable Ollama server. Set `AI_ENABLED=true`, `AI_RAG_ENABLED=true`, `APP_MESSAGING_ENABLED=true`, `AI_PROVIDER=gemini` and export `GEMINI_API_KEY` to the backend and benchmark only. The Compose defaults are `gemini-3.5-flash-lite` and `embeddinggemma:300m`. Run `docker compose --profile rag up -d --wait ollama` followed by `docker compose --profile rag run --rm ollama-init` before starting the backend. Keep Ollama running during indexing and retrieval. The embedding adapter always calls Ollama. Chat uses the configured provider. Use synthetic policies only.
-2. Upload one text PDF as ADMIN with multipart fields `file` and `audience=PUBLIC`. The worker needs access to the same private POSIX directory as the API. Compose uses the policy-data volume. Local runs default to `~/.psar/policies`. The file and database require coordinated backup and cleanup. Keep the scheduler and outbox relay running. Poll the admin list until READY.
+2. Upload one PDF with extractable text on every page as ADMIN with multipart fields `file` and `audience=PUBLIC`. The worker needs access to the same private POSIX directory as the API. Compose uses the policy-data volume. Local runs default to `~/.psar/policies`. The file and database require coordinated backup and cleanup. Keep the scheduler and outbox relay running. Poll the admin list until READY.
 3. Ask “What is the return policy?” or “គោលការណ៍បង្វិលទំនិញ” through the existing chat POST. Supported policy phrases route to search after M2 command matching. The model selects passage numbers. The server returns labeled original excerpts and citation events, or an insufficient-evidence message. The excerpt stays in the PDF language. Use the saved assistant message UUID for source access. Withdraw the version and retry history, replay and source access.
 4. Run `./mvnw test -Dtest=PolicyTest,ChatControllerTest` from backend. With Docker available run `./mvnw test -Dtest=PolicyIntegrationTest,AiMigrationTest`. The publication test uses real pgvector and deterministic vectors, invokes the worker directly and does not certify broker delivery.
 
@@ -474,9 +478,19 @@ The chat branch includes M3.1–M3.12 and the M3.13 evaluation harness. Unchecke
 - **M3.10** Ask “Can I return order <UUID>?” or follow up immediately after a single order lookup. The server checks ownership through M2 and searches a predefined policy topic separately. It can show either verified part when the other is unavailable. It does not decide eligibility or authorize a refund.
 - **M3.11** Sign in and open `/chat` or use `/admin/chat` for staff, managers and admins. Test English and Khmer streaming, history, source excerpts, stop, retry, approval and logout. Customer order details can prefill a returns question.
 - **M3.12** Use the chat memory panel to manage consent and saved preferences. ADMIN can upload, replace, retry and withdraw public PDFs at `/admin/documents`. Administrative changes are audited.
-- **M3.13** Run `./scripts/verify-phase11-m3.sh` from the chat worktree with dependencies installed, Docker available and `GEMINI_API_KEY` exported in the shell. The script starts Ollama, pulls the embedding model, checks 768-dimensional output and uses the application Gemini client for passage selection. Synthetic questions and candidate excerpts go to Gemini and may incur API charges. Export any model or threshold overrides in the shell for both Compose and Maven. The benchmark indexes ten synthetic English PDFs directly through the worker. Each language has 50 answerable and 20 unanswerable questions. Ten additional mixed-language cases are diagnostic. Compare keyword, vector, fusion, reranking and configured retrieval. Inspect `backend/target/policy-results.jsonl` for citation support and missing exceptions.
+- **M3.13** Run `./scripts/verify-phase11-m3.sh` from the chat worktree with dependencies installed, Docker available and `GEMINI_API_KEY` configured in the ignored project `.env` or exported in the shell. The project file takes precedence. The script starts Ollama, pulls the embedding model, checks 768-dimensional output and uses the application Gemini client for passage selection. Synthetic questions and candidate excerpts go to Gemini and may incur API charges. Export any model or threshold overrides in the shell for both Compose and Maven. The benchmark indexes ten synthetic English PDFs directly through the worker. Each language has 50 answerable and 20 unanswerable questions. Ten additional mixed-language cases are diagnostic. Compare keyword, vector, fusion, reranking and configured retrieval. Inspect `backend/target/policy-results.jsonl` for citation support and missing exceptions.
 
-**Acceptance remains open.** Offline checks passed 115 focused backend tests and 112 frontend tests, lint and production build. Docker startup blocked the integration run and the models were unavailable. The 150 synthetic cases validate the scoring setup only until executed. Complete independent held-out document and hostile-input review, rewrite comparison, mobile and desktop walkthroughs, broker recovery, load and outage trials. For the retrieval outage rehearsal set `AI_RAG_ENABLED=false`, restart the application and check direct M2 tools and checkout before restoring the flag.
+**Local Docker Desktop run.** The upstream Docker pull failed twice during layer commit. This machine has a local CPU image built from the checksum-verified [Ollama 0.40.26 release](https://github.com/ollama/ollama/releases/tag/v0.40.26). To reuse it, export `COMPOSE_PROJECT_NAME=psarm3live` and `OLLAMA_IMAGE=psar-m3-ollama-cpu:0.40.26` for the verification script. The default remains the upstream image. Testcontainers used the desktop-linux socket with `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker`. The temporary Ryuk workaround was limited to this run. Check for leftover test containers if using it.
+
+**Retrieval diagnostic.** Run `POLICY_RETRIEVAL_ONLY=true ./scripts/verify-phase11-m3.sh` to skip Gemini while retaining the 95% Recall@5 gate. The separate `backend/target/policy-retrieval.jsonl` contains candidates, selected sources, retrieval timing and local fusion with reranking. This mode cannot certify answers, abstention, cost or first meaningful text. Set `AI_RAG_LEXICAL_FALLBACK=true` only for a separate experiment. Archive each diagnostic before the next run replaces its JSONL. The default run checks citation identity and original text against the indexed fixtures. Review relevance separately. A provider error never counts as an abstention.
+
+**Authenticated browser run.** Use the isolated Vite service on localhost port 5173 with synthetic accounts `customer@m3.test` and `admin@m3.test`. Supply their temporary passwords through `M3_CUSTOMER_PASSWORD` and `M3_ADMIN_PASSWORD`. Make `playwright-core` available to Node and set `CHROMIUM_PATH` for a custom executable. Run `node scripts/verify-phase11-m3-browser.cjs`. To check saved sources too, set `M3_CITATION_THREAD` to the shared title of each account’s own two-page fixture chat with “seven days” and “unopened” in the respective excerpts.
+
+**Acceptance remains open.** Review the [measured results](PSAR-Phase-11-Milestones.md#m3-acceptance-run) when M3.17 resumes. Repeat the complete Gemini run, then independently check held-out families, hostile inputs, missed exceptions, wrong-page selections and load. Maintain the original targets.
+
+**Fresh evaluation.** The verification script now defaults to a separate warranty and exchange corpus, with synthetic storefront category labels. Set `POLICY_FRESH=false` for the original benchmark. Fresh reports go to `backend/target/fresh-results.jsonl` or `backend/target/fresh-retrieval.jsonl` when `POLICY_RETRIEVAL_ONLY=true`. For the PostgreSQL-only check run `./mvnw test -Dtest=FreshLexicalIT` in backend as a non-root user with PostgreSQL 16 binaries. Optional flags are `-Dpg.bin=/path/to/bin` and `-Dpolicy.dev=true` for the development subset. The diagnostic uses an isolated temporary cluster and omits embeddings, fusion, generation and live service timing.
+
+**December 29 retrieval replay.** From backend, run `./mvnw test -Dtest=PolicyReplayIT -Dpolicy.capture=target/policy-retrieval.jsonl` against a saved synthetic benchmark capture. This uses recorded candidate pools, checks all 150 questions and writes `target/policy-replay.csv`. It does not refresh embeddings or call Gemini. See the [live and replay evidence](PSAR-Phase-11-Milestones.md#m3-acceptance-run).
 
 ### M3.1–M3.4 · Ingest and publish
 
@@ -507,6 +521,17 @@ The chat branch includes M3.1–M3.12 and the M3.13 evaluation harness. Unchecke
 - [ ] **M3.13 · Evaluation.** Build labeled fixtures before tuning. Separate development and held-out cases by document family. Record expected version, relevant page sets, required exceptions, forbidden sources and expected abstentions. Include exact codes, paraphrases, cross-language questions, hostile text and unanswerable requests. Compare keyword-only, vector-only, RRF, rewrite and rerank on the same corpus. Run fake-provider contract tests in CI and real pgvector, broker and approved model trials in staging. Attach the comparison and recovery evidence to the [release gates](PSAR-Phase-11-Milestones.md#rag-acceptance). Rehearse disabling retrieval while chat tools and checkout remain available.
 
 
+### M3.14–M3.17 · Close the remaining acceptance gates
+
+**M3.17 deferred · 29 December 2026.** M3 remains open. The last live run failed. [Live run and reproduction](evidence/m3.17/20261229T102037Z/final-summary.md). The 300 regression questions completed. Independent English and Khmer answers missed 95%, and Khmer retrieval remained below target after fixes. Revalidate with new bilingual data and representative SSE load. Only [independent M4 preparation](#m4-verification) may proceed. Keep the current RAG implementation and evidence intact.
+
+- [x] M3.14 Implement local excerpt selection for narrowly scoped questions, reject malformed selections, limit Khmer duration summaries to explicit source values and test conflicts and hostile inputs.
+- [x] M3.15 Implement opt-in per-actor Redis caches, version checks, asynchronous embedding warm-up and optional keyword preselection in parallel with embedding.
+- [x] M3.16 Add process-local Gemini rate and cooldown controls and compatible benchmark checkpoints.
+- [ ] M3.17 (deferred) On resumption, run focused checks first. Then repeat all 450 cases and a new untouched bilingual evaluation with live services. Verify the cache, parallel queries, provider decisions, adversarial cases, mixed orders, Khmer readability, browser behavior, cost and grounded SSE p95 under representative load.
+
+When M3.17 resumes, use `./scripts/verify-phase11-m3.sh` for fresh and `POLICY_FRESH=false ./scripts/verify-phase11-m3.sh` for original. Run sequentially. Set `POLICY_RESUME=true` only after starting a new signed run with the current code. Incompatible checkpoints are rejected. Earlier unsigned captures stay historical. To repeat local coverage only, run `./mvnw test -Dtest=AnswerReplayIT` in backend with the two saved retrieval JSONL files available.
+
 ## Rules for every agent
 
 Respect CLAUDE.md module boundaries. Use another module's service, never its repository or entities.
@@ -519,7 +544,7 @@ Run affected suites and commit only owned files before handoff.
 1. Lead verifies M0 on fresh and upgraded databases and records the common commit.
 2. Merge A and verify M1.1–M1.9 with controlled providers, memory adapters and replay tests.
 3. Merge B and verify real service calls, ownership, confirmation races and audit rows.
-4. Merge C, replace temporary wiring with real adapters and run M4 in an isolated integration worktree.
+4. Merge C, replace temporary wiring with real adapters and run M4.5 in an isolated integration worktree after M0–M3 acceptance.
    Keep unrelated local edits on main intact.
 
 ## End-to-end walkthrough
@@ -539,6 +564,15 @@ Run affected suites and commit only owned files before handoff.
 
 ## M4 verification
 
+**Independent work while M3.17 is deferred.** Use isolated synthetic accounts, controlled providers and `AI_RAG_ENABLED=false`. Run only affected checks. Record the revision, local changes, flags, sample counts and failures for each task. Mark missing dependencies as blocked. No live Gemini requests or full RAG benchmark for this work.
+
+- [ ] M4.1 Check [M2.7](Phase-11-M2-Plan.md#m27-acceptance-demo) against existing evidence. Test walkthrough steps 1, 2 and 4 with real store services. Verify ownership, role removal, concurrent decisions, one purchase order and one execution audit on success. Leave incomplete M2.7 items open.
+- [ ] M4.2 Run step 6 and stream recovery from step 5. Check bilingual history, isolation, Redis expiry, consent and deletion after replay. Record any unavailable memory adapters separately.
+- [ ] M4.3 Run the store portion of step 5 under controlled outages and with AI disabled. Verify checkout, sandbox payments, staff orders and dashboard. Restore flags and check for duplicate operations.
+- [ ] M4.4 Prepare rollback instructions and a report template separating controlled tests from live measurements. Record gaps, cost limits and prerequisites for M4.5.
+
+**M4.5 · Blocked until M0–M3 pass, including M2.7 and M3.17.** Run the entire walkthrough including step 3, mixed order and policy questions and the following release checks on the integrated candidate.
+
 - Exercise real Redis expiry, PostgreSQL JSONB upgrades and corrections, pgvector episode retrieval and RabbitMQ redelivery with synthetic accounts. Verify workflow rollback and record deletion evidence.
 - Backend: run `./mvnw test` and `./mvnw verify` with PostgreSQL/pgvector and RabbitMQ Testcontainers.
 - Frontend: run `npm test`, `npm run lint` and `npm run build`. Check both layouts on desktop and mobile.
@@ -555,5 +589,7 @@ Run affected suites and commit only owned files before handoff.
 - [ ] M1.4–M1.9 — Five memory layers, fallback, consent, correction and replay-safe deletion pass.
 - [ ] M2 — Role-scoped tools and confirmed purchase creation pass concurrency and audit checks.
 - [ ] M3.1–M3.13 — Both chat surfaces, hybrid retrieval, citations, controls and the bilingual acceptance report pass.
+- [x] M3.14–M3.16 — Local selection, optional cache and provider controls implemented.
+- [ ] M3.17 — Deferred. Live quality, safety and latency gates must pass before M4.5.
 - [ ] M4 — Integrated walkthrough, recovery and regression results recorded.
 - [ ] Update README.md, architecture.md and CLAUDE.md to Phase 11 done, next Phase 12 (Testing).

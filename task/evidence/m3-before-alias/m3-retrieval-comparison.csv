@@ -1,0 +1,7 @@
+dataset,language,answerable,keyword,vector,rrf,reranked,pipeline,scored,covered,exact,unsupported_scored,abstained
+fresh,en,50,0.93,1.0,0.83,0.83,1.0,23,17,17,8,8
+fresh,km,50,1.0,0.61,0.0,0.0,1.0,22,21,21,8,8
+fresh,mixed,10,1.0,0.25,0.0,0.0,1.0,4,4,4,0,0
+original,en,50,0.89,1.0,0.7,0.7,1.0,10,10,10,4,4
+original,km,50,1.0,0.5,0.0,0.0,1.0,8,5,5,2,2
+original,mixed,10,1.0,1.0,0.7,0.7,1.0,1,1,1,0,0

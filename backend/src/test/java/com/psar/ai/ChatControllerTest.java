@@ -298,6 +298,25 @@ class ChatControllerTest {
     }
 
     @Test
+    void mixedPolicyUsesOnlyPublicCategoryFromOwnedLine() throws Exception {
+        var url=create();
+        var id=UUID.randomUUID();
+        var order=mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        var item=mock(com.psar.order.dto.response.OrderItemResponse.class);
+        when(item.productName()).thenReturn("Laptop confidential-customization");
+        when(order.items()).thenReturn(List.of(item));
+        when(order.orderNo()).thenReturn("ORD-998");
+        when(order.status()).thenReturn("DELIVERED");
+        when(orders.getMine(1L,id)).thenReturn(order);
+        String topic="return policy eligibility, time limit and exceptions laptop";
+        when(rag.answer(any(),eq(topic),any())).thenReturn(new PolicyAnswers.Answer("Verified terms",List.of()));
+        assertThat(search(url,UUID.randomUUID(),"Can I return my order "+id+"?","en"))
+                .contains("DELIVERED","Verified terms").doesNotContain("confidential-customization");
+        verify(rag).answer(any(),eq(topic),any());
+        verify(orders).getMine(1L,id);
+    }
+
+    @Test
     void unrelatedTurnStopsOrderCarryover() throws Exception {
         var url=create();
         var id=UUID.randomUUID();
@@ -339,6 +358,24 @@ class ChatControllerTest {
         when(accounts.get(id).getRole()).thenReturn(role);
         when(lookup.activeRole(id)).thenReturn(Optional.of(role.name()));
         when(lookup.lockActiveRole(id)).thenReturn(Optional.of(role.name()));
+    }
+
+    @Autowired ChatStreamService streams;
+
+    @Test
+    void disabledRagKeepsCatalogToolsAndRejectsUngroundedRules() throws Exception {
+        var empty=new org.springframework.beans.factory.support.DefaultListableBeanFactory();
+        var previous=org.springframework.test.util.ReflectionTestUtils.getField(streams,"rag");
+        org.springframework.test.util.ReflectionTestUtils.setField(streams,"rag",empty.getBeanProvider(PolicyAnswers.class));
+        try {
+            var url=create();
+            when(products.searchPublic(any(),eq(0),eq(5))).thenReturn(new PageResponse<>(List.of(),0,5,0,0));
+            assertThat(search(url,UUID.randomUUID(),"Find products rice","en")).contains("No matching products");
+            assertThat(search(url,UUID.randomUUID(),"What is the return policy?","en")).contains("could not verify");
+            verifyNoInteractions(provider);
+        } finally {
+            org.springframework.test.util.ReflectionTestUtils.setField(streams,"rag",previous);
+        }
     }
 
     @Test
@@ -592,6 +629,19 @@ class ChatControllerTest {
         assertThat(wire(send(url, UUID.randomUUID(), "en"))).contains("event:error")
                 .doesNotContain("restricted answer", "event:done");
         mvc.perform(get(url).header("Authorization", "Bearer user1")).andExpect(jsonPath("$.totalElements").value(0));
+    }
+
+    @Test
+    void providerRateLimitIsAnErrorAndNeverAnAbstention() throws Exception {
+        doThrow(new org.springframework.web.client.HttpClientErrorException(
+                org.springframework.http.HttpStatus.TOO_MANY_REQUESTS, "private provider detail"))
+                .when(provider).stream(anyList(),any());
+        var url=create();
+        assertThat(wire(send(url,UUID.randomUUID(),"en"))).contains("event:error","AI_UNAVAILABLE")
+                .doesNotContain("event:done","private provider detail","could not verify");
+        mvc.perform(get(url).header("Authorization","Bearer user1"))
+                .andExpect(jsonPath("$.content[1].status").value("FAILED"))
+                .andExpect(jsonPath("$.content[1].text").value(""));
     }
 
     @Test

@@ -1,0 +1,13 @@
+# Content review and limitations
+
+Each capture includes the actual UTF-8 response, expected and returned page references and logical provider path. A Gemini NONE is an abstention on the Gemini path. A local no-evidence result includes deliberate safety refusals. The source check compares the complete returned excerpt and citation identity against the indexed PDF content. No model prose is allowed. The regression corpora use repeated factual lookups. Review covered the specific rule, exclusions, required proof, start event, deadline, comparison and duration units. Khmer answers include verbatim English passages. A correct fact in the source language cannot establish that Khmer-only customers understand its conditions.
+
+| Corpus | English content | Khmer content | Mixed content | Required pages | Unsupported |
+|---|---:|---:|---:|---:|---:|
+| Fresh | 50/50 | 50/50 | 10/10 | 110/110 | 40/40 |
+| Original | 50/50 | 50/50 | 10/10 | 110/110 | 40/40 |
+| Independent | 36/50 | 28/50 | 10/10 | 82/110 | 39/40 |
+
+The independent answers contain complete required text on 40 English and 32 Khmer questions. Eight of those require the customer to work out a numerical conclusion. See content-review.csv. For example the day-sixteen question received only the 17-day limit and omitted the wet-filter exception. Khmer case 12 supplied the filter exception without the time limit. Case 21 picked a model-specific rule despite uncertainty. Its excerpt is authentic but the response should abstain. It is a false positive, not a fabricated source. Cases 3 and 18 expose a fixture ambiguity. No score was removed. Direct excerpts in the fresh corpus state exchange durations without asserting a start event absent from the source.
+
+A post-fix retrieval-only run on the same holdout yielded mean required-page recall of 99% English, 76% Khmer, 100% mixed. English case 3 still lacks a required page. Khmer misses include the ten alias-only questions with no published link to the English names and two exact-code questions where a short Khmer category can match inside an unrelated noun. A trusted bilingual alias source and more robust segmentation are needed. No invented translation or threshold change was used. These results cannot substitute for a new live answer run. The additional 15 questions used separate names and documents. They include ambiguous models, shipping, punctuation, injection, conflicting deadlines and wrong codes. Six supported lookups used local extraction and two used Gemini. All seven unsafe or unsupported requests abstained. This small diagnostic cannot certify the broader gate.
