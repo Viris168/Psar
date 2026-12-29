@@ -124,7 +124,7 @@ public class CostLedger {
         if (cohort.equals("TREATMENT") && !settings.fastModel().isBlank()
                 && messages.size() == 2 && messages.getFirst() instanceof SystemMessage
                 && messages.getLast() instanceof UserMessage user
-                && user.getText().strip().matches("(?iu)(hi|hello|thanks|thank you|សួស្តី|អរគុណ)[.!]?"))
+                && user.getText().strip().matches("(?iu)(hi|hello|thanks|thank you|សួស្តី|អរគុណ)[.!។]?"))
             return new Call(settings.fastModel(), "FAST", fast);
         return new Call(ai.chatModel(), "DEFAULT", standard);
     }

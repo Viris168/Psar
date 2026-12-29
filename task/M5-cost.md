@@ -59,3 +59,9 @@ Other added checks cover the exact request cap, accounting-enabled paid switch, 
 ### Migration and integration follow-up
 
 Two Flyway checks passed on scratch PostgreSQL 16.14 with pgvector 0.6.0. Both the fresh path and populated V13 upgrade reached V20. Validation and reapplication succeeded with zero migrations reapplied. Existing chat ownership survived the upgrade. Eleven separate focused checks passed for the controlled streaming adapter through V20 and dashboard totals, stable prefix, metrics and policy cache behavior. Live provider costs and routing quality remain unmeasured.
+
+### Offline bilingual routing comparison · 29 December 2026
+
+`CostLedgerIT.bilingualRoutingProbe_matchesThirtyPromptsAcrossBothCohorts` sent 15 English and 15 Khmer prompts through the ledger twice, once per cohort. This test isolates model choice after local tools. All provider frames and prices were synthetic. The first comparison routed four English greetings or acknowledgments and three Khmer equivalents to FAST. The Khmer full stop in `អរគុណ។` was missing from the punctuation rule.
+
+After the fix, CONTROL used DEFAULT 30 times. TREATMENT used FAST four times per language and DEFAULT 22 times. All 60 ledger records settled. The focused rerun of CostLedgerTest, CostLedgerIT and UsageDashboardIT passed 20/20 on scratch PostgreSQL. This measures routing only. Live answer quality, latency and savings remain unknown. Production routing is still off.
