@@ -28,6 +28,8 @@ Week 24 was the original chatbot target. Use the [revised estimates](PSAR-Phase-
 | M2 — Tools and confirmations | B | Answers match existing services. Unauthorized calls fail. Two simultaneous confirmations create one purchase order and one AI_ACTION execution record. |
 | M3.1–M3.13 — Hybrid retrieval and chat UI | C + lead | Both languages pass retrieval and citation checks. Both interfaces enforce ownership. Partial versions stay hidden. |
 | M4 — Integration and demo | Lead + A/B/C | Complete the bilingual walkthrough with real application services, test isolation and recovery, run regressions and document rollout. |
+| M5 — Cost management | B | Reserve budgets before inference and reconcile model usage against versioned prices. |
+| M6 — Observability | C | Verify admin-only metrics, error and cost alerts, and cache counters. |
 
 M1–M3 start in parallel after M0. Integrate **A → B → C**. M4.1–M4.4 may proceed independently. M4.5 requires all three to pass.
 
@@ -564,12 +566,12 @@ Run affected suites and commit only owned files before handoff.
 
 ## M4 verification
 
-**Independent work while M3.17 is deferred.** Use isolated synthetic accounts, controlled providers and `AI_RAG_ENABLED=false`. Run only affected checks. Record the revision, local changes, flags, sample counts and failures for each task. Mark missing dependencies as blocked. No live Gemini requests or full RAG benchmark for this work.
+**Independent work while M3.17 is deferred.** See [M4 results and recovery](M4-verification.md). Use isolated synthetic accounts, controlled providers and `AI_RAG_ENABLED=false`. Run only affected checks. Record the revision, local changes, flags, sample counts and failures for each task. Mark missing dependencies as blocked. No live Gemini requests or full RAG benchmark for this work.
 
 - [ ] M4.1 Check [M2.7](Phase-11-M2-Plan.md#m27-acceptance-demo) against existing evidence. Test walkthrough steps 1, 2 and 4 with real store services. Verify ownership, role removal, concurrent decisions, one purchase order and one execution audit on success. Leave incomplete M2.7 items open.
 - [ ] M4.2 Run step 6 and stream recovery from step 5. Check bilingual history, isolation, Redis expiry, consent and deletion after replay. Record any unavailable memory adapters separately.
 - [ ] M4.3 Run the store portion of step 5 under controlled outages and with AI disabled. Verify checkout, sandbox payments, staff orders and dashboard. Restore flags and check for duplicate operations.
-- [ ] M4.4 Prepare rollback instructions and a report template separating controlled tests from live measurements. Record gaps, cost limits and prerequisites for M4.5.
+- [x] M4.4 Prepare rollback instructions and a report template separating controlled tests from live measurements. Record gaps, cost limits and prerequisites for M4.5.
 
 **M4.5 · Blocked until M0–M3 pass, including M2.7 and M3.17.** Run the entire walkthrough including step 3, mixed order and policy questions and the following release checks on the integrated candidate.
 
@@ -581,6 +583,16 @@ Run affected suites and commit only owned files before handoff.
   test. Use only synthetic data and configured credentials for a live check.
 - Document provider setup, cost and request limits, data retention, document replay, monitoring,
   disabling AI and rollback. Verify changing embedding models cannot mix incompatible vectors.
+
+## M5 and M6 verification
+
+- M5.1–M5.3 Verify V20, local and model usage, per-user and per-conversation token quotas, UTC spend caps, atomic reservations and unknown charges against scratch PostgreSQL.
+- M5.4–M5.6 Keep changing data out of the stable prefix. Verify deterministic cohorts and restricted fast routing with controlled models. Measure real prompt reuse and paired bilingual quality before enabling experiments.
+- M5.7–M5.8 Reconcile dashboard totals with ledger entries, including cancellation, missing prices, concurrent requests and disabled paid inference. Compare costs per successful answer and record unanswered cases separately.
+- M6.1–M6.5 Verify correlation IDs, cache counters, token totals, status counts and completion percentiles. Check permission changes and exclude private fields.
+- M6.6–M6.8 Check dashboard layouts in English and Khmer, empty states, threshold warnings and admin-only access. Treat browser and staging evidence separately from component tests.
+
+Use `UsageDashboardIT` with `PSAR_TEST_PG_URL` pointing to a disposable PostgreSQL database. The test creates and drops its own schema. It exercises the actual Spring AI stream adapter with synthetic model frames and checks M6 totals. No external API key is required.
 
 ## Done when
 

@@ -3,6 +3,7 @@ package com.psar.ai.service.rag;
 import com.psar.catalog.service.CategoryService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.service.memory.MemoryCache;
+import com.psar.ai.service.metrics.CacheCounters;
 import org.springframework.beans.factory.annotation.Autowired;
 import java.util.concurrent.FutureTask;
 import com.psar.ai.config.AiProperties;
@@ -32,6 +33,8 @@ public class HybridRetriever implements Retriever {
     @Value("${app.ai.rag.lexical-fallback:false}") private boolean lexicalFallback;
 
     private PolicyCache cache;
+    @Autowired(required=false)
+    private CacheCounters cacheCounters = new CacheCounters();
     @Value("${app.ai.rag.parallel:false}") private boolean parallel;
 
     @Autowired(required=false)
@@ -120,7 +123,9 @@ public class HybridRetriever implements Retriever {
             key=PolicyCache.key(actor,ai.embeddingModel(),query)+":refs:"+
                     PolicyCache.digest(List.of(revision(),tree,minEn,minKm,rerank,lexicalFallback));
             var cached=cache.lookup(key,this::passage);
-            if (cached.isPresent() && scope.coversRequest(cached.get())) {
+            boolean usable = cached.isPresent() && scope.coversRequest(cached.get());
+            cacheCounters.reference(usable);
+            if (usable) {
                 check(actor);
                 return cached.get();
             }
@@ -176,7 +181,7 @@ public class HybridRetriever implements Retriever {
 
     private String embed(Actor actor,String query) {
         var vector=cache==null?embeddings.embed(query):
-                cache.vector(PolicyCache.key(actor,ai.embeddingModel(),query),()->embeddings.embed(query));
+                cache.vector(PolicyCache.key(actor,ai.embeddingModel(),query),()->embeddings.embed(query),cacheCounters);
         return PolicyEmbeddings.vector(vector);
     }
 

@@ -1,3 +1,4 @@
+import { AiMetricsPage } from '@/features/dashboard/AiMetricsPage'
 import { ChatPage } from '@/features/chat/pages/ChatPage'
 import { DocumentsPage } from '@/features/chat/pages/DocumentsPage'
 import { PurchaseApprovalsPage } from "@/features/admin/pages/PurchaseApprovalsPage"
@@ -88,6 +89,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/admin/orders" replace /> },
       { path: 'chat', element: <ChatPage /> },
+      { path: 'ai-metrics', element: <RequireRole roles={['ADMIN']}><AiMetricsPage /></RequireRole> },
       { path: 'documents', element: <RequireRole roles={['ADMIN']}><DocumentsPage /></RequireRole> },
       { path: 'dashboard', element: <RequireRole roles={DASHBOARD_ROLES}><DashboardPage /></RequireRole> },
       { path: 'purchase-approvals', element: <RequireRole roles={DASHBOARD_ROLES}><PurchaseApprovalsPage /></RequireRole> },

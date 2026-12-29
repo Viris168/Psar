@@ -264,6 +264,30 @@ flowchart TD
 Keep policy chunks separate from M1 episode vectors. Build a complete replacement corpus under new version IDs when the embedding model, tokenizer or chunking rules change. Validate retrieval against a fixed bilingual set before switching. Pause publication during cutover, verify the source versions have not changed, then switch the current set and active search configuration together. Pin each request to one configuration and retry on a mismatch. Retain the prior compatible set for rollback within the approved retention window. Never restore withdrawn content.
 
 
+## 5.1. AI cost controls and observability
+
+The three independent workstreams share one chat path. M4 exercises store and memory behavior. M5 records one server-generated usage ID per running chat turn. M6 reads aggregates from the same PostgreSQL ledger. The RAG acceptance decision is unchanged.
+
+```mermaid
+flowchart TD
+    A[Authorized chat turn] --> B{Needs a model?}
+    B -->|No| C[Local tools or verified evidence]
+    B -->|Yes| D[Select configured route and reserve budget]
+    D -->|Blocked| E[Return controlled error]
+    D -->|Admitted| F[Stream text and observe token usage]
+    C --> G[(PostgreSQL ai_usage)]
+    D --> G
+    F --> G
+    G --> H[Admin metrics]
+    I[Process cache counters] --> H
+```
+
+**M5.** V20 adds the ledger. Reserve against request, user, conversation and UTC daily limits in a short database transaction. Release the admission lock before inference. Reconcile once using cumulative usage metadata and the price snapshot. Retain uncertain charges for review. The estimate uses configured token ceilings and prices. It cannot guarantee a provider invoice amount. Zero limits disable caps. With a monetary cap, an unpriced paid route must fail closed. Disable new paid inference with `AI_COST_PAID_ENABLED=false` and restart. Local tools retain their own authorization.
+
+Stable instructions precede language selection. Reusable history precedes changing recall, evidence and current input. Cache reuse depends on the provider. The optional routing experiment assigns conversations to cohorts. Only eligible short greetings and acknowledgments can take the fast route. Keep routing off until bilingual safety and quality are verified.
+
+**M6.** The ADMIN view at `/admin/ai-metrics` uses `GET /api/admin/ai/metrics`. The controller and service check access. Trace a turn using the client message UUID and usage UUID in debug logs. Never log raw messages or credentials. Report successful turn completion percentiles separately from M3 first meaningful text. Cache counters cover the current process lifetime. Usage aggregates cover UTC windows. Review retention for user and conversation IDs before rollout.
+
 ## 6. Operations and release gates
 
 The [current settings](backend/src/main/resources/application.yml) default to AI disabled, 45 seconds, 4,000 input characters, 1,024 output tokens, four tool rounds and 20 requests per minute. Enforce the timeout across the whole turn. Bound total tool calls, context tokens, concurrent streams and daily spend separately. Validate these budgets under load.

@@ -87,12 +87,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(controllers = {ActionController.class, ChatController.class, MemoryController.class, DocumentController.class, CitationController.class}, properties = {
-        "app.ai.rag.enabled=true", "app.ai.memory.personal-enabled=true", "app.messaging.enabled=true",
+        "app.ai.cost.enabled=false", "app.ai.rag.enabled=true", "app.ai.memory.personal-enabled=true", "app.messaging.enabled=true",
         "app.ai.timeout=PT3S", "app.ai.memory-turns=2", "app.ai.max-context-tokens=300",
         "app.ai.max-output-tokens=100", "app.ai.requests-per-minute=100", "app.ai.max-concurrent-streams=2",
         "app.ai.enabled=true", "app.ai.provider=ollama", "app.ai.chat-model=test", "app.ai.embedding-model=test"
 })
-@Import({StoreTools.class, PurchaseActions.class, CatalogSearch.class, SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
+@Import({com.psar.ai.service.cost.CostLedger.class, StoreTools.class, PurchaseActions.class, CatalogSearch.class, SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
         TurnRecoveryService.class, ChatStreamService.class, ChatMemory.class, MemoryManager.class, MemoryPolicyService.class, ActiveActorResolver.class, ChatControllerTest.Database.class})
 class ChatControllerTest {
     @TestConfiguration

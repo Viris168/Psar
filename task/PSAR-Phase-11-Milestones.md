@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. See the [M3 acceptance run](#m3-acceptance-run) for live Docker and authenticated browser evidence. M2.7 and M3 remain open. M3.17 is deferred as of 29 December 2026. [M4.1–M4.4](#m4--prove-readiness-and-roll-out) can start independently. M4.5 and rollout remain blocked. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. See the [M3 acceptance run](#m3-acceptance-run) for live Docker and authenticated browser evidence. M2.7 and M3 remain open. M3.17 is deferred as of 29 December 2026. [M4.1–M4.4](#m4--prove-readiness-and-roll-out) have targeted evidence. M5 and M6 passed focused checks. Live cost and integrated browser acceptance remain open. M4.5 and rollout remain blocked. See [handoff](task11.md#step-0-handoff).
 
 [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md) covers the live checks, service contracts, estimates and demo. The revised M2 estimate is ten working days including the private review form and integration tests.
 
@@ -244,6 +244,26 @@ Run the full suites from the repository root during M4.5.
 
 **Rollout** — Keep personal recall off until storage, retention and external processing are approved. Enable each memory adapter independently and keep deletion processing available during rollback. Add separate controls for read-only chat and purchase proposals. Start with internal read-only users, expand to customer reads, then enable manager proposals after concurrency and audit checks. On failure disable the affected capability or set AI_ENABLED=false and restart. Preserve history, audit records and existing purchase orders. Reconcile pending decisions before re-enabling.
 
+## M5 · Cost management and M6 · Observability
+
+Both streams can develop alongside M4. The ledger contract and V20 migration precede integrated dashboard verification. The original schedule excludes this additional work.
+
+| Milestone | Deliverable | Acceptance evidence |
+|---|---|---|
+| M5.1–M5.3 | Per-turn estimates, token budgets and daily spending limits | Concurrent reservation, reconciliation, missing usage, cancellation and kill-switch checks |
+| M5.4–M5.6 | Stable prompt prefix, optional routing and deterministic experiments | Compare matched control and treatment conversations for spend, quality and latency. Keep routing off pending live safety review |
+| M5.7–M5.8 | Accounting integration and cost acceptance | Reconcile aggregate totals with synthetic stream usage and verify isolation. No savings claim until measured |
+| M6.1–M6.5 | Request correlation, tokens, cache, errors and latency | Verify counts, unknown charges, date boundaries and successful completion percentiles |
+| M6.6–M6.8 | Bilingual admin dashboard, threshold warnings and verification | Verify permissions, empty states and data visibility. Check both desktop and mobile on the integrated candidate |
+
+Use [focused verification](task11.md#m5-and-m6-verification). M3.17 stays deferred. M4.5 and production rollout remain blocked. Do not treat a lower spend from extra abstentions as an improvement.
+
+### Integrated checks · 29 December 2026
+
+On the working tree based on `29ed774`, 108 focused backend tests passed with zero failures, errors or skips. The run included the M4 access matrix and stalled-cache test, chat MVC, configuration, policy reliability, architecture boundaries, stable prompt checks, M5 accounting and M6 aggregates. These overlap individual reports. Six dashboard component tests passed separately.
+
+With scratch PostgreSQL 16 and a controlled Spring AI stream, `UsageDashboardIT` caught a numeric conversion error for the cached token aggregate. After an explicit bigint cast, one local and one routed turn produced two successes, 50 input tokens, three output tokens and USD 0.000056 at synthetic prices. This verifies the accounting path only. No live inference or full RAG rerun took place.
+
 ## Evidence tracker
 
 Replace each pending entry with a commit, test report or demo reference when the gate passes.
@@ -265,7 +285,9 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M3.11–M3.13 | Authenticated chat checks passed. See [remaining gates](#m3-acceptance-run). | In progress |
 | M3.14–M3.16 | Local selection, retrieval options and provider controls | Implemented |
 | M3.17 | [Latest failed live run](#m3-acceptance-run) | Deferred, release blocked |
-| M4.1–M4.4 | Scoped reports and rollback instructions | Ready to start independently |
+| M4.1–M4.4 | [Scoped checks and rollback](M4-verification.md) | M4.4 prepared, live integration pending |
+| M5 | [Cost management](M5-cost.md) | Controlled checks only, live savings unverified |
+| M6 | [Admin metrics](M6-observability.md) | Integrated browser verification pending |
 | M4.5 | Tested commit, suite results, evaluation report and rollback rehearsal | Blocked by open acceptance gates |
 
 After M4 passes, update README.md, architecture.md and CLAUDE.md together and hand off to Phase 12 testing.

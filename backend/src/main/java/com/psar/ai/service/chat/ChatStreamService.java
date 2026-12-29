@@ -1,6 +1,7 @@
 package com.psar.ai.service.chat;
 
 import com.psar.ai.config.AiProperties;
+import com.psar.ai.service.cost.CostLedger;
 import com.psar.ai.service.rag.PolicyAnswers;
 import com.psar.ai.dto.request.SendMessage;
 import com.psar.ai.service.chat.ConversationService.Turn;
@@ -26,6 +27,8 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 public class ChatStreamService {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(ChatStreamService.class);
+    private final CostLedger costs;
     private final ConversationService conversations;
     private final ChatMemory memory;
     private final AiProperties settings;
@@ -38,7 +41,8 @@ public class ChatStreamService {
 
     public ChatStreamService(ConversationService conversations, ChatMemory memory, AiProperties settings,
                              ObjectProvider<ChatProvider> providers, StoreTools tools, PurchaseActions actions,
-                             ObjectProvider<PolicyAnswers> rag) {
+                             ObjectProvider<PolicyAnswers> rag, CostLedger costs) {
+        this.costs = costs;
         this.rag = rag;
         this.tools = tools;
         this.actions = actions;
@@ -186,7 +190,10 @@ public class ChatStreamService {
         }
 
         private void run(ChatProvider provider) {
+            var meter = costs.turn(key);
+            boolean success = false;
             try {
+                provider = meter.wrap(provider);
                 if (terminal) return;
                 budget.remaining();
                 var tool = StoreTools.parse(turn.input().text());
@@ -234,6 +241,7 @@ public class ChatStreamService {
                             send(emitter,new ChatEvent.Proposal(turn.clientMessageId(),++seq,proposal));
                         }
                         send(emitter, new ChatEvent.Done(turn.clientMessageId(), ++seq));
+                        success = true;
                     } catch (ApiException revoked) {
                         send(emitter, new ChatEvent.Error(turn.clientMessageId(), ++seq,
                                 ErrorResponse.of(revoked.getErrorCode(), "Source unavailable")));
@@ -252,6 +260,8 @@ public class ChatStreamService {
             } catch (RuntimeException failure) {
                 stop(ErrorCode.AI_UNAVAILABLE);
             } finally {
+                LOG.debug("AI turn request={} usage={} completed={}", key.clientMessageId(), meter.id(), success);
+                meter.finish(success);
                 // Keep the permit until the provider actually exits, even if it ignores cancellation.
                 permit.close();
                 active.remove(key, this);

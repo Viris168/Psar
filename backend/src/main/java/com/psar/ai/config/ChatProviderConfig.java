@@ -5,6 +5,7 @@ import com.google.genai.types.HttpOptions;
 import com.google.genai.types.HttpRetryOptions;
 import org.springframework.retry.support.RetryTemplate;
 import com.psar.ai.service.chat.ChatProvider;
+import com.psar.ai.service.cost.CostLedger;
 import com.psar.ai.service.chat.TurnBudget;
 import org.springframework.ai.model.tool.ToolCallingManager;
 import org.springframework.ai.chat.client.ChatClient;
@@ -66,9 +67,23 @@ class ChatProviderConfig {
         ChatProvider delegate = (messages, delta) -> {
             var tools = new TurnBudget.Tools(settings);
             try {
-                client.prompt().messages(messages).toolContext(Map.of(BoundedToolCallingManager.BUDGET, tools))
-                        .stream().content().publishOn(reactor.core.scheduler.Schedulers.boundedElastic(), 1)
-                        .doOnNext(delta).blockLast();
+                var request = client.prompt().messages(messages)
+                        .toolContext(Map.of(BoundedToolCallingManager.BUDGET, tools));
+                String route = CostLedger.model();
+                if (route != null && settings.provider() == AiProperties.Provider.GEMINI) {
+                    request.options(GoogleGenAiChatOptions.builder().model(route)
+                            .maxOutputTokens(settings.maxOutputTokens()).build());
+                }
+                // Capture on the caller thread. The final stream frame can carry usage without text.
+                var usage = CostLedger.observer();
+                request.stream().chatResponse().publishOn(reactor.core.scheduler.Schedulers.boundedElastic(), 1)
+                        .doOnNext(response -> {
+                            usage.accept(response);
+                            var result = response.getResult();
+                            if (result == null || result.getOutput() == null) return;
+                            String text = result.getOutput().getText();
+                            if (text != null && !text.isEmpty()) delta.accept(text);
+                        }).blockLast();
             } finally {
                 tools.close();
             }

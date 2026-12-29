@@ -2,6 +2,7 @@ package com.psar.ai.service.rag;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.service.memory.MemoryCache;
+import com.psar.ai.service.metrics.CacheCounters;
 import com.psar.ai.service.rag.Retriever.*;
 import com.psar.ai.service.tool.Actor;
 
@@ -28,15 +29,21 @@ final class PolicyCache {
     }
 
     float[] vector(String key,Supplier<float[]> load) {
+        return vector(key,load,null);
+    }
+
+    float[] vector(String key,Supplier<float[]> load,CacheCounters counters) {
         String name=key+":embedding";
         try {
             String value=store.get(name);
             if (value!=null && value.length()<32768) {
                 var result=json.readValue(value,float[].class);
                 PolicyEmbeddings.vector(result);
+                if (counters!=null) counters.vector(true);
                 return result;
             }
         } catch (Exception ignored) { /* Corrupt or unavailable cache. */ }
+        if (counters!=null) counters.vector(false);
         var result=load.get();
         String encoded=PolicyEmbeddings.vector(result);
         try { store.put(name,encoded); } catch (RuntimeException ignored) { }

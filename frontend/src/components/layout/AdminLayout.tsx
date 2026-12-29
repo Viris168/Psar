@@ -17,6 +17,7 @@ const NAV: NavItem[] = [
   { to: '/admin/dashboard', label: 'dashboard.title', roles: DASHBOARD_ROLES },
   { to: '/admin/purchase-approvals', label: 'approvals.title', roles: DASHBOARD_ROLES },
   { to: '/admin/chat', label: 'assistant.title', roles: ['ADMIN', 'MANAGER', 'STAFF'] },
+  { to: '/admin/ai-metrics', label: 'aiMetrics.title', roles: ['ADMIN'] },
   { to: '/admin/documents', label: 'assistant.docs', roles: ['ADMIN'] },
   { to: '/admin/orders', label: 'admin.nav.orders', roles: ['ADMIN', 'MANAGER', 'STAFF'] },
 ]
