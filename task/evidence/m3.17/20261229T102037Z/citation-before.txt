@@ -1,0 +1,10 @@
+{"group": "citation", "first": 94.2, "complete": 121.1, "status": "done", "pages": [2, 1], "verified": true, "abstained": false}
+customer 200
+customer 404
+customer 404
+staff 404
+staff 404
+staff 404
+admin 404
+admin 404
+admin 404

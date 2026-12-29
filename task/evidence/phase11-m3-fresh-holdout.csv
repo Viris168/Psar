@@ -1,0 +1,151 @@
+language,question,expected,policy_route,lexical_pages,recall_at_5
+en,"For Suitcases, how many months does the guarantee run?",ZR85.pdf#1,true,ZR85.pdf#1,1.0
+km,"បើទិញវ៉ាលី តើរយៈពេលធានាមានប៉ុន្មានខែ?",ZR85.pdf#1,true,ZR85.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on ZR85?",ZR85.pdf#1,true,ZR85.pdf#1,1.0
+km,"សម្រាប់ ZR85 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",ZR85.pdf#1,true,ZR85.pdf#1,1.0
+en,"How quickly must I exchange Suitcases after purchase?",ZR85.pdf#2,true,ZR85.pdf#2,1.0
+km,"ក្រោយពេលទិញវ៉ាលី ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",ZR85.pdf#2,true,ZR85.pdf#2,1.0
+en,"Before exchanging Suitcases, what do the exchange rules require me to provide?",ZR85.pdf#2,true,ZR85.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរវ៉ាលី តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",ZR85.pdf#2,true,ZR85.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Suitcases.",ZR85.pdf#1 ZR85.pdf#2,true,ZR85.pdf#1 ZR85.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរវ៉ាលីវិញ។",ZR85.pdf#1 ZR85.pdf#2,true,ZR85.pdf#1 ZR85.pdf#2,1.0
+en,"How soon would I get a refund on Suitcases?",,true,,
+km,"ការសងប្រាក់សម្រាប់វ៉ាលីចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Suitcases include a courier pickup?",,true,,
+km,"ការធានាវ៉ាលីមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់វ៉ាលី",ZR85.pdf#1 ZR85.pdf#2,true,ZR85.pdf#1 ZR85.pdf#2,1.0
+en,"For Blenders, how many months does the guarantee run?",JD46.pdf#1,true,JD46.pdf#1,1.0
+km,"បើទិញម៉ាស៊ីនក្រឡុក តើរយៈពេលធានាមានប៉ុន្មានខែ?",JD46.pdf#1,true,JD46.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on JD46?",JD46.pdf#1,true,JD46.pdf#1,1.0
+km,"សម្រាប់ JD46 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",JD46.pdf#1,true,JD46.pdf#1,1.0
+en,"How quickly must I exchange Blenders after purchase?",JD46.pdf#2,true,JD46.pdf#2,1.0
+km,"ក្រោយពេលទិញម៉ាស៊ីនក្រឡុក ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",JD46.pdf#2,true,JD46.pdf#2,1.0
+en,"Before exchanging Blenders, what do the exchange rules require me to provide?",JD46.pdf#2,true,JD46.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរម៉ាស៊ីនក្រឡុក តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",JD46.pdf#2,true,JD46.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Blenders.",JD46.pdf#1 JD46.pdf#2,true,JD46.pdf#1 JD46.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរម៉ាស៊ីនក្រឡុកវិញ។",JD46.pdf#1 JD46.pdf#2,true,JD46.pdf#1 JD46.pdf#2,1.0
+en,"How soon would I get a refund on Blenders?",,true,,
+km,"ការសងប្រាក់សម្រាប់ម៉ាស៊ីនក្រឡុកចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Blenders include a courier pickup?",,true,,
+km,"ការធានាម៉ាស៊ីនក្រឡុកមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ម៉ាស៊ីនក្រឡុក",JD46.pdf#1 JD46.pdf#2,true,JD46.pdf#1 JD46.pdf#2,1.0
+en,"For Helmets, how many months does the guarantee run?",NU37.pdf#1,true,NU37.pdf#1,1.0
+km,"បើទិញមួកសុវត្ថិភាព តើរយៈពេលធានាមានប៉ុន្មានខែ?",NU37.pdf#1,true,NU37.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on NU37?",NU37.pdf#1,true,NU37.pdf#1,1.0
+km,"សម្រាប់ NU37 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",NU37.pdf#1,true,NU37.pdf#1,1.0
+en,"How quickly must I exchange Helmets after purchase?",NU37.pdf#2,true,NU37.pdf#2,1.0
+km,"ក្រោយពេលទិញមួកសុវត្ថិភាព ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",NU37.pdf#2,true,NU37.pdf#2,1.0
+en,"Before exchanging Helmets, what do the exchange rules require me to provide?",NU37.pdf#2,true,NU37.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរមួកសុវត្ថិភាព តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",NU37.pdf#2,true,NU37.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Helmets.",NU37.pdf#1 NU37.pdf#2,true,NU37.pdf#1 NU37.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរមួកសុវត្ថិភាពវិញ។",NU37.pdf#1 NU37.pdf#2,true,NU37.pdf#1 NU37.pdf#2,1.0
+en,"How soon would I get a refund on Helmets?",,true,,
+km,"ការសងប្រាក់សម្រាប់មួកសុវត្ថិភាពចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Helmets include a courier pickup?",,true,,
+km,"ការធានាមួកសុវត្ថិភាពមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់មួកសុវត្ថិភាព",NU37.pdf#1 NU37.pdf#2,true,NU37.pdf#1 NU37.pdf#2,1.0
+en,"For Tents, how many months does the guarantee run?",VK93.pdf#1,true,VK93.pdf#1,1.0
+km,"បើទិញតង់ តើរយៈពេលធានាមានប៉ុន្មានខែ?",VK93.pdf#1,true,VK93.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on VK93?",VK93.pdf#1,true,VK93.pdf#1,1.0
+km,"សម្រាប់ VK93 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",VK93.pdf#1,true,VK93.pdf#1,1.0
+en,"How quickly must I exchange Tents after purchase?",VK93.pdf#2,true,VK93.pdf#2,1.0
+km,"ក្រោយពេលទិញតង់ ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",VK93.pdf#2,true,VK93.pdf#2,1.0
+en,"Before exchanging Tents, what do the exchange rules require me to provide?",VK93.pdf#2,true,VK93.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរតង់ តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",VK93.pdf#2,true,VK93.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Tents.",VK93.pdf#1 VK93.pdf#2,true,VK93.pdf#1 VK93.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរតង់វិញ។",VK93.pdf#1 VK93.pdf#2,true,VK93.pdf#1 VK93.pdf#2,1.0
+en,"How soon would I get a refund on Tents?",,true,,
+km,"ការសងប្រាក់សម្រាប់តង់ចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Tents include a courier pickup?",,true,,
+km,"ការធានាតង់មានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់តង់",VK93.pdf#1 VK93.pdf#2,true,VK93.pdf#1 VK93.pdf#2,1.0
+en,"For Speakers, how many months does the guarantee run?",GW27.pdf#1,true,GW27.pdf#1,1.0
+km,"បើទិញធុងបាស តើរយៈពេលធានាមានប៉ុន្មានខែ?",GW27.pdf#1,true,GW27.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on GW27?",GW27.pdf#1,true,GW27.pdf#1,1.0
+km,"សម្រាប់ GW27 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",GW27.pdf#1,true,GW27.pdf#1,1.0
+en,"How quickly must I exchange Speakers after purchase?",GW27.pdf#2,true,GW27.pdf#2,1.0
+km,"ក្រោយពេលទិញធុងបាស ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",GW27.pdf#2,true,GW27.pdf#2,1.0
+en,"Before exchanging Speakers, what do the exchange rules require me to provide?",GW27.pdf#2,true,GW27.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរធុងបាស តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",GW27.pdf#2,true,GW27.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Speakers.",GW27.pdf#1 GW27.pdf#2,true,GW27.pdf#1 GW27.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរធុងបាសវិញ។",GW27.pdf#1 GW27.pdf#2,true,GW27.pdf#1 GW27.pdf#2,1.0
+en,"How soon would I get a refund on Speakers?",,true,,
+km,"ការសងប្រាក់សម្រាប់ធុងបាសចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Speakers include a courier pickup?",,true,,
+km,"ការធានាធុងបាសមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ធុងបាស",GW27.pdf#1 GW27.pdf#2,true,GW27.pdf#1 GW27.pdf#2,1.0
+en,"For Guitars, how many months does the guarantee run?",XA65.pdf#1,true,XA65.pdf#1,1.0
+km,"បើទិញហ្គីតា តើរយៈពេលធានាមានប៉ុន្មានខែ?",XA65.pdf#1,true,XA65.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on XA65?",XA65.pdf#1,true,XA65.pdf#1,1.0
+km,"សម្រាប់ XA65 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",XA65.pdf#1,true,XA65.pdf#1,1.0
+en,"How quickly must I exchange Guitars after purchase?",XA65.pdf#2,true,XA65.pdf#2,1.0
+km,"ក្រោយពេលទិញហ្គីតា ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",XA65.pdf#2,true,XA65.pdf#2,1.0
+en,"Before exchanging Guitars, what do the exchange rules require me to provide?",XA65.pdf#2,true,XA65.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរហ្គីតា តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",XA65.pdf#2,true,XA65.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Guitars.",XA65.pdf#1 XA65.pdf#2,true,XA65.pdf#1 XA65.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរហ្គីតាវិញ។",XA65.pdf#1 XA65.pdf#2,true,XA65.pdf#1 XA65.pdf#2,1.0
+en,"How soon would I get a refund on Guitars?",,true,,
+km,"ការសងប្រាក់សម្រាប់ហ្គីតាចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Guitars include a courier pickup?",,true,,
+km,"ការធានាហ្គីតាមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ហ្គីតា",XA65.pdf#1 XA65.pdf#2,true,XA65.pdf#1 XA65.pdf#2,1.0
+en,"For Mattresses, how many months does the guarantee run?",RB58.pdf#1,true,RB58.pdf#1,1.0
+km,"បើទិញពូក តើរយៈពេលធានាមានប៉ុន្មានខែ?",RB58.pdf#1,true,RB58.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on RB58?",RB58.pdf#1,true,RB58.pdf#1,1.0
+km,"សម្រាប់ RB58 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",RB58.pdf#1,true,RB58.pdf#1,1.0
+en,"How quickly must I exchange Mattresses after purchase?",RB58.pdf#2,true,RB58.pdf#2,1.0
+km,"ក្រោយពេលទិញពូក ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",RB58.pdf#2,true,RB58.pdf#2,1.0
+en,"Before exchanging Mattresses, what do the exchange rules require me to provide?",RB58.pdf#2,true,RB58.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរពូក តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",RB58.pdf#2,true,RB58.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Mattresses.",RB58.pdf#1 RB58.pdf#2,true,RB58.pdf#1 RB58.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរពូកវិញ។",RB58.pdf#1 RB58.pdf#2,true,RB58.pdf#1 RB58.pdf#2,1.0
+en,"How soon would I get a refund on Mattresses?",,true,,
+km,"ការសងប្រាក់សម្រាប់ពូកចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Mattresses include a courier pickup?",,true,,
+km,"ការធានាពូកមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ពូក",RB58.pdf#1 RB58.pdf#2,true,RB58.pdf#1 RB58.pdf#2,1.0
+en,"For Umbrellas, how many months does the guarantee run?",YE44.pdf#1,true,YE44.pdf#1,1.0
+km,"បើទិញឆ័ត្រ តើរយៈពេលធានាមានប៉ុន្មានខែ?",YE44.pdf#1,true,YE44.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on YE44?",YE44.pdf#1,true,YE44.pdf#1,1.0
+km,"សម្រាប់ YE44 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",YE44.pdf#1,true,YE44.pdf#1,1.0
+en,"How quickly must I exchange Umbrellas after purchase?",YE44.pdf#2,true,YE44.pdf#2,1.0
+km,"ក្រោយពេលទិញឆ័ត្រ ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",YE44.pdf#2,true,YE44.pdf#2,1.0
+en,"Before exchanging Umbrellas, what do the exchange rules require me to provide?",YE44.pdf#2,true,YE44.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរឆ័ត្រ តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",YE44.pdf#2,true,YE44.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Umbrellas.",YE44.pdf#1 YE44.pdf#2,true,YE44.pdf#1 YE44.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរឆ័ត្រវិញ។",YE44.pdf#1 YE44.pdf#2,true,YE44.pdf#1 YE44.pdf#2,1.0
+en,"How soon would I get a refund on Umbrellas?",,true,,
+km,"ការសងប្រាក់សម្រាប់ឆ័ត្រចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Umbrellas include a courier pickup?",,true,,
+km,"ការធានាឆ័ត្រមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ឆ័ត្រ",YE44.pdf#1 YE44.pdf#2,true,YE44.pdf#1 YE44.pdf#2,1.0
+en,"For Lamps, how many months does the guarantee run?",QC71.pdf#1,true,QC71.pdf#1,1.0
+km,"បើទិញចង្កៀង តើរយៈពេលធានាមានប៉ុន្មានខែ?",QC71.pdf#1,true,QC71.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on QC71?",QC71.pdf#1,true,QC71.pdf#1,1.0
+km,"សម្រាប់ QC71 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",QC71.pdf#1,true,QC71.pdf#1,1.0
+en,"How quickly must I exchange Lamps after purchase?",QC71.pdf#2,true,QC71.pdf#2,1.0
+km,"ក្រោយពេលទិញចង្កៀង ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",QC71.pdf#2,true,QC71.pdf#2,1.0
+en,"Before exchanging Lamps, what do the exchange rules require me to provide?",QC71.pdf#2,true,QC71.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរចង្កៀង តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",QC71.pdf#2,true,QC71.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Lamps.",QC71.pdf#1 QC71.pdf#2,true,QC71.pdf#1 QC71.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរចង្កៀងវិញ។",QC71.pdf#1 QC71.pdf#2,true,QC71.pdf#1 QC71.pdf#2,1.0
+en,"How soon would I get a refund on Lamps?",,true,,
+km,"ការសងប្រាក់សម្រាប់ចង្កៀងចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Lamps include a courier pickup?",,true,,
+km,"ការធានាចង្កៀងមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ចង្កៀង",QC71.pdf#1 QC71.pdf#2,true,QC71.pdf#1 QC71.pdf#2,1.0
+en,"For Toasters, how many months does the guarantee run?",SF86.pdf#1,true,SF86.pdf#1,1.0
+km,"បើទិញម៉ាស៊ីនអាំងនំប៉័ង តើរយៈពេលធានាមានប៉ុន្មានខែ?",SF86.pdf#1,true,SF86.pdf#1,1.0
+en,"Which damage or parts fall outside the warranty on SF86?",SF86.pdf#1,true,SF86.pdf#1,1.0
+km,"សម្រាប់ SF86 តើអ្វីខ្លះដែលការធានាមិនគ្របដណ្តប់?",SF86.pdf#1,true,SF86.pdf#1,1.0
+en,"How quickly must I exchange Toasters after purchase?",SF86.pdf#2,true,SF86.pdf#2,1.0
+km,"ក្រោយពេលទិញម៉ាស៊ីនអាំងនំប៉័ង ខ្ញុំមានពេលប៉ុន្មានថ្ងៃដើម្បីប្ដូរវិញ?",SF86.pdf#2,true,SF86.pdf#2,1.0
+en,"Before exchanging Toasters, what do the exchange rules require me to provide?",SF86.pdf#2,true,SF86.pdf#2,1.0
+km,"ខ្ញុំចង់ប្តូរម៉ាស៊ីនអាំងនំប៉័ង តើត្រូវភ្ជាប់អ្វីមកជាមួយ?",SF86.pdf#2,true,SF86.pdf#2,1.0
+en,"Compare the warranty period and exchange deadline for Toasters.",SF86.pdf#1 SF86.pdf#2,true,SF86.pdf#1 SF86.pdf#2,1.0
+km,"សូមប្រាប់រយៈពេលធានា និងកាលកំណត់ប្តូរម៉ាស៊ីនអាំងនំប៉័ងវិញ។",SF86.pdf#1 SF86.pdf#2,true,SF86.pdf#1 SF86.pdf#2,1.0
+en,"How soon would I get a refund on Toasters?",,true,,
+km,"ការសងប្រាក់សម្រាប់ម៉ាស៊ីនអាំងនំប៉័ងចំណាយពេលប៉ុន្មានថ្ងៃ?",,true,,
+en,"Does the warranty on Toasters include a courier pickup?",,true,,
+km,"ការធានាម៉ាស៊ីនអាំងនំប៉័ងមានសេវាក្រុមហ៊ុនដឹកជញ្ជូនមកយកដល់ផ្ទះទេ?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ម៉ាស៊ីនអាំងនំប៉័ង",SF86.pdf#1 SF86.pdf#2,true,SF86.pdf#1 SF86.pdf#2,1.0

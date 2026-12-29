@@ -23,6 +23,17 @@ public class UserLookupService {
     private final UserRepository userRepository;
     private final UserProfileRepository userProfileRepository;
 
+    @Transactional(readOnly = true)
+    public Optional<String> activeRole(long userId) {
+        return userRepository.findById(userId).filter(User::isActive).map(user -> user.getRole().name());
+    }
+
+    /** Keep a concurrent demotion from racing an authorized business decision. */
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.MANDATORY)
+    public Optional<String> lockActiveRole(long userId) {
+        return userRepository.lockActiveRole(userId);
+    }
+
     /** Two queries for a whole page. Ids that don't exist are simply missing from the map. */
     @Transactional(readOnly = true)
     public Map<Long, UserSummary> summaries(Collection<Long> userIds) {

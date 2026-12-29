@@ -1,0 +1,15 @@
+event: start
+data: {"turnId":"00000000-0000-4000-8000-000000000011","seq":1}
+
+event: delta
+data: {"turnId":"00000000-0000-4000-8000-000000000011","seq":2,"text":"បង្វិលទំនិញ"}
+
+event: delta
+data: {"turnId":"00000000-0000-4000-8000-000000000011","seq":3,"text":"ក្នុងរយៈពេល ៧ ថ្ងៃ។"}
+
+event: citation
+data: {"turnId":"00000000-0000-4000-8000-000000000011","seq":4,"citation":{"documentId":"00000000-0000-4000-8000-000000000012","chunkIndex":0,"title":"Demo returns","page":1}}
+
+event: done
+data: {"turnId":"00000000-0000-4000-8000-000000000011","seq":5}
+

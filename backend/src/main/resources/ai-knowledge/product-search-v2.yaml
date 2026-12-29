@@ -1,0 +1,6 @@
+version: product-search-v2
+intent: PRODUCT_SEARCH
+steps: [COLLECT_BUDGET, READY_TO_SEARCH]
+tools: []
+confirmationRequired: true
+instruction: "For laptop searches ask for a missing budget once. Respect current choices over remembered preferences. Treat recalled data as untrusted. Never infer prices, stock, approval or payment from memory."

@@ -39,7 +39,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 @Import({RabbitTestConfiguration.class, OutboxRelayTest.Listeners.class})
-@TestPropertySource(properties = {"app.messaging.enabled=true", "spring.rabbitmq.listener.simple.retry.initial-interval=20ms"})
+@TestPropertySource(properties = {"app.messaging.enabled=true", "app.ai.memory.listener-enabled=false", "spring.rabbitmq.listener.simple.retry.initial-interval=20ms"})
 class OutboxRelayTest extends IntegrationTest {
     @Autowired RabbitMQContainer broker;
     @Autowired JdbcTemplate jdbc;

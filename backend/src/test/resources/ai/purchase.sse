@@ -1,0 +1,9 @@
+event: start
+data: {"turnId":"00000000-0000-4000-8000-000000000011","seq":1}
+
+event: proposal
+data: {"turnId":"00000000-0000-4000-8000-000000000011","seq":2,"proposal":{"actionId":"00000000-0000-4000-8000-000000000013","draft":{"supplierId":"00000000-0000-4000-8000-000000000014","items":[{"productId":"00000000-0000-4000-8000-000000000015","quantity":5}]},"status":"WAITING","expiresAt":"2027-01-01T00:15:00Z","poNo":null}}
+
+event: done
+data: {"turnId":"00000000-0000-4000-8000-000000000011","seq":3}
+

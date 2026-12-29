@@ -9,7 +9,7 @@ RUN mvn -q -B package -DskipTests
 # ---- run ----
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-RUN useradd --system --uid 1001 psar
+RUN useradd --system --uid 1001 psar && install -d -m 0700 -o psar /var/lib/psar/policies
 COPY --from=build /app/target/*.jar app.jar
 USER psar
 EXPOSE 8080

@@ -1,0 +1,2 @@
+dimensions 768 nonzero finite 768
+models/gemini-3.5-flash-lite ['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']

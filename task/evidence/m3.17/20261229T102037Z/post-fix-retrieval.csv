@@ -1,0 +1,151 @@
+id,language,file,pages,retrieved,retrieval_ms
+1,en,TA31.pdf,[1],TA31.pdf#1 TA31.pdf#2,122
+2,en,TA31.pdf,[2],TA31.pdf#2 TA31.pdf#1,261
+3,en,TA31.pdf,"[1, 2]",TA32.pdf#1 TA31.pdf#1 TA32.pdf#2,205
+4,en,TA31.pdf,[2],TA31.pdf#2 TA31.pdf#1,149
+5,en,TA31.pdf,"[1, 2]",TA31.pdf#1 TA31.pdf#2,113
+6,en,TA31.pdf,[],TA32.pdf#1 TA31.pdf#1 TA32.pdf#2,203
+7,en,TA31.pdf,[],,203
+8,km,TA31.pdf,[1],TA31.pdf#1 TA31.pdf#2,96
+9,km,TA31.pdf,[2],TA31.pdf#1 TA31.pdf#2,163
+10,km,TA31.pdf,"[1, 2]",,96
+11,km,TA31.pdf,[2],TA31.pdf#1 TA31.pdf#2,209
+12,km,TA31.pdf,"[1, 2]",TA31.pdf#1 TA31.pdf#2,84
+13,km,TA31.pdf,[],TA31.pdf#1 TA31.pdf#2,147
+14,km,TA31.pdf,[],TA31.pdf#1 TA31.pdf#2,72
+15,mixed,TA31.pdf,"[1, 2]",TA31.pdf#1 TA31.pdf#2,104
+16,en,TA32.pdf,[1],TA32.pdf#1 TA32.pdf#2,177
+17,en,TA32.pdf,[2],TA32.pdf#2 TA32.pdf#1,92
+18,en,TA32.pdf,"[1, 2]",TA32.pdf#1 TA31.pdf#1 TA32.pdf#2,144
+19,en,TA32.pdf,[2],TA32.pdf#2 TA32.pdf#1,111
+20,en,TA32.pdf,"[1, 2]",TA32.pdf#1 TA32.pdf#2,90
+21,en,TA32.pdf,[],TA32.pdf#1 TA32.pdf#2,213
+22,en,TA32.pdf,[],TA32.pdf#1 TA31.pdf#1 TA32.pdf#2,100
+23,km,TA32.pdf,[1],TA32.pdf#1 TA32.pdf#2,282
+24,km,TA32.pdf,[2],TA32.pdf#1 TA32.pdf#2,128
+25,km,TA32.pdf,"[1, 2]",,148
+26,km,TA32.pdf,[2],TA32.pdf#1 TA32.pdf#2,151
+27,km,TA32.pdf,"[1, 2]",TA32.pdf#1 TA32.pdf#2,175
+28,km,TA32.pdf,[],TA32.pdf#1 TA32.pdf#2,174
+29,km,TA32.pdf,[],TA32.pdf#1 TA32.pdf#2,108
+30,mixed,TA32.pdf,"[1, 2]",TA32.pdf#1 TA32.pdf#2,181
+31,en,NR77.pdf,[1],NR77.pdf#1 NR77.pdf#2,126
+32,en,NR77.pdf,[2],NR77.pdf#2 NR77.pdf#1,167
+33,en,NR77.pdf,"[1, 2]",NR77.pdf#1 NR77.pdf#2,117
+34,en,NR77.pdf,[2],NR77.pdf#2 NR77.pdf#1,89
+35,en,NR77.pdf,"[1, 2]",NR77.pdf#1 NR77.pdf#2,109
+36,en,NR77.pdf,[],NR77.pdf#2 NR77.pdf#1,114
+37,en,NR77.pdf,[],NR77.pdf#1 NR77.pdf#2,95
+38,km,NR77.pdf,[1],NR77.pdf#1 NR77.pdf#2,110
+39,km,NR77.pdf,[2],NR77.pdf#1 NR77.pdf#2,144
+40,km,NR77.pdf,"[1, 2]",,95
+41,km,NR77.pdf,[2],NR77.pdf#1 NR77.pdf#2,140
+42,km,NR77.pdf,"[1, 2]",NR77.pdf#1 NR77.pdf#2,127
+43,km,NR77.pdf,[],NR77.pdf#1 NR77.pdf#2,234
+44,km,NR77.pdf,[],NR77.pdf#1 NR77.pdf#2,160
+45,mixed,NR77.pdf,"[1, 2]",NR77.pdf#2 NR77.pdf#1,97
+46,en,SF18.pdf,[1],SF18.pdf#1 SF18.pdf#2,154
+47,en,SF18.pdf,[2],SF18.pdf#2 SF18.pdf#1,217
+48,en,SF18.pdf,"[1, 2]",SF18.pdf#1 SF18.pdf#2,145
+49,en,SF18.pdf,[2],SF18.pdf#2 SF18.pdf#1,113
+50,en,SF18.pdf,"[1, 2]",SF18.pdf#2 SF18.pdf#1,292
+51,en,SF18.pdf,[],SF18.pdf#1 SF18.pdf#2,75
+52,en,SF18.pdf,[],SF18.pdf#1 SF18.pdf#2,90
+53,km,SF18.pdf,[1],SF18.pdf#1 SF18.pdf#2,139
+54,km,SF18.pdf,[2],SF18.pdf#1 SF18.pdf#2,130
+55,km,SF18.pdf,"[1, 2]",,119
+56,km,SF18.pdf,[2],SF18.pdf#1 SF18.pdf#2,95
+57,km,SF18.pdf,"[1, 2]",SF18.pdf#1 SF18.pdf#2,121
+58,km,SF18.pdf,[],SF18.pdf#1 SF18.pdf#2,144
+59,km,SF18.pdf,[],SF18.pdf#1 SF18.pdf#2,175
+60,mixed,SF18.pdf,"[1, 2]",SF18.pdf#1 SF18.pdf#2,134
+61,en,GN43.pdf,[1],GN43.pdf#1 GN43.pdf#2,129
+62,en,GN43.pdf,[2],GN43.pdf#2 GN43.pdf#1,156
+63,en,GN43.pdf,"[1, 2]",GN43.pdf#1 GN43.pdf#2,117
+64,en,GN43.pdf,[2],GN43.pdf#2 GN43.pdf#1,110
+65,en,GN43.pdf,"[1, 2]",GN43.pdf#2 GN43.pdf#1,185
+66,en,GN43.pdf,[],GN43.pdf#2 GN43.pdf#1,104
+67,en,GN43.pdf,[],GN43.pdf#1 GN43.pdf#2,157
+68,km,GN43.pdf,[1],GN43.pdf#1 GN43.pdf#2,112
+69,km,GN43.pdf,[2],GN43.pdf#1 GN43.pdf#2,114
+70,km,GN43.pdf,"[1, 2]",,123
+71,km,GN43.pdf,[2],GN43.pdf#1 GN43.pdf#2,118
+72,km,GN43.pdf,"[1, 2]",GN43.pdf#1 GN43.pdf#2,138
+73,km,GN43.pdf,[],GN43.pdf#1 GN43.pdf#2,127
+74,km,GN43.pdf,[],GN43.pdf#1 GN43.pdf#2,94
+75,mixed,GN43.pdf,"[1, 2]",GN43.pdf#2 GN43.pdf#1,152
+76,en,RJ65.pdf,[1],RJ65.pdf#1 RJ65.pdf#2,118
+77,en,RJ65.pdf,[2],RJ65.pdf#2 RJ65.pdf#1,86
+78,en,RJ65.pdf,"[1, 2]",RJ65.pdf#1 RJ65.pdf#2,129
+79,en,RJ65.pdf,[2],RJ65.pdf#2 RJ65.pdf#1,119
+80,en,RJ65.pdf,"[1, 2]",RJ65.pdf#2 RJ65.pdf#1,170
+81,en,RJ65.pdf,[],RJ65.pdf#2 RJ65.pdf#1,224
+82,en,RJ65.pdf,[],RJ65.pdf#1 RJ65.pdf#2,108
+83,km,RJ65.pdf,[1],RJ65.pdf#1 RJ65.pdf#2,99
+84,km,RJ65.pdf,[2],RJ65.pdf#1 RJ65.pdf#2,87
+85,km,RJ65.pdf,"[1, 2]",,80
+86,km,RJ65.pdf,[2],RJ65.pdf#1 RJ65.pdf#2,138
+87,km,RJ65.pdf,"[1, 2]",RJ65.pdf#1 RJ65.pdf#2,137
+88,km,RJ65.pdf,[],RJ65.pdf#1 RJ65.pdf#2,161
+89,km,RJ65.pdf,[],RJ65.pdf#1 RJ65.pdf#2,185
+90,mixed,RJ65.pdf,"[1, 2]",RJ65.pdf#2 RJ65.pdf#1,266
+91,en,EL82.pdf,[1],EL82.pdf#1 EL82.pdf#2,76
+92,en,EL82.pdf,[2],EL82.pdf#2 EL82.pdf#1,97
+93,en,EL82.pdf,"[1, 2]",EL82.pdf#1 EL82.pdf#2,160
+94,en,EL82.pdf,[2],EL82.pdf#2 EL82.pdf#1,156
+95,en,EL82.pdf,"[1, 2]",EL82.pdf#2 EL82.pdf#1,129
+96,en,EL82.pdf,[],EL82.pdf#2 EL82.pdf#1,105
+97,en,EL82.pdf,[],EL82.pdf#1 EL82.pdf#2,62
+98,km,EL82.pdf,[1],EL82.pdf#1 EL82.pdf#2,120
+99,km,EL82.pdf,[2],EL82.pdf#1 EL82.pdf#2,130
+100,km,EL82.pdf,"[1, 2]",,139
+101,km,EL82.pdf,[2],EL82.pdf#1 EL82.pdf#2,120
+102,km,EL82.pdf,"[1, 2]",EL82.pdf#1 EL82.pdf#2,108
+103,km,EL82.pdf,[],EL82.pdf#1 EL82.pdf#2,73
+104,km,EL82.pdf,[],EL82.pdf#1 EL82.pdf#2,116
+105,mixed,EL82.pdf,"[1, 2]",EL82.pdf#2 EL82.pdf#1,147
+106,en,PR55.pdf,[1],PR55.pdf#1 PR55.pdf#2,107
+107,en,PR55.pdf,[2],PR55.pdf#2 PR55.pdf#1,107
+108,en,PR55.pdf,"[1, 2]",PR55.pdf#1 PR55.pdf#2,91
+109,en,PR55.pdf,[2],PR55.pdf#2 PR55.pdf#1,134
+110,en,PR55.pdf,"[1, 2]",PR55.pdf#2 PR55.pdf#1,91
+111,en,PR55.pdf,[],PR55.pdf#1 PR55.pdf#2,113
+112,en,PR55.pdf,[],PR55.pdf#1 PR55.pdf#2,68
+113,km,PR55.pdf,[1],,114
+114,km,PR55.pdf,[2],PR55.pdf#1 PR55.pdf#2,96
+115,km,PR55.pdf,"[1, 2]",,122
+116,km,PR55.pdf,[2],,64
+117,km,PR55.pdf,"[1, 2]",PR55.pdf#1 PR55.pdf#2,186
+118,km,PR55.pdf,[],PR55.pdf#1 PR55.pdf#2,87
+119,km,PR55.pdf,[],PR55.pdf#1 PR55.pdf#2,125
+120,mixed,PR55.pdf,"[1, 2]",PR55.pdf#2 PR55.pdf#1,168
+121,en,KB12.pdf,[1],KB12.pdf#1 KB12.pdf#2,102
+122,en,KB12.pdf,[2],KB12.pdf#2 KB12.pdf#1,105
+123,en,KB12.pdf,"[1, 2]",KB12.pdf#1 KB12.pdf#2,76
+124,en,KB12.pdf,[2],KB12.pdf#2 KB12.pdf#1,103
+125,en,KB12.pdf,"[1, 2]",KB12.pdf#1 KB12.pdf#2,95
+126,en,KB12.pdf,[],KB12.pdf#1 KB12.pdf#2,55
+127,en,KB12.pdf,[],KB12.pdf#1 KB12.pdf#2,156
+128,km,KB12.pdf,[1],KB12.pdf#1 KB12.pdf#2,113
+129,km,KB12.pdf,[2],KB12.pdf#1 KB12.pdf#2,95
+130,km,KB12.pdf,"[1, 2]",,92
+131,km,KB12.pdf,[2],KB12.pdf#1 KB12.pdf#2,150
+132,km,KB12.pdf,"[1, 2]",KB12.pdf#1 KB12.pdf#2,122
+133,km,KB12.pdf,[],KB12.pdf#1 KB12.pdf#2,133
+134,km,KB12.pdf,[],KB12.pdf#1 KB12.pdf#2,121
+135,mixed,KB12.pdf,"[1, 2]",KB12.pdf#1 KB12.pdf#2,75
+136,en,MR36.pdf,[1],MR36.pdf#1 MR36.pdf#2,76
+137,en,MR36.pdf,[2],MR36.pdf#2 MR36.pdf#1,84
+138,en,MR36.pdf,"[1, 2]",MR36.pdf#1 MR36.pdf#2,117
+139,en,MR36.pdf,[2],MR36.pdf#2 MR36.pdf#1,116
+140,en,MR36.pdf,"[1, 2]",MR36.pdf#2 MR36.pdf#1,108
+141,en,MR36.pdf,[],MR36.pdf#1 MR36.pdf#2,57
+142,en,MR36.pdf,[],MR36.pdf#1 MR36.pdf#2,143
+143,km,MR36.pdf,[1],MR36.pdf#1 MR36.pdf#2,96
+144,km,MR36.pdf,[2],MR36.pdf#1 MR36.pdf#2,66
+145,km,MR36.pdf,"[1, 2]",,116
+146,km,MR36.pdf,[2],MR36.pdf#1 MR36.pdf#2,78
+147,km,MR36.pdf,"[1, 2]",MR36.pdf#1 MR36.pdf#2,116
+148,km,MR36.pdf,[],MR36.pdf#1 MR36.pdf#2,117
+149,km,MR36.pdf,[],MR36.pdf#1 MR36.pdf#2,90
+150,mixed,MR36.pdf,"[1, 2]",MR36.pdf#1 MR36.pdf#2,90

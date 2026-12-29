@@ -1,0 +1,10 @@
+family,catalog_label,policy,question,expected_evidence
+sailcloth,,Warranty schedule | WaveLoom sails | storms excluded | term 8 weeks.,Which weather events are outside the WaveLoom warranty?,storms excluded
+sailcloth,,Warranty schedule | WaveLoom sails | storms excluded | term 8 weeks.,រយៈពេលធានារបស់ WaveLoom ប៉ុន្មានសប្តាហ៍?,8 weeks
+sailcloth,,Warranty schedule | WaveLoom sails | storms excluded | term 8 weeks.,How are WaveLoom returns shipped?,NONE
+pots,,KilnWare pottery must be unused for exchange. Present the stamped slip.,Which slip is needed under the KilnWare exchange policy?,stamped slip
+pots,,KilnWare pottery must be unused for exchange. Present the stamped slip.,បើប្រើ KilnWare រួចហើយតើអាចប្ដូរទេ?,unused
+pots,,KilnWare pottery must be unused for exchange. Present the stamped slip.,តើ KilnWare មានការធានាទេ?,NONE
+paddles,,Oars sold as riverWing. Refunds require a signed inspection report.,What paperwork authorizes a riverWing refund?,signed inspection report
+paddles,,Oars sold as riverWing. Refunds require a signed inspection report.,ត្រូវមានឯកសារអ្វីដើម្បីសងប្រាក់ riverWing ?,signed inspection report
+paddles,,Oars sold as riverWing. Refunds require a signed inspection report.,Does riverWing have a warranty?,NONE

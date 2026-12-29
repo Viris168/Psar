@@ -80,6 +80,9 @@ export function AccountMenu() {
               <Link role="menuitem" to="/account" className={item} onClick={() => setOpen(false)}>
                 {t('nav.myAccount')}
               </Link>
+              <Link role="menuitem" to="/chat" className={item} onClick={() => setOpen(false)}>
+                {t('assistant.title')}
+              </Link>
               <Link role="menuitem" to="/account/orders" className={item} onClick={() => setOpen(false)}>
                 {t('nav.myOrders')}
               </Link>

@@ -46,6 +46,42 @@ spring:
         max-page-size: 100
 
 app:
+  ai:
+    enabled: ${AI_ENABLED:false}
+    provider: ${AI_PROVIDER:gemini}
+    gemini-api-key: ${GEMINI_API_KEY:}
+    chat-model: ${AI_CHAT_MODEL:}
+    embedding-model: ${AI_EMBEDDING_MODEL:}
+    ollama-base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    timeout: ${AI_TIMEOUT:PT45S}
+    max-output-tokens: ${AI_MAX_OUTPUT_TOKENS:1024}
+    max-input-chars: ${AI_MAX_INPUT_CHARS:4000}
+    requests-per-minute: ${AI_REQUESTS_PER_MINUTE:20}
+    max-tool-rounds: ${AI_MAX_TOOL_ROUNDS:4}
+    memory-turns: ${AI_MEMORY_TURNS:6}
+    max-context-tokens: ${AI_MAX_CONTEXT_TOKENS:8192}
+    max-concurrent-streams: ${AI_MAX_CONCURRENT_STREAMS:16}
+    max-streams-per-user: ${AI_MAX_STREAMS_PER_USER:2}
+    max-tool-calls: ${AI_MAX_TOOL_CALLS:8}
+    rag:
+      enabled: ${AI_RAG_ENABLED:false}
+      directory: ${AI_RAG_DIRECTORY:${user.home}/.psar/policies}
+      lexical-fallback: ${AI_RAG_LEXICAL_FALLBACK:false}
+      rerank: ${AI_RAG_RERANK:false}
+      cache: ${AI_RAG_CACHE:false}
+      parallel: ${AI_RAG_PARALLEL:false}
+      warmup: ${AI_RAG_WARMUP:true}
+      rewrite: ${AI_RAG_REWRITE:false}
+      min-en: ${AI_RAG_MIN_EN:0.65}
+      min-km: ${AI_RAG_MIN_KM:0.65}
+    memory:
+      redis-enabled: ${AI_REDIS_ENABLED:false}
+      redis-host: ${AI_REDIS_HOST:localhost}
+      redis-port: ${AI_REDIS_PORT:6379}
+      personal-enabled: ${AI_PERSONAL_MEMORY_ENABLED:false}
+      workflow: ${AI_MEMORY_WORKFLOW:product-search-v2}
+      episode-model: ${AI_EPISODE_MODEL:}
+      min-similarity: ${AI_MIN_SIMILARITY:0.75}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
   jwt:
