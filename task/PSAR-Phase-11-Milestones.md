@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. See the [M3 acceptance run](#m3-acceptance-run) for live Docker and authenticated browser evidence. M2.7 and M3 remain open. M3.17 is deferred as of 29 December 2026. [M4.1–M4.4](#m4--prove-readiness-and-roll-out) have targeted evidence. M5 and M6 passed focused checks. Live cost and integrated browser acceptance remain open. M4.5 and rollout remain blocked. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. See the [M3 acceptance run](#m3-acceptance-run) for live Docker and authenticated browser evidence. M2.7 and M3 remain open. M3.17 is deferred as of 29 December 2026. [M4.1–M4.4](#m4--prove-readiness-and-roll-out) have targeted evidence. M5 and M6 passed focused checks. Dashboard browser checks passed. Live model cost and full store walkthrough remain open. M4.5 and rollout remain blocked. See [handoff](task11.md#step-0-handoff).
 
 [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md) covers the live checks, service contracts, estimates and demo. The revised M2 estimate is ten working days including the private review form and integration tests.
 
@@ -264,6 +264,12 @@ On the working tree based on `29ed774`, 108 focused backend tests passed with ze
 
 With scratch PostgreSQL 16 and a controlled Spring AI stream, `UsageDashboardIT` caught a numeric conversion error for the cached token aggregate. After an explicit bigint cast, one local and one routed turn produced two successes, 50 input tokens, three output tokens and USD 0.000056 at synthetic prices. This verifies the accounting path only. No live inference or full RAG rerun took place.
 
+### Focused acceptance on the working tree based on `8e35218`
+
+191 backend checks passed across scoped runs (160 M4 including broker recovery, 18 cost controls, 2 migration paths and 11 integration, metrics, prefix and policy checks). 49 frontend tests passed (41 M4 and 8 dashboard). These counts exclude earlier builds and reruns. Docker preflight was blocked. Local PostgreSQL 16.14, pgvector 0.6.0, Redis 7.0.15 and RabbitMQ 3.12.1 provided isolated service coverage. No full regression or live Gemini call ran.
+
+The M6 dashboard passed 20 browser scenarios with synthetic responses and four authenticated loads against Spring and PostgreSQL. The M4 walkthrough exercised purchase retries, rejection, account isolation, and 18 localized tool turns. M2.7 still needs complete comparisons with the source screens. Keep M3.17 deferred and M4.5 blocked.
+
 ## Evidence tracker
 
 Replace each pending entry with a commit, test report or demo reference when the gate passes.
@@ -285,9 +291,9 @@ Replace each pending entry with a commit, test report or demo reference when the
 | M3.11–M3.13 | Authenticated chat checks passed. See [remaining gates](#m3-acceptance-run). | In progress |
 | M3.14–M3.16 | Local selection, retrieval options and provider controls | Implemented |
 | M3.17 | [Latest failed live run](#m3-acceptance-run) | Deferred, release blocked |
-| M4.1–M4.4 | [Scoped checks and rollback](M4-verification.md) | M4.4 prepared, live integration pending |
+| M4.1–M4.4 | [Scoped checks and rollback](M4-verification.md) | Local service checks passed, full walkthrough pending |
 | M5 | [Cost management](M5-cost.md) | Controlled checks only, live savings unverified |
-| M6 | [Admin metrics](M6-observability.md) | Integrated browser verification pending |
+| M6 | [Admin metrics](M6-observability.md) | Spring login and four browser layouts passed |
 | M4.5 | Tested commit, suite results, evaluation report and rollback rehearsal | Blocked by open acceptance gates |
 
 After M4 passes, update README.md, architecture.md and CLAUDE.md together and hand off to Phase 12 testing.

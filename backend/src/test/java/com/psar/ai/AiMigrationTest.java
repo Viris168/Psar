@@ -96,6 +96,14 @@ class AiMigrationTest {
                     select count(*) from pg_indexes where tablename='vector_store'
                       and indexname in ('idx_policy_terms','idx_policy_codes') and indexdef like '%USING gin%'
                     """, Integer.class)).isEqualTo(2);
+
+            var ledger = Flyway.configure().dataSource(db).target("20").load();
+            assertThat(ledger.migrate().migrationsExecuted).isOne();
+            ledger.validate();
+            assertThat(ledger.migrate().migrationsExecuted).isZero();
+            assertThat(jdbc.queryForObject("select count(*) from ai_usage", Long.class)).isZero();
+            assertThat(jdbc.queryForObject("select user_id from chat_conversations where id=?", Long.class, chat))
+                    .isEqualTo(owner);
         }
     }
 }

@@ -1,8 +1,8 @@
 # Phase 11 · Independent M4 verification
 
-29 December 2026 · Base `29ed774` · `task11/agent-a-chat` · Synthetic fixtures only
+29 December 2026 · Working tree based on `8e35218` · `task11/agent-a-chat` · Synthetic fixtures only
 
-**M4.1–M4.3 have partial evidence. M4.4 preparation is complete.** No live inference, RAG benchmark, real checkout or provider charges were requested. M2.7 needs its real-service walkthrough. M3.17 stays deferred and M4.5 stays blocked.
+**M4.1–M4.3 have partial evidence. M4.4 preparation is complete.** No live inference, RAG benchmark, real checkout or provider charges were requested. M2.7 still needs the complete source-screen comparison. M3.17 stays deferred and M4.5 stays blocked.
 
 ## Focused results
 
@@ -13,11 +13,24 @@
 | M4.2 | 1 cache fault test passed | A loopback server stalls and closes connections. Jedis reads fall back to the history loader and session replacement reports failure. |
 | M4.3 | 3 configuration and 32 store unit checks passed | AI-off binding without a key, pricing, order states, simulated payments and webhook parsing. |
 | M4.1–M4.3 | 41 frontend tests passed in seven files | Chat, purchase approvals, admin order list and detail, checkout, payment panel and dashboard components. |
-| Testcontainers | Blocked at Docker preflight | The Desktop and default daemon sockets both denied access. No real database, broker, Redis expiry, sandbox checkout or two-tab browser rerun in this pass. |
+| M4.1 | 3 PostgreSQL service tests passed | Catalog visibility, M2 sales and membership comparisons, foreign order denial and two independent transactions racing to approve one purchase. |
+| M4.2 | 2 Redis and PostgreSQL tests passed | One winning session write, rejection of stale updates after expiry, role and owner isolation, eviction, malformed cache data, history fallback during a 2.5 second Redis pause and rehydration. |
+| M4.3 | 45 AI-off integration tests passed | One checkout flow, 6 simulated payment, 7 webhook, 14 admin order, 15 sales report and 2 low-stock checks through Spring and MockMvc. |
+| Testcontainers | Blocked at Docker preflight, exit 2 | Desktop and default sockets denied access. The local runs below used separate disposable services. |
 
-**Total** — 109 backend and 41 frontend checks passed, zero failures or skips in the completed groups. The 97 existing backend checks and frontend tests ran in the working tree. A concurrent M6 edit interrupted compilation of another group. The 12 additional checks ran in an isolated export of the base with the new M4 tests added. An initial loopback fixture left connections waiting indefinitely, so it now accepts and closes connections after a bounded delay. Repeat on the integrated revision before sign-off.
+**Initial subtotal** — 159 focused backend tests (109 offline, 48 store integration, 2 Redis integration) and 41 frontend tests passed with zero failures or skips. These totals exclude an earlier rehearsal without the vector extension. No live model inference or real payment service was used.
 
-The MVC fixture uses H2 and simulated business dependencies. It overrides application flags for controlled tests and mocks policy retrieval and inference. Its explicit RAG-off case removes the policy adapter. The pricing and payment unit tests alone cannot verify the running store with AI disabled. Review [historical suite counts](evidence/m3.17/20261229T102037Z/regression.csv) and [prior outage evidence](evidence/m3.17/20261229T102037Z/recovery-report.md) separately.
+**Concurrent purchase result.** Two synchronized service calls for one proposal returned the same confirmed decision. Five units at USD 2.50 produced one PENDING order totaling USD 12.50 and one execution audit. Stock stayed at 17 and the stock movement count did not change. A rejected proposal stayed rejected and a manager demoted to staff could no longer approve a waiting proposal.
+
+**Scope.** Both local integration groups used PostgreSQL 16.14 with pgvector and all 20 original Flyway migrations. Redis 7.0.15 ran on loopback. A temporary backend copy disabled the Testcontainers database bean and substituted local service connections and the Jedis client pause command for Docker setup. Production code, migration files and test assertions stayed intact. The offline MVC tests use H2 and simulated business dependencies. The local PostgreSQL tests exercise real Spring services with synthetic accounts, a fake payment gateway and in-memory file storage. Browser and broker evidence follows.
+
+## Additional checks with local services
+
+A separate PostgreSQL and RabbitMQ 3.12.1 run passed EpisodeDeliveryTest. A disposable copy replaced container startup and broker lifecycle commands with loopback services and local rabbitmqctl stop_app and start_app. The broker outage left the job pending. Revoking consent before recovery and replay left zero episodes for the deleted user. Duplicate delivery, model change and owner isolation checks passed. Vector responses were controlled. This adds one backend pass to the subtotal above for 160 M4 checks. RabbitMQ 4 in Docker remains unverified on this revision.
+
+Chromium used Spring login with synthetic accounts, RAG off and the paid provider disabled. Five customer prompts, two manager prompts and two admin prompts completed in each of the English and Khmer interfaces. The fixture had one $5 rice product, 17 units against a threshold of 20, zero points and no orders or active membership. Responses followed the interface locale. Staff received HTTP 403 for sales and proposal creation. The earlier service tests cover cross-account orders. The full nonempty comparison against each source screen remains open.
+
+Two independently authenticated manager pages submitted the same proposal at USD 2.50 for five units. The draft survived reload and was absent from the other administrator's queue. Both submissions returned the same order number. PostgreSQL showed one pending order for USD 12.50, one execution audit and unchanged inventory. A second proposal was rejected. A third was confirmed with its HTTP response deliberately dropped. Reload showed no outstanding draft and the database had exactly two orders across all three proposals. The controlled stream and persisted chat contained no unit cost.
 
 ## Reproduction
 
@@ -26,6 +39,13 @@ Use installed frontend dependencies and a populated Maven cache. Run from the re
 ```sh
 scripts/verify-phase11-m4.sh offline
 scripts/verify-phase11-m4.sh integration
+```
+
+When Docker is unavailable, put local PostgreSQL 16 binaries with pgvector and Redis 7 on PATH and run the focused alternatives below. They require Linux, Python 3, OpenSSL and a populated Maven cache. Each command starts its own scratch database and removes it on exit. Run as an unprivileged user.
+
+```sh
+scripts/verify-phase11-m4-postgres.sh store
+scripts/verify-phase11-m4-postgres.sh redis
 ```
 
 The script clears the Gemini key for its child processes and defaults AI and retrieval off. Fixtures can explicitly enable local test doubles. Do not supply real account or payment data. The integration group covers catalog, M2 delivery, history, Redis sessions, episode replay, checkout, simulated payment, webhook, staff orders, low stock and sales report checks.

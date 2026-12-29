@@ -63,6 +63,67 @@ class CostLedgerIT {
         }
     }
 
+    private CostLedger limited(long request, String userUsd, String conversationUsd, boolean paid) {
+        var settings = new CostSettings(true, paid, request, 0, 0, BigDecimal.ZERO,
+                new BigDecimal(userUsd), new BigDecimal(conversationUsd), true, 50, "fast", RATE, RATE);
+        return new CostLedger(CostLedgerTest.ai(), settings, db, new DataSourceTransactionManager(ds));
+    }
+
+    @Test void requestCap_andPaidSwitch_blockBeforeInference_withoutHoldingFunds() {
+        assertThat(run(limited(99, "0", "0", true), key, "policy", (m,d) -> fail("request cap"))).isFalse();
+        assertThat(run(limited(100, "0", "0", false), key, "policy", (m,d) -> fail("paid switch"))).isFalse();
+        assertThat(db.queryForList("""
+            select error_code from ai_usage where status='BLOCKED' and settled
+                and reserved_tokens=0 and reserved_usd=0
+            """, String.class)).containsExactlyInAnyOrder("BUDGET", "DISABLED");
+        assertThat(run(limited(100, "0", "0", true), key, "policy", (m,d) -> {})).isTrue();
+    }
+
+    @Test void userAndConversationSpending_enforceIndependentLimits() {
+        var ledger = limited(0, "0.0002", "0.0001", true);
+        assertThat(run(ledger, key, "policy", (m,d) -> {})).isTrue();
+        assertThat(run(ledger, key, "policy", (m,d) -> fail("conversation"))).isFalse();
+        var second = new Actor.Turn(key.userId(), UUID.randomUUID(), UUID.randomUUID());
+        assertThat(run(ledger, second, "policy", (m,d) -> {})).isTrue();
+        var third = new Actor.Turn(key.userId(), UUID.randomUUID(), UUID.randomUUID());
+        assertThat(run(ledger, third, "policy", (m,d) -> fail("user"))).isFalse();
+        assertThat(run(ledger, new Actor.Turn(2, UUID.randomUUID(), UUID.randomUUID()),
+                "policy", (m,d) -> {})).isTrue();
+    }
+
+    @Test void treatment_routesOnlyEligibleGreetings_andKeepsControlOnDefault() {
+        var ledger = limited(0, "0", "0", true);
+        var treatment = new Actor.Turn(1, new UUID(0, 25), UUID.randomUUID());
+        var control = new Actor.Turn(2, new UUID(0, 75), UUID.randomUUID());
+        for (String greeting : List.of("Hello!", "សួស្តី", "អរគុណ")) {
+            assertThat(run(ledger, treatment, greeting, (m,d) -> assertThat(CostLedger.model()).isEqualTo("fast"))).isTrue();
+            assertThat(run(ledger, control, greeting, (m,d) -> assertThat(CostLedger.model()).isNull())).isTrue();
+        }
+        assertThat(run(ledger, treatment, "hello, may I return this?", (m,d) -> assertThat(CostLedger.model()).isNull())).isTrue();
+    }
+
+    @Test void inconsistentCumulativeUsage_keepsReservationForReview() {
+        var ledger = ledger(0, 0, "0.00011", RATE);
+        assertThat(run(ledger, key, "policy", (m,d) -> {
+            var observer = CostLedger.observer();
+            for (var usage : List.of(new DefaultUsage(70,8), new DefaultUsage(7,1))) {
+                observer.accept(new ChatResponse(List.of(), ChatResponseMetadata.builder().usage(usage).build()));
+            }
+        })).isTrue();
+        assertThat(db.queryForObject("select settled from ai_usage", Boolean.class)).isFalse();
+        assertThat(run(ledger, key, "policy", (m,d) -> fail("unresolved charge"))).isFalse();
+    }
+
+    @Test void missingCachedCount_usesHigherPriceToAvoidReleasingBudgetPrematurely() {
+        var ledger = ledger(0, 0, "0", "synthetic:1:2:1");
+        assertThat(run(ledger, key, "policy", (m,d) -> {
+            var metadata = ChatResponseMetadata.builder().usage(new DefaultUsage(40,2)).build();
+            CostLedger.observer().accept(new ChatResponse(List.of(), metadata));
+        })).isTrue();
+        assertThat(db.queryForObject("select estimated_usd from ai_usage", BigDecimal.class))
+                .isEqualByComparingTo("0.000082");
+    }
+
     @Test void globalLimit_serializesConcurrentRequests_unknownUsageStillCounts() throws Exception {
         var ledger = ledger(0,0,"0.0001",RATE);
         var requests = new AtomicInteger();

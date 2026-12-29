@@ -82,6 +82,7 @@ public class CostLedger {
         final String model, route;
         final Price price;
         volatile Tokens tokens;
+        volatile boolean inconsistent;
         Call(String model, String route, Price price) {
             this.model = model;
             this.route = route;
@@ -100,9 +101,18 @@ public class CostLedger {
                 if (g.getCachedContentTokenCount() != null) cached = g.getCachedContentTokenCount().longValue();
                 if (g.getThoughtsTokenCount() != null) output += g.getThoughtsTokenCount();
             }
-            if (cached != null && (cached < 0 || cached > input)) return;
+            if (cached != null && (cached < 0 || cached > input)) {
+                inconsistent = true;
+                return;
+            }
             // Final usage metadata is cumulative. Do not sum repeated chunks.
             if (usage.getTotalTokens() != null) output = Math.max(output, usage.getTotalTokens() - input);
+            // A regressed cumulative frame cannot establish a final charge. Retain the reservation.
+            var previous = tokens;
+            if (previous != null && (input < previous.input || output < previous.output)) {
+                inconsistent = true;
+                return;
+            }
             tokens = new Tokens(input, cached, output);
         }
     }
@@ -171,9 +181,10 @@ public class CostLedger {
                         values (?,?,?,'local','LOCAL',?,0,0,0,0,0,?,?,true)
                         """, id, key.userId(), key.conversationId(), cohort, elapsed, status);
                 } else if (admitted) {
-                    var t = error == null ? call.tokens : null;
+                    var t = error == null && !call.inconsistent ? call.tokens : null;
                     BigDecimal cost = !paid() ? BigDecimal.ZERO : t == null || call.price == null ? null
-                            : call.price.usd(t.input, t.cached == null ? 0 : t.cached, t.output);
+                            : t.cached == null ? call.price.unknownCacheUsd(t.input, t.output)
+                            : call.price.usd(t.input, t.cached, t.output);
                     db.update("""
                         update ai_usage set input_tokens=?,cached_tokens=?,output_tokens=?,estimated_usd=?,
                           latency_ms=?,status=?,error_code=?,settled=? where id=? and status='RESERVED'
@@ -199,8 +210,7 @@ public class CostLedger {
     private boolean reserve(UUID id, Actor.Turn key, Call call, String cohort, boolean disabled) {
         long tokens = (long) ai.maxContextTokens() + ai.maxOutputTokens();
         var p = call.price;
-        BigDecimal usd = p == null ? null : p.usd(ai.maxContextTokens(),
-                p.cached().compareTo(p.input()) > 0 ? ai.maxContextTokens() : 0, ai.maxOutputTokens());
+        BigDecimal usd = p == null ? null : p.unknownCacheUsd(ai.maxContextTokens(), ai.maxOutputTokens());
         return Boolean.TRUE.equals(tx.execute(ignored -> {
             // All instances share one short admission lock. Reads after waiting see committed reservations.
             db.execute("select pg_advisory_xact_lock(113050001)");

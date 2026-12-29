@@ -35,12 +35,18 @@ function Breakdown({ heading, rows }: { heading: string; rows: UsageSummary[] })
   )
 }
 
+// Match the ledger's nine decimal places before subtracting to preserve exact alert boundaries.
+function reachedBudget(cap: number, remaining: number, threshold: number) {
+  const limit = Math.round(cap * 1e9)
+  return limit > 0 && (limit - Math.round(remaining * 1e9)) * 100 >= threshold * limit
+}
+
 function Report({ report }: { report: AiReport }) {
   const { t } = useTranslation()
   const { today, thresholds, remaining, dailyLimit, routes, cache, days } = report
   const peak = Math.max(0, ...days.map(day => day.spend))
   const warnings = []
-  if (dailyLimit && remaining != null && (dailyLimit - remaining) * 100 >= thresholds.budgetPercent * dailyLimit)
+  if (dailyLimit && remaining != null && reachedBudget(dailyLimit, remaining, thresholds.budgetPercent))
     warnings.push(t('aiMetrics.budgetAlert', { percent: thresholds.budgetPercent }))
   if (routes.some(row => row.name !== 'LOCAL' && row.p95 != null && row.p95 > thresholds.providerP95Ms))
     warnings.push(t('aiMetrics.latencyAlert', { ms: thresholds.providerP95Ms }))
@@ -74,7 +80,7 @@ function Report({ report }: { report: AiReport }) {
     <div className="grid gap-4 xl:grid-cols-2">
       <section className={card}>
         <h2 className="font-semibold">{t('aiMetrics.week')}</h2>
-        {days.length === 0 && <p className="mt-3 text-sm text-gray-600">{t('aiMetrics.empty')}</p>}
+        {days.length === 0 && today.requests !== 0 && <p className="mt-3 text-sm text-gray-600">{t('aiMetrics.empty')}</p>}
         {days.map(day => (
           <div key={day.date} className="mt-3 flex items-center gap-3 text-sm tabular-nums">
             <time dateTime={day.date}>{day.date.slice(5)}</time>

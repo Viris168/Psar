@@ -12,8 +12,8 @@ Only internal actor and conversation IDs, model, route, cohort, price snapshot, 
 - Zero disables an individual cap. Set `AI_COST_REQUEST_TOKENS`, `AI_COST_USER_DAILY_TOKENS`, `AI_COST_CONVERSATION_TOKENS`, `AI_COST_DAILY_USD`, `AI_COST_USER_DAILY_USD` and `AI_COST_CONVERSATION_USD` in the same configuration on all replicas. Startup rejects disabled accounting with active limits.
 - Configure `AI_COST_DEFAULT_PRICE` and optionally `AI_COST_FAST_PRICE` using `version:input:cached:output` in USD per million tokens. Record a new version when the model or rate changes. Empty rates leave costs unknown. Active money caps reject paid requests if pricing is missing or the relevant period contains unpriced spend without a reservation.
 - The ledger reserves the full configured context plus output allowance, including the higher input price for reservation purposes. Caps smaller than this envelope block even short prompts. This conservative model accounts for one stream per turn. A short transaction serializes admission with a PostgreSQL advisory lock. Daily limits reset at midnight UTC, while conversation limits span days. No provider call occurs under this lock.
-- Settlement uses the final cumulative provider usage, counting native cached tokens once and including reported thinking tokens. Missing cache data uses the regular input rate. Actual provider accounting can exceed the envelope if provider tokenization, thinking or tool rounds differ. Budget controls regulate estimated exposure. Use provider-level spending controls as well.
-- Missing usage and interrupted streams retain their reservations. Failed settlement leaves the reservation intact. Investigate stale rows against provider records before adjusting them. Never clear unresolved charges automatically. Inspect counts without exposing user data.
+- Settlement uses the final cumulative provider usage, counting native cached tokens once and including reported thinking tokens. Missing cache counts use the higher of the configured cached and regular input rates, matching the admission estimate. Actual provider accounting can exceed the envelope if provider tokenization, thinking or tool rounds differ. Budget controls regulate estimated exposure. Use provider-level spending controls as well.
+- Missing usage, decreasing cumulative token counts, invalid cached token totals and interrupted streams retain their reservations. Failed settlement leaves the reservation intact. Investigate stale rows against provider records before adjusting them. Never clear unresolved charges automatically. Inspect counts without exposing user data.
 
 ```sql
 select status, error_code, count(*), sum(reserved_usd)
@@ -40,4 +40,22 @@ Run the focused suite from the backend directory with `PSAR_TEST_PG_URL` pointin
 
 No real provider traffic is required. Live savings, release safety, full migrations from V1, production concurrency and latency remain unverified by this suite.
 
-**29 December 2026 focused results.** Five unit tests and eight PostgreSQL 16 integration tests passed with no skips or failures. Under a global cap of one reservation, one of six concurrent callers entered inference and five were blocked. A controlled cancellation retained the reservation for that user. Other checks covered UTC rollover, versioned prices, cached and thinking tokens, conversation isolation, HTTP 429 redaction, missing prices, disabled accounting and the paid switch.
+**Earlier 29 December 2026 focused results.** Five unit tests and eight PostgreSQL 16 integration tests passed with no skips or failures. Under a global cap of one reservation, one of six concurrent callers entered inference and five were blocked. A controlled cancellation retained the reservation for that user. Other checks covered UTC rollover, versioned prices, cached and thinking tokens, conversation isolation, HTTP 429 redaction, missing prices, disabled accounting and the paid switch.
+
+
+## Focused acceptance on 8e35218 plus working changes
+
+Controlled provider frames and a disposable PostgreSQL 16 database exercised the V20 ledger. The first run of the expanded suite passed 16 of 18 checks. Both failures concerned cost settlement.
+
+| Scenario | Original observation | Required behavior |
+|---|---|---|
+| Cumulative usage dropped from 70 input and 8 output to 7 input and 1 output | The smaller amount settled and freed reserved funds | Keep the full reservation for review and block an unaffordable subsequent call |
+| Cache counts missing with synthetic USD rates of 1 per million regular tokens, 2 cached and 1 output | 40 input and 2 output tokens settled at USD 0.000042 | Estimate USD 0.000082 using the higher input rate |
+
+Other added checks cover the exact request cap, accounting-enabled paid switch, independent user and conversation USD limits, bilingual greeting eligibility and control-group routing. No provider requests, production price changes or live A/B traffic were part of this run.
+
+**After both fixes, 18/18 checks passed** with five unit tests and 13 PostgreSQL integration tests. Maven reported zero failures, errors or skips. The one-reservation concurrency check admitted one of six callers and blocked the other five.
+
+### Migration and integration follow-up
+
+Two Flyway checks passed on scratch PostgreSQL 16.14 with pgvector 0.6.0. Both the fresh path and populated V13 upgrade reached V20. Validation and reapplication succeeded with zero migrations reapplied. Existing chat ownership survived the upgrade. Eleven separate focused checks passed for the controlled streaming adapter through V20 and dashboard totals, stable prefix, metrics and policy cache behavior. Live provider costs and routing quality remain unmeasured.

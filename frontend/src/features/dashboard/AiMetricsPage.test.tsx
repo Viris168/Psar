@@ -67,3 +67,15 @@ it('hides stale values after denied refresh', async () => {
   expect(screen.queryByText('model-a')).toBeNull()
   expect(screen.queryByText('private')).toBeNull()
 })
+
+it.each([[0.022, true], [0.022000001, false]] as const)(
+  'handles the exact budget threshold with %s remaining',
+  async (remaining, expected) => {
+    signInAs('ADMIN')
+    const today = { ...sample, held: 0, spend: 0.11 - remaining, unknown: 0 }
+    vi.spyOn(api, 'get').mockResolvedValue({ data: { ...report, today, dailyLimit: 0.11, remaining } })
+    renderWithProviders(<Routes />, { route: '/admin/ai-metrics' })
+    expect(await screen.findByText('model-a')).toBeVisible()
+    expect(screen.getByRole('alert').textContent?.includes('80%')).toBe(expected)
+  },
+)

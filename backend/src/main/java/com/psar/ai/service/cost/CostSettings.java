@@ -41,6 +41,11 @@ record CostSettings(@DefaultValue("true") boolean enabled, @DefaultValue("true")
             return new Price(value, new BigDecimal(fields[1]), new BigDecimal(fields[2]), new BigDecimal(fields[3]));
         }
 
+        // The provider may omit cache counts. Use the same upper bound for admission and settlement.
+        BigDecimal unknownCacheUsd(long prompt, long completion) {
+            return usd(prompt, cached.compareTo(input) > 0 ? prompt : 0L, completion);
+        }
+
         BigDecimal usd(long prompt, long cachedTokens, long completion) {
             return input.multiply(BigDecimal.valueOf(prompt - cachedTokens))
                     .add(cached.multiply(BigDecimal.valueOf(cachedTokens)))

@@ -28,7 +28,7 @@ case "$mode" in
       echo 'BLOCKED: Docker required for isolated Testcontainers checks.' >&2
       exit 2
     }
-    backend_checks '-Dtest=M2DeliveryTest,CatalogSearchIntegrationTest,HistoryCacheTest#liveRedisAndPostgres,SessionRedisTest,EpisodeDeliveryTest'
+    backend_checks '-Dtest=M2DeliveryTest,M4PurchaseRaceIT,CatalogSearchIntegrationTest,HistoryCacheTest#liveRedisAndPostgres,SessionRedisTest,EpisodeDeliveryTest'
     backend_checks -Dapp.ai.enabled=false '-Dtest=CheckoutOrderEndToEndTest,PaymentSimulationControllerTest,PaymentWebhookControllerTest,AdminOrderControllerTest,DashboardLowStockTest,AdminSalesReportControllerTest'
     ;;
   *) echo 'Usage: scripts/verify-phase11-m4.sh [offline|integration]' >&2; exit 64 ;;
