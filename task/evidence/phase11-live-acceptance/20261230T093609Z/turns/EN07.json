@@ -1,0 +1,259 @@
+{
+  "id": "EN07",
+  "lang": "en",
+  "question": "It has been 27 days since I received SW925. By how much would a return miss the deadline?",
+  "arm": "C",
+  "conversation": "7826e3df-427f-4da3-b871-7b7552a26f88",
+  "client": "4a974b1e-a64b-405a-9a06-80cdeece8582",
+  "status": "done",
+  "answer": "Timing comparison: 27 days exceeds the stated limit of 24 days [1] by 3 days. This compares timing only; verify the start event, exact cutoff and other cited conditions.\n\nPolicy excerpts\n\n[1] SW925 returns are accepted within 24 days from receipt, except units with a replaced screen.",
+  "citations": [
+    {
+      "documentId": "302d1810-50de-460e-bf71-4d50cebfa6bc",
+      "chunkIndex": 3,
+      "title": "pro.pdf",
+      "page": 4
+    }
+  ],
+  "first_ms": 175.27,
+  "spent_or_reserved_before": "0.000400048",
+  "utc": "2026-12-30T09:38:28.232059+00:00",
+  "http": 200,
+  "completion_ms": 206.98,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "It has been 27 days since I received SW925. By how much would a return miss the deadline?"
+    },
+    {
+      "referenceNs": 796080
+    },
+    {
+      "embedNs": 101508368
+    },
+    {
+      "sqlNs": 4274503
+    },
+    {
+      "candidates": [
+        [
+          "pro.pdf#1",
+          true,
+          0.36211577829844177
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.6170906652754248
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.4662987054052491
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.39329954146131496
+        ],
+        [
+          "lite.pdf#1",
+          true,
+          0.5511140574360911
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.3090838974168245
+        ],
+        [
+          "fog.pdf#1",
+          true,
+          0.4409649292392913
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.32150568494234655
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.33379872642747976
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.43567165497079663
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.4837919107999644
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.4254460841949086
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.24898001582028173
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.28623039804516304
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.6170906652754248
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.5511140574360911
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.4837919107999644
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.4662987054052491
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.4409649292392913
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.43567165497079663
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.4254460841949086
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.39329954146131496
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.36211577829844177
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.34356837349315983
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.33379872642747976
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.32150568494234655
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.3090838974168245
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.2953233494924623
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.28623039804516304
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.24898001582028173
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.2340857148843154
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "rrf": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "reranked": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "rankNs": 791781
+    },
+    {
+      "ranked": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "complete": [
+        "pro.pdf#4",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 129.502812
+      }
+    },
+    {
+      "selectionNs": 19157000
+    },
+    {
+      "selected": [
+        "pro.pdf#4"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "02e8b704-0efc-4d39-8e0e-eb40e32130d2",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

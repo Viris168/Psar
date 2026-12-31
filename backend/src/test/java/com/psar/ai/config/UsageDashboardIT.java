@@ -4,7 +4,8 @@ import com.psar.ai.service.cost.CostLedger;
 import com.psar.ai.service.metrics.AiMetrics;
 import com.psar.ai.service.metrics.CacheCounters;
 import com.psar.ai.service.tool.Actor;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.ai.chat.messages.*;
 import org.springframework.ai.chat.metadata.ChatResponseMetadata;
@@ -28,8 +29,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** Controlled streaming model, real Spring AI client and PostgreSQL. Run on a scratch database only. */
 @EnabledIfEnvironmentVariable(named = "PSAR_TEST_PG_URL", matches = "jdbc:postgresql:.*")
 class UsageDashboardIT {
-    @Test
-    void routedStream_finalUsageAndLocalTurn_reachDailyReport() {
+    @ParameterizedTest
+    @EnumSource(value = AiProperties.Provider.class, names = {"GEMINI", "DEEPSEEK"})
+    void routedStream_finalUsageAndLocalTurn_reachDailyReport(AiProperties.Provider provider) {
+        boolean deepseek = provider == AiProperties.Provider.DEEPSEEK;
         String url = System.getenv("PSAR_TEST_PG_URL");
         var admin = new JdbcTemplate(new DriverManagerDataSource(url));
         String schema = "usage_" + UUID.randomUUID().toString().replace("-", "");
@@ -41,8 +44,8 @@ class UsageDashboardIT {
             new ApplicationContextRunner().withUserConfiguration(CostLedger.class)
                     .withBean(JdbcTemplate.class, () -> jdbc)
                     .withBean(DataSourceTransactionManager.class, () -> new DataSourceTransactionManager(db))
-                    .withBean(AiProperties.class, () -> new AiProperties(true, AiProperties.Provider.GEMINI,
-                            "test", "baseline", "embedding", null, java.time.Duration.ofSeconds(5),
+                    .withBean(AiProperties.class, () -> new AiProperties(true, provider,
+                            deepseek ? null : "test", deepseek ? "test" : null, "baseline", "embedding", null, java.time.Duration.ofSeconds(5),
                             256, 1000, 20, 4, 8, 6, 1024, 4, 2))
                     .withPropertyValues("app.ai.cost.routing-enabled=true", "app.ai.cost.treatment-percent=100",
                             "app.ai.cost.fast-model=small", "app.ai.cost.fast-price=fixture:1:0.1:2",
@@ -55,7 +58,9 @@ class UsageDashboardIT {
                             public Flux<ChatResponse> stream(Prompt p) {
                                 assertThat(p.getOptions().getModel()).isEqualTo("small");
                                 assertThat(p.getOptions().getMaxTokens()).isEqualTo(256);
-                                var metadata = ChatResponseMetadata.builder().usage(new DefaultUsage(50, 3)).build();
+                                var usage = deepseek ? new DefaultUsage(50, 3, 53, new CostLedger.CacheHit(10))
+                                        : new DefaultUsage(50, 3);
+                                var metadata = ChatResponseMetadata.builder().usage(usage).build();
                                 return Flux.just(new ChatResponse(List.of(new Generation(new AssistantMessage("Hi")))),
                                         new ChatResponse(List.of(), metadata));
                             }
@@ -73,8 +78,8 @@ class UsageDashboardIT {
                         assertThat(report.today().successes()).isEqualTo(2);
                         assertThat(report.today().input()).isEqualTo(50);
                         assertThat(report.today().output()).isEqualTo(3);
-                        assertThat(report.today().spend()).isEqualByComparingTo("0.000056");
-                        assertThat(report.remaining()).isEqualByComparingTo("0.999944");
+                        assertThat(report.today().spend()).isEqualByComparingTo(deepseek ? "0.000047" : "0.000056");
+                        assertThat(report.remaining()).isEqualByComparingTo(deepseek ? "0.999953" : "0.999944");
                     });
         } finally {
             admin.execute("drop schema " + schema + " cascade");

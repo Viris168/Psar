@@ -1,0 +1,104 @@
+{
+  "id": "KM08",
+  "lang": "km",
+  "question": "ម៉ូទ័រ MM487 ខូច តើធានារយៈពេលប៉ុន្មាន បើខូចដោយសារដាក់ប្រេងក្រអូបវិញហាងជួយទេ?",
+  "arm": "B",
+  "conversation": "3e79210d-f434-4a37-ab76-88b3cc39ab3d",
+  "client": "7bc04832-4f08-4194-b6fb-ddabf5e15387",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] The MangoMist MM487 warranty covers motor failure for 19 months from purchase, except damage caused by scented oils.",
+  "citations": [
+    {
+      "documentId": "48497819-8328-4560-8768-81f39534bc24",
+      "chunkIndex": 1,
+      "title": "mist.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 1584.68,
+  "spent_or_reserved_before": "0.006358088",
+  "utc": "2026-12-30T05:24:23.818796+00:00",
+  "completion_ms": 1599.13,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "mist.pdf#2",
+        "mist.pdf#1",
+        "mist.pdf#3",
+        "paddle.pdf#3",
+        "river-max.pdf#1"
+      ]
+    },
+    {
+      "vector": [
+        "mist.pdf#2",
+        "mist.pdf#3",
+        "mist.pdf#1",
+        "river-max.pdf#1",
+        "bamboo.pdf#3"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "mist.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "mist.pdf#2",
+        "mist.pdf#3",
+        "mist.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 115.915338,
+        "vm": 0
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 310,
+        "uncached": 52,
+        "input": 308,
+        "output": 2,
+        "cached": 256
+      }
+    }
+  ],
+  "ledger": {
+    "id": "11bff7dd-118d-4331-b854-a9609d42101f",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 308,
+    "cached_tokens": 256,
+    "output_tokens": 2,
+    "estimated_usd": 8.7824e-05,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

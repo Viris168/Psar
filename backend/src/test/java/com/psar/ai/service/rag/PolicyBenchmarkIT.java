@@ -31,7 +31,7 @@ import java.util.*;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/** Explicit opt-in only. A fresh disposable corpus, Ollama embeddings, Gemini passage selection and actual pgvector ranking. */
+/** Explicit opt-in only. A fresh disposable corpus, Ollama embeddings, configured passage selection and actual pgvector ranking. */
 class PolicyBenchmarkIT {
     private static class Stats {
         final double[] sums=new double[5];
@@ -130,9 +130,14 @@ class PolicyBenchmarkIT {
         double km=Double.parseDouble(System.getenv().getOrDefault("AI_RAG_MIN_KM","0.65"));
         boolean rerank=Boolean.parseBoolean(System.getenv("AI_RAG_RERANK"));
         boolean retrievalOnly=Boolean.getBoolean("policy.retrievalOnly");
-        String key=retrievalOnly?"unused":System.getenv("GEMINI_API_KEY");
-        if (key==null || key.isBlank()) throw new IllegalStateException("Set GEMINI_API_KEY");
-        var ai=new AiProperties(true,AiProperties.Provider.GEMINI,key,chat,model,URI.create(url),
+        var selectedProvider = AiProperties.Provider.valueOf(System.getenv().getOrDefault("AI_PROVIDER","deepseek")
+                .toUpperCase(java.util.Locale.ROOT));
+        String keyName = selectedProvider.name() + "_API_KEY";
+        String key = retrievalOnly || selectedProvider == AiProperties.Provider.OLLAMA ? "unused" : System.getenv(keyName);
+        if (key == null || key.isBlank()) throw new IllegalStateException("Set " + keyName);
+        String providerName = selectedProvider.name().toLowerCase(java.util.Locale.ROOT);
+        var ai=new AiProperties(true,selectedProvider,selectedProvider==AiProperties.Provider.GEMINI?key:null,
+                selectedProvider==AiProperties.Provider.DEEPSEEK?key:null,chat,model,URI.create(url),
                 Duration.ofSeconds(45),1024,4000,20,4,8,6,8192,16,2);
         var mapper=new ObjectMapper();
         var embeddings=new PolicyEmbeddings(ai,mapper);
@@ -233,7 +238,7 @@ class PolicyBenchmarkIT {
             var answers=new PolicyAnswers(search,mapper,jdbc,ai);
             int errors=0;
             var report=new TreeMap<String,Stats>();
-            System.out.printf("Corpus %s, provider=%s embedding=%s chat=%s thresholds=%f/%f rerank=%s%n",independent || holdout?fixture:dev?"dev":fresh?"fresh":"v1",retrievalOnly?"none":"gemini",model,chat,en,km,rerank);
+            System.out.printf("Corpus %s, provider=%s embedding=%s chat=%s thresholds=%f/%f rerank=%s%n",independent || holdout?fixture:dev?"dev":fresh?"fresh":"v1",retrievalOnly?"none":providerName,model,chat,en,km,rerank);
             var output=Path.of(System.getenv().getOrDefault("POLICY_OUTPUT","target")).resolve((independent || holdout?fixture+"-":dev?"dev-":fresh?"fresh-":"policy-")+(retrievalOnly?"retrieval":"results")+".jsonl");
             String signature=BenchmarkCheckpoint.signature(mapper,List.of(model,chat,en,km,rerank,fallback,parallel,cache,documents,
                     catalog.activeTree(),ai.maxContextTokens(),ai.maxOutputTokens()));
@@ -361,7 +366,7 @@ class PolicyBenchmarkIT {
                         row.put("ms",answerMs);
                         row.put("result",result);
                         row.put("abstained",result.equals(PolicyAnswers.unsupported(turn)));
-                        row.put("path",metrics.containsKey("calls")?"gemini":refs.isEmpty()?"no-evidence":"extractive");
+                        row.put("path",metrics.containsKey("calls")?providerName:refs.isEmpty()?"no-evidence":"extractive");
                     }
                     log.write(mapper.writeValueAsString(row));
                     log.newLine();

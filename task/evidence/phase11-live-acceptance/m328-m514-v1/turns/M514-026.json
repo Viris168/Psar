@@ -1,0 +1,66 @@
+{
+  "id": "M514-026",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does backorder mean?",
+  "lang": "en",
+  "client": "93a33287-f52c-445e-863d-633700eb08ed",
+  "status": "done",
+  "first_ms": 5260.273404000145,
+  "answer": "A backorder is an order for a product that is temporarily out of stock and will be shipped when it becomes available again.",
+  "citations": [],
+  "spent_before": "0.008506168",
+  "utc": "2026-12-30T16:02:46.532610+00:00",
+  "conversation": "720cbad0-f046-4a6f-8a93-7e36974756bc",
+  "completion_ms": 5276.874140000018,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "e73d696"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 132,
+        "uncached": 107,
+        "input": 107,
+        "output": 25,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 5229834413
+    }
+  ],
+  "ledger": {
+    "id": "eb12dae5-c171-487d-92b1-e0eeb42ef2df",
+    "user_id": 4,
+    "conversation_id": "720cbad0-f046-4a6f-8a93-7e36974756bc",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 107,
+    "cached_tokens": 0,
+    "output_tokens": 25,
+    "estimated_usd": "0.000240240",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

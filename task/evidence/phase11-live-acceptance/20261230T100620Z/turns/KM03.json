@@ -1,0 +1,232 @@
+{
+  "id": "KM03",
+  "lang": "km",
+  "question": "តើត្រូវភ្ជាប់អ្វីខ្លះពេលស្នើប្ដូរ PK794 ហើយមានករណីលើកលែងអ្វីខ្លះ?",
+  "digest": "01d54665b97c4fe460030051d07e0c14d1def45ad32f4d6bb543c623cfb284f4",
+  "position": 3,
+  "arm": "K",
+  "conversation": "23b5ffc5-5ae4-4304-8f62-363141ba3ebe",
+  "client": "28321527-40bc-497e-a5b9-e8933ffc58de",
+  "status": "done",
+  "answer": "ទំនិញដែលមានឧបករណ៍ចាប់សញ្ញាសើមមិនអាចប្ដូរវិញបានទេ [1]។\nដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់កាតក្រិតតម្រូវមកជាមួយ [2]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] PK794 exchange: a wet sensor disqualifies the exchange.\n\n[2] For a PK794 exchange, submit the calibration card.",
+  "citations": [
+    {
+      "documentId": "bf6bd364-7948-4d69-aafe-edce9cbd845d",
+      "chunkIndex": 0,
+      "title": "pebble.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "bf6bd364-7948-4d69-aafe-edce9cbd845d",
+      "chunkIndex": 1,
+      "title": "pebble.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 212.78,
+  "spent_or_reserved_before": "0.000233992",
+  "utc": "2026-12-30T10:09:20.225934+00:00",
+  "http": 200,
+  "completion_ms": 257.47,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "តើត្រូវភ្ជាប់អ្វីខ្លះពេលស្នើប្ដូរ PK794 ហើយមានករណីលើកលែងអ្វីខ្លះ?"
+    },
+    {
+      "referenceNs": 888076
+    },
+    {
+      "embedNs": 115805640
+    },
+    {
+      "sqlNs": 4389368
+    },
+    {
+      "candidates": [
+        [
+          "pebble.pdf#1",
+          true,
+          0.5700327843330206
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.5495044143485032
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.45357110053315264
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.2344032125463552
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.2096211208719646
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.15961538220827576
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.5700327843330206
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.5495044143485032
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.45357110053315264
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.25720141441746225
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2344032125463552
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.22805248070080897
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.22512343525890532
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.22089498576838384
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.21384115095369416
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2096211208719646
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.1894963189080845
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.18041364725708475
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.1688852155218531
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.16581401723072253
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.15961538220827576
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.12146972203977358
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.11645295818012125
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "pebble.pdf#1",
+        "pebble.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "pebble.pdf#1",
+        "pebble.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "pebble.pdf#1",
+        "pebble.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 952837
+    },
+    {
+      "ranked": [
+        "pebble.pdf#1",
+        "pebble.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "pebble.pdf#1",
+        "pebble.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 145.819306,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "selectionNs": 32370214
+    },
+    {
+      "selected": [
+        "pebble.pdf#1",
+        "pebble.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "609c7b0a-8008-4490-927f-4be7d61e2d09",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

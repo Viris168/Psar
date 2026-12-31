@@ -2,6 +2,7 @@ package com.psar.ai.service.cost;
 
 import com.psar.ai.config.AiProperties;
 import com.psar.ai.service.chat.ChatProvider;
+import com.psar.ai.service.chat.OutputBudget;
 import com.psar.ai.service.cost.CostSettings.Price;
 import com.psar.ai.service.tool.Actor;
 import com.psar.common.exception.ApiException;
@@ -57,6 +58,22 @@ public class CostLedger {
         return settings.enabled() && settings.dailyUsd().signum() > 0 ? settings.dailyUsd() : null;
     }
 
+    public boolean localRepliesEnabled() { return settings.localRepliesEnabled(); }
+
+    public boolean adaptiveOutputEnabled() { return settings.adaptiveOutputEnabled(); }
+
+    public int outputTokens(OutputBudget.Kind kind) {
+        if (!settings.adaptiveOutputEnabled()) return ai.maxOutputTokens();
+        int chosen = switch (kind) {
+            case GLOBAL -> ai.maxOutputTokens();
+            case POLICY_SELECTOR -> settings.policySelectorTokens();
+            case SIMPLE -> settings.simpleOutputTokens();
+            case COMPARISON -> settings.comparisonOutputTokens();
+            case COMPLEX -> settings.complexOutputTokens();
+        };
+        return Math.min(ai.maxOutputTokens(), chosen);
+    }
+
     public Turn turn(Actor.Turn key) {
         return new Turn(key);
     }
@@ -72,21 +89,31 @@ public class CostLedger {
         return current != null && current.route.equals("FAST") ? current.model : null;
     }
 
+    /** Actual provider ceiling used for the same reservation. Capture on the worker thread. */
+    public static Integer maxOutputTokens() {
+        var current = CURRENT.get();
+        return current == null ? null : current.maxOutputTokens;
+    }
+
     private static final class Blocked extends ApiException {
         Blocked() { super(ErrorCode.AI_RATE_LIMITED, "Inference budget unavailable"); }
     }
+
+    public record CacheHit(long tokens) {}
 
     private record Tokens(long input, Long cached, long output) {}
 
     private static final class Call {
         final String model, route;
         final Price price;
+        final int maxOutputTokens;
         volatile Tokens tokens;
         volatile boolean inconsistent;
-        Call(String model, String route, Price price) {
+        Call(String model, String route, Price price, int maxOutputTokens) {
             this.model = model;
             this.route = route;
             this.price = price;
+            this.maxOutputTokens = maxOutputTokens;
         }
 
         void observe(ChatResponse response) {
@@ -97,6 +124,7 @@ public class CostLedger {
             long output = usage.getCompletionTokens();
             if (input <= 0 || output < 0) return;
             Long cached = null;
+            if (usage.getNativeUsage() instanceof CacheHit hit) cached = hit.tokens();
             if (usage instanceof GoogleGenAiUsage g) {
                 if (g.getCachedContentTokenCount() != null) cached = g.getCachedContentTokenCount().longValue();
                 if (g.getThoughtsTokenCount() != null) output += g.getThoughtsTokenCount();
@@ -117,16 +145,16 @@ public class CostLedger {
         }
     }
 
-    private boolean paid() { return ai.provider() == AiProperties.Provider.GEMINI; }
+    private boolean paid() { return ai.provider() != AiProperties.Provider.OLLAMA; }
 
-    private Call route(List<Message> messages, String cohort) {
-        if (!paid()) return new Call(ai.chatModel(), "DEFAULT", LOCAL);
+    private Call route(List<Message> messages, String cohort, int maxOutputTokens) {
+        if (!paid()) return new Call(ai.chatModel(), "DEFAULT", LOCAL, maxOutputTokens);
         if (cohort.equals("TREATMENT") && !settings.fastModel().isBlank()
                 && messages.size() == 2 && messages.getFirst() instanceof SystemMessage
                 && messages.getLast() instanceof UserMessage user
                 && user.getText().strip().matches("(?iu)(hi|hello|thanks|thank you|សួស្តី|អរគុណ)[.!។]?"))
-            return new Call(settings.fastModel(), "FAST", fast);
-        return new Call(ai.chatModel(), "DEFAULT", standard);
+            return new Call(settings.fastModel(), "FAST", fast, maxOutputTokens);
+        return new Call(ai.chatModel(), "DEFAULT", standard, maxOutputTokens);
     }
 
     public final class Turn {
@@ -135,7 +163,7 @@ public class CostLedger {
         private final long start = System.nanoTime();
         private final String cohort;
         private Call call;
-        private boolean admitted, finished;
+        private boolean admitted, finished, usageRecovered;
         private String error;
 
         public UUID id() { return id; }
@@ -146,9 +174,13 @@ public class CostLedger {
         }
 
         public ChatProvider wrap(ChatProvider provider) {
+            return wrap(provider, OutputBudget.Kind.GLOBAL);
+        }
+
+        public ChatProvider wrap(ChatProvider provider, OutputBudget.Kind kind) {
             return (messages, delta) -> {
                 if (finished || call != null) throw new Blocked();
-                call = route(messages, cohort);
+                call = route(messages, cohort, outputTokens(kind));
                 boolean disabled = paid() && !settings.paidEnabled();
                 if (settings.enabled()) {
                     admitted = reserve(id, key, call, cohort, disabled);
@@ -158,7 +190,13 @@ public class CostLedger {
                 try {
                     provider.stream(messages, delta);
                 } catch (RuntimeException failure) {
-                    // A partial stream cannot certify final billable usage.
+                    // A failed answer and settled billing can coexist only after an
+                    // explicit provider terminator with consistent bounded final counts.
+                    var t = call.tokens;
+                    usageRecovered = ai.provider() == AiProperties.Provider.DEEPSEEK
+                            && failure instanceof OutputBudget.Incomplete incomplete && incomplete.providerDone()
+                            && t != null && t.input <= ai.maxContextTokens() && t.cached != null
+                            && t.output > 0 && t.output <= call.maxOutputTokens;
                     error = code(failure);
                     throw failure;
                 } finally {
@@ -181,7 +219,7 @@ public class CostLedger {
                         values (?,?,?,'local','LOCAL',?,0,0,0,0,0,?,?,true)
                         """, id, key.userId(), key.conversationId(), cohort, elapsed, status);
                 } else if (admitted) {
-                    var t = error == null && !call.inconsistent ? call.tokens : null;
+                    var t = (error == null || usageRecovered) && !call.inconsistent ? call.tokens : null;
                     BigDecimal cost = !paid() ? BigDecimal.ZERO : t == null || call.price == null ? null
                             : t.cached == null ? call.price.unknownCacheUsd(t.input, t.output)
                             : call.price.usd(t.input, t.cached, t.output);
@@ -202,15 +240,18 @@ public class CostLedger {
             if (e instanceof com.google.genai.errors.ApiException api) return String.valueOf(api.code());
             if (e instanceof org.springframework.web.reactive.function.client.WebClientResponseException http)
                 return String.valueOf(http.getStatusCode().value());
+            if (e instanceof org.springframework.web.client.RestClientResponseException http)
+                return String.valueOf(http.getStatusCode().value());
+            if (e instanceof OutputBudget.Incomplete) return "OUTPUT_INCOMPLETE";
             if (e instanceof InterruptedException) return "INTERRUPTED";
         }
         return "OTHER";
     }
 
     private boolean reserve(UUID id, Actor.Turn key, Call call, String cohort, boolean disabled) {
-        long tokens = (long) ai.maxContextTokens() + ai.maxOutputTokens();
+        long tokens = (long) ai.maxContextTokens() + call.maxOutputTokens;
         var p = call.price;
-        BigDecimal usd = p == null ? null : p.unknownCacheUsd(ai.maxContextTokens(), ai.maxOutputTokens());
+        BigDecimal usd = p == null ? null : p.unknownCacheUsd(ai.maxContextTokens(), call.maxOutputTokens);
         return Boolean.TRUE.equals(tx.execute(ignored -> {
             // All instances share one short admission lock. Reads after waiting see committed reservations.
             db.execute("select pg_advisory_xact_lock(113050001)");

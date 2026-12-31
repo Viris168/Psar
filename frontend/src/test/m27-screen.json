@@ -1,0 +1,202 @@
+{
+  "products" : {
+    "content" : [ {
+      "publicId" : "46df5245-857b-4285-90b2-1aca76bacb5a",
+      "slug" : "jasmine-rice-5kg-e2c7fd6e-eb751d9c",
+      "name" : "Jasmine Rice 5kg",
+      "nameKh" : null,
+      "sellPrice" : 7.5,
+      "unit" : "pcs",
+      "inStock" : true,
+      "mainImageUrl" : null,
+      "category" : {
+        "slug" : "grains-4870ddf7",
+        "name" : "Grains",
+        "nameKh" : null
+      }
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "totalElements" : 1,
+    "totalPages" : 1
+  },
+  "orders" : {
+    "content" : [ {
+      "publicId" : "502b2c51-cc6c-4615-85fa-81349e312987",
+      "orderNo" : "ORD-000005",
+      "status" : "REFUNDED",
+      "paymentMethod" : "KHQR",
+      "deliveryType" : "CITY",
+      "totalAmount" : 4.5,
+      "expiresAt" : null,
+      "createdAt" : "2026-12-31T08:38:56.826368Z"
+    }, {
+      "publicId" : "c96187ec-2852-486c-94ca-fb172252d705",
+      "orderNo" : "ORD-000004",
+      "status" : "PENDING_PAYMENT",
+      "paymentMethod" : "KHQR",
+      "deliveryType" : "CITY",
+      "totalAmount" : 4.5,
+      "expiresAt" : "2026-12-31T08:53:56.810919Z",
+      "createdAt" : "2026-12-31T08:38:56.811188Z"
+    }, {
+      "publicId" : "8ea37461-c38d-4432-ae84-47ac772d0546",
+      "orderNo" : "ORD-000003",
+      "status" : "CANCELLED",
+      "paymentMethod" : "KHQR",
+      "deliveryType" : "CITY",
+      "totalAmount" : 4.5,
+      "expiresAt" : null,
+      "createdAt" : "2026-12-31T08:38:56.792976Z"
+    }, {
+      "publicId" : "5932f128-c77f-490e-a137-bdecbc2b5957",
+      "orderNo" : "ORD-000002",
+      "status" : "DELIVERED",
+      "paymentMethod" : "KHQR",
+      "deliveryType" : "CITY",
+      "totalAmount" : 8.0,
+      "expiresAt" : null,
+      "createdAt" : "2026-12-31T08:38:56.775141Z"
+    }, {
+      "publicId" : "a319b6bb-9750-4410-b180-9586663f68cd",
+      "orderNo" : "ORD-000001",
+      "status" : "DELIVERED",
+      "paymentMethod" : "CASH_ON_DELIVERY",
+      "deliveryType" : "CITY",
+      "totalAmount" : 12.5,
+      "expiresAt" : null,
+      "createdAt" : "2026-12-31T08:38:56.726898Z"
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "totalElements" : 5,
+    "totalPages" : 1
+  },
+  "points" : {
+    "balance" : 80,
+    "expiringSoon" : 0,
+    "nextExpiryAt" : null,
+    "expiring" : [ ]
+  },
+  "membership" : {
+    "member" : true,
+    "planName" : "Monthly",
+    "memberUntil" : "2027-01-30T08:38:56.900692Z",
+    "freeCityDelivery" : true,
+    "pending" : null
+  },
+  "promotions" : {
+    "content" : [ {
+      "publicId" : "59ed7205-7b50-4aaa-a32f-9d015c257c4e",
+      "name" : "percentage 80775286",
+      "description" : null,
+      "bannerUrl" : null,
+      "type" : "PERCENTAGE",
+      "discountValue" : 10.0,
+      "maxDiscount" : null,
+      "buyQuantity" : null,
+      "getQuantity" : null,
+      "applyTo" : "PRODUCTS",
+      "minOrderAmount" : null,
+      "productSlugs" : [ "jasmine-rice-5kg-e2c7fd6e-eb751d9c" ],
+      "categorySlugs" : [ ],
+      "endsAt" : "2027-01-30T08:38:58.487462Z",
+      "membersOnly" : false
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "totalElements" : 1,
+    "totalPages" : 1
+  },
+  "quote" : {
+    "lines" : [ {
+      "productPublicId" : "46df5245-857b-4285-90b2-1aca76bacb5a",
+      "slug" : "jasmine-rice-5kg-e2c7fd6e-eb751d9c",
+      "name" : "Jasmine Rice 5kg",
+      "nameKh" : null,
+      "unit" : "pcs",
+      "imageUrl" : null,
+      "quantity" : 1,
+      "freeQuantity" : 0,
+      "unitPrice" : 7.5,
+      "discountAmount" : 0.75,
+      "lineTotal" : 7.5,
+      "promotionName" : "percentage 80775286"
+    } ],
+    "subtotal" : 7.5,
+    "productDiscount" : 0.75,
+    "orderDiscount" : 0.0,
+    "rewardDiscount" : 0.0,
+    "deliveryFee" : 0.0,
+    "total" : 6.75,
+    "deliveryType" : "CITY",
+    "deliveryCompanyName" : null,
+    "paymentMethod" : "CASH_ON_DELIVERY",
+    "promotions" : [ {
+      "name" : "percentage 80775286",
+      "level" : "ITEM",
+      "discountAmount" : 0.75
+    } ],
+    "coupon" : null,
+    "voucher" : null,
+    "member" : {
+      "member" : true,
+      "planName" : "Monthly",
+      "memberUntil" : "2027-01-30T08:38:56.900692Z",
+      "freeDelivery" : true,
+      "saving" : 1.0
+    }
+  },
+  "sales" : {
+    "deliveredOrders" : 2,
+    "revenueUsd" : 20.5,
+    "buckets" : [ {
+      "periodStart" : "2024-01-31",
+      "deliveredOrders" : 1,
+      "revenueUsd" : 12.5
+    }, {
+      "periodStart" : "2024-02-01",
+      "deliveredOrders" : 1,
+      "revenueUsd" : 8.0
+    } ]
+  },
+  "lowStock" : {
+    "content" : [ {
+      "publicId" : "9b82689f-1d5b-47dd-b6b8-9dbb997f899d",
+      "sku" : "SKU-DE0DA14A",
+      "name" : "A",
+      "quantity" : 2,
+      "minStock" : 2
+    }, {
+      "publicId" : "46df5245-857b-4285-90b2-1aca76bacb5a",
+      "sku" : "SKU-EB751D9C",
+      "name" : "Jasmine Rice 5kg",
+      "quantity" : 2,
+      "minStock" : 5
+    } ],
+    "page" : 0,
+    "size" : 20,
+    "totalElements" : 2,
+    "totalPages" : 1
+  },
+  "answers" : {
+    "en" : {
+      "products" : "Catalog results\nJasmine Rice 5kg — $7.50 / pcs — in stock",
+      "orders" : "ORD-000005 — REFUNDED\nORD-000004 — PENDING_PAYMENT\nORD-000003 — CANCELLED\nORD-000002 — DELIVERED\nORD-000001 — DELIVERED",
+      "points" : "Your points balance is 80",
+      "membership" : "Active membership · Monthly",
+      "promotions" : "percentage 80775286 until 2027-01-30",
+      "sales" : "2024-01-31 – 2024-02-01 · 2 delivered orders · USD 20.50",
+      "lowStock" : "A (SKU-DE0DA14A) — 2 remaining, minimum 2\nJasmine Rice 5kg (SKU-EB751D9C) — 2 remaining, minimum 5"
+    },
+    "km" : {
+      "products" : "លទ្ធផលស្វែងរក\nJasmine Rice 5kg — $7.50 / pcs — មានស្តុក",
+      "orders" : "ការបញ្ជាទិញលេខ ORD-000005 បានសងប្រាក់វិញ។\nការបញ្ជាទិញលេខ ORD-000004 រង់ចាំការបង់ប្រាក់។\nការបញ្ជាទិញលេខ ORD-000003 បានលុបចោល។\nការបញ្ជាទិញលេខ ORD-000002 បានដឹកជញ្ជូនដល់គោលដៅ។\nការបញ្ជាទិញលេខ ORD-000001 បានដឹកជញ្ជូនដល់គោលដៅ។",
+      "points" : "ពិន្ទុរបស់អ្នក 80",
+      "membership" : "សមាជិកសកម្ម Monthly",
+      "promotions" : "percentage 80775286 ដល់ 2027-01-30",
+      "sales" : "2024-01-31 – 2024-02-01 · 2 ការបញ្ជាទិញបានដឹកជញ្ជូន · USD 20.50",
+      "lowStock" : "A (SKU-DE0DA14A) — 2 អប្បបរមា 2\nJasmine Rice 5kg (SKU-EB751D9C) — 2 អប្បបរមា 5"
+    }
+  }
+}

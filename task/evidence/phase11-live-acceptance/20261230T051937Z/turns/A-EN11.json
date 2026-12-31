@@ -1,0 +1,96 @@
+{
+  "id": "EN11",
+  "lang": "en",
+  "question": "How many loyalty points do I forfeit for an MM487 exchange?",
+  "arm": "A",
+  "conversation": "6ddfb778-38fd-4c7a-94bb-58bcd242380a",
+  "client": "98fa55b9-b748-4367-847a-e78b05d0a3de",
+  "status": "done",
+  "answer": "I could not verify this policy.",
+  "citations": [],
+  "first_ms": 1340.29,
+  "spent_or_reserved_before": "0.004233152",
+  "utc": "2026-12-30T05:23:44.873503+00:00",
+  "completion_ms": 1355.31,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "mist.pdf#1",
+        "mist.pdf#2",
+        "mist.pdf#3",
+        "bamboo.pdf#2",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "vector": [
+        "mist.pdf#1",
+        "mist.pdf#3",
+        "bamboo.pdf#2",
+        "mist.pdf#2",
+        "paddle.pdf#1"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "mist.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "mist.pdf#1",
+        "mist.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vm": 0,
+        "ms": 54.479781,
+        "rm": 0,
+        "vh": 0
+      }
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 204,
+        "cached": 128,
+        "output": 2,
+        "input": 202,
+        "uncached": 74
+      }
+    }
+  ],
+  "ledger": {
+    "id": "32af0f1d-ad89-4cc6-ab3f-22eeeeb13a70",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 202,
+    "cached_tokens": 128,
+    "output_tokens": 2,
+    "estimated_usd": 0.000111232,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

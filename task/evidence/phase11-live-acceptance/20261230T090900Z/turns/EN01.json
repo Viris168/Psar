@@ -1,0 +1,250 @@
+{
+  "id": "EN01",
+  "lang": "en",
+  "question": "Where will my PL326 refund be sent and how long after approval will it take?",
+  "arm": "C",
+  "conversation": "a2dcb174-0936-4a82-9d58-f83c2d6c2315",
+  "client": "0c20dc5a-5319-4a65-9247-38184edad414",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] PalmLoop PL326 refunds are sent to the original debit card within four business days of approval.",
+  "citations": [
+    {
+      "documentId": "c35446f4-c67d-4d2f-af4e-09c14da3f297",
+      "chunkIndex": 0,
+      "title": "palm.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1228.63,
+  "spent_or_reserved_before": "0",
+  "utc": "2026-12-30T09:12:23.632552+00:00",
+  "http": 200,
+  "completion_ms": 1262.94,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "Where will my PL326 refund be sent and how long after approval will it take?"
+    },
+    {
+      "referenceNs": 12127632
+    },
+    {
+      "embedNs": 95412395
+    },
+    {
+      "sqlNs": 10988368
+    },
+    {
+      "candidates": [
+        [
+          "palm.pdf#1",
+          true,
+          0.7371230690772698
+        ],
+        [
+          "palm.pdf#2",
+          true,
+          0.4050140282570307
+        ],
+        [
+          "palm.pdf#3",
+          true,
+          0.4163552547030547
+        ],
+        [
+          "cloud.pdf#2",
+          true,
+          0.5404781908509442
+        ],
+        [
+          "cloud.pdf#1",
+          true,
+          0.2620086357583409
+        ],
+        [
+          "plus.pdf#1",
+          true,
+          0.20066602861847915
+        ],
+        [
+          "mini.pdf#1",
+          true,
+          0.32437996122957946
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.1989950683698265
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.21131399735046819
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.7371230690772698
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.5404781908509442
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.4555695056915412
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.4163552547030547
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.4050140282570307
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.3676628531806809
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.3437277954111764
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.32669061422348955
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.32437996122957946
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.284411907196053
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.2620086357583409
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.23507202983761355
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.23475823933082562
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.21635570320026953
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.21131399735046819
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.20066602861847915
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.1989950683698265
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "palm.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "palm.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 7325696
+    },
+    {
+      "ranked": [
+        "palm.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "palm.pdf#1",
+        "palm.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 265.418013,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 207,
+        "uncached": 78,
+        "input": 206,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 667299450
+    },
+    {
+      "selectionNs": 815807765
+    },
+    {
+      "selected": [
+        "palm.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "c4a42413-79bd-4b9c-94ca-53e514ecd52e",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 206,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000112552,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

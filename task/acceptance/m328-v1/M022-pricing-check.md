@@ -1,0 +1,11 @@
+# M022 billing check · 30 December 2026
+
+**Paid gate closed.** The [hourly reconciliation](M022-reconciliation.md) isolates a residual under the assumption that all 15 provider requests match the archived calls. The [dashboard transcription](m022-hour.json) contains no per-request charge. The signed-in browser was unavailable for a fresh export. No itemized provider record or explicit no-charge confirmation was found. The [balance endpoint](https://api-docs.deepseek.com/api/get-user-balance/) reports account balances and cannot identify this request.
+
+The [published DeepSeek V4 Pro tariff](https://api-docs.deepseek.com/quick_start/pricing/) checked on 30 December puts 10:10:02.990225 UTC (17:10:02.990225 GMT+7) after the 10:00 UTC peak cutoff. At USD 0.66 per million uncached input tokens, 0.022 cached and 1.98 output, the conditional cost is (118 × 0.66 + 0 × 0.022 + 200 × 1.98) / 1,000,000 = **USD 0.000473880**. The original archive used peak rates and reported USD 0.000947760. The corrected [sanitized estimate](M022-sanitized-estimate.json) applies off-peak pricing to all 15 calls. The 14 completed calls total USD 0.003310120 at these rates and the inferred hour totals USD 0.003784000. The original ledger and budget hold are unchanged. Neither figure establishes the actual charge.
+
+Keep USD 0.006620240 in settled estimates and USD 0.011605440 held. Fresh spend this check was USD 0. The shared ceiling remains USD 0.481774320 across all attempts. Apply any further deductions to both the driver and database before sending. Do not release the hold or replay any archived turn.
+
+Docker and the DeepSeek HTTPS endpoint were reachable outside the sandbox. The endpoint returned HTTP 401 to an unauthenticated HEAD request. No inference was requested. The frozen schedule digest and old-prompt exclusion passed. All 17 focused schedule and reconciliation tests and both accounting tests passed, including PostgreSQL admission at USD 0.481774320 and rejection at USD 0.481774321. The read-only reconciliation command exited 2 as designed.
+
+M3.28 had 0/15 submissions. M5.14 had 0/90 matched and 0/12 history submissions. No live scores, savings, latency, or rollout decision. The v1 transport still needs integration after billing clearance.

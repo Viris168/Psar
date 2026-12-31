@@ -1,0 +1,66 @@
+{
+  "id": "M514-001",
+  "arm": "A",
+  "actor": 2,
+  "question": "Hi!",
+  "lang": "en",
+  "client": "81d706c7-cfe3-4970-a27d-d4af76a63a65",
+  "status": "done",
+  "first_ms": 6175.095307999982,
+  "answer": "Hey! I'm here to help you with any shopping questions you might have. What are you looking for today?",
+  "citations": [],
+  "spent_before": "0.000596376",
+  "utc": "2026-12-30T16:01:09.329141+00:00",
+  "conversation": "b8f6cb1c-69a6-4453-b9e2-403586e2468e",
+  "completion_ms": 6789.228697999988,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "11b20"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 23,
+        "input": 86,
+        "uncached": 86,
+        "total": 109,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 6544951441
+    }
+  ],
+  "ledger": {
+    "id": "495bcb99-ad09-4c13-9b06-959f4fe5df63",
+    "user_id": 2,
+    "conversation_id": "b8f6cb1c-69a6-4453-b9e2-403586e2468e",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 86,
+    "cached_tokens": 0,
+    "output_tokens": 23,
+    "estimated_usd": "0.000204600",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

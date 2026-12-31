@@ -56,6 +56,7 @@ class AiMetricsTest {
         assertThat(result.remaining()).isNull();
         assertThat(result.routes()).isEmpty();
         assertThat(result.days()).isEmpty();
+        assertThat(result.providerCache()).isEqualTo(new AiMetrics.ProviderCache(0,0,0));
     }
 
     @Test void report_mixedUsage_aggregatesUtcAndWithholdsPrivateFields() throws Exception {
@@ -86,9 +87,26 @@ class AiMetricsTest {
         assertThat(report.models()).hasSize(2);
         assertThat(report.cohorts()).hasSize(2);
         assertThat(report.cache()).isEqualTo(new CacheCounters.Snapshot(1,0,0,1));
+        assertThat(report.providerCache()).isEqualTo(new AiMetrics.ProviderCache(1,0,1));
         assertThat(new ObjectMapper().findAndRegisterModules().writeValueAsString(report))
                 .doesNotContain(id.toString(),"private@psar.test","conversationId","userId","priceSnapshot");
         db.update("update ai_usage set reserved_usd=null where status='FAILED'");
         assertThat(metrics.report(1).remaining()).isNull();
+    }
+
+    @Test void providerCache_countsOnlyAdmittedInferenceAndDistinguishesUnknownFromMiss() {
+        var id = UUID.randomUUID();
+        db.update("""
+            insert into ai_usage (id,created_at,user_id,conversation_id,model,route,cohort,
+              input_tokens,cached_tokens,output_tokens,estimated_usd,status,settled)
+            values
+            (random_uuid(),'2026-12-29 00:05:00+00',1,?,'test','DEFAULT','OFF',100,25,5,1,'SUCCESS',true),
+            (random_uuid(),'2026-12-29 00:06:00+00',1,?,'test','DEFAULT','OFF',100,0,5,1,'SUCCESS',true),
+            (random_uuid(),'2026-12-29 00:07:00+00',1,?,'test','DEFAULT','OFF',100,null,5,1,'SUCCESS',true),
+            (random_uuid(),'2026-12-29 00:08:00+00',1,?,'test','DEFAULT','OFF',null,null,null,null,'RESERVED',false),
+            (random_uuid(),'2026-12-29 00:09:00+00',1,?,'test','DEFAULT','OFF',0,0,0,0,'BLOCKED',true),
+            (random_uuid(),'2026-12-29 00:10:00+00',1,?,'local','LOCAL','OFF',0,0,0,0,'SUCCESS',true)
+            """, id,id,id,id,id,id);
+        assertThat(metrics.report(1).providerCache()).isEqualTo(new AiMetrics.ProviderCache(1,1,2));
     }
 }

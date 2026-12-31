@@ -1,0 +1,256 @@
+{
+  "id": "EN15",
+  "lang": "en",
+  "question": "Was my order d9b95a76-5996-431a-97f5-879594e07422 delivered, and what warranty coverage, exceptions and paperwork apply?",
+  "arm": "C",
+  "conversation": "736abf3f-4043-446e-a79f-bc9d13682ae6",
+  "client": "a2ee2165-af08-4e9b-8281-50307b1e1162",
+  "status": "done",
+  "answer": "ORD-000001 — DELIVERED · 2026-12-21\n\nPolicy excerpts\n\n[1] FernNote Plus FN865 warranty lasts 20 months from purchase. It covers speaker faults but excludes cracked screens.\n\n[2] To file a FernNote Plus FN865 warranty claim, present the original sales invoice. A card slip alone is insufficient.",
+  "citations": [
+    {
+      "documentId": "29e764da-c003-4320-a1fe-2249fa86bec2",
+      "chunkIndex": 0,
+      "title": "plus.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "29e764da-c003-4320-a1fe-2249fa86bec2",
+      "chunkIndex": 1,
+      "title": "plus.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 158.79,
+  "spent_or_reserved_before": "0.000912648",
+  "utc": "2026-12-30T09:12:37.797991+00:00",
+  "http": 200,
+  "completion_ms": 195.79,
+  "trace": [
+    {
+      "route": "mixed"
+    },
+    {
+      "tool": "ownedOrder"
+    },
+    {
+      "owned": "FN865 FernNote Plus"
+    },
+    {
+      "search": "warranty policy coverage and exceptions and claim paperwork FN865 FernNote Plus"
+    },
+    {
+      "referenceNs": 878927
+    },
+    {
+      "embedNs": 30615921
+    },
+    {
+      "sqlNs": 5257432
+    },
+    {
+      "candidates": [
+        [
+          "plus.pdf#2",
+          true,
+          0.7463085277768534
+        ],
+        [
+          "plus.pdf#1",
+          true,
+          0.7061134157092277
+        ],
+        [
+          "plus.pdf#3",
+          true,
+          0.5602350735874543
+        ],
+        [
+          "cloud.pdf#3",
+          true,
+          0.38346200934976626
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.4199554604199045
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.4352897987655382
+        ],
+        [
+          "dew.pdf#3",
+          true,
+          0.3713804449396969
+        ],
+        [
+          "cloud.pdf#1",
+          true,
+          0.2672414818200455
+        ],
+        [
+          "mini.pdf#1",
+          true,
+          0.43754377401713884
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.47263164410466807
+        ],
+        [
+          "palm.pdf#3",
+          true,
+          0.4433687593560671
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.7463085277768534
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.7061134157092277
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.5602350735874543
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.47263164410466807
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.4433687593560671
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.43754377401713884
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.4352897987655382
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.4199554604199045
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.38346200934976626
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.3713804449396969
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.3675110309561206
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.36335732727601266
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.32610024771401647
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.3072681748329279
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.2672414818200455
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.25225146128245957
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.18141375205125765
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "plus.pdf#2",
+        "plus.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "plus.pdf#2",
+        "plus.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 697988
+    },
+    {
+      "ranked": [
+        "plus.pdf#2",
+        "plus.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "plus.pdf#2",
+        "plus.pdf#1",
+        "plus.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 70.265752,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "selectionNs": 22747316
+    },
+    {
+      "selected": [
+        "plus.pdf#1",
+        "plus.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "bd4d2de8-0aaa-45a6-9d13-0a6f5212648e",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

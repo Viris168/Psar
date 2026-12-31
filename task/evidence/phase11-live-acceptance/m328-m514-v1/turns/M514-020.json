@@ -1,0 +1,66 @@
+{
+  "id": "M514-020",
+  "arm": "A",
+  "actor": 2,
+  "question": "What does open box mean?",
+  "lang": "en",
+  "client": "09161285-24c5-441e-8785-1a0a9e1401d0",
+  "status": "done",
+  "first_ms": 2546.2689169999067,
+  "answer": "\"Open box\" typically refers to an item that was purchased and then returned by a customer, or was a display model, so the original packaging has been opened.\n\nAs your shopping assistant, I should note that I can't verify the specific open-box policy for a particular retailer or product, since I don't have access to live store data. In general, open-box items usually:\n\n- Are in working condition but may show minor cosmetic wear  \n- May have missing accessories, manuals, or original packaging  \n- Are sold at a discount compared to new items  \n- May or may not include the same warranty as new items  \n\nBefore buying an open-box item, it’s a good idea to check the retailer’s condition notes, return policy, and warranty details.",
+  "citations": [],
+  "spent_before": "0.003604656",
+  "utc": "2026-12-30T16:02:00.375976+00:00",
+  "conversation": "7d270c43-6404-4812-ab64-570c7cceb084",
+  "completion_ms": 5276.494504999846,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "a3cfd7a"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 154,
+        "input": 90,
+        "uncached": 90,
+        "total": 244,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 5234116772
+    }
+  ],
+  "ledger": {
+    "id": "f158c592-6ac2-479b-8342-009690bc70f7",
+    "user_id": 2,
+    "conversation_id": "7d270c43-6404-4812-ab64-570c7cceb084",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 90,
+    "cached_tokens": 0,
+    "output_tokens": 154,
+    "estimated_usd": "0.000728640",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,93 @@
+PROBE Peacock Kite phrases=3 hits=PK1,PK4 ms=[56.19373, 56.211076, 56.453798, 56.501128, 57.387546, 59.887702, 59.927697, 60.562432, 60.714829, 64.125]
+Limit  (cost=1.49..585.68 rows=101 width=41) (actual time=52.296..52.303 rows=2 loops=1)
+  Buffers: shared hit=10662
+  ->  Nested Loop  (cost=1.49..7214.19 rows=1247 width=41) (actual time=52.295..52.302 rows=2 loops=1)
+        Join Filter: (p1_0.category_id = c1_0.id)
+        Rows Removed by Join Filter: 6
+        Buffers: shared hit=10662
+        ->  Index Scan using products_sku_key on products p1_0  (cost=0.41..7145.52 rows=2217 width=49) (actual time=52.259..52.263 rows=4 loops=1)
+              Filter: (is_active AND ((lower(TRIM(BOTH FROM sku)) = ANY ('{kite,"peacock kite",peacock}'::text[])) OR (lower(TRIM(BOTH FROM name)) = ANY ('{kite,"peacock kite",peacock}'::text[])) OR (lower(TRIM(BOTH FROM name_kh)) = ANY ('{kite,"peacock kite",peacock}'::text[]))))
+              Rows Removed by Filter: 50001
+              Buffers: shared hit=10660
+        ->  Materialize  (cost=1.08..2.17 rows=2 width=8) (actual time=0.007..0.008 rows=2 loops=4)
+              Buffers: shared hit=2
+              ->  Hash Right Join  (cost=1.08..2.16 rows=2 width=8) (actual time=0.027..0.030 rows=2 loops=1)
+                    Hash Cond: (p2_0.id = c1_0.parent_id)
+                    Filter: ((p2_0.id IS NULL) OR p2_0.is_active)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=2
+                    ->  Seq Scan on categories p2_0  (cost=0.00..1.04 rows=4 width=9) (actual time=0.001..0.001 rows=4 loops=1)
+                          Buffers: shared hit=1
+                    ->  Hash  (cost=1.04..1.04 rows=3 width=16) (actual time=0.014..0.015 rows=3 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on categories c1_0  (cost=0.00..1.04 rows=3 width=16) (actual time=0.010..0.011 rows=3 loops=1)
+                                Filter: is_active
+                                Rows Removed by Filter: 1
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=20
+Planning Time: 0.274 ms
+Execution Time: 52.325 ms
+PROBE តើខ្លែងក្ងោកមានធានាទេ phrases=75 hits=PK1,PK4 ms=[51.816792, 52.073467, 52.63348, 52.691573, 52.849386, 53.012235, 55.068327, 55.534814, 56.243772, 57.360861]
+Limit  (cost=2.06..42.28 rows=101 width=41) (actual time=47.981..47.990 rows=2 loops=1)
+  Buffers: shared hit=10662
+  ->  Nested Loop  (cost=2.06..8469.61 rows=21260 width=41) (actual time=47.980..47.988 rows=2 loops=1)
+        Join Filter: (p1_0.category_id = c1_0.id)
+        Rows Removed by Join Filter: 6
+        Buffers: shared hit=10662
+        ->  Index Scan using products_sku_key on products p1_0  (cost=0.98..7333.60 rows=37795 width=49) (actual time=47.946..47.951 rows=4 loops=1)
+              Filter: [long predicate omitted]
+              Rows Removed by Filter: 50001
+              Buffers: shared hit=10660
+        ->  Materialize  (cost=1.08..2.17 rows=2 width=8) (actual time=0.007..0.008 rows=2 loops=4)
+              Buffers: shared hit=2
+              ->  Hash Right Join  (cost=1.08..2.16 rows=2 width=8) (actual time=0.025..0.028 rows=2 loops=1)
+                    Hash Cond: (p2_0.id = c1_0.parent_id)
+                    Filter: ((p2_0.id IS NULL) OR p2_0.is_active)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=2
+                    ->  Seq Scan on categories p2_0  (cost=0.00..1.04 rows=4 width=9) (actual time=0.001..0.001 rows=4 loops=1)
+                          Buffers: shared hit=1
+                    ->  Hash  (cost=1.04..1.04 rows=3 width=16) (actual time=0.013..0.013 rows=3 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on categories c1_0  (cost=0.00..1.04 rows=3 width=16) (actual time=0.010..0.010 rows=3 loops=1)
+                                Filter: is_active
+                                Rows Removed by Filter: 1
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=20
+Planning Time: 0.281 ms
+Execution Time: 48.012 ms
+PROBE PK1 PK2 PK3 PK4 PK5 phrases=15 hits=PK1,PK4 ms=[51.003188, 51.177694, 51.196136, 51.358836, 51.383925, 52.242158, 53.835406, 54.620494, 55.731522, 56.383097]
+Limit  (cost=1.60..133.26 rows=101 width=41) (actual time=47.558..47.567 rows=2 loops=1)
+  Buffers: shared hit=10662
+  ->  Nested Loop  (cost=1.60..7648.15 rows=5866 width=41) (actual time=47.557..47.565 rows=2 loops=1)
+        Join Filter: (p1_0.category_id = c1_0.id)
+        Rows Removed by Join Filter: 6
+        Buffers: shared hit=10662
+        ->  Index Scan using products_sku_key on products p1_0  (cost=0.53..7333.15 rows=10428 width=49) (actual time=47.510..47.514 rows=4 loops=1)
+              Filter: [long predicate omitted]
+              Rows Removed by Filter: 50001
+              Buffers: shared hit=10660
+        ->  Materialize  (cost=1.08..2.17 rows=2 width=8) (actual time=0.010..0.011 rows=2 loops=4)
+              Buffers: shared hit=2
+              ->  Hash Right Join  (cost=1.08..2.16 rows=2 width=8) (actual time=0.036..0.039 rows=2 loops=1)
+                    Hash Cond: (p2_0.id = c1_0.parent_id)
+                    Filter: ((p2_0.id IS NULL) OR p2_0.is_active)
+                    Rows Removed by Filter: 1
+                    Buffers: shared hit=2
+                    ->  Seq Scan on categories p2_0  (cost=0.00..1.04 rows=4 width=9) (actual time=0.001..0.002 rows=4 loops=1)
+                          Buffers: shared hit=1
+                    ->  Hash  (cost=1.04..1.04 rows=3 width=16) (actual time=0.020..0.020 rows=3 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on categories c1_0  (cost=0.00..1.04 rows=3 width=16) (actual time=0.015..0.016 rows=3 loops=1)
+                                Filter: is_active
+                                Rows Removed by Filter: 1
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=20
+Planning Time: 0.219 ms
+Execution Time: 47.589 ms

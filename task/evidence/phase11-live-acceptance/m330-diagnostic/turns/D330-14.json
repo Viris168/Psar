@@ -1,0 +1,78 @@
+{
+  "id": "D330-14",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare a desk fan and a pedestal fan for a small room.",
+  "lang": "en",
+  "client": "5d7b0648-8af0-46f7-8ca0-6c59cfce3ba6",
+  "status": "done",
+  "first_ms": 1399.955084999874,
+  "answer": "A desk fan fits on a table and directs air at close range, while a pedestal fan stands on the floor and can swing across the room. For a small room, choose a pedestal fan if you want broad, adjustable airflow, or a desk fan if space is very limited and you only need cooling near one spot.",
+  "citations": [],
+  "spent_before": "0.007312888",
+  "utc": "2026-12-31T08:14:25.700384+00:00",
+  "conversation": "35436f46-9b8d-488c-bd3b-8d1ef58bc009",
+  "completion_ms": 1918.6667629996919,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "c3c2f99b"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2087487410218
+    },
+    {
+      "requestNs": 2086665485804
+    },
+    {
+      "bufferStartNs": 2087488140139
+    },
+    {
+      "releaseNs": 2088033633871
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 198,
+        "uncached": 132,
+        "input": 132,
+        "output": 66,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 1875317486
+    }
+  ],
+  "ledger": {
+    "id": "424dc41c-23bd-4d25-839f-6be816dee413",
+    "user_id": 4,
+    "conversation_id": "35436f46-9b8d-488c-bd3b-8d1ef58bc009",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 132,
+    "cached_tokens": 0,
+    "output_tokens": 66,
+    "estimated_usd": "0.000435600",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

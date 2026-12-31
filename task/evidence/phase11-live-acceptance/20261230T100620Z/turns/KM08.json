@@ -1,0 +1,239 @@
+{
+  "id": "KM08",
+  "lang": "km",
+  "question": "បើចង់បង្វិល SW683 វិញ តើត្រូវធ្វើក្នុងរយៈពេលប៉ុន្មានថ្ងៃ រាប់ពីថ្ងៃណា ត្រូវភ្ជាប់អ្វី ហើយមានករណីលើកលែងអ្វីខ្លះ?",
+  "digest": "01d54665b97c4fe460030051d07e0c14d1def45ad32f4d6bb543c623cfb284f4",
+  "position": 8,
+  "arm": "K",
+  "conversation": "799a6283-b1dd-47b9-b358-240f6a80cb56",
+  "client": "be23faaa-a353-401c-82d4-f059b2d5f821",
+  "status": "done",
+  "answer": "ត្រូវស្នើបង្វិលទំនិញក្នុងរយៈពេល 11 ថ្ងៃ គិតចាប់ពីថ្ងៃទទួលទំនិញ [1]។\nដើម្បីបង្វិលទំនិញ ត្រូវភ្ជាប់ឆ្នាំងសាកមកជាមួយ [2]។\nទំនិញដែលបាត់ស្លាកលេខស៊េរីមិនអាចបង្វិលវិញបានទេ [3]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SilkWing Lite SW683 return requests are due within 11 days from receipt.\n\n[2] SW683 return: include the charger.\n\n[3] A missing serial label invalidates a SW683 return.",
+  "citations": [
+    {
+      "documentId": "18a05a63-25f5-4296-98ad-03e6a3d9e641",
+      "chunkIndex": 0,
+      "title": "lite.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "18a05a63-25f5-4296-98ad-03e6a3d9e641",
+      "chunkIndex": 1,
+      "title": "lite.pdf",
+      "page": 2
+    },
+    {
+      "documentId": "18a05a63-25f5-4296-98ad-03e6a3d9e641",
+      "chunkIndex": 2,
+      "title": "lite.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 167.16,
+  "spent_or_reserved_before": "0.000741576",
+  "utc": "2026-12-30T10:09:25.222289+00:00",
+  "http": 200,
+  "completion_ms": 266.74,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "បើចង់បង្វិល SW683 វិញ តើត្រូវធ្វើក្នុងរយៈពេលប៉ុន្មានថ្ងៃ រាប់ពីថ្ងៃណា ត្រូវភ្ជាប់អ្វី ហើយមានករណីលើកលែងអ្វីខ្លះ?"
+    },
+    {
+      "referenceNs": 717927
+    },
+    {
+      "embedNs": 50112080
+    },
+    {
+      "sqlNs": 6182019
+    },
+    {
+      "candidates": [
+        [
+          "lite.pdf#1",
+          true,
+          0.5648331705679266
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.5216575757146898
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.5198134850788991
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.27249347887797803
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.3794023240325092
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.5648331705679266
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.5216575757146898
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.5198134850788991
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.3794023240325092
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.34419027705425354
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.337994656501467
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.33657801093256823
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.3269569300567371
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.2896735244794806
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.27992447612420257
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.27249347887797803
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2710829973220825
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.260209857200403
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.25528064370155334
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.25409347673778526
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.22949576377868652
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.205779171162223
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 1006914
+    },
+    {
+      "ranked": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 91.882324,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "selectionNs": 36762312
+    },
+    {
+      "selected": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "a4499988-0960-4596-b71f-aebdf427ee98",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

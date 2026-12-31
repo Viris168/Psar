@@ -95,8 +95,25 @@ class PolicyTest {
         var both=List.of(a,a,a,new Hit(second,.82,true),b);
         assertThat(HybridRetriever.fuse(both,List.of("returns"),.7,false)).containsExactly(second,first);
         assertThat(HybridRetriever.fuse(both,List.of("returns"),.7,true)).containsExactly(first,second);
-        assertThat(HybridRetriever.fuse(both,List.of(),.85,false)).containsExactly(first);
-        assertThat(HybridRetriever.fuse(both,List.of(),.9,false)).isEmpty();
+        assertThat(HybridRetriever.fuse(both,List.of(),.85,false)).containsExactly(first,second);
+        // Only the semantic branch is thresholded. Raw fusion is not a decision to answer.
+        assertThat(HybridRetriever.fuse(both,List.of(),.9,false)).containsExactly(first,second);
+        var generic=PolicyVocabulary.match("Policy",List.of("policy"));
+        assertThat(HybridRetriever.rank(both,List.of("policy"),generic,.85,false)).containsExactly(first);
+        assertThat(HybridRetriever.rank(both,List.of("policy"),generic,.9,false)).isEmpty();
+    }
+
+    @Test void independentBranchesRejectInvalidScoresAndSemanticOnlyNearMisses() {
+        var third=new Passage(new Citation(id,2,"Returns",3),"Accessories.");
+        var fourth=new Passage(new Citation(id,3,"Returns",4),"Exclusions.");
+        var candidates=List.of(new Hit(first,.3,true),new Hit(first,.3,true),
+                new Hit(second,.74,false),new Hit(third,.64,false),new Hit(fourth,Double.NaN,true),
+                new Hit(fourth,Double.POSITIVE_INFINITY,false),new Hit(first,.3,false));
+        assertThat(HybridRetriever.fusedCandidates(candidates,.65)).containsExactly(first,second);
+        assertThatThrownBy(()->HybridRetriever.fusedCandidates(candidates,Double.NaN))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(()->HybridRetriever.fusedCandidates(candidates,-.1))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test void lexicalRecoveryNeedsExactCodeOrDistinctiveAgreement() {

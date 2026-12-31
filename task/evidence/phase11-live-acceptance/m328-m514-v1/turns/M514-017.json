@@ -1,0 +1,37 @@
+{
+  "id": "M514-017",
+  "arm": "C",
+  "actor": 4,
+  "question": "បានហើយ។",
+  "lang": "km",
+  "client": "b20db8ec-fef1-4342-9635-a4f8a4e6e7e3",
+  "status": "done",
+  "first_ms": 20.034722000218608,
+  "answer": "ខ្ញុំបានទទួលសាររបស់អ្នក។",
+  "citations": [],
+  "spent_before": "0.003332736",
+  "utc": "2026-12-30T16:01:54.430190+00:00",
+  "conversation": "818c7742-1465-4231-9139-191ac71392ae",
+  "completion_ms": 34.27166600022247,
+  "trace": [
+    {
+      "route": "social"
+    }
+  ],
+  "ledger": {
+    "id": "17abc8b5-9243-4371-998d-a41e75616c73",
+    "user_id": 4,
+    "conversation_id": "818c7742-1465-4231-9139-191ac71392ae",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

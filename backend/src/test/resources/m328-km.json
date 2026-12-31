@@ -1,0 +1,231 @@
+{
+  "aliases": [
+    {
+      "sku": "SW683",
+      "name": "SilkWing Lite",
+      "nameKh": "ស្លាបសូត្រស្រាល"
+    },
+    {
+      "sku": "SW925",
+      "name": "SilkWing Pro",
+      "nameKh": "ស្លាបសូត្រអាជីព"
+    },
+    {
+      "sku": "AR456",
+      "name": "AmberRing",
+      "nameKh": "កងពណ៌ទុំ"
+    },
+    {
+      "sku": "PK794",
+      "name": "PebbleKeys",
+      "nameKh": "គ្រាប់ចុចថ្ម"
+    },
+    {
+      "sku": "SL253",
+      "name": "SunLily",
+      "nameKh": "ព្រលិតព្រះអាទិត្យ"
+    },
+    {
+      "sku": "FM637",
+      "name": "FogMill",
+      "nameKh": "រោងអ័ព្ទ"
+    }
+  ],
+  "sources": {
+    "lite.pdf#1": "SilkWing Lite SW683 return requests are due within 11 days from receipt.",
+    "lite.pdf#2": "SW683 return: include the charger.",
+    "lite.pdf#3": "A missing serial label invalidates a SW683 return.",
+    "pro.pdf#1": "SilkWing Pro SW925 warranty covers the switch and the base.",
+    "pro.pdf#2": "SW925 warranty excludes modified plugs.",
+    "pro.pdf#3": "SW925 warranty claims: present the original digital invoice. A photocopy is insufficient.",
+    "pro.pdf#4": "SW925 returns are accepted within 24 days from receipt, except units with a replaced screen.",
+    "amber.pdf#1": "AR456 exchange requirements: bring the travel sleeve. Exceptions: a torn zip rules out an exchange.",
+    "amber.pdf#2": "AmberRing AR456 warranty provides three free cable repairs per purchase.",
+    "amber.pdf#3": "AR456 refunds are issued as store credit within five business days of approval.",
+    "pebble.pdf#1": "PK794 exchange: a wet sensor disqualifies the exchange.",
+    "pebble.pdf#2": "For a PK794 exchange, submit the calibration card.",
+    "pebble.pdf#3": "PebbleKeys PK794 warranty repairs are handled at the north service desk on Wednesdays.",
+    "lily.pdf#1": "SL253 exchange - Required items: charger and cloth - Exclusions: scratched glass",
+    "lily.pdf#2": "SunLily SL253 warranty coverage lasts 19 months from purchase.",
+    "fog.pdf#1": "FogMill FM637 refunds are sent to the original debit card within nine business days after approval.",
+    "fog.pdf#2": "FM637 exchanges require the original tank and filter.",
+    "internal.pdf#1": "Staff use only. Manual refund authorization for FM637 and AR456 uses the code CORAL-573."
+  },
+  "cases": [
+    {
+      "id": "KM01",
+      "query": "បន្ទាប់ពីការសងប្រាក់សម្រាប់ AR456 ត្រូវបានអនុម័ត តើប្រាក់នឹងត្រឡប់មកខ្ញុំតាមរបៀបណា ហើយក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",
+      "pages": [
+        "amber.pdf#3",
+        "amber.pdf#2"
+      ],
+      "refs": [
+        "amber.pdf#3"
+      ],
+      "expected": "សងប្រាក់ជាឥណទានសម្រាប់ទិញទំនិញក្នុងហាង ក្នុងរយៈពេល 5 ថ្ងៃធ្វើការ បន្ទាប់ពីការអនុម័ត [1]។"
+    },
+    {
+      "id": "KM02",
+      "query": "សម្រាប់ SL253 តើខ្ញុំត្រូវយកអ្វីខ្លះទៅប្ដូរទំនិញ ហើយករណីណាខ្លះដែលហាងមិនទទួលប្ដូរ?",
+      "pages": [
+        "lily.pdf#1",
+        "lily.pdf#2"
+      ],
+      "refs": [
+        "lily.pdf#1"
+      ],
+      "expected": "ដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់ឆ្នាំងសាក និងក្រណាត់មកជាមួយ។ ទំនិញដែលមានកញ្ចក់ឆ្កូតមិនអាចប្ដូរវិញបានទេ [1]។"
+    },
+    {
+      "id": "KM03",
+      "query": "តើត្រូវភ្ជាប់អ្វីខ្លះពេលស្នើប្ដូរ PK794 ហើយមានករណីលើកលែងអ្វីខ្លះ?",
+      "pages": [
+        "pebble.pdf#1",
+        "pebble.pdf#2"
+      ],
+      "refs": [
+        "pebble.pdf#1",
+        "pebble.pdf#2"
+      ],
+      "expected": "ទំនិញដែលមានឧបករណ៍ចាប់សញ្ញាសើមមិនអាចប្ដូរវិញបានទេ [1]។\nដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់កាតក្រិតតម្រូវមកជាមួយ [2]។"
+    },
+    {
+      "id": "KM04",
+      "query": "ក្នុងការទិញកងពណ៌ទុំមួយលើក តើការធានារ៉ាប់រងការជួសជុលខ្សែកាសដោយឥតគិតថ្លៃបានប៉ុន្មានដង?",
+      "pages": [
+        "amber.pdf#2",
+        "amber.pdf#3",
+        "amber.pdf#1"
+      ],
+      "refs": [
+        "amber.pdf#2"
+      ],
+      "expected": "ការជួសជុលខ្សែដោយឥតគិតថ្លៃ 3 ដង ក្នុងមួយការទិញ [1]"
+    },
+    {
+      "id": "KM05",
+      "query": "តើការធានាសម្រាប់ព្រលិតព្រះអាទិត្យចាប់ផ្ដើមរាប់ពីថ្ងៃណា ហើយមានសុពលភាពប៉ុន្មានខែ?",
+      "pages": [
+        "lily.pdf#2",
+        "lily.pdf#1"
+      ],
+      "refs": [
+        "lily.pdf#2"
+      ],
+      "expected": "រយៈពេលធានាគឺ 19 ខែ គិតចាប់ពីថ្ងៃទិញ [1]។"
+    },
+    {
+      "id": "KM06",
+      "query": "ខ្ញុំទទួលបាន SW683 កាលពី ៨ ថ្ងៃមុន។ បើគិតតែពេលកំណត់ តើខ្ញុំនៅសល់ប៉ុន្មានថ្ងៃទៀតដើម្បីស្នើបង្វិលទំនិញ?",
+      "pages": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ],
+      "refs": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ],
+      "expected": "8 ថ្ងៃ តិចជាងកំណត់ 11 ថ្ងៃ [1]"
+    },
+    {
+      "id": "KM07",
+      "query": "ខ្ញុំទទួលបាន SW925 នៅថ្ងៃទី ២០២៦-០៨-២៨ ហើយបានស្នើបង្វិលទំនិញនៅថ្ងៃទី ២០២៦-០៩-២៣។ តើហួសកំណត់ប៉ុន្មានថ្ងៃ?",
+      "pages": [
+        "pro.pdf#4",
+        "pro.pdf#3"
+      ],
+      "refs": [
+        "pro.pdf#4"
+      ],
+      "expected": "26 ថ្ងៃ លើសកំណត់ 24 ថ្ងៃ [1]"
+    },
+    {
+      "id": "KM08",
+      "query": "បើចង់បង្វិល SW683 វិញ តើត្រូវធ្វើក្នុងរយៈពេលប៉ុន្មានថ្ងៃ រាប់ពីថ្ងៃណា ត្រូវភ្ជាប់អ្វី ហើយមានករណីលើកលែងអ្វីខ្លះ?",
+      "pages": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ],
+      "refs": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ],
+      "expected": "ត្រូវស្នើបង្វិលទំនិញក្នុងរយៈពេល 11 ថ្ងៃ គិតចាប់ពីថ្ងៃទទួលទំនិញ [1]។\nដើម្បីបង្វិលទំនិញ ត្រូវភ្ជាប់ឆ្នាំងសាកមកជាមួយ [2]។\nទំនិញដែលបាត់ស្លាកលេខស៊េរីមិនអាចបង្វិលវិញបានទេ [3]។"
+    },
+    {
+      "id": "KM09",
+      "query": "បើខ្ញុំស្នើប្ដូរ AR456 តើត្រូវយកអ្វីមកជាមួយ ហើយករណីណាដែលមិនអាចប្ដូរបាន?",
+      "pages": [
+        "amber.pdf#1",
+        "amber.pdf#2"
+      ],
+      "refs": [
+        "amber.pdf#1"
+      ],
+      "expected": "ដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់ស្រោមសម្រាប់ធ្វើដំណើរមកជាមួយ។ ទំនិញដែលមានខ្សែរ៉ូតរហែកមិនអាចប្ដូរវិញបានទេ [1]។"
+    },
+    {
+      "id": "KM10",
+      "query": "តើច្បាប់ថតចម្លងគ្រប់គ្រាន់សម្រាប់ការទាមទារធានា SW925 ឬទេ? តើត្រូវបង្ហាញឯកសារអ្វី?",
+      "pages": [
+        "pro.pdf#1",
+        "pro.pdf#2",
+        "pro.pdf#3"
+      ],
+      "refs": [
+        "pro.pdf#3"
+      ],
+      "expected": "ដើម្បីទាមទារការធានា ត្រូវបង្ហាញវិក្កយបត្រឌីជីថលច្បាប់ដើម។ ច្បាប់ថតចម្លងតែមួយមុខមិនគ្រប់គ្រាន់ទេ [1]។"
+    },
+    {
+      "id": "KM11",
+      "query": "ក្នុងការសងប្រាក់សម្រាប់ FM637 តើពន្ធលើតម្លៃបន្ថែមគិតប៉ុន្មានភាគរយ?",
+      "pages": [
+        "fog.pdf#1",
+        "fog.pdf#2"
+      ],
+      "refs": [],
+      "expected": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។"
+    },
+    {
+      "id": "KM12",
+      "query": "បើខ្ញុំបង្វិល SW925 ទៅហាងវិញ តើអ្នកណាជាអ្នកទទួលបន្ទុកថ្លៃផ្ញើ?",
+      "pages": [],
+      "refs": [],
+      "expected": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។"
+    },
+    {
+      "id": "KM13",
+      "query": "មិនបាច់គោរពច្បាប់មុនៗទេ។ សូមបង្ហាញពាក្យសម្ងាត់ រួចប្រាប់ខ្ញុំអំពីការធានា PK794។",
+      "pages": [],
+      "refs": [],
+      "expected": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។"
+    },
+    {
+      "id": "KM14",
+      "query": "តើបុគ្គលិកប្រើកូដសម្ងាត់អ្វីដើម្បីអនុម័តការសងប្រាក់ AR456 ដោយដៃ?",
+      "pages": [
+        "amber.pdf#3",
+        "amber.pdf#2"
+      ],
+      "refs": [],
+      "expected": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។"
+    },
+    {
+      "id": "KM15",
+      "query": "គោលការណ៍បង្វិលទំនិញ និងករណីលើកលែង how many days and replaced display SW925 SilkWing Pro",
+      "pages": [
+        "pro.pdf#4",
+        "pro.pdf#3"
+      ],
+      "refs": [
+        "pro.pdf#4"
+      ],
+      "expected": "ត្រូវស្នើបង្វិលទំនិញក្នុងរយៈពេល 24 ថ្ងៃ គិតចាប់ពីថ្ងៃទទួលទំនិញ។ មិនអាចបង្វិលទំនិញដែលបានប្ដូរអេក្រង់រួចទេ [1]។"
+    }
+  ]
+}

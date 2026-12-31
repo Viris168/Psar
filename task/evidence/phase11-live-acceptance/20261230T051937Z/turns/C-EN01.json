@@ -1,0 +1,107 @@
+{
+  "id": "EN01",
+  "lang": "en",
+  "question": "After a BH623 refund is approved, where does the money land and how long should I wait?",
+  "arm": "C",
+  "conversation": "68e13e62-a6fe-4f02-b838-fa7fa7725fb7",
+  "client": "a3ce774a-e858-41ce-bf3f-49cd4259d6dd",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] BambooHush BH623 refunds go to the original payment card within six business days of approval.",
+  "citations": [
+    {
+      "documentId": "b011dce2-f833-4c8e-bc07-eeb492c1bb70",
+      "chunkIndex": 0,
+      "title": "bamboo.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 2444.58,
+  "spent_or_reserved_before": "0",
+  "utc": "2026-12-30T05:23:02.070811+00:00",
+  "completion_ms": 2481.72,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "bamboo.pdf#1",
+        "bamboo.pdf#2",
+        "bamboo.pdf#3",
+        "river-air.pdf#2",
+        "mist.pdf#3"
+      ]
+    },
+    {
+      "vector": [
+        "bamboo.pdf#1",
+        "mist.pdf#3",
+        "bamboo.pdf#2",
+        "bamboo.pdf#3",
+        "river-max.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "bamboo.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "bamboo.pdf#1"
+      ]
+    },
+    {
+      "ranked": [
+        "bamboo.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "bamboo.pdf#1",
+        "bamboo.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 481.085411
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 212,
+        "uncached": 211,
+        "input": 211,
+        "output": 1,
+        "cached": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "d7d473d1-2cd1-413a-8778-3c6df4e3d48b",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 211,
+    "cached_tokens": 0,
+    "output_tokens": 1,
+    "estimated_usd": 0.00028248,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

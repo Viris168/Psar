@@ -1,0 +1,249 @@
+{
+  "id": "EN08",
+  "lang": "en",
+  "question": "For an AR456 exchange, please give me both the requirements and the exceptions in one answer.",
+  "arm": "C",
+  "conversation": "bf9d89d6-7b95-4a73-98c4-120dc50af59e",
+  "client": "7cf041c7-18ba-4281-ba31-c69584707787",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] AR456 exchange requirements: bring the travel sleeve. Exceptions: a torn zip rules out an exchange.",
+  "citations": [
+    {
+      "documentId": "3deaecbc-05f5-41cb-8fdf-54bf17e03c11",
+      "chunkIndex": 0,
+      "title": "amber.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 230.71,
+  "spent_or_reserved_before": "0.000400048",
+  "utc": "2026-12-30T09:38:28.712689+00:00",
+  "http": 200,
+  "completion_ms": 272.05,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "For an AR456 exchange, please give me both the requirements and the exceptions in one answer."
+    },
+    {
+      "referenceNs": 767741
+    },
+    {
+      "embedNs": 155684435
+    },
+    {
+      "sqlNs": 3028121
+    },
+    {
+      "candidates": [
+        [
+          "amber.pdf#1",
+          true,
+          0.779486755224463
+        ],
+        [
+          "amber.pdf#2",
+          true,
+          0.4330155204213475
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.5350080090751789
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.5025921748084164
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.41043453029969457
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.2497192546641792
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.4823333684205884
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.4620097645503778
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.2872558229690342
+        ],
+        [
+          "fog.pdf#1",
+          true,
+          0.19669355402793343
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.17155734552224144
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.3003581255781318
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.779486755224463
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.5350080090751789
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.5025921748084164
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.4823333684205884
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.4620097645503778
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.4330155204213475
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.41043453029969457
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3332614103867684
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.3184343819515765
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.3003581255781318
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2872558229690342
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.2868224895279503
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.2792440174883988
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.2497192546641792
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.19669355402793343
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.18371650729030775
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.17155734552224144
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 910658
+    },
+    {
+      "ranked": [
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "amber.pdf#1",
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 180.482884
+      }
+    },
+    {
+      "selectionNs": 24157331
+    },
+    {
+      "selected": [
+        "amber.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "b5b2134a-4df7-44bd-a3fa-0f98e8a51929",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

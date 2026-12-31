@@ -48,9 +48,13 @@ spring:
 app:
   ai:
     enabled: ${AI_ENABLED:false}
-    provider: ${AI_PROVIDER:gemini}
+    rollout:
+      customer-chat-paused: ${AI_CUSTOMER_CHAT_PAUSED:false}
+      purchase-proposals-paused: ${AI_PURCHASE_PROPOSALS_PAUSED:false}
+    provider: ${AI_PROVIDER:deepseek}
+    deepseek-api-key: ${DEEPSEEK_API_KEY:}
     gemini-api-key: ${GEMINI_API_KEY:}
-    chat-model: ${AI_CHAT_MODEL:}
+    chat-model: ${AI_CHAT_MODEL:deepseek-v4-pro}
     embedding-model: ${AI_EMBEDDING_MODEL:}
     ollama-base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
     timeout: ${AI_TIMEOUT:PT45S}
@@ -77,6 +81,12 @@ app:
       fast-model: ${AI_COST_FAST_MODEL:}
       default-price: ${AI_COST_DEFAULT_PRICE:}
       fast-price: ${AI_COST_FAST_PRICE:}
+      local-replies-enabled: ${AI_COST_LOCAL_REPLIES_ENABLED:false}
+      adaptive-output-enabled: ${AI_COST_ADAPTIVE_OUTPUT_ENABLED:false}
+      policy-selector-tokens: ${AI_COST_POLICY_SELECTOR_TOKENS:32}
+      simple-output-tokens: ${AI_COST_SIMPLE_OUTPUT_TOKENS:200}
+      comparison-output-tokens: ${AI_COST_COMPARISON_OUTPUT_TOKENS:500}
+      complex-output-tokens: ${AI_COST_COMPLEX_OUTPUT_TOKENS:1000}
     metrics:
       budget-percent: ${AI_METRICS_BUDGET_PERCENT:80}
       failure-percent: ${AI_METRICS_FAILURE_PERCENT:5}

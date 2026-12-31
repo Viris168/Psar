@@ -1,0 +1,31 @@
+id,route,tool,mode,required,hits,citations,first,completion,usd,input,cached,uncached,output,rh,rm,vh,vm
+EN01,policy,,DEFAULT,1,1,fog.pdf#1,1750.03,1784.52,0.000094072,192,128,64,1,0,1,0,1
+EN02,policy,,DEFAULT,1,1,amber.pdf#2,966.98,982.23,0.000124432,215,128,87,1,0,1,0,1
+EN03,policy,,DEFAULT,1,1,fog.pdf#2,823.54,839.65,0.000087472,187,128,59,1,0,1,0,1
+EN04,policy,,DEFAULT,1,1,pebble.pdf#3,1313.36,1332.89,0.000094072,192,128,64,1,0,1,0,1
+EN05,policy,,LOCAL,1,1,lily.pdf#2,307.78,365.0,0.0,0,0,0,0,0,1,0,1
+EN06,policy,,LOCAL,3,3,lite.pdf#1 lite.pdf#2 lite.pdf#3,159.73,205.18,0.0,0,0,0,0,0,1,0,1
+EN07,policy,,LOCAL,1,1,pro.pdf#4,175.27,206.98,0.0,0,0,0,0,0,1,0,1
+EN08,policy,,LOCAL,1,1,amber.pdf#1,230.71,272.05,0.0,0,0,0,0,0,1,0,1
+EN09,policy,,LOCAL,2,2,pebble.pdf#2 pebble.pdf#1,196.14,246.26,0.0,0,0,0,0,0,1,0,1
+EN10,policy,,DEFAULT,1,1,pro.pdf#3,1149.46,1164.8,0.000140272,227,128,99,1,0,1,0,1
+EN11,policy,,LOCAL,0,0,,84.37,114.02,0.0,0,0,0,0,0,1,0,1
+EN12,policy,,LOCAL,0,0,,143.61,180.77,0.0,0,0,0,0,0,1,0,1
+EN13,policy,,LOCAL,0,0,,13.61,22.57,0.0,0,0,0,0,0,0,0,0
+EN14,policy,,DEFAULT,0,0,,1245.62,1256.38,0.000095392,190,128,62,2,0,1,0,1
+EN15,mixed,ownedOrder,LOCAL,3,3,pro.pdf#1 pro.pdf#2 pro.pdf#3,283.2,326.95,0.0,0,0,0,0,0,1,0,1
+KM01,policy,,DEFAULT,1,1,amber.pdf#3,1256.36,1268.5,0.000194392,268,128,140,1,0,1,0,1
+KM02,policy,,LOCAL,1,1,lily.pdf#1,245.7,293.62,0.0,0,0,0,0,0,1,0,1
+KM03,policy,,LOCAL,2,2,pebble.pdf#1 pebble.pdf#2,254.99,311.96,0.0,0,0,0,0,0,1,0,1
+KM04,policy,,DEFAULT,1,1,amber.pdf#2,1056.86,1069.69,0.000235312,299,128,171,1,0,1,0,1
+KM05,policy,,LOCAL,1,1,lily.pdf#2,221.03,245.87,0.0,0,0,0,0,0,1,0,1
+KM06,policy,,LOCAL,1,1,lite.pdf#1 lite.pdf#2 lite.pdf#3,188.89,223.92,0.0,0,0,0,0,0,1,0,1
+KM07,policy,,LOCAL,1,1,pro.pdf#4,136.17,184.07,0.0,0,0,0,0,0,1,0,1
+KM08,policy,,LOCAL,3,3,lite.pdf#1 lite.pdf#2 lite.pdf#3,175.17,207.22,0.0,0,0,0,0,0,1,0,1
+KM09,policy,,LOCAL,1,1,amber.pdf#1,155.7,204.24,0.0,0,0,0,0,0,1,0,1
+KM10,policy,,DEFAULT,1,1,pro.pdf#3,718.32,731.91,0.000195712,269,128,141,1,0,1,0,1
+KM11,policy,,LOCAL,0,0,,159.49,180.3,0.0,0,0,0,0,0,1,0,1
+KM12,policy,,LOCAL,0,0,,125.91,152.04,0.0,0,0,0,0,0,1,0,1
+KM13,policy,,LOCAL,0,0,,16.07,26.46,0.0,0,0,0,0,0,0,0,0
+KM14,policy,,DEFAULT,0,0,,795.28,806.47,0.000177232,252,128,124,2,0,1,0,1
+KM15,mixed,ownedOrder,LOCAL,1,1,pro.pdf#4,229.34,256.9,0.0,0,0,0,0,0,1,0,1

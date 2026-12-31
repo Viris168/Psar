@@ -1,5 +1,6 @@
 """Summarize complete, synthetic PolicyBenchmarkIT captures. Never read environment credentials."""
 import argparse
+from phase11_usage import estimate
 import csv
 import json
 import math
@@ -84,7 +85,8 @@ def summarize(dataset, prefix):
                          input_tokens=usage.get("input"),output_tokens=usage.get("output"),
                          total_tokens=usage.get("total"), **{k:metrics.get(k) for k in
                          ("embeddingUs","keywordMs","vectorMs","rrfUs","rerankUs")},
-                         retrievalMs=item["retrievalMs"], geminiUs=usage.get("geminiUs"), ms=live["ms"] if live else None))
+                         retrievalMs=item["retrievalMs"], model=usage.get("providerModel"), cached=usage.get("cached"),
+                         providerUs=usage.get("providerUs",usage.get("geminiUs")), ms=live["ms"] if live else None))
     for lang in ("en","km","mixed"):
         group = [r for r in rows if r["language"] == lang]
         supported = [r for r in group if r["expected"]]
@@ -97,7 +99,7 @@ def summarize(dataset, prefix):
                                scored=len(scored),covered=sum(r["required_coverage"] for r in scored),
                                exact=sum(r["exact_evidence"] for r in scored),
                                unsupported_scored=len(negatives), abstained=sum(r["abstained"] for r in negatives)))
-    for key in ("embeddingUs","keywordMs","vectorMs","rrfUs","rerankUs","retrievalMs","geminiUs","ms"):
+    for key in ("embeddingUs","keywordMs","vectorMs","rrfUs","rerankUs","retrievalMs","providerUs","ms"):
         percentiles(dataset, "answer" if key=="ms" else key[:-2],
                     [r[key]/(1000 if key.endswith("Us") else 1) for r in rows if r[key] is not None])
     calls = [r for r in rows if r["calls"]]
@@ -105,10 +107,11 @@ def summarize(dataset, prefix):
     prompt = sum(r["input_tokens"] for r in calls)
     output = sum(r["output_tokens"] for r in calls)
     total = sum(r["total_tokens"] for r in calls)
-    # Standard text pricing, no cache discount. Include thinking tokens if counted in total.
-    usd = (prompt*0.30 + (total-prompt)*2.50)/1e6/len(answers)
+    # Legacy captures were Gemini. Unknown cache usage is charged at the miss rate.
+    usd = sum(estimate(r["model"], r["input_tokens"], r["cached"], r["total_tokens"]-r["input_tokens"])
+              for r in calls)/len(answers)
     costs.append(dict(dataset=dataset, completed_questions=len(answers), stream_calls=len(calls), input_tokens=prompt,
-                      output_tokens=output,total_tokens=total,cached_tokens="unavailable",
+                      output_tokens=output,total_tokens=total,cached_tokens=sum(r["cached"] for r in calls) if all(r["cached"] is not None for r in calls) else "unavailable",
                       usd_per_question=round(usd,10),usd_per_1000=round(usd*1000,7),
                       usd_per_10000=round(usd*10000,6)))
     return rows

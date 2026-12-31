@@ -1,0 +1,226 @@
+{
+  "id": "KM01",
+  "lang": "km",
+  "question": "តើការសងប្រាក់សម្រាប់ CW358 ធ្វើតាមរបៀបណា ហើយត្រូវរង់ចាំប៉ុន្មានថ្ងៃក្រោយការអនុម័ត?",
+  "arm": "C",
+  "conversation": "87360b04-cec7-4a8e-b4b1-205f7c844898",
+  "client": "d9313e49-9bc6-4001-af5b-2bae099f0f97",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] CloudWell CW358 refunds are issued as store credit within eight business days of approval.",
+  "citations": [
+    {
+      "documentId": "18f26e80-89a1-439e-aa94-3cc22d17dcc7",
+      "chunkIndex": 1,
+      "title": "cloud.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 1377.56,
+  "spent_or_reserved_before": "0.000912648",
+  "utc": "2026-12-30T09:12:38.244727+00:00",
+  "http": 200,
+  "completion_ms": 1390.37,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "តើការសងប្រាក់សម្រាប់ CW358 ធ្វើតាមរបៀបណា ហើយត្រូវរង់ចាំប៉ុន្មានថ្ងៃក្រោយការអនុម័ត?"
+    },
+    {
+      "referenceNs": 1134312
+    },
+    {
+      "embedNs": 236213287
+    },
+    {
+      "sqlNs": 6964338
+    },
+    {
+      "candidates": [
+        [
+          "cloud.pdf#2",
+          true,
+          0.5112423757829408
+        ],
+        [
+          "cloud.pdf#1",
+          true,
+          0.4467230236429729
+        ],
+        [
+          "cloud.pdf#3",
+          true,
+          0.44492526857708814
+        ],
+        [
+          "palm.pdf#1",
+          true,
+          0.27577905817849535
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.5112423757829408
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.4467230236429729
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.44492526857708814
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.3049928960208408
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.2795941496379277
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.27577905817849535
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.248906254637987
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.23525490829524764
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.218618648134554
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.2132065234884104
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.2039420130218279
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.2018463078462439
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.19075420654021835
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.19010199963438823
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.1857029961678085
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.155446059810177
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.15318447592536732
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "cloud.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "cloud.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 496931
+    },
+    {
+      "ranked": [
+        "cloud.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "cloud.pdf#2",
+        "cloud.pdf#3",
+        "cloud.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 272.138454,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 286,
+        "uncached": 157,
+        "input": 285,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 971721365
+    },
+    {
+      "selectionNs": 1059995119
+    },
+    {
+      "selected": [
+        "cloud.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "594b8ac6-2daa-491e-98bd-022f9a902f91",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 285,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000216832,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

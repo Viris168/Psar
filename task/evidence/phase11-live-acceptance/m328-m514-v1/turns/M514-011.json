@@ -1,0 +1,66 @@
+{
+  "id": "M514-011",
+  "arm": "A",
+  "actor": 2,
+  "question": "អរគុណ!",
+  "lang": "km",
+  "client": "be3c503e-2c37-41f6-9c70-40800de68bfb",
+  "status": "done",
+  "first_ms": 4866.922449999947,
+  "answer": "សូមអរគុណដែរ! 😊 តើថ្ងៃនេះខ្ញុំអាចជួយអ្នករកអ្វីខ្លះ? ដូចជា កុំព្យូទ័រយួរដៃ ទូរស័ព្ទ ឬឧបករណ៍អេឡិចត្រូនិកផ្សេងៗ? ប្រាប់ខ្ញុំមកបានណា!",
+  "citations": [],
+  "spent_before": "0.001644456",
+  "utc": "2026-12-30T16:01:32.255327+00:00",
+  "conversation": "b108cf78-8ef2-4a0d-8818-38be3c2fd233",
+  "completion_ms": 7931.259520999902,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "ab89a8c4"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 173,
+        "input": 94,
+        "uncached": 94,
+        "total": 267,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 7882334581
+    }
+  ],
+  "ledger": {
+    "id": "a483a4ec-3950-46a5-88e8-4160242dda2d",
+    "user_id": 2,
+    "conversation_id": "b108cf78-8ef2-4a0d-8818-38be3c2fd233",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 94,
+    "cached_tokens": 0,
+    "output_tokens": 173,
+    "estimated_usd": "0.000809160",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "id": "EN04",
+  "lang": "en",
+  "question": "Does the GlowLeaf warranty include its switch and base?",
+  "arm": "C",
+  "conversation": "e6c4654b-0422-440c-b610-8375b5a16f23",
+  "client": "90c0505c-9869-4add-a409-d0563016dff6",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] GlowLeaf GL751 warranty covers the switch and the base.",
+  "citations": [
+    {
+      "documentId": "a408765a-f4fd-4c42-b586-1285f33d9a9f",
+      "chunkIndex": 0,
+      "title": "glow.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1554.58,
+  "spent_or_reserved_before": "0.000296736",
+  "utc": "2026-12-30T09:12:27.705810+00:00",
+  "http": 200,
+  "completion_ms": 1569.39,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "Does the GlowLeaf warranty include its switch and base?"
+    },
+    {
+      "referenceNs": 793712
+    },
+    {
+      "embedNs": 30052929
+    },
+    {
+      "sqlNs": 5393311
+    },
+    {
+      "candidates": [
+        [
+          "glow.pdf#1",
+          true,
+          0.8348932763870894
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.6162437380872753
+        ],
+        [
+          "glow.pdf#3",
+          true,
+          0.49181780414156817
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.4185249847367536
+        ],
+        [
+          "dew.pdf#3",
+          true,
+          0.3996677637892332
+        ],
+        [
+          "cloud.pdf#1",
+          true,
+          0.3577805968115605
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.4358065800897415
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.3749884665012466
+        ],
+        [
+          "palm.pdf#3",
+          true,
+          0.4654112042119074
+        ],
+        [
+          "cloud.pdf#3",
+          true,
+          0.45751279592515337
+        ],
+        [
+          "plus.pdf#1",
+          true,
+          0.4404234112571549
+        ],
+        [
+          "palm.pdf#1",
+          true,
+          0.26155397295952587
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.8348932763870894
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.6162437380872753
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.49181780414156817
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.4654112042119074
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.45751279592515337
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.4404234112571549
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.4358065800897415
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.4185249847367536
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.3996677637892332
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.3902365528973215
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.37802190315593465
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.3770802695299005
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.3749884665012466
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.3577805968115605
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.35179789310756593
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.308998557120694
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.26155397295952587
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "glow.pdf#1",
+        "glow.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "glow.pdf#1",
+        "glow.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 1463492
+    },
+    {
+      "ranked": [
+        "glow.pdf#1",
+        "glow.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "glow.pdf#1",
+        "glow.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 75.257337,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 185,
+        "uncached": 56,
+        "input": 184,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 1422365868
+    },
+    {
+      "selectionNs": 1453846779
+    },
+    {
+      "selected": [
+        "glow.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "bbf99806-58f2-4e62-ad79-2fa9ca1e2007",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 184,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 8.3512e-05,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

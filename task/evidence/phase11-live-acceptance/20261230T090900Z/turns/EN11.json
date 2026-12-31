@@ -1,0 +1,212 @@
+{
+  "id": "EN11",
+  "lang": "en",
+  "question": "How much return postage does FN241 reimburse?",
+  "arm": "C",
+  "conversation": "18cac43d-a4cc-44de-9aec-50faaf1e128d",
+  "client": "65adbff9-45ab-4a05-b01d-edc6dad0d26e",
+  "status": "done",
+  "answer": "I could not verify this policy.",
+  "citations": [],
+  "first_ms": 94.84,
+  "spent_or_reserved_before": "0.000802736",
+  "utc": "2026-12-30T09:12:35.472578+00:00",
+  "http": 200,
+  "completion_ms": 130.54,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "How much return postage does FN241 reimburse?"
+    },
+    {
+      "referenceNs": 838851
+    },
+    {
+      "embedNs": 27270858
+    },
+    {
+      "sqlNs": 6887468
+    },
+    {
+      "candidates": [
+        [
+          "mini.pdf#1",
+          true,
+          0.6033348317939415
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.565525871311285
+        ],
+        [
+          "plus.pdf#3",
+          true,
+          0.4266157062787659
+        ],
+        [
+          "dew.pdf#1",
+          true,
+          0.45838058242914315
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.3824284953049677
+        ],
+        [
+          "plus.pdf#1",
+          true,
+          0.32840410633285066
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.37571313236434123
+        ],
+        [
+          "glow.pdf#3",
+          true,
+          0.4078607316100227
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.6033348317939415
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.565525871311285
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.45838058242914315
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.4266157062787659
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.4078607316100227
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.3824284953049677
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.37571313236434123
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.33798223817030926
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.32840410633285066
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.3126631826551418
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.3102062025850598
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.29695030721577775
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.2820207568370068
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.26434676263650103
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.2513370816721088
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.2371436781544114
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.22039907209890774
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "mini.pdf#1",
+        "mini.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "mini.pdf#1",
+        "mini.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 3700041
+    },
+    {
+      "ranked": [
+        "mini.pdf#1",
+        "mini.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "mini.pdf#1",
+        "mini.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 59.277604,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    }
+  ],
+  "ledger": {
+    "id": "73337920-7e7c-4249-bc83-f25ff4952749",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

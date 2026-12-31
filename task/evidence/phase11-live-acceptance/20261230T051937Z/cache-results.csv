@@ -1,0 +1,6 @@
+group,n,calls,cached_tokens,miss_tokens,unknown_calls,provider_hit_pct,vector_hits,vector_misses,reference_hits,reference_misses
+A,30,18,3200,1150,0,73.563,0,0,0,0
+B,30,18,3200,1150,0,73.563,0,0,0,0
+C,30,18,2176,2174,0,50.023,1,28,0,29
+multi,12,11,1664,2010,1,45.291,0,5,2,5
+all,102,65,10240,6484,1,61.229,1,33,2,34

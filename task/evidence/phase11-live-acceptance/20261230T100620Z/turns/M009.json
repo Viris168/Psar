@@ -1,0 +1,69 @@
+{
+  "id": "M009",
+  "lang": "en",
+  "question": "Thank you very much.",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 9,
+  "arm": "A",
+  "conversation": "1fe60cd7-039c-4201-823a-e48a58691e5c",
+  "client": "04066df3-e34e-4e26-bf5a-27b11c6dbd67",
+  "status": "done",
+  "answer": "You're very welcome! If you have any more questions or need help finding something, just let me know. 😊",
+  "citations": [],
+  "first_ms": 1032.26,
+  "spent_or_reserved_before": "0.001803560",
+  "utc": "2026-12-30T10:09:37.536437+00:00",
+  "http": 200,
+  "completion_ms": 1447.77,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "reservation": 0.01486848
+    },
+    {
+      "userHashes": [
+        "1c29e10e"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 24,
+        "input": 89,
+        "uncached": 89,
+        "total": 113
+      }
+    },
+    {
+      "providerNs": 1403768561
+    }
+  ],
+  "ledger": {
+    "id": "1deca6d3-3dda-45f2-85e1-37109c420875",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 89,
+    "cached_tokens": 0,
+    "output_tokens": 24,
+    "estimated_usd": 0.00021252,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

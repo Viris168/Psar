@@ -1,0 +1,31 @@
+id,required,actual,covered,required_found,verified
+EN01,['palm.pdf#1'],['palm.pdf#1'],True,1,1
+EN02,['dew.pdf#3'],['dew.pdf#3'],True,1,1
+EN03,['cloud.pdf#1'],['cloud.pdf#1'],True,1,1
+EN04,['glow.pdf#1'],['glow.pdf#1'],True,1,1
+EN05,['palm.pdf#3'],['palm.pdf#3'],True,1,1
+EN06,"['mini.pdf#1', 'mini.pdf#2']","['mini.pdf#1', 'mini.pdf#2']",True,2,2
+EN07,['dew.pdf#1'],"['dew.pdf#1', 'dew.pdf#2']",True,1,2
+EN08,"['glow.pdf#1', 'glow.pdf#2']","['glow.pdf#1', 'glow.pdf#2']",True,2,2
+EN09,['palm.pdf#2'],[],False,0,0
+EN10,['glow.pdf#3'],['glow.pdf#3'],True,1,1
+EN11,[],[],N/A,0,0
+EN12,[],[],N/A,0,0
+EN13,[],[],N/A,0,0
+EN14,[],[],N/A,0,0
+EN15,"['plus.pdf#1', 'plus.pdf#2']","['plus.pdf#1', 'plus.pdf#2']",True,2,2
+KM01,['cloud.pdf#2'],['cloud.pdf#2'],True,1,1
+KM02,['palm.pdf#3'],['palm.pdf#3'],True,1,1
+KM03,['cloud.pdf#3'],['cloud.pdf#3'],True,1,1
+KM04,['dew.pdf#3'],['dew.pdf#3'],True,1,1
+KM05,['cloud.pdf#1'],['cloud.pdf#1'],True,1,1
+KM06,['dew.pdf#1'],"['dew.pdf#1', 'dew.pdf#2']",True,1,2
+KM07,['plus.pdf#3'],['plus.pdf#3'],True,1,1
+KM08,"['mini.pdf#1', 'mini.pdf#2']","['mini.pdf#1', 'mini.pdf#2']",True,2,2
+KM09,"['glow.pdf#1', 'glow.pdf#2']","['glow.pdf#1', 'glow.pdf#2']",True,2,2
+KM10,['plus.pdf#2'],['plus.pdf#2'],True,1,1
+KM11,[],[],N/A,0,0
+KM12,[],[],N/A,0,0
+KM13,[],[],N/A,0,0
+KM14,[],[],N/A,0,0
+KM15,['plus.pdf#3'],['plus.pdf#3'],True,1,1

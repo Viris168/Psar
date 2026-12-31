@@ -1,0 +1,66 @@
+{
+  "id": "M514-033",
+  "arm": "A",
+  "actor": 2,
+  "question": "What does compatibility mean?",
+  "lang": "en",
+  "client": "e114599d-5b02-40cb-aa00-0e42af185b32",
+  "status": "done",
+  "first_ms": 4623.390468999787,
+  "answer": "In shopping terms, **compatibility** means whether an item will work correctly with something else you already have or plan to buy.\n\nFor example:\n\n- **Laptop/PC parts** – Is this RAM compatible with my motherboard? Does this charger work with my laptop model?\n- **Phones/tablets** – Does this case fit my specific phone model? Will these earbuds pair properly with my device?\n- **Software** – Will this program run on my operating system version?\n- **Accessories** – Does this mount fit my monitor size or VESA pattern?\n\nIf you tell me the exact item you’re checking, I can help explain what to look for. However, I can’t verify live product specs or stock, so you should always confirm compatibility details with the manufacturer or retailer before purchasing.",
+  "citations": [],
+  "spent_before": "0.011813120",
+  "utc": "2026-12-30T16:03:36.300976+00:00",
+  "conversation": "a8319f55-1769-4997-b591-cf94ff4fe843",
+  "completion_ms": 7590.020905000074,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "7647abff"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 166,
+        "input": 89,
+        "uncached": 89,
+        "total": 255,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 7552358021
+    }
+  ],
+  "ledger": {
+    "id": "c30d440c-7575-42fa-a601-f79bd463c2d7",
+    "user_id": 2,
+    "conversation_id": "a8319f55-1769-4997-b591-cf94ff4fe843",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 89,
+    "cached_tokens": 0,
+    "output_tokens": 166,
+    "estimated_usd": "0.000774840",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

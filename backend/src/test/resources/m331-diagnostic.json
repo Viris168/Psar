@@ -1,0 +1,133 @@
+[
+  {
+    "id": "D331-01",
+    "arm": "C",
+    "lang": "km",
+    "question": "ចំពោះការសងប្រាក់ FM637 តើក្រោយការអនុម័ត ខ្ញុំនឹងទទួលប្រាក់តាមមធ្យោបាយណា និងក្នុងប៉ុន្មានថ្ងៃធ្វើការ?",
+    "cap": 0,
+    "page": "fog.pdf#1",
+    "candidates": [
+      "fog.pdf#1",
+      "fog.pdf#2"
+    ],
+    "review": "Original debit card within nine business days after approval."
+  },
+  {
+    "id": "D331-02",
+    "arm": "C",
+    "lang": "km",
+    "question": "បើចង់ប្ដូរ SL253 ខ្ញុំត្រូវភ្ជាប់អ្វីខ្លះ ហើយហាងមិនទទួលប្ដូរក្នុងករណីណា?",
+    "cap": 0,
+    "page": "lily.pdf#1",
+    "candidates": [
+      "lily.pdf#1",
+      "lily.pdf#2"
+    ],
+    "review": "Both charger and cloth required. Scratched glass excluded."
+  },
+  {
+    "id": "D331-03",
+    "arm": "C",
+    "lang": "km",
+    "question": "សម្រាប់ការធានា SW925 ហាងទាមទារឯកសារអ្វី ហើយបើមានតែច្បាប់ថតចម្លង តើគ្រប់គ្រាន់ទេ?",
+    "cap": 0,
+    "page": "pro.pdf#3",
+    "candidates": [
+      "pro.pdf#1",
+      "pro.pdf#2",
+      "pro.pdf#3"
+    ],
+    "review": "Original digital invoice required. A photocopy alone is insufficient."
+  },
+  {
+    "lang": "km",
+    "question": "តើពាក្យ adjustable មានន័យដូចម្តេច?",
+    "cap": 200,
+    "id": "D331-04",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "តើពាក្យ detachable មានន័យដូចម្តេច?",
+    "cap": 200,
+    "id": "D331-05",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "តើពាក្យ refillable មានន័យដូចម្តេច?",
+    "cap": 200,
+    "id": "D331-06",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "តើពាក្យ splash-resistant មានន័យដូចម្តេច?",
+    "cap": 200,
+    "id": "D331-07",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "ប្រៀបធៀបឆ័ត្របត់ និងឆ័ត្រដងវែងសម្រាប់ការធ្វើដំណើរតាមឡានក្រុង។",
+    "cap": 500,
+    "id": "D331-08",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "ប្រៀបធៀបក្តារចុចមានខ្សែ និងក្តារចុចឥតខ្សែសម្រាប់តុធ្វើការ។",
+    "cap": 500,
+    "id": "D331-09",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "ប្រៀបធៀបប្រអប់អាហារកែវ និងប្រអប់អាហារប្លាស្ទិកសម្រាប់យកទៅរៀន។",
+    "cap": 500,
+    "id": "D331-10",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "ប្រៀបធៀបចង្កៀងគាបតុ និងចង្កៀងជើងទម្រសម្រាប់តុតូច។",
+    "cap": 500,
+    "id": "D331-11",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "Compare a folding umbrella and a long umbrella for bus travel.",
+    "cap": 500,
+    "id": "D331-12",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "Compare glass and plastic lunch boxes for school.",
+    "cap": 500,
+    "id": "D331-13",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "Compare a clip-on lamp and a freestanding desk lamp for a small desk.",
+    "cap": 500,
+    "id": "D331-14",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "What does adjustable mean?",
+    "cap": 200,
+    "id": "D331-15",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "What does detachable mean?",
+    "cap": 200,
+    "id": "D331-16",
+    "arm": "C"
+  }
+]

@@ -60,6 +60,59 @@ class PolicyVocabularyTest {
         assertThat(scope.evidence(List.of(pickup,rule))).containsExactly(rule,pickup);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"ការធានាម៉ាស៊ីនបោះពុម្ពជួសជុលឥតគិតថ្លៃ",
+            "ការធានាម៉ាស៊ីនបោះពុម្ពជួសជុលមិនគិតថ្លៃ",
+            "ការធានាម៉ាស៊ីនបោះពុម្ពជួសជុលឥត គិត ថ្លៃ",
+            "ការធានាម៉ាស៊ីនបោះពុម្ពជួសជុលមិនបាច់បង់ថ្លៃ",
+            "Printer warranty repair free of charge", "Printer warranty repair at no cost"})
+    void freeRepairIsDistinctFromPaidFees(String q) {
+        var terms=PolicyText.terms(q);
+        var scope=PolicyVocabulary.match(q,terms);
+        assertThat(scope.expand(terms)).contains("free","repair","warranty","printers");
+        assertThat(scope.supports("Printer warranty provides one free repair.")).isTrue();
+        assertThat(scope.supports("Printer warranty includes repair at no additional charge.")).isTrue();
+        assertThat(scope.supports("Printer warranty includes a paid repair fee.")).isFalse();
+        assertThat(scope.supports("Printer warranty includes free shipping.")).isFalse();
+        assertThat(scope.supports("Camera warranty provides free repair.")).isFalse();
+    }
+
+    @Test void paidAndFreePhrasesAreNotConflated() {
+        var q="តើថ្លៃជួសជុលម៉ាស៊ីនបោះពុម្ពក្រោមការធានាប៉ុន្មាន?";
+        var scope=PolicyVocabulary.match(q,PolicyText.terms(q));
+        assertThat(scope.supports("Printer warranty repair fee is documented.")).isTrue();
+        assertThat(scope.supports("Printer warranty repair is free of charge.")).isFalse();
+        q="Printer warranty repair free of charge and replacement fee";
+        scope=PolicyVocabulary.match(q,PolicyText.terms(q));
+        assertThat(scope.supports("Printer warranty offers free repair and a replacement fee.")).isTrue();
+        assertThat(scope.supports("Printer warranty offers free repair and replacement at no cost.")).isFalse();
+    }
+
+    @Test void lowSimilarityHistoricalKm02RecoversOnlyTheRepairPage() {
+        // Frozen 20261230T051937Z bilingual-questions.json (KM02 + original policy pages).
+        // The report records both raw branch rankings but not distances; reconstruct the
+        // observed below-floor Khmer condition using synthetic finite scores.
+        var a=new Passage(new Citation(id,0,"bamboo.pdf",1),
+                "BambooHush BH623 refunds go to the original payment card within six business days of approval.");
+        var b=new Passage(new Citation(id,1,"bamboo.pdf",2),
+                "For a BambooHush BH623 exchange, bring both ear cushions. A torn headband disqualifies the exchange.");
+        var c=new Passage(new Citation(id,2,"bamboo.pdf",3),
+                "The BambooHush BH623 warranty provides one free cable repair per purchase.");
+        var alias=new PolicyVocabulary.Alias("BH623","BambooHush","សូរឫស្សី");
+        var q="ខ្សែកាស BH623 ដាច់ តើការធានាឲ្យជួសជុលឥតគិតថ្លៃប៉ុន្មានដង?";
+        var terms=PolicyText.terms(q);
+        var scope=PolicyVocabulary.match(q,terms,List.of(),List.of(alias));
+        var hits=List.of(new Hit(c,.4,true),new Hit(a,.36,true),new Hit(b,.38,true),
+                new Hit(c,.4,false),new Hit(b,.38,false),new Hit(a,.36,false));
+        assertThat(HybridRetriever.fusedCandidates(hits,.65)).containsExactly(c,a,b);
+        assertThat(HybridRetriever.rank(hits,terms,scope,.65,false)).containsExactly(c);
+        assertThat(HybridRetriever.rank(hits,terms,scope,.65,true)).containsExactly(c);
+        assertThat(HybridRetriever.rank(hits.stream().filter(h->!h.passage().equals(c)).toList(),
+                terms,scope,.65,false)).isEmpty();
+        assertThat(scope.coversRequest(List.of(a,b))).isFalse();
+        assertThat(scope.coversRequest(List.of(c))).isTrue();
+    }
+
     @Test void uncataloguedTradeNameRequiresExactTokenAndPolicyTopic() {
         String q="តើ SteamPro ធានាប៉ុន្មានខែ?";
         var match=PolicyVocabulary.match(q,PolicyText.terms(q));

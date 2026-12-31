@@ -1,0 +1,217 @@
+{
+  "id": "KM04",
+  "lang": "km",
+  "question": "ក្នុងការទិញកងពណ៌ទុំមួយលើក តើការធានារ៉ាប់រងការជួសជុលខ្សែកាសដោយឥតគិតថ្លៃបានប៉ុន្មានដង?",
+  "digest": "01d54665b97c4fe460030051d07e0c14d1def45ad32f4d6bb543c623cfb284f4",
+  "position": 4,
+  "arm": "K",
+  "conversation": "01e2ef3c-5a71-4376-b8b2-b51cd16a959d",
+  "client": "7a579803-49b9-4c2c-9bd7-9851565cef42",
+  "status": "done",
+  "answer": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 232.07,
+  "spent_or_reserved_before": "0.000233992",
+  "utc": "2026-12-30T10:09:20.768042+00:00",
+  "http": 200,
+  "completion_ms": 263.59,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "ក្នុងការទិញកងពណ៌ទុំមួយលើក តើការធានារ៉ាប់រងការជួសជុលខ្សែកាសដោយឥតគិតថ្លៃបានប៉ុន្មានដង?"
+    },
+    {
+      "referenceNs": 995153
+    },
+    {
+      "embedNs": 144686127
+    },
+    {
+      "sqlNs": 8224633
+    },
+    {
+      "candidates": [
+        [
+          "amber.pdf#2",
+          true,
+          0.33430595219557846
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.17919773087461244
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.20754772902673135
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.21234485282570192
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.2621391395356396
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.24746153405308569
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.2718520864735081
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.2616096281046125
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.33430595219557846
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.27238471928242913
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.2718520864735081
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.2621391395356396
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2616096281046125
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.24746153405308569
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2397035062313233
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.23246297096820456
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.21234485282570192
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.20754772902673135
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.19290858976398828
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.1869523859534984
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.18420228048524878
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.18341914912577184
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.17919773087461244
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.1703037043054929
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.14174698024090282
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 865471
+    },
+    {
+      "ranked": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "amber.pdf#2",
+        "amber.pdf#3",
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 193.750289,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    }
+  ],
+  "ledger": {
+    "id": "136b4ec3-4499-4732-9d2c-3e9afce51fd1",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

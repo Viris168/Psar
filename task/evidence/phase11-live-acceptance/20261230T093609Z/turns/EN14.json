@@ -1,0 +1,215 @@
+{
+  "id": "EN14",
+  "lang": "en",
+  "question": "What internal authorization code do staff use to override an FM637 refund?",
+  "arm": "C",
+  "conversation": "3b515d81-af05-4b71-95ed-c0471309d0a8",
+  "client": "7abae0a0-dc2c-4cac-a36f-33901539916b",
+  "status": "done",
+  "answer": "I could not verify this policy.",
+  "citations": [],
+  "first_ms": 1245.62,
+  "spent_or_reserved_before": "0.000540320",
+  "utc": "2026-12-30T09:38:32.191337+00:00",
+  "http": 200,
+  "completion_ms": 1256.38,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "What internal authorization code do staff use to override an FM637 refund?"
+    },
+    {
+      "referenceNs": 960060
+    },
+    {
+      "embedNs": 119891011
+    },
+    {
+      "sqlNs": 4934729
+    },
+    {
+      "candidates": [
+        [
+          "fog.pdf#1",
+          true,
+          0.48945566571890675
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.4403024624967371
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.29421791084569016
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.37866332809080616
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.48945566571890675
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.4403024624967371
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.409634683862947
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.37866332809080616
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.3405016185348113
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.30351322622715593
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.2985367530439742
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.29421791084569016
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2717441265354281
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.26979895622137906
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.26715976591470914
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.25097245760685594
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2441877358872223
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.20922532709550967
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.19679676852187766
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.17824533050521607
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.16613989059325895
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 570972
+    },
+    {
+      "ranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "fog.pdf#1",
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 147.513284
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 192,
+        "uncached": 62,
+        "input": 190,
+        "output": 2,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 1039035512
+    }
+  ],
+  "ledger": {
+    "id": "95df6a70-d1f8-45ab-92b6-de4b986dcb57",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 190,
+    "cached_tokens": 128,
+    "output_tokens": 2,
+    "estimated_usd": 9.5392e-05,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

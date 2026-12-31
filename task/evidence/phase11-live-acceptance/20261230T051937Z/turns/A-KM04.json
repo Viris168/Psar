@@ -1,0 +1,92 @@
+{
+  "id": "KM04",
+  "lang": "km",
+  "question": "បើអេក្រង់ខ្លែងទន្លេធំមានបញ្ហា តើហាងធានាប៉ុន្មានខែ គិតចាប់ពីពេលណា?",
+  "arm": "A",
+  "conversation": "be304a03-c8bf-4b6e-9817-eaafaf7ffe46",
+  "client": "98a05e00-416a-42e0-a1b5-8e8feb02ac0f",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] The RiverKite Max RK934 warranty runs for 23 months from purchase. It covers display faults but excludes bent hinges.\n\n[2] To register a RiverKite Max RK934 warranty claim, present the original digital invoice. A bank transfer screenshot is insufficient.",
+  "citations": [
+    {
+      "documentId": "5dd3f0b3-e21d-4d4f-a298-adcc9f66ffe6",
+      "chunkIndex": 0,
+      "title": "river-max.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "5dd3f0b3-e21d-4d4f-a298-adcc9f66ffe6",
+      "chunkIndex": 1,
+      "title": "river-max.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 277.42,
+  "spent_or_reserved_before": "0.004524344",
+  "utc": "2026-12-30T05:23:51.921526+00:00",
+  "completion_ms": 301.52,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "paddle.pdf#3",
+        "river-air.pdf#1"
+      ]
+    },
+    {
+      "vector": [
+        "river-air.pdf#1",
+        "mist.pdf#2",
+        "paddle.pdf#1",
+        "river-max.pdf#1",
+        "river-max.pdf#3"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vm": 0,
+        "ms": 149.954097,
+        "rm": 0,
+        "vh": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "30012cc6-7257-49d1-bf3d-68943fe4b590",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

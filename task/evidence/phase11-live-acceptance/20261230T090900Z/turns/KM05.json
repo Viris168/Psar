@@ -1,0 +1,225 @@
+{
+  "id": "KM05",
+  "lang": "km",
+  "question": "បើចង់ប្ដូរអណ្ដូងពពក ត្រូវយកគ្រឿងអ្វីខ្លះទៅជាមួយ?",
+  "arm": "C",
+  "conversation": "741f0051-c67d-41d8-951d-b7af1bcc20a5",
+  "client": "0f64cb30-891c-4386-9c0c-4d2f4413e903",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] CloudWell CW358 exchanges require the original filter and tank.",
+  "citations": [
+    {
+      "documentId": "18f26e80-89a1-439e-aa94-3cc22d17dcc7",
+      "chunkIndex": 0,
+      "title": "cloud.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1115.71,
+  "spent_or_reserved_before": "0.001322552",
+  "utc": "2026-12-30T09:12:42.101874+00:00",
+  "http": 200,
+  "completion_ms": 1129.96,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "បើចង់ប្ដូរអណ្ដូងពពក ត្រូវយកគ្រឿងអ្វីខ្លះទៅជាមួយ?"
+    },
+    {
+      "referenceNs": 809470
+    },
+    {
+      "embedNs": 46249200
+    },
+    {
+      "sqlNs": 4330492
+    },
+    {
+      "candidates": [
+        [
+          "cloud.pdf#1",
+          true,
+          0.3199847829333279
+        ],
+        [
+          "cloud.pdf#2",
+          true,
+          0.12870138632403028
+        ],
+        [
+          "cloud.pdf#3",
+          true,
+          0.12905474921365256
+        ],
+        [
+          "palm.pdf#2",
+          true,
+          0.3782440294289764
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.3782440294289764
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.34554502367979467
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.3199847829333279
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.3150366965089417
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.2992726205479085
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.2841434390801627
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.2746565266420149
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.2522719505157698
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.22812884263832356
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.2212373746179288
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.19478905703827476
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.17751810968785875
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.16964712339993004
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.15858861226221121
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.1556133383091336
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.12905474921365256
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.12870138632403028
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "cloud.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "cloud.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 503394
+    },
+    {
+      "ranked": [
+        "cloud.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "cloud.pdf#1",
+        "cloud.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 68.541686,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 242,
+        "uncached": 113,
+        "input": 241,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 992337240
+    },
+    {
+      "selectionNs": 1012393508
+    },
+    {
+      "selected": [
+        "cloud.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "0fc53f27-d590-467e-a39b-3b8c6f1135db",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 241,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000158752,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

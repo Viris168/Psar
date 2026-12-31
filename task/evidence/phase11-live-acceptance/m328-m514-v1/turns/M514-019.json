@@ -1,0 +1,66 @@
+{
+  "id": "M514-019",
+  "arm": "B",
+  "actor": 3,
+  "question": "What does open box mean?",
+  "lang": "en",
+  "client": "a4d0d156-caf6-4e91-8f98-5ef822b45048",
+  "status": "done",
+  "first_ms": 5210.903389000123,
+  "answer": "\"Open box\" refers to an item that was previously purchased or displayed and then returned, with its original packaging opened, but it is typically still in working condition.",
+  "citations": [],
+  "spent_before": "0.003332736",
+  "utc": "2026-12-30T16:01:54.915383+00:00",
+  "conversation": "a6eefda0-74bf-485b-a653-e68b7b58e2df",
+  "completion_ms": 5265.706012999999,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "a3cfd7a"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 200,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 107,
+        "uncached": 107,
+        "total": 140,
+        "cached": 0,
+        "output": 33
+      }
+    },
+    {
+      "providerNs": 5159380003
+    }
+  ],
+  "ledger": {
+    "id": "d485a512-d64d-41f8-9025-9974c25854f5",
+    "user_id": 3,
+    "conversation_id": "a6eefda0-74bf-485b-a653-e68b7b58e2df",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 107,
+    "cached_tokens": 0,
+    "output_tokens": 33,
+    "estimated_usd": "0.000271920",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

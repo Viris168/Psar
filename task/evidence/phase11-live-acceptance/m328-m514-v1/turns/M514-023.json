@@ -1,0 +1,66 @@
+{
+  "id": "M514-023",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ open box មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "c52e6bc4-af90-49f0-a54f-12459b83fc81",
+  "status": "done",
+  "first_ms": 8031.980013000066,
+  "answer": "Open box គឺជាទំនិញដែលគេបានបើកប្រអប់វេចខ្ចប់រួចហើយ តែមិនទាន់ប្រើប្រាស់ ឬប្រើតិចតួច។",
+  "citations": [],
+  "spent_before": "0.005321976",
+  "utc": "2026-12-30T16:02:16.904709+00:00",
+  "conversation": "bd0e7b1f-4d69-42ec-b01f-c7d6c25d5a51",
+  "completion_ms": 8049.194768000234,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "4060d8cf"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 228,
+        "uncached": 7,
+        "input": 135,
+        "output": 93,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 8004477077
+    }
+  ],
+  "ledger": {
+    "id": "3500ed92-6786-42e8-881a-e458874684a7",
+    "user_id": 4,
+    "conversation_id": "bd0e7b1f-4d69-42ec-b01f-c7d6c25d5a51",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 135,
+    "cached_tokens": 128,
+    "output_tokens": 93,
+    "estimated_usd": "0.000383152",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

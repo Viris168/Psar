@@ -1,0 +1,1683 @@
+[
+  {
+    "id": "D330-01",
+    "arm": "C",
+    "actor": 1,
+    "question": "ក្រោយអនុម័តការសងប្រាក់សម្រាប់ FM637 តើហាងសងប្រាក់តាមរបៀបណា ហើយក្នុងប៉ុន្មានថ្ងៃធ្វើការ?",
+    "lang": "km",
+    "client": "be649b73-8e4f-4312-9121-73522e837ef5",
+    "status": "done",
+    "first_ms": 583.2279549999839,
+    "answer": "សងប្រាក់ទៅកាតឥណពន្ធដើម ក្នុងរយៈពេល 9 ថ្ងៃធ្វើការ បន្ទាប់ពីការអនុម័ត [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] FogMill FM637 refunds are sent to the original debit card within nine business days after approval.",
+    "citations": [
+      {
+        "documentId": "2b07d8b9-a0a6-4490-8635-15b90c325467",
+        "chunkIndex": 0,
+        "title": "fog.pdf",
+        "page": 1
+      }
+    ],
+    "spent_before": "0",
+    "utc": "2026-12-31T08:13:47.183789+00:00",
+    "conversation": "7de5d7df-14b9-42a3-857d-1fd06d7abbcc",
+    "completion_ms": 673.5545920000732,
+    "trace": [
+      {
+        "route": "policy"
+      },
+      {
+        "search": "ក្រោយអនុម័តការសងប្រាក់សម្រាប់ FM637 តើហាងសងប្រាក់តាមរបៀបណា ហើយក្នុងប៉ុន្មានថ្ងៃធ្វើការ?"
+      },
+      {
+        "referenceNs": 12160469
+      },
+      {
+        "embedNs": 210074395
+      },
+      {
+        "sqlNs": 9630565
+      },
+      {
+        "candidates": [
+          [
+            "fog.pdf#1",
+            true,
+            0.5240996467439341
+          ],
+          [
+            "fog.pdf#2",
+            true,
+            0.4641780299928977
+          ],
+          [
+            "amber.pdf#3",
+            true,
+            0.3282137001197689
+          ],
+          [
+            "fog.pdf#1",
+            false,
+            0.5240996467439341
+          ],
+          [
+            "fog.pdf#2",
+            false,
+            0.4641780299928977
+          ],
+          [
+            "lite.pdf#1",
+            false,
+            0.35187666671445117
+          ],
+          [
+            "amber.pdf#3",
+            false,
+            0.3282137001197689
+          ],
+          [
+            "lily.pdf#1",
+            false,
+            0.2603879428141309
+          ],
+          [
+            "lite.pdf#2",
+            false,
+            0.25584351532616423
+          ],
+          [
+            "lite.pdf#3",
+            false,
+            0.24766121665312024
+          ],
+          [
+            "pro.pdf#4",
+            false,
+            0.24304595506740634
+          ],
+          [
+            "lily.pdf#2",
+            false,
+            0.21776088183924536
+          ],
+          [
+            "amber.pdf#1",
+            false,
+            0.2107981051917387
+          ],
+          [
+            "pro.pdf#3",
+            false,
+            0.20100459456446074
+          ],
+          [
+            "pebble.pdf#2",
+            false,
+            0.1900085663815949
+          ],
+          [
+            "amber.pdf#2",
+            false,
+            0.178268882763984
+          ],
+          [
+            "pebble.pdf#3",
+            false,
+            0.1636670426925576
+          ],
+          [
+            "pro.pdf#2",
+            false,
+            0.1585212306196142
+          ],
+          [
+            "pebble.pdf#1",
+            false,
+            0.1564923003893659
+          ],
+          [
+            "pro.pdf#1",
+            false,
+            0.13625733685076402
+          ]
+        ]
+      },
+      {
+        "exact": [
+          "fog.pdf#1"
+        ]
+      },
+      {
+        "rrf": [
+          "fog.pdf#1"
+        ]
+      },
+      {
+        "reranked": [
+          "fog.pdf#1"
+        ]
+      },
+      {
+        "rankNs": 9900367
+      },
+      {
+        "ranked": [
+          "fog.pdf#1"
+        ]
+      },
+      {
+        "complete": [
+          "fog.pdf#1",
+          "fog.pdf#2"
+        ]
+      },
+      {
+        "retrieval": {
+          "vm": 1,
+          "rh": 0,
+          "vh": 0,
+          "rm": 1,
+          "ms": 342.10365
+        }
+      },
+      {
+        "selectionNs": 73425801
+      },
+      {
+        "selected": [
+          "fog.pdf#1"
+        ]
+      }
+    ],
+    "ledger": {
+      "id": "0e970afc-bd93-4811-86e9-a25ed4cc3ded",
+      "user_id": 1,
+      "conversation_id": "7de5d7df-14b9-42a3-857d-1fd06d7abbcc",
+      "model": "local",
+      "route": "LOCAL",
+      "price_snapshot": null,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": "0E-9",
+      "reserved_usd": "0E-9",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-02",
+    "arm": "C",
+    "actor": 1,
+    "question": "តើខ្ញុំត្រូវយកអ្វីខ្លះទៅប្ដូរ SL253 ហើយក្នុងករណីណាហាងមិនទទួលប្ដូរ?",
+    "lang": "km",
+    "client": "0d61de11-c50e-4b4a-a10b-16b630b0f944",
+    "status": "done",
+    "first_ms": 287.35577699990245,
+    "answer": "ដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់ឆ្នាំងសាក និងក្រណាត់មកជាមួយ។ ទំនិញដែលមានកញ្ចក់ឆ្កូតមិនអាចប្ដូរវិញបានទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SL253 exchange - Required items: charger and cloth - Exclusions: scratched glass",
+    "citations": [
+      {
+        "documentId": "ac2d1ede-644d-4983-bd69-5fe45ac75743",
+        "chunkIndex": 0,
+        "title": "lily.pdf",
+        "page": 1
+      }
+    ],
+    "spent_before": "0E-9",
+    "utc": "2026-12-31T08:13:48.140142+00:00",
+    "conversation": "495e30aa-e817-4a8b-ab9e-4aa4a786e4ef",
+    "completion_ms": 348.88292199957505,
+    "trace": [
+      {
+        "route": "policy"
+      },
+      {
+        "search": "តើខ្ញុំត្រូវយកអ្វីខ្លះទៅប្ដូរ SL253 ហើយក្នុងករណីណាហាងមិនទទួលប្ដូរ?"
+      },
+      {
+        "referenceNs": 938370
+      },
+      {
+        "embedNs": 139172679
+      },
+      {
+        "sqlNs": 6270015
+      },
+      {
+        "candidates": [
+          [
+            "lily.pdf#1",
+            true,
+            0.5506078168931366
+          ],
+          [
+            "lily.pdf#2",
+            true,
+            0.5320670161566821
+          ],
+          [
+            "fog.pdf#2",
+            true,
+            0.27765633498787334
+          ],
+          [
+            "pebble.pdf#1",
+            true,
+            0.21160142067700916
+          ],
+          [
+            "pebble.pdf#2",
+            true,
+            0.23152315976209303
+          ],
+          [
+            "amber.pdf#1",
+            true,
+            0.27183949657907114
+          ],
+          [
+            "lily.pdf#1",
+            false,
+            0.5506078168931366
+          ],
+          [
+            "lily.pdf#2",
+            false,
+            0.5320670161566821
+          ],
+          [
+            "lite.pdf#2",
+            false,
+            0.36879191288610635
+          ],
+          [
+            "lite.pdf#1",
+            false,
+            0.3380832101553042
+          ],
+          [
+            "pro.pdf#3",
+            false,
+            0.3369167942727904
+          ],
+          [
+            "pro.pdf#1",
+            false,
+            0.30723393861279313
+          ],
+          [
+            "pro.pdf#2",
+            false,
+            0.30300248119360873
+          ],
+          [
+            "lite.pdf#3",
+            false,
+            0.2951856138863198
+          ],
+          [
+            "pro.pdf#4",
+            false,
+            0.2943727041220261
+          ],
+          [
+            "fog.pdf#2",
+            false,
+            0.27765633498787334
+          ],
+          [
+            "amber.pdf#1",
+            false,
+            0.27183949657907114
+          ],
+          [
+            "fog.pdf#1",
+            false,
+            0.2711622381484613
+          ],
+          [
+            "pebble.pdf#2",
+            false,
+            0.23152315976209303
+          ],
+          [
+            "amber.pdf#3",
+            false,
+            0.2158179116952803
+          ],
+          [
+            "pebble.pdf#1",
+            false,
+            0.21160142067700916
+          ],
+          [
+            "amber.pdf#2",
+            false,
+            0.2080020357375263
+          ],
+          [
+            "pebble.pdf#3",
+            false,
+            0.18576939574803475
+          ]
+        ]
+      },
+      {
+        "exact": [
+          "lily.pdf#1"
+        ]
+      },
+      {
+        "rrf": [
+          "lily.pdf#1"
+        ]
+      },
+      {
+        "reranked": [
+          "lily.pdf#1"
+        ]
+      },
+      {
+        "rankNs": 1016354
+      },
+      {
+        "ranked": [
+          "lily.pdf#1"
+        ]
+      },
+      {
+        "complete": [
+          "lily.pdf#1",
+          "lily.pdf#2"
+        ]
+      },
+      {
+        "retrieval": {
+          "vm": 1,
+          "rh": 0,
+          "vh": 0,
+          "rm": 1,
+          "ms": 187.183226
+        }
+      },
+      {
+        "selectionNs": 55010803
+      },
+      {
+        "selected": [
+          "lily.pdf#1"
+        ]
+      }
+    ],
+    "ledger": {
+      "id": "05b9631f-924c-449d-ac29-6e44167ab135",
+      "user_id": 1,
+      "conversation_id": "495e30aa-e817-4a8b-ab9e-4aa4a786e4ef",
+      "model": "local",
+      "route": "LOCAL",
+      "price_snapshot": null,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": "0E-9",
+      "reserved_usd": "0E-9",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-03",
+    "arm": "C",
+    "actor": 1,
+    "question": "ពេលទាមទារការធានា SW925 តើហាងត្រូវការឯកសារអ្វី ហើយតើអាចប្រើតែច្បាប់ថតចម្លងបានទេ?",
+    "lang": "km",
+    "client": "48d8f32a-8bce-4d3f-baac-8da210013b77",
+    "status": "done",
+    "first_ms": 293.7386759999754,
+    "answer": "ដើម្បីទាមទារការធានា ត្រូវបង្ហាញវិក្កយបត្រឌីជីថលច្បាប់ដើម។ ច្បាប់ថតចម្លងតែមួយមុខមិនគ្រប់គ្រាន់ទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SW925 warranty claims: present the original digital invoice. A photocopy is insufficient.",
+    "citations": [
+      {
+        "documentId": "b3355754-a5ae-405d-8d7f-03d51a31a50b",
+        "chunkIndex": 2,
+        "title": "pro.pdf",
+        "page": 3
+      }
+    ],
+    "spent_before": "0E-9",
+    "utc": "2026-12-31T08:13:48.744815+00:00",
+    "conversation": "17feff6a-c422-4f0e-a73c-1b203c5c641d",
+    "completion_ms": 359.1998669999157,
+    "trace": [
+      {
+        "route": "policy"
+      },
+      {
+        "search": "ពេលទាមទារការធានា SW925 តើហាងត្រូវការឯកសារអ្វី ហើយតើអាចប្រើតែច្បាប់ថតចម្លងបានទេ?"
+      },
+      {
+        "referenceNs": 929805
+      },
+      {
+        "embedNs": 125687519
+      },
+      {
+        "sqlNs": 10120724
+      },
+      {
+        "candidates": [
+          [
+            "pro.pdf#1",
+            true,
+            0.4003081501356811
+          ],
+          [
+            "pro.pdf#2",
+            true,
+            0.45890076478748365
+          ],
+          [
+            "pro.pdf#3",
+            true,
+            0.5309365038389494
+          ],
+          [
+            "pro.pdf#4",
+            true,
+            0.40902484005542217
+          ],
+          [
+            "pebble.pdf#3",
+            true,
+            0.18800250065312085
+          ],
+          [
+            "lite.pdf#1",
+            true,
+            0.2953917634514952
+          ],
+          [
+            "lily.pdf#2",
+            true,
+            0.22066284499440958
+          ],
+          [
+            "amber.pdf#2",
+            true,
+            0.21170185908989847
+          ],
+          [
+            "pro.pdf#3",
+            false,
+            0.5309365038389494
+          ],
+          [
+            "pro.pdf#2",
+            false,
+            0.45890076478748365
+          ],
+          [
+            "pro.pdf#4",
+            false,
+            0.40902484005542217
+          ],
+          [
+            "pro.pdf#1",
+            false,
+            0.4003081501356811
+          ],
+          [
+            "lily.pdf#1",
+            false,
+            0.38954026823756993
+          ],
+          [
+            "lite.pdf#2",
+            false,
+            0.3694646455401762
+          ],
+          [
+            "lite.pdf#3",
+            false,
+            0.31019295283263326
+          ],
+          [
+            "lite.pdf#1",
+            false,
+            0.2953917634514952
+          ],
+          [
+            "fog.pdf#2",
+            false,
+            0.28014705176741783
+          ],
+          [
+            "pebble.pdf#2",
+            false,
+            0.278053300264675
+          ],
+          [
+            "pebble.pdf#1",
+            false,
+            0.2706556481513772
+          ],
+          [
+            "amber.pdf#1",
+            false,
+            0.27052320662279217
+          ],
+          [
+            "lily.pdf#2",
+            false,
+            0.22066284499440958
+          ],
+          [
+            "amber.pdf#2",
+            false,
+            0.21170185908989847
+          ],
+          [
+            "pebble.pdf#3",
+            false,
+            0.18800250065312085
+          ],
+          [
+            "amber.pdf#3",
+            false,
+            0.16774027559045268
+          ],
+          [
+            "fog.pdf#1",
+            false,
+            0.1167092775470242
+          ]
+        ]
+      },
+      {
+        "exact": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "rrf": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "reranked": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "rankNs": 2823726
+      },
+      {
+        "ranked": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "complete": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "retrieval": {
+          "vm": 1,
+          "rh": 0,
+          "vh": 0,
+          "rm": 1,
+          "ms": 174.107853
+        }
+      },
+      {
+        "selectionNs": 69043707
+      },
+      {
+        "selected": [
+          "pro.pdf#3"
+        ]
+      }
+    ],
+    "ledger": {
+      "id": "47859732-7a9b-4b00-9c3d-e9ff3abb0a52",
+      "user_id": 1,
+      "conversation_id": "17feff6a-c422-4f0e-a73c-1b203c5c641d",
+      "model": "local",
+      "route": "LOCAL",
+      "price_snapshot": null,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": "0E-9",
+      "reserved_usd": "0E-9",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-04",
+    "arm": "C",
+    "actor": 4,
+    "question": "តើពាក្យ backlit មានន័យដូចម្តេច?",
+    "lang": "km",
+    "client": "28a13424-c38d-4555-a580-76af2fccf971",
+    "status": "done",
+    "first_ms": 3157.4431159997403,
+    "answer": "Backlit មានន័យថាមានភ្លើងបំភ្លឺពីក្រោយ ឬពីខាងក្រោយអេក្រង់/ក្ដារចុច ដើម្បីឲ្យមើលឃើញច្បាស់ក្នុងទីងងឹត។",
+    "citations": [],
+    "spent_before": "0E-9",
+    "utc": "2026-12-31T08:13:49.356501+00:00",
+    "conversation": "28c34bb2-bc43-410b-a737-887d056c6ef0",
+    "completion_ms": 3185.1823729998614,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "2c58b8da"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2051545408724
+      },
+      {
+        "requestNs": 2050369537636
+      },
+      {
+        "bufferStartNs": 2051547630575
+      },
+      {
+        "releaseNs": 2053454941798
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 257,
+          "uncached": 135,
+          "input": 135,
+          "output": 122,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 3088137548
+      }
+    ],
+    "ledger": {
+      "id": "c2c91281-a29e-4b26-a045-8a92ef373abc",
+      "user_id": 4,
+      "conversation_id": "28c34bb2-bc43-410b-a737-887d056c6ef0",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 135,
+      "cached_tokens": 0,
+      "output_tokens": 122,
+      "estimated_usd": "0.000661320",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-05",
+    "arm": "C",
+    "actor": 4,
+    "question": "តើពាក្យ foldable មានន័យដូចម្តេច?",
+    "lang": "km",
+    "client": "19da744c-9ea9-4796-b313-60e71026d48c",
+    "status": "done",
+    "first_ms": 2954.9027339999157,
+    "answer": "Foldable គឺជាពាក្យសម្រាប់ហៅឧបករណ៍ដែលអាចបត់ ឬបត់ចុះឡើងបាន ដូចជាកុំព្យូទ័រយួរដៃ ឬទូរសព្ទដែលមានអេក្រង់អាចបត់បាន។",
+    "citations": [],
+    "spent_before": "0.000661320",
+    "utc": "2026-12-31T08:13:52.760252+00:00",
+    "conversation": "55d14a9e-a089-4607-9457-c119696d97d2",
+    "completion_ms": 3007.051940999645,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "cf960ab5"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2054556554914
+      },
+      {
+        "requestNs": 2053734818439
+      },
+      {
+        "bufferStartNs": 2054556967198
+      },
+      {
+        "releaseNs": 2056659269921
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 269,
+          "uncached": 135,
+          "input": 135,
+          "output": 134,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 2961639351
+      }
+    ],
+    "ledger": {
+      "id": "77fb7c3f-cb35-4e68-b82b-f0ea5053e208",
+      "user_id": 4,
+      "conversation_id": "55d14a9e-a089-4607-9457-c119696d97d2",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 135,
+      "cached_tokens": 0,
+      "output_tokens": 134,
+      "estimated_usd": "0.000708840",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-06",
+    "arm": "C",
+    "actor": 4,
+    "question": "តើពាក្យ rechargeable មានន័យដូចម្តេច?",
+    "lang": "km",
+    "client": "d5201034-bf9c-48d4-855b-ddf4182c51da",
+    "status": "done",
+    "first_ms": 1627.3383869997815,
+    "answer": "ពាក្យ \"rechargeable\" មានន័យថា អាចបញ្ចូលថាមពលឡើងវិញបាន។",
+    "citations": [],
+    "spent_before": "0.001370160",
+    "utc": "2026-12-31T08:13:55.976423+00:00",
+    "conversation": "3fc35f47-350d-41d8-8cca-de4444f5a20c",
+    "completion_ms": 1645.7168789997922,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "54bda5b"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2057997831151
+      },
+      {
+        "requestNs": 2056949857741
+      },
+      {
+        "bufferStartNs": 2057999079343
+      },
+      {
+        "releaseNs": 2058546535180
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 192,
+          "uncached": 135,
+          "input": 135,
+          "output": 57,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 1597448760
+      }
+    ],
+    "ledger": {
+      "id": "35eafaa1-be2c-429c-a40c-566f68e59a35",
+      "user_id": 4,
+      "conversation_id": "3fc35f47-350d-41d8-8cca-de4444f5a20c",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 135,
+      "cached_tokens": 0,
+      "output_tokens": 57,
+      "estimated_usd": "0.000403920",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-07",
+    "arm": "C",
+    "actor": 4,
+    "question": "តើពាក្យ water-resistant មានន័យដូចម្តេច?",
+    "lang": "km",
+    "client": "13409676-0a0f-4cbd-ad98-139b9a4528c0",
+    "status": "done",
+    "first_ms": 2913.1583430003047,
+    "answer": "Water-resistant មានន័យថាអាចទប់ទល់នឹងការជ្រាបចូលទឹកបានក្នុងកម្រិតណាមួយ ប៉ុន្តែមិនអាចការពារទឹកបានទាំងស្រុងនោះទេ។",
+    "citations": [],
+    "spent_before": "0.001774080",
+    "utc": "2026-12-31T08:13:57.837130+00:00",
+    "conversation": "e6b75bef-8cbe-4b3b-ae88-17ec5e1f8233",
+    "completion_ms": 2930.171284000153,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "b8fbc711"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2059578791660
+      },
+      {
+        "requestNs": 2058807839230
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 247,
+          "uncached": 135,
+          "input": 135,
+          "output": 112,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 2881573369
+      },
+      {
+        "bufferStartNs": 2059579187905
+      },
+      {
+        "releaseNs": 2061690071630
+      }
+    ],
+    "ledger": {
+      "id": "a71f8c7e-feea-4cd5-9eb7-becb4cb5d1be",
+      "user_id": 4,
+      "conversation_id": "e6b75bef-8cbe-4b3b-ae88-17ec5e1f8233",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 135,
+      "cached_tokens": 0,
+      "output_tokens": 112,
+      "estimated_usd": "0.000621720",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-08",
+    "arm": "C",
+    "actor": 4,
+    "question": "ប្រៀបធៀបកាបូបស្ពាយ និងវ៉ាលីកង់សម្រាប់ការធ្វើដំណើរតាមរថភ្លើង។",
+    "lang": "km",
+    "client": "225ae9cf-1467-47e6-a5b8-5afde2a4d312",
+    "status": "done",
+    "first_ms": 3181.6831959999945,
+    "answer": "កាបូបស្ពាយងាយស្រួលយកតាមខ្លួន និងដាក់លើធ្នើរខាងលើកៅអីបានរហ័ស ស័ក្តិសមសម្រាប់ដំណើរខ្លី ឬកន្លែងដែលមានជណ្តើរច្រើន។ វ៉ាលីកង់ជួយកាត់បន្ថយកម្លាំងលី ហើយល្អសម្រាប់អីវ៉ាន់ធ្ងន់ឬច្រើន តែត្រូវការកន្លែងទុកធំជាងមុខកៅអី។",
+    "citations": [],
+    "spent_before": "0.002395800",
+    "utc": "2026-12-31T08:14:00.977030+00:00",
+    "conversation": "cd473074-8b45-49e7-aa96-078debf63da1",
+    "completion_ms": 5285.571021000123,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "5b425048"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2062911399754
+      },
+      {
+        "requestNs": 2061949730118
+      },
+      {
+        "bufferStartNs": 2062911776318
+      },
+      {
+        "releaseNs": 2065099115921
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 451,
+          "uncached": 67,
+          "input": 195,
+          "output": 256,
+          "cached": 128
+        }
+      },
+      {
+        "providerNs": 5238922653
+      }
+    ],
+    "ledger": {
+      "id": "736de015-6fa5-4193-995d-1eda0be4ff69",
+      "user_id": 4,
+      "conversation_id": "cd473074-8b45-49e7-aa96-078debf63da1",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 195,
+      "cached_tokens": 128,
+      "output_tokens": 256,
+      "estimated_usd": "0.001107832",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-09",
+    "arm": "C",
+    "actor": 4,
+    "question": "ប្រៀបធៀបកណ្ដុរមានខ្សែ និងកណ្ដុរឥតខ្សែសម្រាប់ការិយាល័យ។",
+    "lang": "km",
+    "client": "3f114327-4acb-403a-b0a0-cec156a7f7e2",
+    "status": "done",
+    "first_ms": 3309.6676600002866,
+    "answer": "កណ្ដុរមានខ្សែមានភាពជឿជាក់ខ្ពស់ និងមិនត្រូវការបញ្ចូលថ្ម ដែលស័ក្តិសមសម្រាប់ការងារការិយាល័យប្រចាំថ្ងៃដោយមិនបារម្ភពីការជ្រៀតជ្រែក ឬថ្មអស់។ កណ្ដុរឥតខ្សែផ្ដល់ភាពវ័យឆ្លាតក្នុងការផ្លាស់ទី និងសម្អាតតុកាន់តែងាយស្រួល ស័ក្តិសមសម្រាប់អ្នកដែលត្រូវធ្វើបទបង្ហាញ ឬផ្លាស់ទីញឹកញាប់។",
+    "citations": [],
+    "spent_before": "0.003503632",
+    "utc": "2026-12-31T08:14:06.465727+00:00",
+    "conversation": "6bf13f21-64c3-4524-874d-3e5daabf0279",
+    "completion_ms": 5694.111673999942,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "5a2ee51b"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2068237210937
+      },
+      {
+        "requestNs": 2067434621567
+      },
+      {
+        "bufferStartNs": 2068238477220
+      },
+      {
+        "releaseNs": 2070716393012
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 503,
+          "uncached": 60,
+          "input": 188,
+          "output": 315,
+          "cached": 128
+        }
+      },
+      {
+        "providerNs": 5617317995
+      }
+    ],
+    "ledger": {
+      "id": "2c73932f-925a-44ce-94fd-b736dfb737a7",
+      "user_id": 4,
+      "conversation_id": "6bf13f21-64c3-4524-874d-3e5daabf0279",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 188,
+      "cached_tokens": 128,
+      "output_tokens": 315,
+      "estimated_usd": "0.001332232",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-10",
+    "arm": "C",
+    "actor": 4,
+    "question": "ប្រៀបធៀបដបទឹកកែវ និងដបទឹកដែកសម្រាប់យកទៅរៀន។",
+    "lang": "km",
+    "client": "35701b07-66a5-4434-b9cd-58d37221394a",
+    "status": "done",
+    "first_ms": 2682.11903800011,
+    "answer": "ដបទឹកកែវមិនរក្សាក្លិន និងងាយលាងសម្អាត ប៉ុន្តែធ្ងន់ ហើយងាយបែក ស័ក្តិសមបើនៅថ្នាក់មានកន្លែងដាក់ថេរ។ ដបទឹកដែកស្រាល ជាប់លាប់ និងរក្សាសីតុណ្ហភាពបានយូរ ស័ក្តិសមបើអ្នកដើរច្រើន ឬដាក់ក្នុងកាបូបញឹកញាប់។",
+    "citations": [],
+    "spent_before": "0.004835864",
+    "utc": "2026-12-31T08:14:12.365164+00:00",
+    "conversation": "61eb99d3-153d-4084-af5b-2a5e70da5ab5",
+    "completion_ms": 4530.694402000336,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "ffac1332"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2073970811126
+      },
+      {
+        "requestNs": 2073340818382
+      },
+      {
+        "bufferStartNs": 2073971228636
+      },
+      {
+        "releaseNs": 2075980205599
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 410,
+          "uncached": 50,
+          "input": 178,
+          "output": 232,
+          "cached": 128
+        }
+      },
+      {
+        "providerNs": 4462937865
+      }
+    ],
+    "ledger": {
+      "id": "41167deb-8de3-4282-934f-2f2dca1b650e",
+      "user_id": 4,
+      "conversation_id": "61eb99d3-153d-4084-af5b-2a5e70da5ab5",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 178,
+      "cached_tokens": 128,
+      "output_tokens": 232,
+      "estimated_usd": "0.000990352",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-11",
+    "arm": "C",
+    "actor": 4,
+    "question": "ប្រៀបធៀបកង្ហារដាក់តុ និងកង្ហារឈរសម្រាប់បន្ទប់តូច។",
+    "lang": "km",
+    "client": "ad683fae-06bd-4905-ae28-9e024519a2b4",
+    "status": "done",
+    "first_ms": 2553.512490999765,
+    "answer": "កង្ហារដាក់តុសន្សំកន្លែង និងស័ក្តិសមសម្រាប់ដាក់លើតុ ឬធ្នើរក្នុងបន្ទប់តូចខ្លាំង។ កង្ហារឈរអាចបង្វិលទិស និងកម្ពស់បាន សមនឹងប្រើពេលអង្គុយលើគ្រែ ឬកៅអី។",
+    "citations": [],
+    "spent_before": "0.005826216",
+    "utc": "2026-12-31T08:14:17.109403+00:00",
+    "conversation": "9d8b9ed2-ac58-40d0-ba69-b4a7eb118a6e",
+    "completion_ms": 4149.532776999877,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "70ae16e6"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2079151624981
+      },
+      {
+        "requestNs": 2078079610283
+      },
+      {
+        "bufferStartNs": 2079152571605
+      },
+      {
+        "releaseNs": 2080598267894
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 341,
+          "uncached": 47,
+          "input": 175,
+          "output": 166,
+          "cached": 128
+        }
+      },
+      {
+        "providerNs": 4106307793
+      }
+    ],
+    "ledger": {
+      "id": "2a3b7d3c-fbbd-45c9-b228-2d3cebcb9072",
+      "user_id": 4,
+      "conversation_id": "9d8b9ed2-ac58-40d0-ba69-b4a7eb118a6e",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 175,
+      "cached_tokens": 128,
+      "output_tokens": 166,
+      "estimated_usd": "0.000725032",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-12",
+    "arm": "C",
+    "actor": 4,
+    "question": "Compare a backpack and a rolling suitcase for train travel.",
+    "lang": "en",
+    "client": "e61a3435-efca-4523-9133-7e4816341e5f",
+    "status": "done",
+    "first_ms": 1496.1029119999694,
+    "answer": "A backpack keeps your hands free and is easier to carry up stairs or through narrow train aisles, while a rolling suitcase reduces shoulder strain on smooth platforms and station floors. Choose a backpack for frequent transfers or crowded trains; choose a rolling suitcase for heavier loads and mostly flat, paved routes.",
+    "citations": [],
+    "spent_before": "0.006551248",
+    "utc": "2026-12-31T08:14:21.464471+00:00",
+    "conversation": "e98ea8c6-fda3-49ab-a734-8a2a58569280",
+    "completion_ms": 1983.6293359999218,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "7ca353cb"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2083289157939
+      },
+      {
+        "requestNs": 2082432986996
+      },
+      {
+        "bufferStartNs": 2083289545849
+      },
+      {
+        "releaseNs": 2083901565608
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 187,
+          "uncached": 129,
+          "input": 129,
+          "output": 58,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 1942645001
+      }
+    ],
+    "ledger": {
+      "id": "96180f03-2fbd-4bdb-a629-60a6c5c25e62",
+      "user_id": 4,
+      "conversation_id": "e98ea8c6-fda3-49ab-a734-8a2a58569280",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 129,
+      "cached_tokens": 0,
+      "output_tokens": 58,
+      "estimated_usd": "0.000399960",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-13",
+    "arm": "C",
+    "actor": 4,
+    "question": "Compare glass and steel water bottles for school.",
+    "lang": "en",
+    "client": "74b445e5-239d-4300-b758-f9d2b8018ce0",
+    "status": "done",
+    "first_ms": 1345.2715070002341,
+    "answer": "Glass bottles keep water tasting cleaner and are see-through, but they’re heavier and can break if dropped. Steel bottles are lighter, more durable, and better for rough school bags, though water may pick up a slight metallic taste over time.",
+    "citations": [],
+    "spent_before": "0.006951208",
+    "utc": "2026-12-31T08:14:23.656912+00:00",
+    "conversation": "79b268b5-41ed-4cf6-9433-ffc5b068126d",
+    "completion_ms": 1836.754490000203,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "31b618a"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2085439415257
+      },
+      {
+        "requestNs": 2084632176149
+      },
+      {
+        "bufferStartNs": 2085439781768
+      },
+      {
+        "releaseNs": 2085942868394
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 176,
+          "uncached": 127,
+          "input": 127,
+          "output": 49,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 1788156974
+      }
+    ],
+    "ledger": {
+      "id": "2552e01b-8453-47d5-bc02-f1d8598860ee",
+      "user_id": 4,
+      "conversation_id": "79b268b5-41ed-4cf6-9433-ffc5b068126d",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 127,
+      "cached_tokens": 0,
+      "output_tokens": 49,
+      "estimated_usd": "0.000361680",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-14",
+    "arm": "C",
+    "actor": 4,
+    "question": "Compare a desk fan and a pedestal fan for a small room.",
+    "lang": "en",
+    "client": "5d7b0648-8af0-46f7-8ca0-6c59cfce3ba6",
+    "status": "done",
+    "first_ms": 1399.955084999874,
+    "answer": "A desk fan fits on a table and directs air at close range, while a pedestal fan stands on the floor and can swing across the room. For a small room, choose a pedestal fan if you want broad, adjustable airflow, or a desk fan if space is very limited and you only need cooling near one spot.",
+    "citations": [],
+    "spent_before": "0.007312888",
+    "utc": "2026-12-31T08:14:25.700384+00:00",
+    "conversation": "35436f46-9b8d-488c-bd3b-8d1ef58bc009",
+    "completion_ms": 1918.6667629996919,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "c3c2f99b"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2087487410218
+      },
+      {
+        "requestNs": 2086665485804
+      },
+      {
+        "bufferStartNs": 2087488140139
+      },
+      {
+        "releaseNs": 2088033633871
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 198,
+          "uncached": 132,
+          "input": 132,
+          "output": 66,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 1875317486
+      }
+    ],
+    "ledger": {
+      "id": "424dc41c-23bd-4d25-839f-6be816dee413",
+      "user_id": 4,
+      "conversation_id": "35436f46-9b8d-488c-bd3b-8d1ef58bc009",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 132,
+      "cached_tokens": 0,
+      "output_tokens": 66,
+      "estimated_usd": "0.000435600",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-15",
+    "arm": "C",
+    "actor": 4,
+    "question": "What does backlit mean?",
+    "lang": "en",
+    "client": "2390f1cb-717e-4d87-8c46-c5f5e464f50d",
+    "status": "done",
+    "first_ms": 1191.618923999613,
+    "answer": "Backlit means the screen has its own built-in light source behind the display, making it visible in dark or low-light conditions.",
+    "citations": [],
+    "spent_before": "0.007748488",
+    "utc": "2026-12-31T08:14:27.832438+00:00",
+    "conversation": "b3e0e786-f89b-4f00-95b0-3457441230dc",
+    "completion_ms": 1217.4022629997125,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "ed32729f"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2089433548822
+      },
+      {
+        "requestNs": 2088803172898
+      },
+      {
+        "bufferStartNs": 2089434703850
+      },
+      {
+        "releaseNs": 2089958766780
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "total": 133,
+          "uncached": 107,
+          "input": 107,
+          "output": 26,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 1157589510
+      }
+    ],
+    "ledger": {
+      "id": "23a0a16c-bdf7-4c16-b4d0-50373d6e692e",
+      "user_id": 4,
+      "conversation_id": "b3e0e786-f89b-4f00-95b0-3457441230dc",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 107,
+      "cached_tokens": 0,
+      "output_tokens": 26,
+      "estimated_usd": "0.000244200",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D330-16",
+    "arm": "C",
+    "actor": 4,
+    "question": "What does foldable mean?",
+    "lang": "en",
+    "client": "73d7c160-22a3-433d-bfb9-ddc08ce44ff6",
+    "status": "done",
+    "first_ms": 1099.5943030002309,
+    "answer": "A foldable device is one whose screen or body can bend or hinge to switch between a compact and an expanded form.",
+    "citations": [],
+    "spent_before": "0.007992688",
+    "utc": "2026-12-31T08:14:29.263753+00:00",
+    "conversation": "2dc3a219-3021-4a9e-a641-0bf295c1886b",
+    "completion_ms": 1115.0558039998941,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "71c636e0"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2090782854813
+      },
+      {
+        "requestNs": 2090233590574
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "bufferStartNs": 2090783339436
+      },
+      {
+        "releaseNs": 2091304808615
+      },
+      {
+        "usage": {
+          "total": 131,
+          "uncached": 107,
+          "input": 107,
+          "output": 24,
+          "cached": 0
+        }
+      },
+      {
+        "providerNs": 1071696268
+      }
+    ],
+    "ledger": {
+      "id": "9d8ee89d-993f-4d20-992f-e83627f05bcd",
+      "user_id": 4,
+      "conversation_id": "2dc3a219-3021-4a9e-a641-0bf295c1886b",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 107,
+      "cached_tokens": 0,
+      "output_tokens": 24,
+      "estimated_usd": "0.000236280",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  }
+]

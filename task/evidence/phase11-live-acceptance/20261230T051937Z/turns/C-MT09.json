@@ -1,0 +1,74 @@
+{
+  "id": "MT09",
+  "lang": "en",
+  "question": "What is the warranty period for RK934?",
+  "arm": "C",
+  "conversation": "0b822ff1-5cf1-42af-b9b6-4bdd457afb45",
+  "client": "b96553c1-e45b-497d-8fad-450fa7ff15b0",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] The RiverKite Max RK934 warranty runs for 23 months from purchase. It covers display faults but excludes bent hinges.",
+  "citations": [
+    {
+      "documentId": "5dd3f0b3-e21d-4d4f-a298-adcc9f66ffe6",
+      "chunkIndex": 0,
+      "title": "river-max.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 985.37,
+  "spent_or_reserved_before": "0.024772000",
+  "utc": "2026-12-30T05:25:13.062861+00:00",
+  "completion_ms": 1000.27,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "complete": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 0,
+        "rh": 1,
+        "vh": 0,
+        "rm": 0,
+        "ms": 19.01288
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 206,
+        "uncached": 77,
+        "input": 205,
+        "output": 1,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "572147d1-299b-4be5-bb50-c534ee2d6f78",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 205,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000111232,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

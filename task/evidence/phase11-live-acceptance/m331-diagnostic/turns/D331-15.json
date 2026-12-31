@@ -1,0 +1,78 @@
+{
+  "id": "D331-15",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does adjustable mean?",
+  "lang": "en",
+  "client": "bacb658d-bd4b-4158-a3f8-554198c2c1a2",
+  "status": "done",
+  "first_ms": 1562.2895830001653,
+  "answer": "\"Adjustable\" means something can be changed or altered to fit different sizes, positions, or needs.",
+  "citations": [],
+  "spent_before": "0.004868952",
+  "utc": "2026-12-31T08:25:09.570712+00:00",
+  "conversation": "09b0f8eb-6385-4896-935f-f5c0ce90ae46",
+  "completion_ms": 1582.4433950001549,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "68f0a22e"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2731687683766
+    },
+    {
+      "requestNs": 2730537513867
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "bufferStartNs": 2731688858227
+    },
+    {
+      "releaseNs": 2732065181398
+    },
+    {
+      "usage": {
+        "input": 106,
+        "output": 21,
+        "cached": 0,
+        "total": 127,
+        "uncached": 106
+      }
+    },
+    {
+      "providerNs": 1529253601
+    }
+  ],
+  "ledger": {
+    "id": "0e18032e-f297-43ef-b7e7-18c68cfad4b7",
+    "user_id": 4,
+    "conversation_id": "09b0f8eb-6385-4896-935f-f5c0ce90ae46",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 106,
+    "cached_tokens": 0,
+    "output_tokens": 21,
+    "estimated_usd": "0.000223080",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,6 @@
+step,ms,refs_hit,refs_miss,vectors_hit,vectors_miss,pages
+cold,482.002,0,1,0,1,river-air.pdf#1|river-air.pdf#2
+warm,50.793,1,0,0,0,river-air.pdf#1|river-air.pdf#2
+other_customer,145.587,0,1,0,1,river-air.pdf#1|river-air.pdf#2
+withdrawn,100.721,0,1,1,0,
+restored,73.098,1,0,0,0,river-air.pdf#1|river-air.pdf#2

@@ -1,0 +1,204 @@
+{
+  "id": "EN11",
+  "lang": "en",
+  "question": "How much would I pay for return shipping on SW683?",
+  "arm": "C",
+  "conversation": "523fd829-ca04-49d6-ab3c-9220fed175eb",
+  "client": "ba4b143b-cf48-4d11-9029-e08f75d8ebf7",
+  "status": "done",
+  "answer": "I could not verify this policy.",
+  "citations": [],
+  "first_ms": 84.37,
+  "spent_or_reserved_before": "0.000540320",
+  "utc": "2026-12-30T09:38:31.142506+00:00",
+  "http": 200,
+  "completion_ms": 114.02,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "How much would I pay for return shipping on SW683?"
+    },
+    {
+      "referenceNs": 776174
+    },
+    {
+      "embedNs": 29779214
+    },
+    {
+      "sqlNs": 6704742
+    },
+    {
+      "candidates": [
+        [
+          "lite.pdf#1",
+          true,
+          0.6176721322253569
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.7242671734493
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.6336420874721624
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.4197887211723361
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.5220789571859327
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.34198243367776726
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.2968965833968078
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.7242671734493
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.6336420874721624
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.6176721322253569
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.5220789571859327
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.4197887211723361
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.41929777400546997
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.4041801082551222
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.39122960358374326
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.38109987974167137
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.3810094197353331
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.37776492237702763
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.3625210087790405
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.3434800999319537
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.34198243367776726
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.3326513568966778
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.30817274402542505
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.2968965833968078
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": [
+        "lite.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "lite.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 1094095
+    },
+    {
+      "ranked": [
+        "lite.pdf#2"
+      ]
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 61.985763
+      }
+    }
+  ],
+  "ledger": {
+    "id": "2354acac-5800-435a-bc46-f9c926dfd091",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

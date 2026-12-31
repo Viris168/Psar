@@ -1,0 +1,66 @@
+{
+  "id": "D329-04",
+  "arm": "B",
+  "actor": 3,
+  "question": "តើពាក្យ discontinued មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "9f28707b-f385-4844-899c-f05e0f9ece5e",
+  "status": "done",
+  "first_ms": 3512.1992019999198,
+  "answer": "ពាក្យ \"discontinued\" មានន័យថា ផលិតផល ឬសេវាកម្មណាមួយត្រូវបានបញ្ឈប់ការផលិត ឬលែងដាក់លក់ទៀតហើយ។",
+  "citations": [],
+  "spent_before": "0E-9",
+  "utc": "2026-12-31T08:03:47.634320+00:00",
+  "conversation": "63226aa2-ce7f-4efe-b6dd-a60a33191378",
+  "completion_ms": 3536.8423319998783,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "447939a9"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 231,
+        "uncached": 134,
+        "input": 134,
+        "output": 97,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 3267487430
+    }
+  ],
+  "ledger": {
+    "id": "d1f6ed0a-fdd3-47f1-ac15-d264fe7c2046",
+    "user_id": 3,
+    "conversation_id": "63226aa2-ce7f-4efe-b6dd-a60a33191378",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 134,
+    "cached_tokens": 0,
+    "output_tokens": 97,
+    "estimated_usd": "0.000561000",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

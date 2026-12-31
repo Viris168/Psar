@@ -1,0 +1,66 @@
+{
+  "id": "M514-014",
+  "arm": "A",
+  "actor": 2,
+  "question": "Understood.",
+  "lang": "en",
+  "client": "e990a476-bf1a-42c9-91d2-928e8cfe9b0c",
+  "status": "done",
+  "first_ms": 5255.636516999857,
+  "answer": "I'm here to help with product guidance, but as your shopping assistant I can't access live store data, check prices or stock, place orders, or verify availability and approvals.\n\nWhenever I can't confirm something in real time, I'll let you know.\n\nWhat are you shopping for today?",
+  "citations": [],
+  "spent_before": "0.002453616",
+  "utc": "2026-12-30T16:01:40.812175+00:00",
+  "conversation": "aaec4637-2b33-4c6f-afa0-bd4992412c56",
+  "completion_ms": 6267.640715000198,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "a76a80c3"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 59,
+        "input": 87,
+        "uncached": 87,
+        "total": 146,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 6229074995
+    }
+  ],
+  "ledger": {
+    "id": "f55aaa0b-f228-4635-bc86-46b293ef05f4",
+    "user_id": 2,
+    "conversation_id": "aaec4637-2b33-4c6f-afa0-bd4992412c56",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 87,
+    "cached_tokens": 0,
+    "output_tokens": 59,
+    "estimated_usd": "0.000348480",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

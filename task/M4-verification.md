@@ -2,7 +2,7 @@
 
 29 December 2026 · Working tree based on `8e35218` · `task11/agent-a-chat` · Synthetic fixtures only
 
-**M4.1–M4.3 have partial evidence. M4.4 preparation is complete.** No live inference, RAG benchmark, real checkout or provider charges were requested. M2.7 still needs the complete source-screen comparison. M3.17 stays deferred and M4.5 stays blocked.
+**31 December update** — [M4.1 and M2.7 passed controlled verification](acceptance/m27/README.md) on `c462099` plus local changes. [M4.2–M4.3 readiness checks and pause switches](acceptance/m45-readiness/README.md) now have Docker and controlled provider evidence. M4.4 preparation is complete. M4.5 stays blocked. The following historical results are separate from the [new test report](acceptance/m27/results.md).
 
 ## Focused results
 
@@ -26,9 +26,9 @@
 
 ## Additional checks with local services
 
-A separate PostgreSQL and RabbitMQ 3.12.1 run passed EpisodeDeliveryTest. A disposable copy replaced container startup and broker lifecycle commands with loopback services and local rabbitmqctl stop_app and start_app. The broker outage left the job pending. Revoking consent before recovery and replay left zero episodes for the deleted user. Duplicate delivery, model change and owner isolation checks passed. Vector responses were controlled. This adds one backend pass to the subtotal above for 160 M4 checks. RabbitMQ 4 in Docker remains unverified on this revision.
+A separate PostgreSQL and RabbitMQ 3.12.1 run passed EpisodeDeliveryTest. A disposable copy replaced container startup and broker lifecycle commands with loopback services and local rabbitmqctl stop_app and start_app. The broker outage left the job pending. Revoking consent before recovery and replay left zero episodes for the deleted user. Duplicate delivery, model change and owner isolation checks passed. Vector responses were controlled. This adds one backend pass to the subtotal above for 160 M4 checks. The subsequent 31 December run verified RabbitMQ 4 in Docker on `c462099` plus local changes.
 
-Chromium used Spring login with synthetic accounts, RAG off and the paid provider disabled. Five customer prompts, two manager prompts and two admin prompts completed in each of the English and Khmer interfaces. The fixture had one $5 rice product, 17 units against a threshold of 20, zero points and no orders or active membership. Responses followed the interface locale. Staff received HTTP 403 for sales and proposal creation. The earlier service tests cover cross-account orders. The full nonempty comparison against each source screen remains open.
+Chromium used Spring login with synthetic accounts, RAG off and the paid provider disabled. Five customer prompts, two manager prompts and two admin prompts completed in each of the English and Khmer interfaces. The fixture had one $5 rice product, 17 units against a threshold of 20, zero points and no orders or active membership. Responses followed the interface locale. Staff received HTTP 403 for sales and proposal creation. The earlier service tests cover cross-account orders. The later M2.7 run compared nonempty API and chat data in rendered React components.
 
 Two independently authenticated manager pages submitted the same proposal at USD 2.50 for five units. The draft survived reload and was absent from the other administrator's queue. Both submissions returned the same order number. PostgreSQL showed one pending order for USD 12.50, one execution audit and unchanged inventory. A second proposal was rejected. A third was confirmed with its HTTP response deliberately dropped. Reload showed no outstanding draft and the database had exactly two orders across all three proposals. The controlled stream and persisted chat contained no unit cost.
 
@@ -54,7 +54,7 @@ The script clears the Gemini key for its child processes and defaults AI and ret
 
 Run these in an isolated deployment with controlled providers and `AI_RAG_ENABLED=false`. Capture the starting revision, configuration flags and service states. Never copy credentials into evidence.
 
-1. Complete the [M2.7 demo](Phase-11-M2-Plan.md#m27-acceptance-demo). Compare English and Khmer tool results with source screens, check foreign order denial and staff restrictions. Race two manager tabs on a fresh proposal for five units at USD 2.50. Verify one PENDING order totaling USD 12.50, one AI_ACTION, unchanged inventory and no transcript costs. Repeat with rejection and role removal. Stop on any unauthorized action.
+1. **Completed under controlled conditions.** For the later integrated rehearsal, repeat the [M2.7 demo](Phase-11-M2-Plan.md#m27-acceptance-demo). Compare English and Khmer tool results with source screens, check foreign order denial and staff restrictions. Race two manager tabs on a fresh proposal for five units at USD 2.50. Verify one PENDING order totaling USD 12.50, one AI_ACTION, unchanged inventory and no transcript costs. Repeat with rejection and role removal. Stop on any unauthorized action.
 2. Follow [walkthrough step 6](task11.md#end-to-end-walkthrough). Interrupt one stream and retry the same client ID. Expire the synthetic session key and verify only authorized history is restored. Check account B lacks account A's context. Correct a preference during broker loss. Revoke consent and replay the delayed synthetic job after broker recovery. Verify the deleted item remains absent and no duplicate episode appears.
 3. Interrupt each isolated dependency separately, restore it and check health before the next fault. Watch stream failures, timeouts, outstanding outbox jobs, duplicate decisions and dead letters. Verify the UI distinguishes failure from missing evidence. Capture before and after order, audit and inventory counts.
 4. Set `AI_ENABLED=false`, restart the isolated backend and verify checkout, simulated payment, staff order updates and dashboard totals. On a fault, keep AI off, preserve history, audit and database volumes, and reconcile pending approvals against committed orders before any retry. Keep deletion processing available. Restore the prior compatible application revision and flags only after the store passes the smoke checks. Recheck account isolation and replay safety before re-enabling affected capabilities.
@@ -65,4 +65,4 @@ Record one row per controlled or live run. The live model budget for independent
 
 | Revision and changes | Mode and flags | Language | Check | Samples | Passed / failed / skipped | First text P95 | Model calls and estimated USD | Recovery evidence | Remaining gap |
 |---|---|---|---|---:|---|---|---|---|---|
-| Pending | Isolated services, RAG off | EN / KM separately | M2.7 and outage demo | — | Unverified | — | — | — | Docker and browser rerun |
+| Pending | Isolated services, RAG off | EN / KM separately | Integrated outage rehearsal | — | Unverified | — | — | — | Docker and browser rerun |

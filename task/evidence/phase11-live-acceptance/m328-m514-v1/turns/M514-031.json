@@ -1,0 +1,66 @@
+{
+  "id": "M514-031",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does compatibility mean?",
+  "lang": "en",
+  "client": "35cf6a7e-9a90-47ff-b0a0-52acea460433",
+  "status": "done",
+  "first_ms": 5421.2803919999715,
+  "answer": "Compatibility means that two or more items, systems, or components can work together without conflict or need for modification.",
+  "citations": [],
+  "spent_before": "0.011347160",
+  "utc": "2026-12-30T16:03:25.031290+00:00",
+  "conversation": "e507931a-3adc-41ea-861e-208f86af4f48",
+  "completion_ms": 5438.014862000273,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "7647abff"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 129,
+        "uncached": 106,
+        "input": 106,
+        "output": 23,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 5390385988
+    }
+  ],
+  "ledger": {
+    "id": "15b3134e-31b0-4fa5-9d12-3e3c4712e1ca",
+    "user_id": 4,
+    "conversation_id": "e507931a-3adc-41ea-861e-208f86af4f48",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 106,
+    "cached_tokens": 0,
+    "output_tokens": 23,
+    "estimated_usd": "0.000231000",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

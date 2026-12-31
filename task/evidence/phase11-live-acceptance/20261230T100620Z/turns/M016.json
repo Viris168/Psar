@@ -1,0 +1,69 @@
+{
+  "id": "M016",
+  "lang": "km",
+  "question": "យល់ហើយ។",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 16,
+  "arm": "A",
+  "conversation": "213613cd-3b6a-4c14-8883-fe2812be7690",
+  "client": "67c9e732-9352-433e-9bf9-5998664dde5b",
+  "status": "done",
+  "answer": "បាទ ខ្ញុំយល់ហើយ។ ខ្ញុំជាជំនួយការទិញទំនិញរបស់ PSAR។\n\nសូមបញ្ជាក់៖ ខ្ញុំមិនអាចចូលទៅកាន់ទិន្នន័យផ្ទាល់របស់ហាង ឬធ្វើសកម្មភាពបានទេ។ បើខ្ញុំមិនអាចផ្ទៀងផ្ទាត់ការពិតណាមួយបាន ខ្ញុំនឹងប្រាប់អ្នកឲ្យដឹង។\n\nតើខ្ញុំអាចជួយអ្វីខ្លះសម្រាប់អ្នកថ្ងៃនេះ?",
+  "citations": [],
+  "first_ms": 854.95,
+  "spent_or_reserved_before": "0.002951960",
+  "utc": "2026-12-30T10:09:45.337850+00:00",
+  "http": 200,
+  "completion_ms": 4410.56,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "reservation": 0.01486848
+    },
+    {
+      "userHashes": [
+        "ef444462"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 284,
+        "input": 97,
+        "uncached": 97,
+        "total": 381
+      }
+    },
+    {
+      "providerNs": 4353582069
+    }
+  ],
+  "ledger": {
+    "id": "d20a05dd-9123-4d74-8e83-5656f76d1755",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 97,
+    "cached_tokens": 0,
+    "output_tokens": 284,
+    "estimated_usd": 0.00125268,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

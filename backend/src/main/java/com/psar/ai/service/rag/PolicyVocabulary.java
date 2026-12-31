@@ -10,10 +10,19 @@ public final class PolicyVocabulary {
     private PolicyVocabulary() {}
 
     // Whole tokens in English. Khmer product names often touch the surrounding words.
-    private record Concept(Set<String> words, Pattern pattern, boolean catalog) {
-        Concept(String words, String khmer) { this(Set.of(words.split(" ")), Pattern.compile(khmer),false); }
+    private record Concept(Set<String> words, Pattern pattern, boolean catalog, Pattern ignored) {
+        Concept(Set<String> words, Pattern pattern, boolean catalog) { this(words,pattern,catalog,null); }
+        Concept(String words, String phrase) { this(Set.of(words.split(" ")), Pattern.compile(phrase),false); }
+        Concept(String words, String phrase, Pattern ignored) {
+            this(Set.of(words.split(" ")),Pattern.compile(phrase),false,ignored);
+        }
 
         boolean present(Set<String> tokens, String text) {
+            if (ignored!=null) {
+                // Match compound expressions before their component words.
+                text=ignored.matcher(text).replaceAll(" ");
+                tokens=new HashSet<>(PolicyText.terms(text));
+            }
             return (!catalog && !Collections.disjoint(tokens, words)) || pattern.matcher(text).find();
         }
     }
@@ -27,15 +36,15 @@ public final class PolicyVocabulary {
             new Concept("laptop laptops notebook notebooks", "កុំព្យូទ័រយួរដៃ|ឡេបថប"),
             new Concept("phone phones smartphone smartphones", "ទូរស័ព្ទ"),
             new Concept("tablet tablets", "ថេប្លេត"),
-            new Concept("headphone headphones earphones headset headsets", "កាស(?!ែត)"),
+            new Concept("headphone headphones earphones headset headsets", "កាស(?![\\p{M}]|[ក-អ](?!(?:ឥតខ្សែ|ស្តាប់|ស្ដាប់|បាន|មាន|នេះ|នោះ|វិញ|សម្រាប់|របស់|ធានា)))"),
             new Concept("camera cameras", "ម៉ាស៊ីនថត|កាមេរ៉ា"),
             new Concept("monitor monitors", "អេក្រង់"),
             new Concept("keyboard keyboards", "ក្ដារចុច|ក្តារចុច"),
             new Concept("printer printers", "ម៉ាស៊ីនបោះពុម្ព"),
             new Concept("charger chargers", "ឆ្នាំងសាក"),
             new Concept("watch watches smartwatch smartwatches", "នាឡិកាដៃ"),
-            new Concept("bike bikes bicycle bicycles", "(?<!ម៉ូតូ)កង់"),
-            new Concept("desk desks", "(?<!វត្)តុ(?!ក្កតា)"),
+            new Concept("bike bikes bicycle bicycles", "(?<!ម៉ូតូ)កង់(?![\\p{M}]|[ក-អ](?!(?:បាន|មាន|នេះ|នោះ|វិញ|សម្រាប់|របស់|តើ|ធានា)))"),
+            new Concept("desk desks", "(?<!វត្)តុ(?![\\p{M}]|[ក-អ](?!(?:បាន|មាន|នេះ|នោះ|វិញ|សម្រាប់|របស់|តើ|ធានា)))"),
             new Concept("chair chairs", "កៅអី"),
             new Concept("fan fans", "កង្ហារ"),
             new Concept("refrigerator refrigerators fridge fridges", "ទូទឹកកក"),
@@ -51,6 +60,13 @@ public final class PolicyVocabulary {
         return matches.getFirst().words().stream().sorted().findFirst();
     }
 
+    private static final String KHMER_GAP = "[\\s\\u200B]*";
+    private static final String FREE_PHRASE =
+            "(?iu)\\b(?:free of charge|(?:at )?no (?:additional |extra )?(?:costs?|charges?|fees?)"
+                    +"|without (?:a |any )?(?:fees?|charges?))\\b"
+                    +"|(?:ឥត|មិន)"+KHMER_GAP+"គិត"+KHMER_GAP+"ថ្លៃ"
+                    +"|ឥត"+KHMER_GAP+"ថ្លៃ"
+                    +"|មិន"+KHMER_GAP+"(?:បាច់"+KHMER_GAP+")?បង់"+KHMER_GAP+"ថ្លៃ";
     private static final List<Concept> TOPICS = List.of(
             new Concept("return returns returning returned", "បង្វិល(?!ប្រាក់)|ប្រគល់ត្រឡប់"),
             new Concept("warranty warranties guarantee guarantees", "ធានា"),
@@ -58,9 +74,49 @@ public final class PolicyVocabulary {
             new Concept("exchange exchanges exchanging replacement", "ដូរទំនិញ|ប្តូរ|ប្ដូរ"),
             new Concept("shipping", "គោលការណ៍ដឹកជញ្ជូន|វិធានដឹកជញ្ជូន"),
             new Concept("carrier carriers courier couriers pickup collection", "ក្រុមហ៊ុន.{0,32}ទទួលយក|ក្រុមហ៊ុនដឹកជញ្ជូន"),
-            new Concept("fee fees cost costs charge charges", "ថ្លៃ|ចំណាយ"));
+            new Concept("repair repairs repairing repaired", "ជួសជុល"),
+            new Concept("free complimentary", FREE_PHRASE),
+            new Concept("fee fees cost costs charge charges surcharge surcharges", "ថ្លៃ|ចំណាយ",
+                    Pattern.compile(FREE_PHRASE)));
 
-    record Match(Set<String> codes, List<Concept> products, List<Concept> topics) {
+    /** Names are supplied by the active public catalog, never inferred from the question. */
+    record Alias(String sku,String name,String nameKh) {
+        private Concept concept() {
+            var names=new LinkedHashSet<String>();
+            for (String value: Arrays.asList(sku,name,nameKh)) {
+                if (value==null) continue;
+                String normalized=Normalizer.normalize(value.strip(),Normalizer.Form.NFC);
+                if (normalized.length()>=2 && normalized.length()<=150) names.add(normalized);
+            }
+            String regex=names.stream().map(PolicyVocabulary::literalName)
+                    .reduce((a,b)->a+"|"+b).orElse("(?!)");
+            var words=new LinkedHashSet<String>();
+            for (String value:names) words.addAll(PolicyText.terms(value));
+            return new Concept(Set.copyOf(words),Pattern.compile(regex),true);
+        }
+    }
+
+    private static String literalName(String value) {
+        if (PolicyText.khmer(value)) {
+            // Khmer has no mandatory word spaces. Avoid matching inside a grapheme and
+            // reject unexpectedly embedded short aliases rather than guessing the segment.
+            String suffix=value.codePointCount(0,value.length())<4
+                    ?"(?![\\p{M}]|[ក-អ](?!(?:បាន|មាន|នេះ|នោះ|វិញ|សម្រាប់|របស់|ធានា)))"
+                    :"(?![\\p{M}])";
+            return "(?<!្)"+Pattern.quote(value)+suffix;
+        }
+        return "(?iu:(?<![\\p{L}\\p{N}.-])"+Pattern.quote(value)+"(?![\\p{L}\\p{N}-]|[.][\\p{L}\\p{N}]))";
+    }
+
+    record Match(Set<String> codes, List<Concept> products, List<Concept> topics, boolean ambiguous) {
+        // Name-only repair questions still need one verifiable model for a count.
+        // This is a validation constraint only, never an expansion of retrieval terms.
+        Set<String> repairModels() {
+            if (!codes.isEmpty()) return codes;
+            if (products.size()!=1 || !products.getFirst().catalog()) return Set.of();
+            return Set.copyOf(Arrays.asList(PolicyText.codes(List.copyOf(products.getFirst().words()))));
+        }
+
         boolean scoped() {
             return (!codes.isEmpty() || !products.isEmpty()) && !topics.isEmpty();
         }
@@ -76,6 +132,7 @@ public final class PolicyVocabulary {
         // A related page is insufficient for a compound request. Verify coverage
         // after expansion so neighbouring exception pages can supply missing terms.
         boolean coversRequest(List<Retriever.Passage> passages) {
+            if (ambiguous) return false;
             if (!scoped() || passages.isEmpty()) return true;
             return !evidence(passages).isEmpty();
         }
@@ -83,7 +140,7 @@ public final class PolicyVocabulary {
         // A question about two rules may require two pages. Never assemble a
         // match from different policies, unrelated chunks or document versions.
         List<Retriever.Passage> evidence(List<Retriever.Passage> pool) {
-            if (!scoped()) return List.of();
+            if (!scoped() || ambiguous) return List.of();
             var result=new LinkedHashSet<Retriever.Passage>();
             for (var page:pool) {
                 if (supports(page.text())) result.add(page);
@@ -102,6 +159,12 @@ public final class PolicyVocabulary {
             return result.stream().limit(5).toList();
         }
 
+        boolean hasTopic(String passage) {
+            String text=Normalizer.normalize(passage,Normalizer.Form.NFC);
+            var tokens=new HashSet<>(PolicyText.terms(text));
+            return topics.stream().anyMatch(c->c.present(tokens,text));
+        }
+
         boolean supports(String passage) {
             String text = Normalizer.normalize(passage, Normalizer.Form.NFC);
             var tokens = new HashSet<>(PolicyText.terms(text));
@@ -112,18 +175,33 @@ public final class PolicyVocabulary {
     }
 
     static Match match(String query, List<String> terms) {
-        return match(query,terms,List.of());
+        return match(query,terms,List.of(),List.of());
     }
 
     static Match match(String query, List<String> terms, List<CategoryTreeResponse> categories) {
+        return match(query,terms,categories,List.of());
+    }
+
+    static Match match(String query,List<String> terms,List<CategoryTreeResponse> categories,List<Alias> aliases) {
         var tokens = new HashSet<>(terms);
         String text = Normalizer.normalize(query, Normalizer.Form.NFC);
         var codes = new HashSet<String>();
         for (String code : PolicyText.codes(terms)) {
             if (code.matches(".*[a-z].*")) codes.add(code);
         }
-        var products=PRODUCTS.stream().filter(c -> c.present(tokens,text)).toList();
-        if (products.isEmpty()) {
+        var catalogMatches=aliases.stream()
+                .filter(a->a.concept().present(tokens,text)).toList();
+        // An explicit SKU disambiguates a shared localized product name. Otherwise
+        // multiple product matches cannot safely identify a single policy subject.
+        var bySku=catalogMatches.stream().filter(a->a.sku()!=null &&
+                Pattern.compile(literalName(a.sku())).matcher(text).find()).toList();
+        if (!bySku.isEmpty()) catalogMatches=bySku;
+        boolean ambiguous=aliases.size()>100 || catalogMatches.size()>1;
+
+        List<Concept> products;
+        if (!catalogMatches.isEmpty()) products=catalogMatches.stream().map(Alias::concept).toList();
+        else products=PRODUCTS.stream().filter(c -> c.present(tokens,text)).toList();
+        if (products.isEmpty() && catalogMatches.isEmpty()) {
             var labels=new ArrayList<CategoryTreeResponse>();
             for (var root:categories) {
                 labels.add(root);
@@ -136,8 +214,8 @@ public final class PolicyVocabulary {
                 String en=Normalizer.normalize(label.name().strip(),Normalizer.Form.NFC);
                 String km=label.nameKh()==null?"":Normalizer.normalize(label.nameKh().strip(),Normalizer.Form.NFC);
                 if (en.length()<2) continue;
-                String regex="(?iu)(?<![a-z0-9])"+Pattern.quote(en)+"(?![a-z0-9])";
-                if (km.length()>=2) regex+="|"+Pattern.quote(km);
+                String regex=literalName(en);
+                if (km.length()>=2) regex+="|"+literalName(km);
                 var pattern=Pattern.compile(regex);
                 var found=pattern.matcher(text);
                 if (!found.find()) continue;
@@ -145,7 +223,10 @@ public final class PolicyVocabulary {
                 matches.computeIfAbsent(found.group().length(),n->new ArrayList<>())
                         .add(new Concept(words,pattern,true));
             }
-            if (!matches.isEmpty()) products=List.copyOf(matches.lastEntry().getValue());
+            if (!matches.isEmpty()) {
+                products=List.copyOf(matches.lastEntry().getValue());
+                ambiguous|=products.size()>1;
+            }
         }
         if (products.isEmpty() && codes.isEmpty()) {
             var names=TRADE_NAME.matcher(text);
@@ -155,6 +236,6 @@ public final class PolicyVocabulary {
                         && TOPICS.stream().noneMatch(topic->topic.words().contains(name))) codes.add(name);
             }
         }
-        return new Match(codes,products,TOPICS.stream().filter(c -> c.present(tokens,text)).toList());
+        return new Match(codes,products,TOPICS.stream().filter(c -> c.present(tokens,text)).toList(),ambiguous);
     }
 }

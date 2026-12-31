@@ -98,6 +98,14 @@ function Report({ report }: { report: AiReport }) {
             <p className="text-sm text-gray-600">{t('aiMetrics.hits', { hits, misses })}</p>
           </div>
         })}
+        {report.providerCache && <div className="mt-4 border-t border-gray-100 pt-3">
+          <div className="flex justify-between gap-2">
+            <span>{t('aiMetrics.providerCache')}</span>
+            <strong>{percent(report.providerCache.hits, report.providerCache.hits + report.providerCache.misses)}</strong>
+          </div>
+          <p className="text-sm text-gray-600">{t('aiMetrics.providerCacheCounts', report.providerCache)}</p>
+          <p className="mt-1 text-xs text-gray-600">{t('aiMetrics.providerCacheNote')}</p>
+        </div>}
       </section>
     </div>
     <p className="text-sm text-gray-600">{t('aiMetrics.note')}</p>

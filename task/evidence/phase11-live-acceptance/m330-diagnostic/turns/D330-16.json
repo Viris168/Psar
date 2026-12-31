@@ -1,0 +1,78 @@
+{
+  "id": "D330-16",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does foldable mean?",
+  "lang": "en",
+  "client": "73d7c160-22a3-433d-bfb9-ddc08ce44ff6",
+  "status": "done",
+  "first_ms": 1099.5943030002309,
+  "answer": "A foldable device is one whose screen or body can bend or hinge to switch between a compact and an expanded form.",
+  "citations": [],
+  "spent_before": "0.007992688",
+  "utc": "2026-12-31T08:14:29.263753+00:00",
+  "conversation": "2dc3a219-3021-4a9e-a641-0bf295c1886b",
+  "completion_ms": 1115.0558039998941,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "71c636e0"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2090782854813
+    },
+    {
+      "requestNs": 2090233590574
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "bufferStartNs": 2090783339436
+    },
+    {
+      "releaseNs": 2091304808615
+    },
+    {
+      "usage": {
+        "total": 131,
+        "uncached": 107,
+        "input": 107,
+        "output": 24,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 1071696268
+    }
+  ],
+  "ledger": {
+    "id": "9d8ee89d-993f-4d20-992f-e83627f05bcd",
+    "user_id": 4,
+    "conversation_id": "2dc3a219-3021-4a9e-a641-0bf295c1886b",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 107,
+    "cached_tokens": 0,
+    "output_tokens": 24,
+    "estimated_usd": "0.000236280",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

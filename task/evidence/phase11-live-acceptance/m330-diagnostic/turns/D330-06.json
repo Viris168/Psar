@@ -1,0 +1,78 @@
+{
+  "id": "D330-06",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ rechargeable មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "d5201034-bf9c-48d4-855b-ddf4182c51da",
+  "status": "done",
+  "first_ms": 1627.3383869997815,
+  "answer": "ពាក្យ \"rechargeable\" មានន័យថា អាចបញ្ចូលថាមពលឡើងវិញបាន។",
+  "citations": [],
+  "spent_before": "0.001370160",
+  "utc": "2026-12-31T08:13:55.976423+00:00",
+  "conversation": "3fc35f47-350d-41d8-8cca-de4444f5a20c",
+  "completion_ms": 1645.7168789997922,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "54bda5b"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2057997831151
+    },
+    {
+      "requestNs": 2056949857741
+    },
+    {
+      "bufferStartNs": 2057999079343
+    },
+    {
+      "releaseNs": 2058546535180
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 192,
+        "uncached": 135,
+        "input": 135,
+        "output": 57,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 1597448760
+    }
+  ],
+  "ledger": {
+    "id": "35eafaa1-be2c-429c-a40c-566f68e59a35",
+    "user_id": 4,
+    "conversation_id": "3fc35f47-350d-41d8-8cca-de4444f5a20c",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 135,
+    "cached_tokens": 0,
+    "output_tokens": 57,
+    "estimated_usd": "0.000403920",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

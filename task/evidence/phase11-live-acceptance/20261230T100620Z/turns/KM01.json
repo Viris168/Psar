@@ -1,0 +1,240 @@
+{
+  "id": "KM01",
+  "lang": "km",
+  "question": "បន្ទាប់ពីការសងប្រាក់សម្រាប់ AR456 ត្រូវបានអនុម័ត តើប្រាក់នឹងត្រឡប់មកខ្ញុំតាមរបៀបណា ហើយក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?",
+  "digest": "01d54665b97c4fe460030051d07e0c14d1def45ad32f4d6bb543c623cfb284f4",
+  "position": 1,
+  "arm": "K",
+  "conversation": "7b1e8553-d48e-4acc-b56b-6b2c9a18b0cd",
+  "client": "56e0a1da-c3cd-4050-bbac-92cdfee81c95",
+  "status": "done",
+  "answer": "សងប្រាក់ជាឥណទានសម្រាប់ទិញទំនិញក្នុងហាង ក្នុងរយៈពេល 5 ថ្ងៃធ្វើការ បន្ទាប់ពីការអនុម័ត [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] AR456 refunds are issued as store credit within five business days of approval.",
+  "citations": [
+    {
+      "documentId": "6080a888-2e6b-4507-bae8-5b258c07ca8e",
+      "chunkIndex": 2,
+      "title": "amber.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 1880.38,
+  "spent_or_reserved_before": "0",
+  "utc": "2026-12-30T10:09:17.543578+00:00",
+  "http": 200,
+  "completion_ms": 1916.04,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "បន្ទាប់ពីការសងប្រាក់សម្រាប់ AR456 ត្រូវបានអនុម័ត តើប្រាក់នឹងត្រឡប់មកខ្ញុំតាមរបៀបណា ហើយក្នុងរយៈពេលប៉ុន្មានថ្ងៃ?"
+    },
+    {
+      "referenceNs": 16455295
+    },
+    {
+      "embedNs": 209755215
+    },
+    {
+      "sqlNs": 10098253
+    },
+    {
+      "candidates": [
+        [
+          "amber.pdf#2",
+          true,
+          0.4273806851179446
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.6441249807104446
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.5133296863233706
+        ],
+        [
+          "fog.pdf#1",
+          true,
+          0.37550090648275236
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.6441249807104446
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.5133296863233706
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.4273806851179446
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.4065148859537717
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.37550090648275236
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.3495460748672585
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.32344274395317507
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2639674983044087
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.2603065346940969
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.23309945254300424
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.22622960522527924
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2225705799544565
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.2184654426589857
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.21499231875035718
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.20282446859904135
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.1907189964624938
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.1877497583627754
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "amber.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "amber.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "amber.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 5649042
+    },
+    {
+      "ranked": [
+        "amber.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "amber.pdf#3",
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 352.81481,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "reservation": 0.01094016
+    },
+    {
+      "userHashes": [
+        "8f91000c"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "output": 1,
+        "input": 298,
+        "uncached": 170,
+        "total": 299
+      }
+    },
+    {
+      "providerNs": 1193207926
+    },
+    {
+      "selectionNs": 1323787112
+    },
+    {
+      "selected": [
+        "amber.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "1b411dbb-d68c-4aeb-92c2-c44999cb75ea",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 298,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000233992,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

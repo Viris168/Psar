@@ -1,0 +1,37 @@
+{
+  "id": "M010",
+  "lang": "km",
+  "question": "អរគុណច្រើន។",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 10,
+  "arm": "B",
+  "conversation": "cb04c8a6-d6aa-457e-8109-e3583002c899",
+  "client": "f99a4eff-797c-4d94-8d63-cba7091b9240",
+  "status": "done",
+  "answer": "មិនអីទេ!",
+  "citations": [],
+  "first_ms": 17.53,
+  "spent_or_reserved_before": "0.002016080",
+  "utc": "2026-12-30T10:09:39.191728+00:00",
+  "http": 200,
+  "completion_ms": 26.99,
+  "trace": [
+    {
+      "route": "social"
+    }
+  ],
+  "ledger": {
+    "id": "4f72455c-43db-4231-9d59-d5697203754e",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

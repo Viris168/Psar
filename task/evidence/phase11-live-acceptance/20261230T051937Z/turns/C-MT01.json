@@ -1,0 +1,55 @@
+{
+  "id": "MT01",
+  "lang": "en",
+  "question": "Which RiverKite laptops can I buy?",
+  "arm": "C",
+  "conversation": "0b822ff1-5cf1-42af-b9b6-4bdd457afb45",
+  "client": "2cfb36ca-2d2c-45c2-a863-d971ce93a966",
+  "status": "done",
+  "answer": "I can help with that, but I don’t have live access to PSAR’s store data or inventory, so I can’t verify current RiverKite laptop availability, models, or prices.\n\nCould you please provide your whole USD budget for the laptop search, from 1 to 999999?",
+  "citations": [],
+  "first_ms": 1179.14,
+  "spent_or_reserved_before": "0.006607744",
+  "utc": "2026-12-30T05:24:31.286359+00:00",
+  "completion_ms": 2068.79,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 3
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 1000
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 191,
+        "uncached": 128,
+        "input": 128,
+        "output": 63,
+        "cached": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "59617744-62b9-4cc4-8f3d-c06f64ec4941",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 128,
+    "cached_tokens": 0,
+    "output_tokens": 63,
+    "estimated_usd": 0.00041844,
+    "reserved_usd": 0.01477344,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

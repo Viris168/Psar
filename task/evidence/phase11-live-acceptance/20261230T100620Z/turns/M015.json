@@ -1,0 +1,37 @@
+{
+  "id": "M015",
+  "lang": "en",
+  "question": "Got it.",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 15,
+  "arm": "B",
+  "conversation": "519780d0-0f3d-4fa7-9e2d-f50f5878fb57",
+  "client": "8d2957f7-12ad-41f8-b0c5-0d28885725bc",
+  "status": "done",
+  "answer": "I've received your message.",
+  "citations": [],
+  "first_ms": 18.64,
+  "spent_or_reserved_before": "0.002951960",
+  "utc": "2026-12-30T10:09:45.093634+00:00",
+  "http": 200,
+  "completion_ms": 29.26,
+  "trace": [
+    {
+      "route": "social"
+    }
+  ],
+  "ledger": {
+    "id": "071dbd45-8f4f-4cb7-b9d9-1ce8afbb41b1",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

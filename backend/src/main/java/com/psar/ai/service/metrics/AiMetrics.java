@@ -31,9 +31,12 @@ public class AiMetrics {
                           long input, Long cached, long output, BigDecimal spend, BigDecimal held,
                           long unknown, long unreserved, Long p50, Long p95, Long p99) {}
     public record Day(LocalDate date, BigDecimal spend, long unknown) {}
+    /** Admitted inference turns today. Unknown includes incomplete or unreported cache usage. */
+    public record ProviderCache(long hits, long misses, long unknown) {}
     public record Report(Instant asOf, BigDecimal dailyLimit, BigDecimal remaining,
                          Summary today, List<Summary> routes, List<Summary> models, List<Summary> cohorts,
-                         List<Day> days, CacheCounters.Snapshot cache, Thresholds thresholds) {}
+                         List<Day> days, CacheCounters.Snapshot cache, ProviderCache providerCache,
+                         Thresholds thresholds) {}
 
     public AiMetrics(JdbcTemplate jdbc, Actor.Resolver actors, Clock clock, CacheCounters cache, CostLedger ledger,
                      @Value("${app.ai.metrics.budget-percent:80}") int budget,
@@ -100,8 +103,16 @@ public class AiMetrics {
                 """, (rs, row) -> new Day(LocalDate.ofEpochDay(rs.getLong("utc_day")), rs.getBigDecimal("spend"),
                 rs.getLong("unknown_count")), today.minusDays(6).atStartOfDay().atOffset(ZoneOffset.UTC),
                 end.atOffset(ZoneOffset.UTC));
+        ProviderCache providerCache = jdbc.queryForObject("""
+                select count(case when cached_tokens > 0 then 1 end),
+                  count(case when cached_tokens = 0 and input_tokens > 0 then 1 end),
+                  count(case when cached_tokens is null or input_tokens is null or input_tokens = 0 then 1 end)
+                from ai_usage where created_at >= ? and created_at < ?
+                  and route <> 'LOCAL' and status <> 'BLOCKED'
+                """, (rs, row) -> new ProviderCache(rs.getLong(1), rs.getLong(2), rs.getLong(3)),
+                start.atOffset(ZoneOffset.UTC), end.atOffset(ZoneOffset.UTC));
         return new Report(now, limit, remaining, total, summarize(Group.ROUTE, start, end),
                 summarize(Group.MODEL, start, end), summarize(Group.COHORT, start, end),
-                days, cache.snapshot(), thresholds);
+                days, cache.snapshot(), providerCache, thresholds);
     }
 }

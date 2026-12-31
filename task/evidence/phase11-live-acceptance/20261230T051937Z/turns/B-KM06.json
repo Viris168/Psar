@@ -1,0 +1,67 @@
+{
+  "id": "KM06",
+  "lang": "km",
+  "question": "ទទួល SP574 បាន១២ថ្ងៃហើយ បើសុំបង្វិលថ្ងៃនេះហួសពេលឬនៅ?",
+  "arm": "B",
+  "conversation": "f536fbd8-0f0c-465f-8d89-26d7f6e94262",
+  "client": "90d999a2-4729-452c-9b88-a7fcb588541e",
+  "status": "done",
+  "answer": "សូមបញ្ជាក់លេខសម្គាល់ការបញ្ជាទិញ។\n\nខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 132.36,
+  "spent_or_reserved_before": "0.006358088",
+  "utc": "2026-12-30T05:24:22.959291+00:00",
+  "completion_ms": 147.57,
+  "trace": [
+    {
+      "route": "mixed"
+    },
+    {
+      "keyword": []
+    },
+    {
+      "vector": [
+        "bamboo.pdf#2",
+        "paddle.pdf#1",
+        "river-air.pdf#2",
+        "paddle.pdf#2",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 106.898398,
+        "vm": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "43914ae4-56e7-44ac-9b56-29ebf8c4e288",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

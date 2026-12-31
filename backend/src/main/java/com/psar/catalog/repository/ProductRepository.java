@@ -1,6 +1,7 @@
 package com.psar.catalog.repository;
 
 import com.psar.catalog.dto.response.ProductReference;
+import com.psar.catalog.dto.response.PublicProductAlias;
 import com.psar.catalog.dto.response.ProductStockInfo;
 import com.psar.catalog.entity.Product;
 import org.springframework.data.domain.Page;
@@ -84,6 +85,17 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
             select new com.psar.catalog.dto.response.ProductReference(p.id, p.publicId, p.slug, p.name)
             from Product p where p.id in :ids""")
     List<ProductReference> findReferencesByIdIn(@Param("ids") Collection<Long> ids);
+
+    /** Active public names only. Exact candidate phrases, bounded by the caller. */
+    @Query("""
+            select new com.psar.catalog.dto.response.PublicProductAlias(p.sku,p.name,p.nameKh)
+            from Product p join p.category c left join c.parent parent
+            where p.active=true and c.active=true and (parent.id is null or parent.active=true)
+              and (lower(trim(p.sku)) in :phrases or lower(trim(p.name)) in :phrases
+                   or lower(trim(p.nameKh)) in :phrases)
+            order by p.sku
+            """)
+    List<PublicProductAlias> findPublicAliases(@Param("phrases") Collection<String> phrases, Pageable pageable);
 
     // ---- stock (Step 0: used only by ProductStockService; don't change) ----------------------
 

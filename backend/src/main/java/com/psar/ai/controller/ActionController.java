@@ -1,9 +1,7 @@
 package com.psar.ai.controller;
 
-import com.psar.ai.config.AiProperties;
 import com.psar.catalog.service.ProductService;
 import com.psar.common.exception.BadRequestException;
-import com.psar.common.exception.ForbiddenException;
 import com.psar.inventory.service.SupplierService;
 import org.springframework.data.domain.PageRequest;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
@@ -32,15 +30,13 @@ public class ActionController {
     private final Actor.Resolver actors;
     private final SupplierService suppliers;
     private final ProductService products;
-    private final AiProperties ai;
 
     public record Option(UUID id,String name) {}
 
     @GetMapping("/choices")
     public List<Option> choices(@AuthenticationPrincipal AuthenticatedUser me,
                                 @RequestParam String kind, @RequestParam(defaultValue="") String q) {
-        if (!ai.enabled() || !actors.requireActive(me.userId()).allows(Actor.Capability.PURCHASE_PROPOSAL))
-            throw new ForbiddenException("Tool unavailable");
+        actions.authorize(me.userId());
         if (q.length()>100) throw new BadRequestException("Query too long");
         return switch (kind) {
             case "supplier" -> suppliers.list(q,true,PageRequest.of(0,20))

@@ -1,0 +1,43 @@
+{
+  "id": "MT03",
+  "lang": "km",
+  "question": "ប្រៀបធៀប RiverKite Air និង RiverKite Max តាមតម្លៃ។",
+  "arm": "C",
+  "conversation": "0b822ff1-5cf1-42af-b9b6-4bdd457afb45",
+  "client": "7804a6ca-e6f1-4c14-b2d1-66bba7602db4",
+  "status": "AI_RATE_LIMITED",
+  "answer": "ខ្ញុំមិនអាចប្រៀបធៀបតម្លៃរវាង RiverKite Air និង RiverKite Max បានទេ ព្រោះខ្ញុំមិនមានទិន្នន័យតម្លៃផ្លូវការ ឬទិន្នន័យស្តុកពី PSAR ដោយផ្ទាល់។\n\nខ្ញុំមិនអាចបញ្ជាក់ថាម៉ូដែលទាំងពីរនេះមានលក់ ឬមានតម្លៃប៉ុន្មាននៅ PSAR ទេ។\n\nប្រសិនបើអ្នកចង់បានការប្រៀបធៀបតាមតម្លៃ សូមពិនិត្យដោយផ្ទាល់លើគេហទំព័រ ឬកម្មវិធីរបស់ PSAR ដើម្បីទទួលបានតម្លៃ និងស្ថានភាពស្តុកត្រឹមត",
+  "citations": [],
+  "first_ms": 646.87,
+  "spent_or_reserved_before": "0.010047664",
+  "utc": "2026-12-30T05:24:45.395040+00:00",
+  "completion_ms": 5830.2,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 6
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    }
+  ],
+  "ledger": {
+    "id": "d3a62cb6-983f-46f1-b8b4-01e8d27bdf96",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": null,
+    "cached_tokens": null,
+    "output_tokens": null,
+    "estimated_usd": null,
+    "reserved_usd": 0.01279344,
+    "status": "FAILED",
+    "error_code": "OTHER",
+    "settled": false
+  }
+}

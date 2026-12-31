@@ -27,6 +27,7 @@ import static com.psar.ai.service.tool.Actor.Capability.*;
 public class StoreTools {
     private final Actor.Resolver actors;
     private final CatalogSearch catalog;
+    private final com.psar.catalog.service.PublicProductAliasService publicAliases;
     private final PublicPromotionService promotions;
     private final OrderService orders;
     private final PointsService points;
@@ -97,28 +98,48 @@ public class StoreTools {
         }).execute(identity,request);
     }
 
-    public record OrderFact(String summary, Optional<String> publicProduct) {}
+    public record OrderFact(String orderNo, String status, LocalDate deliveredOn, Optional<String> publicProduct) {
+        public String conciseSummary(boolean km) {
+            return km && deliveredOn != null && "DELIVERED".equals(status)
+                    ? LocalizedOrderStatus.compactDelivery(orderNo, deliveredOn) : summary(km);
+        }
+
+        public String summary(boolean km) {
+            return LocalizedOrderStatus.format(orderNo, status, deliveredOn, km);
+        }
+    }
 
     public OrderFact ownedOrder(Actor identity, UUID id) {
         return Tool.<UUID,OrderFact>guarded(actors,OWN_ORDERS,(actor,orderId)->{
             if (!actor.equals(identity)) throw new ForbiddenException("Conversation access changed");
-            return orderFact(actor,orderId);
+            return orderFact(actor,orderId,true);
         }).execute(identity,id);
     }
 
-    private OrderFact orderFact(Actor actor, UUID id) {
+    private OrderFact orderFact(Actor actor, UUID id, boolean includeProduct) {
         var order=orders.getMine(actor.userId(),id);
-        String summary=order.orderNo()+" — "+order.status();
-        if (order.timeline()!=null) {
-            var delivered=order.timeline().stream().filter(step->"DELIVERED".equals(step.status()))
-                    .map(step->step.createdAt()).min(java.time.Instant::compareTo);
-            if (delivered.isPresent()) summary+=" · "+delivered.get().atZone(ReportRange.SHOP).toLocalDate();
-        }
+        LocalDate deliveredOn = LocalizedOrderStatus.deliveryDate(order.timeline());
         var items=order.items();
-        var product=items!=null && items.size()==1
-                ?com.psar.ai.service.rag.PolicyVocabulary.publicProduct(items.getFirst().productName())
-                :Optional.<String>empty();
-        return new OrderFact(summary,product);
+        var product=Optional.<String>empty();
+        if (includeProduct && items!=null && items.size()==1) {
+            var line=items.getFirst();
+            // Resolve only after the ownership-guarded read. The original order
+            // snapshot (including its SKU if inactive) is never a policy query.
+            if (line.sku()!=null && !line.sku().isBlank()) {
+                try {
+                    var matches=publicAliases.find(line.sku()).stream()
+                            .filter(a->line.sku().equalsIgnoreCase(a.sku())).toList();
+                    if (matches.size()==1) {
+                        var alias=matches.getFirst();
+                        product=Optional.of(alias.sku()+" "+alias.name());
+                    }
+                } catch (RuntimeException unavailable) {
+                    // Do not lose the verified order status if the public catalog is unavailable.
+                }
+            }
+            if (product.isEmpty()) product=com.psar.ai.service.rag.PolicyVocabulary.publicProduct(line.productName());
+        }
+        return new OrderFact(order.orderNo(),order.status(),deliveredOn,product);
     }
 
     private String read(Actor actor, Request r, boolean km) {
@@ -134,10 +155,11 @@ public class StoreTools {
             }
             case OWN_ORDERS -> {
                 if (!r.argument().isEmpty()) {
-                    yield orderFact(actor,UUID.fromString(r.argument())).summary();
+                    yield orderFact(actor,UUID.fromString(r.argument()),false).conciseSummary(km);
                 }
                 var rows = orders.listMine(id,null,FIRST).content();
-                yield rows.isEmpty() ? empty : String.join("\n",rows.stream().map(o -> o.orderNo()+" — "+o.status()).toList());
+                yield rows.isEmpty() ? empty : String.join("\n",rows.stream()
+                        .map(o -> LocalizedOrderStatus.format(o.orderNo(),o.status(),null,km)).toList());
             }
             case POINTS -> (km ? "ពិន្ទុរបស់អ្នក " : "Your points balance is ") + points.myPoints(id).balance();
             case SUBSCRIPTION -> {

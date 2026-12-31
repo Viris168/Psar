@@ -1,6 +1,7 @@
 package com.psar.ai.service.chat;
 
 import com.psar.ai.config.AiProperties;
+import com.psar.ai.config.AiRollout;
 import com.psar.ai.service.rag.PolicyAnswers;
 import com.psar.ai.service.rag.Retriever.Citation;
 import com.psar.ai.dto.request.SendMessage;
@@ -47,6 +48,7 @@ public class ConversationService {
     private final PurchaseActions actions;
     private final ObjectProvider<PolicyAnswers> rag;
     private final Actor.Resolver actors;
+    private final AiRollout rollout;
     private final AiProperties settings;
 
     private final TurnRecoveryService recovery;
@@ -63,7 +65,7 @@ public class ConversationService {
 
     @Transactional
     public Conversation create(long userId) {
-        actors.requireActive(userId);
+        rollout.requireChat(actors.requireActive(userId));
         var id = UUID.randomUUID();
         jdbc.update("insert into chat_conversations(id,user_id) values (?,?)", id, userId);
         return new Conversation(id, "");
@@ -138,10 +140,14 @@ public class ConversationService {
     public Reservation reserve(long userId, UUID id, SendMessage request, TurnBudget budget) {
         String text = Normalizer.normalize(request.text().strip(), Normalizer.Form.NFC);
         var actor = owner(userId, id, true);
+        rollout.requireChat(actor);
         budget.remaining();
         var clientId = request.clientMessageId();
         var requestTool = StoreTools.parse(text);
-        if (requestTool != null) requestTool.authorize(actor);
+        if (requestTool != null) {
+            requestTool.authorize(actor);
+            if (requestTool.capability() == Actor.Capability.PURCHASE_PROPOSAL) rollout.requireProposals();
+        }
         recovery.recoverConversation(id);
         var existing = jdbc.query("""
                 select a.id, u.content, u.language, u.actor_role, a.status, a.content, a.attempt,

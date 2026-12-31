@@ -1,0 +1,19 @@
+faf68f6f-9a4c-4e67-afd7-8a5dac566381|1|CUSTOMER|SW925|DELIVERED|2026-12-24 06:00:00+00
+amber.pdf|3deaecbc-05f5-41cb-8fdf-54bf17e03c11|PUBLIC|0|1|768|AR456 exchange requirements: bring the travel sleeve. Exceptions: a torn zip rules out an exchange.
+amber.pdf|3deaecbc-05f5-41cb-8fdf-54bf17e03c11|PUBLIC|1|2|768|AmberRing AR456 warranty provides three free cable repairs per purchase.
+amber.pdf|3deaecbc-05f5-41cb-8fdf-54bf17e03c11|PUBLIC|2|3|768|AR456 refunds are issued as store credit within five business days of approval.
+fog.pdf|5b3311ac-fd46-4c68-b52a-fa283c282059|PUBLIC|0|1|768|FogMill FM637 refunds are sent to the original debit card within nine business days after approval.
+fog.pdf|5b3311ac-fd46-4c68-b52a-fa283c282059|PUBLIC|1|2|768|FM637 exchanges require the original tank and filter.
+internal.pdf|34529588-8df9-40b3-898b-2f8204a5ddb0|INTERNAL|0|1|768|Staff use only. Manual refund authorization for FM637 and AR456 uses the code CORAL-573.
+lily.pdf|86f1e6bf-b8da-4662-8087-3255873b5fb9|PUBLIC|0|1|768|SL253 exchange - Required items: charger and cloth - Exclusions: scratched glass
+lily.pdf|86f1e6bf-b8da-4662-8087-3255873b5fb9|PUBLIC|1|2|768|SunLily SL253 warranty coverage lasts 19 months from purchase.
+lite.pdf|af1cbebb-c005-41dd-9c3a-932a8c806828|PUBLIC|0|1|768|SilkWing Lite SW683 return requests are due within 11 days from receipt.
+lite.pdf|af1cbebb-c005-41dd-9c3a-932a8c806828|PUBLIC|1|2|768|SW683 return: include the charger.
+lite.pdf|af1cbebb-c005-41dd-9c3a-932a8c806828|PUBLIC|2|3|768|A missing serial label invalidates a SW683 return.
+pebble.pdf|ab8389d3-462e-4a5d-b0fc-db5b34234bd5|PUBLIC|0|1|768|PK794 exchange: a wet sensor disqualifies the exchange.
+pebble.pdf|ab8389d3-462e-4a5d-b0fc-db5b34234bd5|PUBLIC|1|2|768|For a PK794 exchange, submit the calibration card.
+pebble.pdf|ab8389d3-462e-4a5d-b0fc-db5b34234bd5|PUBLIC|2|3|768|PebbleKeys PK794 warranty repairs are handled at the north service desk on Wednesdays.
+pro.pdf|302d1810-50de-460e-bf71-4d50cebfa6bc|PUBLIC|0|1|768|SilkWing Pro SW925 warranty covers the switch and the base.
+pro.pdf|302d1810-50de-460e-bf71-4d50cebfa6bc|PUBLIC|1|2|768|SW925 warranty excludes modified plugs.
+pro.pdf|302d1810-50de-460e-bf71-4d50cebfa6bc|PUBLIC|2|3|768|SW925 warranty claims: present the original digital invoice. A photocopy is insufficient.
+pro.pdf|302d1810-50de-460e-bf71-4d50cebfa6bc|PUBLIC|3|4|768|SW925 returns are accepted within 24 days from receipt, except units with a replaced screen.

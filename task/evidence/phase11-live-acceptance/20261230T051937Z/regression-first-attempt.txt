@@ -1,0 +1,8 @@
+Caused by: java.lang.IllegalStateException: Could not self-attach to current VM using external process - set a property net.bytebuddy.agent.attacher.dump to dump the process o
+[ERROR] Tests run: 18, Failures: 0, Errors: 18, Skipped: 0, Time elapsed: 0.060 s <<< FAILURE! -- in com.psar.ai.service.rag.PolicyTest
+[ERROR] Tests run: 46, Failures: 0, Errors: 46, Skipped: 0, Time elapsed: 1.489 s <<< FAILURE! -- in com.psar.ai.ChatControllerTest
+[ERROR] Tests run: 6, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 21.67 s <<< FAILURE! -- in com.psar.ai.service.rag.PolicyReliabilityTest
+[ERROR] Tests run: 80, Failures: 0, Errors: 68, Skipped: 0
+[ERROR] Tests run: 9, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.041 s <<< FAILURE! -- in com.psar.ai.service.rag.PolicyTargetedFixTest
+[INFO] BUILD FAILURE
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in com.psar.ai.service.chat.OrderQuestionTest

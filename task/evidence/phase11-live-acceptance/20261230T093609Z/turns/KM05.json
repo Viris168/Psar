@@ -1,0 +1,224 @@
+{
+  "id": "KM05",
+  "lang": "km",
+  "question": "ខ្ញុំទិញព្រលិតព្រះអាទិត្យ។ តើការធានាមានរយៈពេលប៉ុន្មានខែ ហើយរាប់ចាប់ពីថ្ងៃណា?",
+  "arm": "C",
+  "conversation": "da8040f2-c92d-45d0-8db2-e53a4c364cda",
+  "client": "0b29c7e3-61df-41ec-8b3f-8ee434865ac0",
+  "status": "done",
+  "answer": "រយៈពេលធានាគឺ 19 ខែ គិតចាប់ពីថ្ងៃទិញ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SunLily SL253 warranty coverage lasts 19 months from purchase.",
+  "citations": [
+    {
+      "documentId": "86f1e6bf-b8da-4662-8087-3255873b5fb9",
+      "chunkIndex": 1,
+      "title": "lily.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 221.03,
+  "spent_or_reserved_before": "0.001065416",
+  "utc": "2026-12-30T09:38:38.079557+00:00",
+  "http": 200,
+  "completion_ms": 245.87,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "ខ្ញុំទិញព្រលិតព្រះអាទិត្យ។ តើការធានាមានរយៈពេលប៉ុន្មានខែ ហើយរាប់ចាប់ពីថ្ងៃណា?"
+    },
+    {
+      "referenceNs": 738990
+    },
+    {
+      "embedNs": 119920810
+    },
+    {
+      "sqlNs": 9778526
+    },
+    {
+      "candidates": [
+        [
+          "lily.pdf#2",
+          true,
+          0.3268408952727939
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.20136184080102526
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.21336170793340958
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.19208052173156864
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.24026310617988467
+        ],
+        [
+          "amber.pdf#2",
+          true,
+          0.16090415366627164
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.19415682887096541
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.32949907432461867
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.3268408952727939
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.24026310617988467
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.2323594550872211
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.22596296481844236
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.21336170793340958
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.20582575832758931
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.20136184080102526
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.19429447914925124
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.19415682887096541
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.1926487008881086
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.19208052173156864
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.19146523671927884
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.18835609008191967
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.16939982389205066
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.16090415366627164
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.13644705035966953
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 597674
+    },
+    {
+      "ranked": [
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "lily.pdf#2",
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 157.706784
+      }
+    },
+    {
+      "selectionNs": 23630907
+    },
+    {
+      "selected": [
+        "lily.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "52b1c85e-a662-4db7-8457-57aa099db916",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

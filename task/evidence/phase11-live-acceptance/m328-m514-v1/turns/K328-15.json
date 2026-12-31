@@ -1,0 +1,252 @@
+{
+  "id": "K328-15",
+  "arm": "C",
+  "actor": 1,
+  "question": "តើការបញ្ជាទិញលេខ faf68f6f-9a4c-4e67-afd7-8a5dac566381 របស់ខ្ញុំដឹកមកដល់ថ្ងៃណា? តើកំណត់ពេលបង្វិលទំនិញមានប៉ុន្មានថ្ងៃ ហើយអាចបង្វិលវិញបានទេបើប្ដូរអេក្រង់រួច?",
+  "lang": "km",
+  "client": "429ccd18-80b4-46ae-aa17-fd75184f1288",
+  "status": "done",
+  "first_ms": 453.2518539999728,
+  "answer": "ការបញ្ជាទិញលេខ ORD-000001 បានដឹកជញ្ជូនដល់គោលដៅនៅថ្ងៃទី ២៤ ខែធ្នូ ឆ្នាំ២០២៦។\n\nត្រូវស្នើបង្វិលទំនិញក្នុងរយៈពេល 24 ថ្ងៃ គិតចាប់ពីថ្ងៃទទួលទំនិញ។ មិនអាចបង្វិលទំនិញដែលបានប្ដូរអេក្រង់រួចទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SW925 returns are accepted within 24 days from receipt, except units with a replaced screen.",
+  "citations": [
+    {
+      "documentId": "83b4d3dd-147e-4067-9a17-61f958939c33",
+      "chunkIndex": 3,
+      "title": "pro.pdf",
+      "page": 4
+    }
+  ],
+  "spent_before": "0.000596376",
+  "utc": "2026-12-30T16:01:08.584605+00:00",
+  "conversation": "7038225b-de3a-48b4-b39b-96656cd8eb82",
+  "completion_ms": 516.6833929997665,
+  "trace": [
+    {
+      "route": "mixed"
+    },
+    {
+      "tool": "ownedOrder"
+    },
+    {
+      "owned": "SW925 SilkWing Pro"
+    },
+    {
+      "search": "គោលការណ៍បង្វិលទំនិញ និងករណីលើកលែង how many days and replaced display SW925 SilkWing Pro"
+    },
+    {
+      "referenceNs": 915133
+    },
+    {
+      "embedNs": 267264221
+    },
+    {
+      "sqlNs": 15075694
+    },
+    {
+      "candidates": [
+        [
+          "pro.pdf#1",
+          true,
+          0.4649904231730442
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.5725874045178676
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.3964103100544969
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.4811470896496346
+        ],
+        [
+          "lite.pdf#1",
+          true,
+          0.4484370751772415
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.33191584551588504
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.30868617399771625
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.39738775600705867
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.3107741217421214
+        ],
+        [
+          "fog.pdf#1",
+          true,
+          0.29344963670821456
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.23348515720060203
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.5725874045178676
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.4811470896496346
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.4649904231730442
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.4484370751772415
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.39738775600705867
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3964103100544969
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.36313540825655966
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.3475505062757136
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.33191584551588504
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.31221674389440857
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.3107741217421214
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.30868617399771625
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2976460939297536
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.29344963670821456
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2905802033948496
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.26478749950193836
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.23348515720060203
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "rrf": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "reranked": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "rankNs": 541691
+    },
+    {
+      "ranked": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "complete": [
+        "pro.pdf#4",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 315.679562
+      }
+    },
+    {
+      "selectionNs": 55809969
+    },
+    {
+      "selected": [
+        "pro.pdf#4"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "72850199-dca0-49a2-8ad4-8ffc13e6c454",
+    "user_id": 1,
+    "conversation_id": "7038225b-de3a-48b4-b39b-96656cd8eb82",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

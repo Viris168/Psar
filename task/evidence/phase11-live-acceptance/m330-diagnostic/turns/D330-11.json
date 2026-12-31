@@ -1,0 +1,78 @@
+{
+  "id": "D330-11",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបកង្ហារដាក់តុ និងកង្ហារឈរសម្រាប់បន្ទប់តូច។",
+  "lang": "km",
+  "client": "ad683fae-06bd-4905-ae28-9e024519a2b4",
+  "status": "done",
+  "first_ms": 2553.512490999765,
+  "answer": "កង្ហារដាក់តុសន្សំកន្លែង និងស័ក្តិសមសម្រាប់ដាក់លើតុ ឬធ្នើរក្នុងបន្ទប់តូចខ្លាំង។ កង្ហារឈរអាចបង្វិលទិស និងកម្ពស់បាន សមនឹងប្រើពេលអង្គុយលើគ្រែ ឬកៅអី។",
+  "citations": [],
+  "spent_before": "0.005826216",
+  "utc": "2026-12-31T08:14:17.109403+00:00",
+  "conversation": "9d8b9ed2-ac58-40d0-ba69-b4a7eb118a6e",
+  "completion_ms": 4149.532776999877,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "70ae16e6"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2079151624981
+    },
+    {
+      "requestNs": 2078079610283
+    },
+    {
+      "bufferStartNs": 2079152571605
+    },
+    {
+      "releaseNs": 2080598267894
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 341,
+        "uncached": 47,
+        "input": 175,
+        "output": 166,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 4106307793
+    }
+  ],
+  "ledger": {
+    "id": "2a3b7d3c-fbbd-45c9-b228-2d3cebcb9072",
+    "user_id": 4,
+    "conversation_id": "9d8b9ed2-ac58-40d0-ba69-b4a7eb118a6e",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 175,
+    "cached_tokens": 128,
+    "output_tokens": 166,
+    "estimated_usd": "0.000725032",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

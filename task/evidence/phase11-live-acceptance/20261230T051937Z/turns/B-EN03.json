@@ -1,0 +1,107 @@
+{
+  "id": "EN03",
+  "lang": "en",
+  "question": "Where can I exchange an MM487 in person?",
+  "arm": "B",
+  "conversation": "fee961ae-2a1e-4444-969f-cde2258efe2e",
+  "client": "450e758f-12da-4b92-805c-3b21a60dc7c3",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] MangoMist MM487 exchanges are available only at the riverside counter.",
+  "citations": [
+    {
+      "documentId": "48497819-8328-4560-8768-81f39534bc24",
+      "chunkIndex": 0,
+      "title": "mist.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1272.06,
+  "spent_or_reserved_before": "0.005061848",
+  "utc": "2026-12-30T05:24:05.436055+00:00",
+  "completion_ms": 1289.4,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "mist.pdf#1",
+        "mist.pdf#2",
+        "mist.pdf#3",
+        "river-air.pdf#2",
+        "bamboo.pdf#2"
+      ]
+    },
+    {
+      "vector": [
+        "mist.pdf#1",
+        "bamboo.pdf#2",
+        "mist.pdf#3",
+        "mist.pdf#2",
+        "paddle.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "mist.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "mist.pdf#1"
+      ]
+    },
+    {
+      "ranked": [
+        "mist.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "mist.pdf#1",
+        "mist.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 120.189066,
+        "vm": 0
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 199,
+        "uncached": 70,
+        "input": 198,
+        "output": 1,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "ca0d2868-d88c-4a39-9b3b-a03ef8e8e307",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 198,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000101992,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.regex.Pattern;
 
+@lombok.extern.slf4j.Slf4j
 @Service
 @RequiredArgsConstructor
 @ConditionalOnProperty(name="app.ai.rag.enabled",havingValue="true")
@@ -51,6 +52,11 @@ public class PolicyAnswers {
         return POLICY.matcher(text).find();
     }
 
+    public static boolean hasProductScope(String text) {
+        String query = PRIVATE.matcher(text).replaceAll(" ").strip();
+        return isPolicyQuestion(query) && PolicyVocabulary.match(query, PolicyText.terms(query)).scoped();
+    }
+
     public static Answer unsupported(Turn turn) {
         return new Answer("km".equals(turn.input().language())
                 ?"ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។":"I could not verify this policy.",List.of());
@@ -77,6 +83,9 @@ public class PolicyAnswers {
     public Answer answer(Turn turn,String query,ChatProvider provider) {
         boolean km="km".equals(turn.input().language());
         var unknown=unsupported(turn);
+        // Reject obvious injected or ambiguous requests before embeddings or chat
+        // selection can see them. Passage instructions are independently checked.
+        if (PolicyEvidence.unsafe(query,List.of())) return unknown;
         var candidates=new ArrayList<Passage>();
         var prompt=new StringBuilder(query);
         for (var p:search.search(turn.actor(),query)) {
@@ -87,16 +96,54 @@ public class PolicyAnswers {
         }
         if (candidates.isEmpty()) return unknown;
         check(turn.actor(),candidates.stream().map(Passage::source).toList());
-        if (PolicyEvidence.unsafe(query,candidates)) return unknown;
+        if (PolicyEvidence.unsafe(query,candidates) || PolicyEvidence.missingRequestedFact(query,candidates)) return unknown;
         var scope=search.scope(query);
+        if (scope!=null && scope.ambiguous()) return unknown;
+        if (!PolicyEvidence.supportedCableCount(query,candidates,scope)) return unknown;
         var selected=PolicyEvidence.direct(query,candidates,scope);
-        if (selected.isEmpty()) selected=choose(provider,prompt,candidates);
-        if (selected.isEmpty() || (scope!=null && !scope.coversRequest(selected))) return unknown;
+        if (selected.isEmpty() && scope!=null && scope.scoped() && PolicyDeadline.asksTiming(query)) {
+            // Bounded arithmetic may bypass the selector only if the retrieved
+            // exact evidence unambiguously states a comparable limit.
+            var complete=PolicyEvidence.complete(query,candidates,scope.evidence(candidates),scope);
+            if (PolicyDeadline.compare(query,complete,km).isPresent()) selected=complete;
+        }
+        if (km && selected.isEmpty()) selected=PolicyEvidence.localizedLookup(query,candidates,scope);
+        if (selected.isEmpty()) selected=PolicyEvidence.completeLookup(query,candidates,scope);
+        // Only log decision codes, never questions, source text or model output.
+        if (selected.isEmpty()) {
+            selected=choose(provider,prompt,candidates);
+            log.debug("Policy selector outcome={}",selected.isEmpty()?"none":"selected");
+            if (selected.isEmpty()) return unknown;
+        } else {
+            log.debug("Policy selector outcome=local");
+        }
+        if (scope!=null && !scope.coversRequest(selected)) {
+            log.debug("Policy validation rejected=scope");
+            return unknown;
+        }
+        selected=PolicyEvidence.complete(query,candidates,selected,scope);
+        if (selected.isEmpty()) {
+            log.debug("Policy validation rejected=incomplete_or_inconsistent_evidence");
+            return unknown;
+        }
         String text=PolicyEvidence.heading(km,selected);
+        if (PolicyDeadline.asksTiming(query)) {
+            String timing=PolicyDeadline.compare(query,selected,km).orElse(km
+                    ?"មិនអាចគណនារយៈពេលជាក់លាក់ពីព័ត៌មាននេះបានទេ។"
+                    :"I could not calculate a definite timing conclusion from these facts.");
+            text=timing+"\n\n"+text;
+        }
         for (int i=0;i<selected.size();i++) text+="\n\n["+(i+1)+"] "+selected.get(i).text();
-        if (TurnBudget.tokens(text)>ai.maxOutputTokens()) return unknown;
+        if (TurnBudget.tokens(text)>ai.maxOutputTokens()) {
+            log.debug("Policy validation rejected=output_budget");
+            return unknown;
+        }
         var refs=selected.stream().map(Passage::source).toList();
-        check(turn.actor(),refs);
+        // Verify passage identity and exact content again immediately before emitting
+        // citations; a concurrent source update must not produce stale quotations.
+        search.check(turn.actor());
+        if (refs.size()>5 || selected.stream().anyMatch(p->search.passage(p.source()).filter(p::equals).isEmpty()))
+            throw NotFoundException.of("Source");
         return new Answer(text,refs);
     }
 

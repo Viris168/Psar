@@ -1,0 +1,78 @@
+{
+  "id": "D331-16",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does detachable mean?",
+  "lang": "en",
+  "client": "cf283b5d-4255-42b4-bb4c-1965718996ed",
+  "status": "done",
+  "first_ms": 1341.3573440002438,
+  "answer": "\"Detachable\" means that a part or component can be separated or removed from the main device or item.",
+  "citations": [],
+  "spent_before": "0.005092032",
+  "utc": "2026-12-31T08:25:11.367238+00:00",
+  "conversation": "b54f6588-9202-449f-86db-cf87df42dc44",
+  "completion_ms": 1355.230586000289,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "221c4d32"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2733224343517
+    },
+    {
+      "requestNs": 2732331822742
+    },
+    {
+      "bufferStartNs": 2733225403611
+    },
+    {
+      "releaseNs": 2733645596120
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 107,
+        "output": 22,
+        "cached": 0,
+        "total": 129,
+        "uncached": 107
+      }
+    },
+    {
+      "providerNs": 1315072250
+    }
+  ],
+  "ledger": {
+    "id": "e483b72d-0456-4eb5-a5f8-c29f99ee01b8",
+    "user_id": 4,
+    "conversation_id": "b54f6588-9202-449f-86db-cf87df42dc44",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 107,
+    "cached_tokens": 0,
+    "output_tokens": 22,
+    "estimated_usd": "0.000228360",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

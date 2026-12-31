@@ -1,0 +1,78 @@
+{
+  "id": "D330-15",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does backlit mean?",
+  "lang": "en",
+  "client": "2390f1cb-717e-4d87-8c46-c5f5e464f50d",
+  "status": "done",
+  "first_ms": 1191.618923999613,
+  "answer": "Backlit means the screen has its own built-in light source behind the display, making it visible in dark or low-light conditions.",
+  "citations": [],
+  "spent_before": "0.007748488",
+  "utc": "2026-12-31T08:14:27.832438+00:00",
+  "conversation": "b3e0e786-f89b-4f00-95b0-3457441230dc",
+  "completion_ms": 1217.4022629997125,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "ed32729f"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2089433548822
+    },
+    {
+      "requestNs": 2088803172898
+    },
+    {
+      "bufferStartNs": 2089434703850
+    },
+    {
+      "releaseNs": 2089958766780
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 133,
+        "uncached": 107,
+        "input": 107,
+        "output": 26,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 1157589510
+    }
+  ],
+  "ledger": {
+    "id": "23a0a16c-bdf7-4c16-b4d0-50373d6e692e",
+    "user_id": 4,
+    "conversation_id": "b3e0e786-f89b-4f00-95b0-3457441230dc",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 107,
+    "cached_tokens": 0,
+    "output_tokens": 26,
+    "estimated_usd": "0.000244200",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "EN05",
+  "lang": "en",
+  "question": "Does the RiverKite Max warranty cover a bent hinge?",
+  "arm": "B",
+  "conversation": "9209e71a-414e-4086-a370-96baa8deac16",
+  "client": "006148ca-7488-4246-b878-1b6f1100644a",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] The RiverKite Max RK934 warranty runs for 23 months from purchase. It covers display faults but excludes bent hinges.",
+  "citations": [
+    {
+      "documentId": "5dd3f0b3-e21d-4d4f-a298-adcc9f66ffe6",
+      "chunkIndex": 0,
+      "title": "river-max.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1057.1,
+  "spent_or_reserved_before": "0.005277712",
+  "utc": "2026-12-30T05:24:08.229085+00:00",
+  "completion_ms": 1073.43,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "river-air.pdf#2",
+        "reed.pdf#2"
+      ]
+    },
+    {
+      "vector": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "river-air.pdf#1",
+        "reed.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "river-max.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "river-max.pdf#1"
+      ]
+    },
+    {
+      "ranked": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 60.621683,
+        "vm": 0
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 209,
+        "uncached": 80,
+        "input": 208,
+        "output": 1,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "022c0ea8-0c63-4f47-8c34-265f1a532335",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 208,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000115192,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,1683 @@
+[
+  {
+    "id": "D331-01",
+    "arm": "C",
+    "actor": 1,
+    "question": "ចំពោះការសងប្រាក់ FM637 តើក្រោយការអនុម័ត ខ្ញុំនឹងទទួលប្រាក់តាមមធ្យោបាយណា និងក្នុងប៉ុន្មានថ្ងៃធ្វើការ?",
+    "lang": "km",
+    "client": "defa444f-e3fe-46a9-8064-48b8e34addbb",
+    "status": "done",
+    "first_ms": 465.0829329998487,
+    "answer": "សងប្រាក់ទៅកាតឥណពន្ធដើម ក្នុងរយៈពេល 9 ថ្ងៃធ្វើការ បន្ទាប់ពីការអនុម័ត [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] FogMill FM637 refunds are sent to the original debit card within nine business days after approval.",
+    "citations": [
+      {
+        "documentId": "4b93c73c-68c4-40b8-98d3-268fe2bf1f06",
+        "chunkIndex": 0,
+        "title": "fog.pdf",
+        "page": 1
+      }
+    ],
+    "spent_before": "0",
+    "utc": "2026-12-31T08:24:40.885184+00:00",
+    "conversation": "6dfa2d1d-9205-4193-9a50-f0790bb07615",
+    "completion_ms": 536.0931770001116,
+    "trace": [
+      {
+        "route": "policy"
+      },
+      {
+        "search": "ចំពោះការសងប្រាក់ FM637 តើក្រោយការអនុម័ត ខ្ញុំនឹងទទួលប្រាក់តាមមធ្យោបាយណា និងក្នុងប៉ុន្មានថ្ងៃធ្វើការ?"
+      },
+      {
+        "referenceNs": 10324956
+      },
+      {
+        "embedNs": 109552570
+      },
+      {
+        "sqlNs": 10468102
+      },
+      {
+        "candidates": [
+          [
+            "fog.pdf#1",
+            true,
+            0.5199442994478893
+          ],
+          [
+            "fog.pdf#2",
+            true,
+            0.447197194243828
+          ],
+          [
+            "amber.pdf#3",
+            true,
+            0.2942892733639959
+          ],
+          [
+            "fog.pdf#1",
+            false,
+            0.5199442994478893
+          ],
+          [
+            "fog.pdf#2",
+            false,
+            0.447197194243828
+          ],
+          [
+            "lite.pdf#1",
+            false,
+            0.31893882848539556
+          ],
+          [
+            "amber.pdf#3",
+            false,
+            0.2942892733639959
+          ],
+          [
+            "lite.pdf#2",
+            false,
+            0.27573573074363744
+          ],
+          [
+            "lily.pdf#1",
+            false,
+            0.26011667844156117
+          ],
+          [
+            "lite.pdf#3",
+            false,
+            0.24677908343772914
+          ],
+          [
+            "lily.pdf#2",
+            false,
+            0.24122712630439513
+          ],
+          [
+            "pro.pdf#4",
+            false,
+            0.22816488667371593
+          ],
+          [
+            "amber.pdf#1",
+            false,
+            0.21642193598485915
+          ],
+          [
+            "pebble.pdf#2",
+            false,
+            0.1971290323580479
+          ],
+          [
+            "pro.pdf#3",
+            false,
+            0.1819579993636623
+          ],
+          [
+            "pro.pdf#2",
+            false,
+            0.17799249493943126
+          ],
+          [
+            "amber.pdf#2",
+            false,
+            0.1772992750436735
+          ],
+          [
+            "pebble.pdf#1",
+            false,
+            0.17641782147672047
+          ],
+          [
+            "pebble.pdf#3",
+            false,
+            0.16818465752967415
+          ],
+          [
+            "pro.pdf#1",
+            false,
+            0.16683727504349133
+          ]
+        ]
+      },
+      {
+        "exact": [
+          "fog.pdf#1"
+        ]
+      },
+      {
+        "rrf": [
+          "fog.pdf#1"
+        ]
+      },
+      {
+        "reranked": [
+          "fog.pdf#1"
+        ]
+      },
+      {
+        "rankNs": 13620888
+      },
+      {
+        "ranked": [
+          "fog.pdf#1"
+        ]
+      },
+      {
+        "complete": [
+          "fog.pdf#1",
+          "fog.pdf#2"
+        ]
+      },
+      {
+        "retrieval": {
+          "vh": 0,
+          "rm": 1,
+          "ms": 256.684353,
+          "vm": 1,
+          "rh": 0
+        }
+      },
+      {
+        "selectionNs": 53115544
+      },
+      {
+        "selected": [
+          "fog.pdf#1"
+        ]
+      }
+    ],
+    "ledger": {
+      "id": "5359cf6a-0126-4dda-8af0-839eee58c58a",
+      "user_id": 1,
+      "conversation_id": "6dfa2d1d-9205-4193-9a50-f0790bb07615",
+      "model": "local",
+      "route": "LOCAL",
+      "price_snapshot": null,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": "0E-9",
+      "reserved_usd": "0E-9",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-02",
+    "arm": "C",
+    "actor": 1,
+    "question": "បើចង់ប្ដូរ SL253 ខ្ញុំត្រូវភ្ជាប់អ្វីខ្លះ ហើយហាងមិនទទួលប្ដូរក្នុងករណីណា?",
+    "lang": "km",
+    "client": "90610cca-7fac-4ce3-b18d-b8a231271178",
+    "status": "done",
+    "first_ms": 223.5679209998125,
+    "answer": "ដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់ឆ្នាំងសាក និងក្រណាត់មកជាមួយ។ ទំនិញដែលមានកញ្ចក់ឆ្កូតមិនអាចប្ដូរវិញបានទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SL253 exchange - Required items: charger and cloth - Exclusions: scratched glass",
+    "citations": [
+      {
+        "documentId": "20e0f496-f8e8-464f-bf9d-a21d3c79d5a3",
+        "chunkIndex": 0,
+        "title": "lily.pdf",
+        "page": 1
+      }
+    ],
+    "spent_before": "0E-9",
+    "utc": "2026-12-31T08:24:41.699205+00:00",
+    "conversation": "0a3fb76e-57b4-4dda-bae8-33ab0c1ed13b",
+    "completion_ms": 261.2152749998131,
+    "trace": [
+      {
+        "route": "policy"
+      },
+      {
+        "search": "បើចង់ប្ដូរ SL253 ខ្ញុំត្រូវភ្ជាប់អ្វីខ្លះ ហើយហាងមិនទទួលប្ដូរក្នុងករណីណា?"
+      },
+      {
+        "referenceNs": 891039
+      },
+      {
+        "embedNs": 127199162
+      },
+      {
+        "sqlNs": 3924603
+      },
+      {
+        "candidates": [
+          [
+            "lily.pdf#1",
+            true,
+            0.5324630381233113
+          ],
+          [
+            "lily.pdf#2",
+            true,
+            0.49189848980566864
+          ],
+          [
+            "fog.pdf#2",
+            true,
+            0.28366579401526093
+          ],
+          [
+            "amber.pdf#1",
+            true,
+            0.2707514464855194
+          ],
+          [
+            "pebble.pdf#1",
+            true,
+            0.3094170093536377
+          ],
+          [
+            "pebble.pdf#2",
+            true,
+            0.2732767164707184
+          ],
+          [
+            "lily.pdf#1",
+            false,
+            0.5324630381233113
+          ],
+          [
+            "lily.pdf#2",
+            false,
+            0.49189848980566864
+          ],
+          [
+            "lite.pdf#2",
+            false,
+            0.376253921800188
+          ],
+          [
+            "lite.pdf#3",
+            false,
+            0.36741228130305303
+          ],
+          [
+            "pro.pdf#1",
+            false,
+            0.33547840560522935
+          ],
+          [
+            "pro.pdf#2",
+            false,
+            0.3351459011870477
+          ],
+          [
+            "pro.pdf#3",
+            false,
+            0.33513454553258293
+          ],
+          [
+            "lite.pdf#1",
+            false,
+            0.31960640894386394
+          ],
+          [
+            "pebble.pdf#1",
+            false,
+            0.3094170093536377
+          ],
+          [
+            "pro.pdf#4",
+            false,
+            0.3076339593370031
+          ],
+          [
+            "fog.pdf#2",
+            false,
+            0.28366579401526093
+          ],
+          [
+            "pebble.pdf#2",
+            false,
+            0.2732767164707184
+          ],
+          [
+            "amber.pdf#1",
+            false,
+            0.2707514464855194
+          ],
+          [
+            "fog.pdf#1",
+            false,
+            0.24146414268332728
+          ],
+          [
+            "amber.pdf#2",
+            false,
+            0.22542080954971355
+          ],
+          [
+            "pebble.pdf#3",
+            false,
+            0.20658967416409713
+          ],
+          [
+            "amber.pdf#3",
+            false,
+            0.1949318018514995
+          ]
+        ]
+      },
+      {
+        "exact": [
+          "lily.pdf#1"
+        ]
+      },
+      {
+        "rrf": [
+          "lily.pdf#1"
+        ]
+      },
+      {
+        "reranked": [
+          "lily.pdf#1"
+        ]
+      },
+      {
+        "rankNs": 1472754
+      },
+      {
+        "ranked": [
+          "lily.pdf#1"
+        ]
+      },
+      {
+        "complete": [
+          "lily.pdf#1",
+          "lily.pdf#2"
+        ]
+      },
+      {
+        "retrieval": {
+          "vh": 0,
+          "rm": 1,
+          "ms": 162.503545,
+          "vm": 1,
+          "rh": 0
+        }
+      },
+      {
+        "selectionNs": 29977652
+      },
+      {
+        "selected": [
+          "lily.pdf#1"
+        ]
+      }
+    ],
+    "ledger": {
+      "id": "11a95da9-755e-4c44-b53b-8e554f13b203",
+      "user_id": 1,
+      "conversation_id": "0a3fb76e-57b4-4dda-bae8-33ab0c1ed13b",
+      "model": "local",
+      "route": "LOCAL",
+      "price_snapshot": null,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": "0E-9",
+      "reserved_usd": "0E-9",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-03",
+    "arm": "C",
+    "actor": 1,
+    "question": "សម្រាប់ការធានា SW925 ហាងទាមទារឯកសារអ្វី ហើយបើមានតែច្បាប់ថតចម្លង តើគ្រប់គ្រាន់ទេ?",
+    "lang": "km",
+    "client": "afcfea0b-43ba-4164-bdd9-c1771e98f71c",
+    "status": "done",
+    "first_ms": 213.1044929997188,
+    "answer": "ដើម្បីទាមទារការធានា ត្រូវបង្ហាញវិក្កយបត្រឌីជីថលច្បាប់ដើម។ ច្បាប់ថតចម្លងតែមួយមុខមិនគ្រប់គ្រាន់ទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SW925 warranty claims: present the original digital invoice. A photocopy is insufficient.",
+    "citations": [
+      {
+        "documentId": "ed8d5b47-ef8a-4581-94e7-2965cc737a83",
+        "chunkIndex": 2,
+        "title": "pro.pdf",
+        "page": 3
+      }
+    ],
+    "spent_before": "0E-9",
+    "utc": "2026-12-31T08:24:42.229974+00:00",
+    "conversation": "b40eb587-251e-469a-82c8-a0c0b2fe8334",
+    "completion_ms": 249.83739399976912,
+    "trace": [
+      {
+        "route": "policy"
+      },
+      {
+        "search": "សម្រាប់ការធានា SW925 ហាងទាមទារឯកសារអ្វី ហើយបើមានតែច្បាប់ថតចម្លង តើគ្រប់គ្រាន់ទេ?"
+      },
+      {
+        "referenceNs": 888422
+      },
+      {
+        "embedNs": 105985829
+      },
+      {
+        "sqlNs": 8850149
+      },
+      {
+        "candidates": [
+          [
+            "pro.pdf#1",
+            true,
+            0.47288844752300396
+          ],
+          [
+            "pro.pdf#2",
+            true,
+            0.49746131806183724
+          ],
+          [
+            "pro.pdf#3",
+            true,
+            0.524920608117495
+          ],
+          [
+            "pro.pdf#4",
+            true,
+            0.44781562997010294
+          ],
+          [
+            "lily.pdf#2",
+            true,
+            0.30113200284398345
+          ],
+          [
+            "lite.pdf#1",
+            true,
+            0.2915453848269687
+          ],
+          [
+            "amber.pdf#2",
+            true,
+            0.23336147368205862
+          ],
+          [
+            "pebble.pdf#3",
+            true,
+            0.24297674042125494
+          ],
+          [
+            "pro.pdf#3",
+            false,
+            0.524920608117495
+          ],
+          [
+            "pro.pdf#2",
+            false,
+            0.49746131806183724
+          ],
+          [
+            "pro.pdf#1",
+            false,
+            0.47288844752300396
+          ],
+          [
+            "pro.pdf#4",
+            false,
+            0.44781562997010294
+          ],
+          [
+            "lite.pdf#2",
+            false,
+            0.3657527056865242
+          ],
+          [
+            "lily.pdf#1",
+            false,
+            0.33282603826213375
+          ],
+          [
+            "lite.pdf#3",
+            false,
+            0.306260862578527
+          ],
+          [
+            "lily.pdf#2",
+            false,
+            0.30113200284398345
+          ],
+          [
+            "lite.pdf#1",
+            false,
+            0.2915453848269687
+          ],
+          [
+            "pebble.pdf#1",
+            false,
+            0.24918076391105481
+          ],
+          [
+            "pebble.pdf#2",
+            false,
+            0.24752192184459743
+          ],
+          [
+            "pebble.pdf#3",
+            false,
+            0.24297674042125494
+          ],
+          [
+            "amber.pdf#2",
+            false,
+            0.23336147368205862
+          ],
+          [
+            "amber.pdf#1",
+            false,
+            0.23312458295372662
+          ],
+          [
+            "fog.pdf#2",
+            false,
+            0.2218518192017811
+          ],
+          [
+            "amber.pdf#3",
+            false,
+            0.16519880774006934
+          ],
+          [
+            "fog.pdf#1",
+            false,
+            0.14740130055597678
+          ]
+        ]
+      },
+      {
+        "exact": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "rrf": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "reranked": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "rankNs": 2221731
+      },
+      {
+        "ranked": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "complete": [
+          "pro.pdf#1",
+          "pro.pdf#2",
+          "pro.pdf#3"
+        ]
+      },
+      {
+        "retrieval": {
+          "vh": 0,
+          "rm": 1,
+          "ms": 148.293252,
+          "vm": 1,
+          "rh": 0
+        }
+      },
+      {
+        "selectionNs": 34149006
+      },
+      {
+        "selected": [
+          "pro.pdf#3"
+        ]
+      }
+    ],
+    "ledger": {
+      "id": "536c1393-7e65-4ad5-9630-b9e713b65aaf",
+      "user_id": 1,
+      "conversation_id": "b40eb587-251e-469a-82c8-a0c0b2fe8334",
+      "model": "local",
+      "route": "LOCAL",
+      "price_snapshot": null,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": "0E-9",
+      "reserved_usd": "0E-9",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-04",
+    "arm": "C",
+    "actor": 4,
+    "question": "តើពាក្យ adjustable មានន័យដូចម្តេច?",
+    "lang": "km",
+    "client": "77ac8d26-d907-457c-b0ec-6eef4f085a0b",
+    "status": "done",
+    "first_ms": 1805.1986979999128,
+    "answer": "អាចកែសម្រួលបានតាមតម្រូវការ។",
+    "citations": [],
+    "spent_before": "0E-9",
+    "utc": "2026-12-31T08:24:42.736002+00:00",
+    "conversation": "7330b016-1c08-49d9-90b9-e55a9ceed2b3",
+    "completion_ms": 1828.8602369998443,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "d3ab3943"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2705065534569
+      },
+      {
+        "requestNs": 2703751022883
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "bufferStartNs": 2705073093818
+      },
+      {
+        "releaseNs": 2705472729442
+      },
+      {
+        "usage": {
+          "input": 163,
+          "output": 29,
+          "cached": 0,
+          "total": 192,
+          "uncached": 163
+        }
+      },
+      {
+        "providerNs": 1728234670
+      }
+    ],
+    "ledger": {
+      "id": "2d9fcaea-a9f1-41bb-a8e7-6430ddef0458",
+      "user_id": 4,
+      "conversation_id": "7330b016-1c08-49d9-90b9-e55a9ceed2b3",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 163,
+      "cached_tokens": 0,
+      "output_tokens": 29,
+      "estimated_usd": "0.000330000",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-05",
+    "arm": "C",
+    "actor": 4,
+    "question": "តើពាក្យ detachable មានន័យដូចម្តេច?",
+    "lang": "km",
+    "client": "ac1a448d-09fd-4a6e-aabb-338046444364",
+    "status": "done",
+    "first_ms": 1528.1497910000326,
+    "answer": "អាចដកចេញ ឬបំបែកចេញពីគ្នាបាន។",
+    "citations": [],
+    "spent_before": "0.000330000",
+    "utc": "2026-12-31T08:24:44.782629+00:00",
+    "conversation": "f7f1de78-fa40-4004-97ea-0bdf5bdc29ea",
+    "completion_ms": 1559.4622379999237,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "6a0fef47"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2706805305900
+      },
+      {
+        "requestNs": 2705759393172
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 164,
+          "output": 39,
+          "cached": 128,
+          "total": 203,
+          "uncached": 36
+        }
+      },
+      {
+        "bufferStartNs": 2706806683624
+      },
+      {
+        "releaseNs": 2707244476232
+      },
+      {
+        "providerNs": 1486584544
+      }
+    ],
+    "ledger": {
+      "id": "da276984-efa1-43b0-a3b7-af4f8b15cd88",
+      "user_id": 4,
+      "conversation_id": "f7f1de78-fa40-4004-97ea-0bdf5bdc29ea",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 164,
+      "cached_tokens": 128,
+      "output_tokens": 39,
+      "estimated_usd": "0.000207592",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-06",
+    "arm": "C",
+    "actor": 4,
+    "question": "តើពាក្យ refillable មានន័យដូចម្តេច?",
+    "lang": "km",
+    "client": "0374c941-2224-4077-84a2-124ebe9529ca",
+    "status": "done",
+    "first_ms": 1478.1935710002472,
+    "answer": "អាចបំពេញបន្ថែមវិញបាន។",
+    "citations": [],
+    "spent_before": "0.000537592",
+    "utc": "2026-12-31T08:24:46.553941+00:00",
+    "conversation": "49f3989a-2c0d-46ae-b484-728ebc60a665",
+    "completion_ms": 1504.1450940002505,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "fa80da6a"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2708545693704
+      },
+      {
+        "requestNs": 2707524191788
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "bufferStartNs": 2708547127593
+      },
+      {
+        "releaseNs": 2708966106658
+      },
+      {
+        "usage": {
+          "input": 165,
+          "output": 28,
+          "cached": 128,
+          "total": 193,
+          "uncached": 37
+        }
+      },
+      {
+        "providerNs": 1443981263
+      }
+    ],
+    "ledger": {
+      "id": "da7486cf-32bb-4c06-9e5b-9f15f20e2035",
+      "user_id": 4,
+      "conversation_id": "49f3989a-2c0d-46ae-b484-728ebc60a665",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 165,
+      "cached_tokens": 128,
+      "output_tokens": 28,
+      "estimated_usd": "0.000165352",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-07",
+    "arm": "C",
+    "actor": 4,
+    "question": "តើពាក្យ splash-resistant មានន័យដូចម្តេច?",
+    "lang": "km",
+    "client": "af1a9485-546c-4342-bd19-d8e66f50ae14",
+    "status": "done",
+    "first_ms": 1786.2082729998292,
+    "answer": "មានន័យថាអាចទប់ទល់នឹងការប៉ះទឹកតិចតួចបាន។",
+    "citations": [],
+    "spent_before": "0.000702944",
+    "utc": "2026-12-31T08:24:48.271484+00:00",
+    "conversation": "db539889-a8ba-4e6f-b42f-121a21279069",
+    "completion_ms": 1812.74311199968,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "a7ca07b1"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2710012913940
+      },
+      {
+        "requestNs": 2709245716525
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "bufferStartNs": 2710014044559
+      },
+      {
+        "releaseNs": 2710996809908
+      },
+      {
+        "usage": {
+          "input": 164,
+          "output": 50,
+          "cached": 128,
+          "total": 214,
+          "uncached": 36
+        }
+      },
+      {
+        "providerNs": 1752453791
+      }
+    ],
+    "ledger": {
+      "id": "e8b110e7-6bbd-41b6-89e8-0b40773ca7d2",
+      "user_id": 4,
+      "conversation_id": "db539889-a8ba-4e6f-b42f-121a21279069",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 164,
+      "cached_tokens": 128,
+      "output_tokens": 50,
+      "estimated_usd": "0.000251152",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-08",
+    "arm": "C",
+    "actor": 4,
+    "question": "ប្រៀបធៀបឆ័ត្របត់ និងឆ័ត្រដងវែងសម្រាប់ការធ្វើដំណើរតាមឡានក្រុង។",
+    "lang": "km",
+    "client": "1590c8ad-6f3d-4a1c-b741-ef275f1cedd4",
+    "status": "done",
+    "first_ms": 1640.0778759998502,
+    "answer": "ឆ័ត្របត់ងាយដាក់ក្នុងកាបូបពេលឡើងឡានក្រុង។ ឆ័ត្រដងវែងពិបាកទុកជិតកៅអី តែអាចបាំងភ្លៀងបានទូលាយជាងមុន។",
+    "citations": [],
+    "spent_before": "0.000954096",
+    "utc": "2026-12-31T08:24:50.301155+00:00",
+    "conversation": "15a7bf01-f523-4721-8f9b-9d3d46db02fb",
+    "completion_ms": 2986.892403999718,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "958e5874"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2712334844379
+      },
+      {
+        "requestNs": 2711271717299
+      },
+      {
+        "bufferStartNs": 2712336221699
+      },
+      {
+        "releaseNs": 2712881390253
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 237,
+          "output": 117,
+          "cached": 0,
+          "total": 354,
+          "uncached": 237
+        }
+      },
+      {
+        "providerNs": 2924360836
+      }
+    ],
+    "ledger": {
+      "id": "4d79c9bb-12e3-4c09-9c57-edc3ac69262c",
+      "user_id": 4,
+      "conversation_id": "15a7bf01-f523-4721-8f9b-9d3d46db02fb",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 237,
+      "cached_tokens": 0,
+      "output_tokens": 117,
+      "estimated_usd": "0.000776160",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-09",
+    "arm": "C",
+    "actor": 4,
+    "question": "ប្រៀបធៀបក្តារចុចមានខ្សែ និងក្តារចុចឥតខ្សែសម្រាប់តុធ្វើការ។",
+    "lang": "km",
+    "client": "17f75a03-a9a5-4289-b8b1-641809092c99",
+    "status": "done",
+    "first_ms": 1922.746398000072,
+    "answer": "ក្តារចុចមានខ្សែភ្ជាប់តាម USB មានតម្លៃទាបជាង និងមិនបាច់បារម្ភពីថ្ម។ ក្តារចុចឥតខ្សែសម្រាប់តុធ្វើការជួយកាត់បន្ថយភាពរញ៉េរញ៉ៃនៃខ្សែ ប៉ុន្តែអាចត្រូវការថ្មឬសាកថ្មជាប្រចាំ។",
+    "citations": [],
+    "spent_before": "0.001730256",
+    "utc": "2026-12-31T08:24:53.503416+00:00",
+    "conversation": "6664e083-f723-45f3-a67c-8d860d421773",
+    "completion_ms": 3723.555127000054,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "50a154d9"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2715201713993
+      },
+      {
+        "requestNs": 2714473763879
+      },
+      {
+        "bufferStartNs": 2715203017128
+      },
+      {
+        "releaseNs": 2716360504657
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 234,
+          "output": 195,
+          "cached": 128,
+          "total": 429,
+          "uncached": 106
+        }
+      },
+      {
+        "providerNs": 3676868643
+      }
+    ],
+    "ledger": {
+      "id": "332fa260-d978-47ce-b04a-fdd3ec65cfa5",
+      "user_id": 4,
+      "conversation_id": "6664e083-f723-45f3-a67c-8d860d421773",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 234,
+      "cached_tokens": 128,
+      "output_tokens": 195,
+      "estimated_usd": "0.000917752",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-10",
+    "arm": "C",
+    "actor": 4,
+    "question": "ប្រៀបធៀបប្រអប់អាហារកែវ និងប្រអប់អាហារប្លាស្ទិកសម្រាប់យកទៅរៀន។",
+    "lang": "km",
+    "client": "6c518b5b-e5a9-46df-b597-0ad3aa9a4a49",
+    "status": "done",
+    "first_ms": 2132.9980860000433,
+    "answer": "កែវមិនជ្រាបសារធាតុ ហើយសម្អាតក្លិនបានស្រួលជាង ។ ប្លាស្ទិកមានទម្ងន់ស្រាល ស្រួលយកតាមកាបូបសិស្សប្រចាំថ្ងៃ ។",
+    "citations": [],
+    "spent_before": "0.002648008",
+    "utc": "2026-12-31T08:24:57.440358+00:00",
+    "conversation": "6433b454-b859-47a4-95c3-ea54bfae5445",
+    "completion_ms": 3100.2232579999145,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "b3db4f96"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2719324165436
+      },
+      {
+        "requestNs": 2718415668478
+      },
+      {
+        "bufferStartNs": 2719325392403
+      },
+      {
+        "releaseNs": 2720507560202
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 234,
+          "output": 112,
+          "cached": 128,
+          "total": 346,
+          "uncached": 106
+        }
+      },
+      {
+        "providerNs": 3054913799
+      }
+    ],
+    "ledger": {
+      "id": "3ef98f11-544c-43f8-9c3b-06f491e68fea",
+      "user_id": 4,
+      "conversation_id": "6433b454-b859-47a4-95c3-ea54bfae5445",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 234,
+      "cached_tokens": 128,
+      "output_tokens": 112,
+      "estimated_usd": "0.000589072",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-11",
+    "arm": "C",
+    "actor": 4,
+    "question": "ប្រៀបធៀបចង្កៀងគាបតុ និងចង្កៀងជើងទម្រសម្រាប់តុតូច។",
+    "lang": "km",
+    "client": "fbc041dd-dd16-4229-a558-5b1dde1c1bb6",
+    "status": "done",
+    "first_ms": 1706.7716309998104,
+    "answer": "ចង្កៀងគាបតុសន្សំកន្លែងលើតុតូច។ ចង្កៀងជើងទម្រត្រូវការកន្លែងជាន់ដាច់ដោយឡែក។",
+    "citations": [],
+    "spent_before": "0.003237080",
+    "utc": "2026-12-31T08:25:00.757340+00:00",
+    "conversation": "7f6205c7-ffde-46a6-8451-b6f1b8637632",
+    "completion_ms": 2419.224480000139,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "3bc4b5ee"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2722889236138
+      },
+      {
+        "requestNs": 2721725743848
+      },
+      {
+        "bufferStartNs": 2722890567355
+      },
+      {
+        "releaseNs": 2723397948468
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 224,
+          "output": 92,
+          "cached": 128,
+          "total": 316,
+          "uncached": 96
+        }
+      },
+      {
+        "providerNs": 2363454308
+      }
+    ],
+    "ledger": {
+      "id": "2a1309f5-edfe-437c-a2ca-22cb805dffc4",
+      "user_id": 4,
+      "conversation_id": "7f6205c7-ffde-46a6-8451-b6f1b8637632",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 224,
+      "cached_tokens": 128,
+      "output_tokens": 92,
+      "estimated_usd": "0.000496672",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-12",
+    "arm": "C",
+    "actor": 4,
+    "question": "Compare a folding umbrella and a long umbrella for bus travel.",
+    "lang": "en",
+    "client": "58ed176d-d4cd-479c-963e-6200cfbb21dc",
+    "status": "done",
+    "first_ms": 1082.7463209998314,
+    "answer": "A folding umbrella fits easily in a bag and leaves your hands free when boarding, but its smaller canopy offers less coverage in heavy rain. A long umbrella gives stronger, wider protection and can double as a walking aid, yet it is awkward to carry and drip-manage inside a crowded bus.",
+    "citations": [],
+    "spent_before": "0.003733752",
+    "utc": "2026-12-31T08:25:03.392656+00:00",
+    "conversation": "20852026-40ce-4501-9d87-02071cd47b1d",
+    "completion_ms": 1682.0848989996193,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "6c56af1a"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2724816224542
+      },
+      {
+        "requestNs": 2724361213865
+      },
+      {
+        "bufferStartNs": 2724816641161
+      },
+      {
+        "releaseNs": 2725411151384
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 130,
+          "output": 58,
+          "cached": 0,
+          "total": 188,
+          "uncached": 130
+        }
+      },
+      {
+        "providerNs": 1617771754
+      }
+    ],
+    "ledger": {
+      "id": "618d9c20-70fe-4a22-b971-4fb73a060614",
+      "user_id": 4,
+      "conversation_id": "20852026-40ce-4501-9d87-02071cd47b1d",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 130,
+      "cached_tokens": 0,
+      "output_tokens": 58,
+      "estimated_usd": "0.000401280",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-13",
+    "arm": "C",
+    "actor": 4,
+    "question": "Compare glass and plastic lunch boxes for school.",
+    "lang": "en",
+    "client": "978b4a9a-3773-46e1-bdb3-4ae9de21a44a",
+    "status": "done",
+    "first_ms": 1499.9473660000149,
+    "answer": "Glass lunch boxes are heavier and can break if dropped, but they resist stains and odors better over time. Plastic ones are lighter and less likely to shatter, making them easier for younger kids to carry and handle.",
+    "citations": [],
+    "spent_before": "0.004135032",
+    "utc": "2026-12-31T08:25:05.292950+00:00",
+    "conversation": "3b253d7e-6295-49a1-a2a3-998dfb2ec757",
+    "completion_ms": 1901.8991530001585,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "15be217e"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2727254280962
+      },
+      {
+        "requestNs": 2726261543234
+      },
+      {
+        "bufferStartNs": 2727254647344
+      },
+      {
+        "releaseNs": 2727724670532
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 127,
+          "output": 43,
+          "cached": 0,
+          "total": 170,
+          "uncached": 127
+        }
+      },
+      {
+        "providerNs": 1829222638
+      }
+    ],
+    "ledger": {
+      "id": "87f9c62b-24e1-4230-8ed7-da945619104e",
+      "user_id": 4,
+      "conversation_id": "3b253d7e-6295-49a1-a2a3-998dfb2ec757",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 127,
+      "cached_tokens": 0,
+      "output_tokens": 43,
+      "estimated_usd": "0.000337920",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-14",
+    "arm": "C",
+    "actor": 4,
+    "question": "Compare a clip-on lamp and a freestanding desk lamp for a small desk.",
+    "lang": "en",
+    "client": "1a06170a-1f01-42bf-8b18-9a330af31104",
+    "status": "done",
+    "first_ms": 1453.4749499998725,
+    "answer": "A clip-on lamp saves desk space and stays put on the edge, which suits very tight or cluttered desks. A freestanding desk lamp is easier to reposition and needs no clamping surface, so it works better if your desk has thick, curved, or fragile edges.",
+    "citations": [],
+    "spent_before": "0.004472952",
+    "utc": "2026-12-31T08:25:07.410822+00:00",
+    "conversation": "9c08bb4b-0f15-43bf-8a5a-cd0d4e4356a3",
+    "completion_ms": 1945.9219420000409,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "5ced63cf"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 500
+        }
+      },
+      {
+        "firstContentNs": 2729332516597
+      },
+      {
+        "requestNs": 2728378189772
+      },
+      {
+        "bufferStartNs": 2729333546319
+      },
+      {
+        "releaseNs": 2729804811090
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 135,
+          "output": 55,
+          "cached": 0,
+          "total": 190,
+          "uncached": 135
+        }
+      },
+      {
+        "providerNs": 1895632164
+      }
+    ],
+    "ledger": {
+      "id": "88d64799-583e-4890-8ad8-6e24251c64a3",
+      "user_id": 4,
+      "conversation_id": "9c08bb4b-0f15-43bf-8a5a-cd0d4e4356a3",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 135,
+      "cached_tokens": 0,
+      "output_tokens": 55,
+      "estimated_usd": "0.000396000",
+      "reserved_usd": "0.012793440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-15",
+    "arm": "C",
+    "actor": 4,
+    "question": "What does adjustable mean?",
+    "lang": "en",
+    "client": "bacb658d-bd4b-4158-a3f8-554198c2c1a2",
+    "status": "done",
+    "first_ms": 1562.2895830001653,
+    "answer": "\"Adjustable\" means something can be changed or altered to fit different sizes, positions, or needs.",
+    "citations": [],
+    "spent_before": "0.004868952",
+    "utc": "2026-12-31T08:25:09.570712+00:00",
+    "conversation": "09b0f8eb-6385-4896-935f-f5c0ce90ae46",
+    "completion_ms": 1582.4433950001549,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "68f0a22e"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2731687683766
+      },
+      {
+        "requestNs": 2730537513867
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "bufferStartNs": 2731688858227
+      },
+      {
+        "releaseNs": 2732065181398
+      },
+      {
+        "usage": {
+          "input": 106,
+          "output": 21,
+          "cached": 0,
+          "total": 127,
+          "uncached": 106
+        }
+      },
+      {
+        "providerNs": 1529253601
+      }
+    ],
+    "ledger": {
+      "id": "0e18032e-f297-43ef-b7e7-18c68cfad4b7",
+      "user_id": 4,
+      "conversation_id": "09b0f8eb-6385-4896-935f-f5c0ce90ae46",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 106,
+      "cached_tokens": 0,
+      "output_tokens": 21,
+      "estimated_usd": "0.000223080",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  },
+  {
+    "id": "D331-16",
+    "arm": "C",
+    "actor": 4,
+    "question": "What does detachable mean?",
+    "lang": "en",
+    "client": "cf283b5d-4255-42b4-bb4c-1965718996ed",
+    "status": "done",
+    "first_ms": 1341.3573440002438,
+    "answer": "\"Detachable\" means that a part or component can be separated or removed from the main device or item.",
+    "citations": [],
+    "spent_before": "0.005092032",
+    "utc": "2026-12-31T08:25:11.367238+00:00",
+    "conversation": "b54f6588-9202-449f-86db-cf87df42dc44",
+    "completion_ms": 1355.230586000289,
+    "trace": [
+      {
+        "route": "chat"
+      },
+      {
+        "messageCount": 2
+      },
+      {
+        "userHashes": [
+          "221c4d32"
+        ]
+      },
+      {
+        "provider": {
+          "model": "deepseek-v4-pro",
+          "cap": 200
+        }
+      },
+      {
+        "firstContentNs": 2733224343517
+      },
+      {
+        "requestNs": 2732331822742
+      },
+      {
+        "bufferStartNs": 2733225403611
+      },
+      {
+        "releaseNs": 2733645596120
+      },
+      {
+        "finish": "stop"
+      },
+      {
+        "usage": {
+          "input": 107,
+          "output": 22,
+          "cached": 0,
+          "total": 129,
+          "uncached": 107
+        }
+      },
+      {
+        "providerNs": 1315072250
+      }
+    ],
+    "ledger": {
+      "id": "e483b72d-0456-4eb5-a5f8-c29f99ee01b8",
+      "user_id": 4,
+      "conversation_id": "b54f6588-9202-449f-86db-cf87df42dc44",
+      "model": "deepseek-v4-pro",
+      "route": "DEFAULT",
+      "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+      "input_tokens": 107,
+      "cached_tokens": 0,
+      "output_tokens": 22,
+      "estimated_usd": "0.000228360",
+      "reserved_usd": "0.011605440",
+      "status": "SUCCESS",
+      "error_code": null,
+      "settled": true
+    }
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "id": "M514-009",
+  "arm": "A",
+  "actor": 2,
+  "question": "Thanks.",
+  "lang": "en",
+  "client": "fb620980-0dec-4a9a-8688-0b0503be8a49",
+  "status": "done",
+  "first_ms": 5133.70246400018,
+  "answer": "You’re welcome! If you need help finding a laptop, comparing products, or anything else shopping-related, just let me know. For laptops, if you’re not sure where to start, it helps to set a budget first.",
+  "citations": [],
+  "spent_before": "0.001340856",
+  "utc": "2026-12-30T16:01:25.844939+00:00",
+  "conversation": "4ddbe92b-60d6-4175-98d0-049016bfd66a",
+  "completion_ms": 5984.109341000021,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "128dfa65"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 48,
+        "input": 86,
+        "uncached": 86,
+        "total": 134,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 5932346075
+    }
+  ],
+  "ledger": {
+    "id": "a12cedfd-d077-4023-8374-3e7427148f98",
+    "user_id": 2,
+    "conversation_id": "4ddbe92b-60d6-4175-98d0-049016bfd66a",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 86,
+    "cached_tokens": 0,
+    "output_tokens": 48,
+    "estimated_usd": "0.000303600",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

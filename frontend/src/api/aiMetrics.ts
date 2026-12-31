@@ -29,6 +29,7 @@ export interface AiReport {
   cohorts: UsageSummary[]
   days: { date: string; spend: number; unknown: number }[]
   cache: { referenceHits: number; referenceMisses: number; vectorHits: number; vectorMisses: number }
+  providerCache?: { hits: number; misses: number; unknown: number }
   thresholds: { budgetPercent: number; failurePercent: number; providerP95Ms: number }
 }
 

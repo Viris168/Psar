@@ -1,0 +1,258 @@
+{
+  "id": "KM10",
+  "lang": "km",
+  "question": "ដើម្បីទាមទារការធានា FN865 តើបង្កាន់ដៃបង់ប្រាក់តាមកាតគ្រប់គ្រាន់ទេ ឬត្រូវមានឯកសារអ្វី?",
+  "arm": "C",
+  "conversation": "517c77b4-4550-4daf-bb16-1240b5c8d1d1",
+  "client": "c2f75ad0-24b7-4788-929b-b046920f60f2",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] To file a FernNote Plus FN865 warranty claim, present the original sales invoice. A card slip alone is insufficient.",
+  "citations": [
+    {
+      "documentId": "29e764da-c003-4320-a1fe-2249fa86bec2",
+      "chunkIndex": 1,
+      "title": "plus.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 839.18,
+  "spent_or_reserved_before": "0.001481304",
+  "utc": "2026-12-30T09:12:45.236927+00:00",
+  "http": 200,
+  "completion_ms": 871.85,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "ដើម្បីទាមទារការធានា FN865 តើបង្កាន់ដៃបង់ប្រាក់តាមកាតគ្រប់គ្រាន់ទេ ឬត្រូវមានឯកសារអ្វី?"
+    },
+    {
+      "referenceNs": 705262
+    },
+    {
+      "embedNs": 119719956
+    },
+    {
+      "sqlNs": 8958729
+    },
+    {
+      "candidates": [
+        [
+          "plus.pdf#1",
+          true,
+          0.44254443923930964
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.5093074907408001
+        ],
+        [
+          "plus.pdf#3",
+          true,
+          0.4710761678125168
+        ],
+        [
+          "dew.pdf#3",
+          true,
+          0.27545922477180274
+        ],
+        [
+          "cloud.pdf#3",
+          true,
+          0.21170789983233584
+        ],
+        [
+          "mini.pdf#1",
+          true,
+          0.33112813029077537
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.3276926459258541
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.22725559634932146
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.21847926919226235
+        ],
+        [
+          "palm.pdf#3",
+          true,
+          0.2533553846729759
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.5093074907408001
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.4710761678125168
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.44254443923930964
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.33112813029077537
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.3276926459258541
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.2914979146559413
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.2830223098119331
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.27752134702912434
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.27545922477180274
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.2632668535928139
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.2533553846729759
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.2504748925991396
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.22725559634932146
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.21847926919226235
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.21170789983233584
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.19805617882160953
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.19286874298918844
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "plus.pdf#1",
+        "plus.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "plus.pdf#1",
+        "plus.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 496299
+    },
+    {
+      "ranked": [
+        "plus.pdf#1",
+        "plus.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "plus.pdf#1",
+        "plus.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 158.740111,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 283,
+        "uncached": 154,
+        "input": 282,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 592931626
+    },
+    {
+      "selectionNs": 643448427
+    },
+    {
+      "selected": [
+        "plus.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "8fa668c5-e7b8-4e77-b1ab-053a8c20fd38",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 282,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000212872,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

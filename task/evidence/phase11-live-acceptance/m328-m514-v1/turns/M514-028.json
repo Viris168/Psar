@@ -1,0 +1,66 @@
+{
+  "id": "M514-028",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ backorder មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "7e59daab-0f53-4d8c-b2b5-a74d302454fc",
+  "status": "done",
+  "first_ms": 7724.422919999597,
+  "answer": "Backorder គឺការបញ្ជាទិញទំនិញដែលមិនទាន់មាននៅក្នុងស្តុក ហើយត្រូវរង់ចាំឲ្យអ្នកផ្គត់ផ្គង់បំពេញនៅពេលក្រោយ។",
+  "citations": [],
+  "spent_before": "0.008982688",
+  "utc": "2026-12-30T16:02:57.324507+00:00",
+  "conversation": "2cd0481d-a4d6-458e-a8b5-9559e4e4396d",
+  "completion_ms": 7738.919731999886,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "f9c82f51"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 251,
+        "uncached": 135,
+        "input": 135,
+        "output": 116,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 7690734226
+    }
+  ],
+  "ledger": {
+    "id": "3c7a0a92-0fce-47bc-a2f6-e2d566343cda",
+    "user_id": 4,
+    "conversation_id": "2cd0481d-a4d6-458e-a8b5-9559e4e4396d",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 135,
+    "cached_tokens": 0,
+    "output_tokens": 116,
+    "estimated_usd": "0.000637560",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

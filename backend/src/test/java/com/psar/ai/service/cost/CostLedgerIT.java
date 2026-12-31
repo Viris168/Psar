@@ -1,6 +1,7 @@
 package com.psar.ai.service.cost;
 
 import com.psar.ai.service.chat.ChatProvider;
+import com.psar.ai.service.chat.OutputBudget;
 import com.psar.ai.service.tool.Actor;
 import com.psar.common.exception.ApiException;
 import org.junit.jupiter.api.*;
@@ -77,6 +78,24 @@ class CostLedgerIT {
                 and reserved_tokens=0 and reserved_usd=0
             """, String.class)).containsExactlyInAnyOrder("BUDGET", "DISABLED");
         assertThat(run(limited(100, "0", "0", true), key, "policy", (m,d) -> {})).isTrue();
+    }
+
+    @Test void adaptiveReservationMatchesActualProviderCapAndLocalSpendStaysZero() {
+        var settings = new CostSettings(true, true, 95,0,0, BigDecimal.ZERO, BigDecimal.ZERO,
+                BigDecimal.ZERO, false, 0, "", RATE, RATE, true, true, 5, 7, 9, 1000);
+        var ledger = new CostLedger(CostLedgerTest.ai(), settings, db, new DataSourceTransactionManager(ds));
+        var selected = ledger.turn(key);
+        selected.wrap((m,d) -> assertThat(CostLedger.maxOutputTokens()).isEqualTo(5), OutputBudget.Kind.POLICY_SELECTOR)
+                .stream(List.of(new SystemMessage("select IDs"),new UserMessage("policy")), s -> {});
+        selected.finish(true);
+        assertThat(db.queryForObject("select reserved_tokens from ai_usage where route='DEFAULT'", Long.class)).isEqualTo(95L);
+        assertThat(db.queryForObject("select reserved_usd from ai_usage where route='DEFAULT'", BigDecimal.class))
+                .isEqualByComparingTo("0.000095");
+        assertThatThrownBy(() -> ledger.turn(key).wrap((m,d) -> fail("larger request must be blocked"), OutputBudget.Kind.SIMPLE)
+                .stream(List.of(), s -> {})).isInstanceOf(ApiException.class);
+        ledger.turn(key).finish(true);
+        assertThat(db.queryForObject("select count(*) from ai_usage where route='LOCAL' and settled and estimated_usd=0 and input_tokens=0 and output_tokens=0", Integer.class)).isOne();
+        assertThat(CostLedger.maxOutputTokens()).isNull();
     }
 
     @Test void userAndConversationSpending_enforceIndependentLimits() {

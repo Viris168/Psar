@@ -1,5 +1,6 @@
 """Export synthetic benchmark evidence to a new directory. Never read application logs or secrets."""
 import csv
+from phase11_usage import estimate
 import json
 import math
 import sys
@@ -77,7 +78,7 @@ for name, prefix, file in [('fresh','fresh','live-fresh'),('original','policy','
             required_coverage=int(needed<=cited) if needed else None,
             exception_coverage=int(q['file']+'#2' in verified) if 2 in q['pages'] else None,
             answer_correct=int(ok and not failure) if needed else None,content_screen=int(ok) if needed else None,abstention_correct=int(abstain) if not needed else None,
-            calls=m.get('calls',0),input=m.get('input'),output=m.get('output'),total=m.get('total'),
+            model=m.get('providerModel'),cached=m.get('cached'),calls=m.get('calls',0),input=m.get('input'),output=m.get('output'),total=m.get('total'),
             ms=r.get('ms'),failure=failure,signature=r.get('signature')))
     save(file+'-results.csv',answers)
     for lang in ['en','km','mixed']:
@@ -89,19 +90,19 @@ for name, prefix, file in [('fresh','fresh','live-fresh'),('original','policy','
                 correct=sum(a['answer_correct'] or 0 for a in s),full_content=sum(a['content_screen'] or 0 for a in s),covered=sum(a['required_coverage'] or 0 for a in s),
                 unsupported=sum(not a['required'] for a in s),abstained=sum(a['abstention_correct'] or 0 for a in s),
                 failures=sum(a['path'].endswith('failure') for a in s)))
-    for path in ['extractive','gemini','no-evidence']:
+    for path in ['extractive','deepseek','gemini','no-evidence']:
         s=[r for r in rows if r.get('path')==path]
         stats(name,'live',path,'answer',[r['ms'] for r in s])
-        stats(name,'live',path,'provider',[r['metrics']['geminiUs']/1000 for r in s if 'geminiUs' in r['metrics']])
+        stats(name,'live',path,'provider',[v/1000 for r in s if (v:=r['metrics'].get('providerUs',r['metrics'].get('geminiUs'))) is not None])
     if rows:
         calls=[a for a in answers if a['calls']]
         completed=sum('result' in r for r in rows)
         known=[a for a in calls if a['input'] is not None and a['output'] is not None]
         inp=sum(a['input'] for a in known)
         output=sum(a['output'] for a in known)
-        usd=(inp*.30+output*2.50)/1e6
+        usd=sum(estimate(a['model'], a['input'], a['cached'], a['output']) for a in known)
         cost.append(dict(dataset=name,completed=completed,calls=len(calls),usage_available=len(known),
-            local=sum(a['path']=='extractive' for a in answers),input=inp,output=output,cached=None,thinking=None,
+            local=sum(a['path']=='extractive' for a in answers),input=inp,output=output,cached=sum(a['cached'] for a in known) if all(a['cached'] is not None for a in known) else None,thinking=None,
             known_usd=usd,**{'per_'+str(n):round(n*usd/completed,6) if completed and len(calls)==len(known) else None
                             for n in [1000,10000,100000]}))
     for mode in 'ABCD':

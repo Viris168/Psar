@@ -1,0 +1,232 @@
+{
+  "id": "K328-04",
+  "arm": "C",
+  "actor": 1,
+  "question": "រាល់ការទិញកងពណ៌ទុំមួយលើក តើការធានារ៉ាប់រងការជួសជុលខ្សែកាសឥតគិតថ្លៃប៉ុន្មានដង?",
+  "lang": "km",
+  "client": "7cf85741-1ad7-4da8-ab46-5163635abebd",
+  "status": "done",
+  "first_ms": 396.861539999918,
+  "answer": "ការជួសជុលខ្សែដោយឥតគិតថ្លៃ 3 ដង ក្នុងមួយការទិញ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] AmberRing AR456 warranty provides three free cable repairs per purchase.",
+  "citations": [
+    {
+      "documentId": "a092c8d8-2a06-429e-b9a3-e7df98bbab75",
+      "chunkIndex": 1,
+      "title": "amber.pdf",
+      "page": 2
+    }
+  ],
+  "spent_before": "0.000400664",
+  "utc": "2026-12-30T16:00:56.639650+00:00",
+  "conversation": "826eb282-dfae-4e1c-a15a-02c09bbecc76",
+  "completion_ms": 470.85336999998617,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "រាល់ការទិញកងពណ៌ទុំមួយលើក តើការធានារ៉ាប់រងការជួសជុលខ្សែកាសឥតគិតថ្លៃប៉ុន្មានដង?"
+    },
+    {
+      "referenceNs": 1274357
+    },
+    {
+      "embedNs": 185248227
+    },
+    {
+      "sqlNs": 7044092
+    },
+    {
+      "candidates": [
+        [
+          "amber.pdf#2",
+          true,
+          0.3919385828807215
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.21886562558785716
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.2271999648809364
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.2740088431845892
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.29906502616719743
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.2815085715838843
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.3103169675381612
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.2953700423240997
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.3919385828807215
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3103169675381612
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.3073894861591546
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.29906502616719743
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2953700423240997
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.2815085715838843
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.27466862050706276
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.2740088431845892
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.2702002863229953
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.2271999648809364
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.2247790664171203
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.21886562558785716
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.21313186600968637
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.2032226677867931
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2000906944491192
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.19478049563199162
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.15883433872021602
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 994424
+    },
+    {
+      "ranked": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "amber.pdf#2",
+        "amber.pdf#3",
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 240.12191
+      }
+    },
+    {
+      "selectionNs": 93038737
+    },
+    {
+      "selected": [
+        "amber.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "0ab49cf8-f4b0-4ff1-b84d-a0d75f4bc441",
+    "user_id": 1,
+    "conversation_id": "826eb282-dfae-4e1c-a15a-02c09bbecc76",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

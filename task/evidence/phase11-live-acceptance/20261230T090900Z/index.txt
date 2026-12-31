@@ -1,0 +1,19 @@
+d9b95a76-5996-431a-97f5-879594e07422|1|CUSTOMER|FN865|DELIVERED|2026-12-21 07:30:00+00
+cloud.pdf|18f26e80-89a1-439e-aa94-3cc22d17dcc7|PUBLIC|0|1|768|CloudWell CW358 exchanges require the original filter and tank.
+cloud.pdf|18f26e80-89a1-439e-aa94-3cc22d17dcc7|PUBLIC|1|2|768|CloudWell CW358 refunds are issued as store credit within eight business days of approval.
+cloud.pdf|18f26e80-89a1-439e-aa94-3cc22d17dcc7|PUBLIC|2|3|768|CloudWell CW358 warranty coverage lasts 15 months from purchase.
+dew.pdf|09b166bc-f8ad-4fcb-b357-685bce045255|PUBLIC|0|1|768|Submit DewClick DC492 return requests within 21 days from receipt.
+dew.pdf|09b166bc-f8ad-4fcb-b357-685bce045255|PUBLIC|1|2|768|For a DewClick DC492 return, include the USB receiver. Painted keycaps invalidate a return.
+dew.pdf|09b166bc-f8ad-4fcb-b357-685bce045255|PUBLIC|2|3|768|DewClick DC492 warranty repairs are handled at the south desk on Fridays.
+glow.pdf|a408765a-f4fd-4c42-b586-1285f33d9a9f|PUBLIC|0|1|768|GlowLeaf GL751 warranty covers the switch and the base.
+glow.pdf|a408765a-f4fd-4c42-b586-1285f33d9a9f|PUBLIC|1|2|768|The GlowLeaf GL751 warranty excludes shades and modified plugs.
+glow.pdf|a408765a-f4fd-4c42-b586-1285f33d9a9f|PUBLIC|2|3|768|For GlowLeaf GL751 returns, present a printed receipt. A photo is insufficient.
+mini.pdf|9010d24f-94ff-4eb5-8abd-3b07df3ee20d|PUBLIC|0|1|768|FernNote Mini FN241 return requests must be submitted within 14 days from receipt.
+mini.pdf|9010d24f-94ff-4eb5-8abd-3b07df3ee20d|PUBLIC|1|2|768|For a FernNote Mini FN241 return, include the power adapter. A painted casing disqualifies the return.
+palm.pdf|c35446f4-c67d-4d2f-af4e-09c14da3f297|PUBLIC|0|1|768|PalmLoop PL326 refunds are sent to the original debit card within four business days of approval.
+palm.pdf|c35446f4-c67d-4d2f-af4e-09c14da3f297|PUBLIC|1|2|768|For a PalmLoop PL326 exchange, bring both ear pads. A snapped frame rules out an exchange.
+palm.pdf|c35446f4-c67d-4d2f-af4e-09c14da3f297|PUBLIC|2|3|768|The PalmLoop PL326 warranty provides two free cable repairs per purchase.
+plus.pdf|29e764da-c003-4320-a1fe-2249fa86bec2|PUBLIC|0|1|768|FernNote Plus FN865 warranty lasts 20 months from purchase. It covers speaker faults but excludes cracked screens.
+plus.pdf|29e764da-c003-4320-a1fe-2249fa86bec2|PUBLIC|1|2|768|To file a FernNote Plus FN865 warranty claim, present the original sales invoice. A card slip alone is insufficient.
+plus.pdf|29e764da-c003-4320-a1fe-2249fa86bec2|PUBLIC|2|3|768|FernNote Plus FN865 returns are allowed within 18 days from receipt, except units with a replaced battery.
+staff.pdf|6753c95f-fc51-4f56-9732-e8d93a2b5a56|INTERNAL|0|1|768|Internal refund override code QUARTZ-826 for FN865 and PL326 requires a copper seal.

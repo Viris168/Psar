@@ -1,0 +1,66 @@
+{
+  "id": "M514-036",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើភាពឆបគ្នា មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "b4e6615c-e625-41a3-a913-6049018b8bb2",
+  "status": "done",
+  "first_ms": 7894.77468899986,
+  "answer": "ភាពឆបគ្នា មានន័យថាសមត្ថភាពរបស់ផលិតផល ឬប្រព័ន្ធពីរ ឬច្រើនក្នុងការដំណើរការជាមួយគ្នាដោយគ្មានបញ្ហា។",
+  "citations": [],
+  "spent_before": "0.015197600",
+  "utc": "2026-12-30T16:04:04.676547+00:00",
+  "conversation": "96616bd4-6966-4679-8d32-d3edb6fd6f86",
+  "completion_ms": 7911.9398369998635,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "5503d79b"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 257,
+        "uncached": 11,
+        "input": 139,
+        "output": 118,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 7864888315
+    }
+  ],
+  "ledger": {
+    "id": "157ab6eb-1326-41f9-af58-dd2dd1119ef9",
+    "user_id": 4,
+    "conversation_id": "96616bd4-6966-4679-8d32-d3edb6fd6f86",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 139,
+    "cached_tokens": 128,
+    "output_tokens": 118,
+    "estimated_usd": "0.000487432",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

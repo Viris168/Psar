@@ -1,0 +1,6 @@
+FULL_RULE true
+RULE false
+CONDITION true
+REQUIREMENT true
+EXCLUSION true
+requestedFacets false

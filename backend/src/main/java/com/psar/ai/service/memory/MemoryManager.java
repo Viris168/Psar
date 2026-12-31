@@ -86,7 +86,10 @@ public class MemoryManager {
     }
 
     String instructions(Turn t) {
-        return SessionState.laptop(t.input().text()) ? workflow.instruction() : "";
+        // The reviewed workflow is already conditional on a laptop search. Keep that
+        // conditional rule stable for the whole conversation rather than changing the
+        // system prefix when a user follows up with a budget or switches topics.
+        return workflow.instruction();
     }
 
     private SessionState session(Turn t, long revision) {

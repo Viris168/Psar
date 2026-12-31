@@ -1,0 +1,66 @@
+{
+  "id": "D329-06",
+  "arm": "A",
+  "actor": 2,
+  "question": "Compare a trackball and a standard mouse for a small desk.",
+  "lang": "en",
+  "client": "bc49d341-0e0b-4cba-a4df-ce0c9301b250",
+  "status": "done",
+  "first_ms": 2054.3528410000818,
+  "answer": "A trackball stays in one spot and needs no room to move, while a standard mouse requires clear space to glide. A trackball fits very tight setups or cramped arm movement, and a standard mouse suits users who prefer faster, more familiar cursor control.",
+  "citations": [],
+  "spent_before": "0.002320560",
+  "utc": "2026-12-31T08:04:02.038082+00:00",
+  "conversation": "638acf0c-b361-494f-9694-01d248d15fd3",
+  "completion_ms": 3072.010572999943,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "b86ae7e0"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 1024
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 51,
+        "cached": 0,
+        "total": 182,
+        "uncached": 131,
+        "input": 131
+      }
+    },
+    {
+      "providerNs": 2798039603
+    }
+  ],
+  "ledger": {
+    "id": "f3745aa9-6ca2-4a6d-b054-e9e608f68d92",
+    "user_id": 2,
+    "conversation_id": "638acf0c-b361-494f-9694-01d248d15fd3",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 131,
+    "cached_tokens": 0,
+    "output_tokens": 51,
+    "estimated_usd": "0.000374880",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

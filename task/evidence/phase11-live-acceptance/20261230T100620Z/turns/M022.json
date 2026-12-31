@@ -1,0 +1,57 @@
+{
+  "id": "M022",
+  "lang": "km",
+  "question": "តើពាក្យ refurbished មានន័យដូចម្តេច?",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 22,
+  "arm": "B",
+  "conversation": "d5e4d950-dd35-47b2-917b-37ead566b7cc",
+  "client": "629137b1-f18a-495a-9853-8f355d402a22",
+  "status": "AI_RATE_LIMITED",
+  "answer": "ពាក្យ **refurbished** មានន័យថា **ទំនិញដែលបានកែច្នៃ/ជួសជុលឡើងវិញ** ឲ្យមានគុណភាពដូចថ្មី ឬជិតដូចថ្មី។  \nជាធម្មតា គេប្រើពាក្យនេះចំពោះគ្រឿងអេឡិចត",
+  "citations": [],
+  "first_ms": 948.3,
+  "spent_or_reserved_before": "0.006620240",
+  "utc": "2026-12-30T10:10:02.990225+00:00",
+  "http": 200,
+  "completion_ms": 3456.15,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "reservation": 0.01160544
+    },
+    {
+      "userHashes": [
+        "a8931b75"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 200,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "providerNs": 3406825876
+    }
+  ],
+  "ledger": {
+    "id": "7e2a975b-9768-4701-a2e4-c782ab127c4f",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": null,
+    "cached_tokens": null,
+    "output_tokens": null,
+    "estimated_usd": null,
+    "reserved_usd": 0.01160544,
+    "status": "FAILED",
+    "error_code": "OTHER",
+    "settled": false
+  }
+}

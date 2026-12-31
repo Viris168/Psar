@@ -1,0 +1,255 @@
+{
+  "id": "EN10",
+  "lang": "en",
+  "question": "Is a photo enough for a GL751 return, or what proof is required?",
+  "arm": "C",
+  "conversation": "bafb296f-1216-4bf6-85eb-746bab314a0d",
+  "client": "a2235df5-b3c3-4e98-980d-6662ac6701c6",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] For GlowLeaf GL751 returns, present a printed receipt. A photo is insufficient.",
+  "citations": [
+    {
+      "documentId": "a408765a-f4fd-4c42-b586-1285f33d9a9f",
+      "chunkIndex": 2,
+      "title": "glow.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 1233.72,
+  "spent_or_reserved_before": "0.000707344",
+  "utc": "2026-12-30T09:12:34.012556+00:00",
+  "http": 200,
+  "completion_ms": 1248.88,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "Is a photo enough for a GL751 return, or what proof is required?"
+    },
+    {
+      "referenceNs": 735029
+    },
+    {
+      "embedNs": 119414689
+    },
+    {
+      "sqlNs": 6053888
+    },
+    {
+      "candidates": [
+        [
+          "glow.pdf#3",
+          true,
+          0.767431360346433
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.470105108035233
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.46367041359234196
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.3826207938358437
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.44476899175459805
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.40824404905771994
+        ],
+        [
+          "plus.pdf#3",
+          true,
+          0.3502365350723291
+        ],
+        [
+          "palm.pdf#2",
+          true,
+          0.3266087357065257
+        ],
+        [
+          "dew.pdf#1",
+          true,
+          0.4020730134118182
+        ],
+        [
+          "mini.pdf#1",
+          true,
+          0.38263720091886766
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.767431360346433
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.470105108035233
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.46367041359234196
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.44476899175459805
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.40824404905771994
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.4020730134118182
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.38263720091886766
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.3826207938358437
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.3502365350723291
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.3266087357065257
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.2790649450103966
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.2776335842509361
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.2623354352912608
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.2604927873905216
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.24494411811399208
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.2316418173953625
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.21668185592243372
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "glow.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "glow.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 609082
+    },
+    {
+      "ranked": [
+        "glow.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "glow.pdf#3",
+        "glow.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 146.968017,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 194,
+        "uncached": 65,
+        "input": 193,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 962141488
+    },
+    {
+      "selectionNs": 1064218690
+    },
+    {
+      "selected": [
+        "glow.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "950ee08e-b511-4a72-bb21-2bd81df7098c",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 193,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 9.5392e-05,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

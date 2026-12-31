@@ -18,6 +18,7 @@ const report: AiReport = {
   today: sample, routes: [sample], models: [{ ...sample, name: 'model-a' }],
   cohorts: [{ ...sample, name: 'CONTROL' }], days: [{ date: '2026-12-29', spend: 0.000519, unknown: 1 }],
   cache: { referenceHits: 3, referenceMisses: 1, vectorHits: 0, vectorMisses: 0 },
+  providerCache: { hits: 2, misses: 3, unknown: 4 },
   thresholds: { budgetPercent: 80, failurePercent: 5, providerP95Ms: 3000 },
 }
 
@@ -48,6 +49,8 @@ it('renders admin costs, cache counters, warnings and experiment groups with Khm
   expect(get).toHaveBeenCalledWith('/admin/ai/metrics')
   expect(screen.getByText('$0.000519')).toBeVisible()
   expect(screen.getByText('75.0%')).toBeVisible()
+  expect(screen.getByText('40.0%')).toBeVisible()
+  expect(screen.getByText('2 hits · 3 misses · 4 unknown')).toBeVisible()
   expect(screen.getByRole('alert')).toHaveTextContent('3000 ms')
   expect(screen.getByRole('alert')).toHaveTextContent('80%')
   expect(screen.getByRole('alert')).toHaveTextContent('5%')

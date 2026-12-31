@@ -1,0 +1,55 @@
+{
+  "id": "MT04",
+  "lang": "en",
+  "question": "How much of that budget would the cheaper one leave me?",
+  "arm": "C",
+  "conversation": "0b822ff1-5cf1-42af-b9b6-4bdd457afb45",
+  "client": "77c03ed2-e2cf-4acd-bfe0-1ada4428c16a",
+  "status": "done",
+  "answer": "I can’t calculate that because I don’t have access to PSAR’s current RiverKite laptop prices or inventory, so I can’t verify which model is the cheaper one or what it costs.\n\nIf you have a specific RiverKite model or price in mind, you can share it with me and I can help you compare it against your $900 budget.",
+  "citations": [],
+  "first_ms": 864.26,
+  "spent_or_reserved_before": "0.022841104",
+  "utc": "2026-12-30T05:24:51.371190+00:00",
+  "completion_ms": 2129.03,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 6
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 1000
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 1009,
+        "uncached": 932,
+        "input": 932,
+        "output": 77,
+        "cached": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "5a185f1c-c6de-44be-8a39-69f1ac754998",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 932,
+    "cached_tokens": 0,
+    "output_tokens": 77,
+    "estimated_usd": 0.00153516,
+    "reserved_usd": 0.01477344,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

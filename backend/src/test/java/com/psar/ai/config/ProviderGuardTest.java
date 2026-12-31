@@ -1,6 +1,7 @@
 package com.psar.ai.config;
 
 import com.google.genai.errors.ApiException;
+import com.psar.ai.service.chat.OutputBudget;
 import java.time.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -10,6 +11,21 @@ import static org.mockito.Mockito.*;
 
 class ProviderGuardTest {
     private final Clock clock=mock(Clock.class);
+
+    @Test void incompleteRepliesConsumeAttemptsWithoutOpeningTheOutageCircuit() {
+        when(clock.instant()).thenReturn(Instant.EPOCH);
+        var gate = new ProviderGuard(clock, 3);
+        var provider = gate.wrap((messages,emit) -> { throw new OutputBudget.Incomplete(); });
+        for (int n = 0; n < 3; n++)
+            assertThatThrownBy(() -> provider.stream(List.of(), s -> {}))
+                    .isInstanceOf(OutputBudget.Incomplete.class);
+        assertThat(gate.snapshot().blockedUntil()).isNull();
+        assertThat(gate.snapshot().throttled()).isZero();
+        assertThat(gate.snapshot().attempts()).isEqualTo(3);
+        assertThatThrownBy(() -> provider.stream(List.of(), s -> {}))
+                .hasMessage("Provider temporarily unavailable");
+        assertThat(gate.snapshot().rejected()).isOne();
+    }
 
     @Test void honorRetryDelayAndRecoverWithOneProbe() {
         when(clock.instant()).thenReturn(Instant.EPOCH);
