@@ -1,0 +1,78 @@
+{
+  "id": "D331-13",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare glass and plastic lunch boxes for school.",
+  "lang": "en",
+  "client": "978b4a9a-3773-46e1-bdb3-4ae9de21a44a",
+  "status": "done",
+  "first_ms": 1499.9473660000149,
+  "answer": "Glass lunch boxes are heavier and can break if dropped, but they resist stains and odors better over time. Plastic ones are lighter and less likely to shatter, making them easier for younger kids to carry and handle.",
+  "citations": [],
+  "spent_before": "0.004135032",
+  "utc": "2026-12-31T08:25:05.292950+00:00",
+  "conversation": "3b253d7e-6295-49a1-a2a3-998dfb2ec757",
+  "completion_ms": 1901.8991530001585,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "15be217e"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2727254280962
+    },
+    {
+      "requestNs": 2726261543234
+    },
+    {
+      "bufferStartNs": 2727254647344
+    },
+    {
+      "releaseNs": 2727724670532
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 127,
+        "output": 43,
+        "cached": 0,
+        "total": 170,
+        "uncached": 127
+      }
+    },
+    {
+      "providerNs": 1829222638
+    }
+  ],
+  "ledger": {
+    "id": "87f9c62b-24e1-4230-8ed7-da945619104e",
+    "user_id": 4,
+    "conversation_id": "3b253d7e-6295-49a1-a2a3-998dfb2ec757",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 127,
+    "cached_tokens": 0,
+    "output_tokens": 43,
+    "estimated_usd": "0.000337920",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "KM03",
+  "lang": "km",
+  "question": "ចង់ប្ដូរ BH623 តើត្រូវយកទ្រនាប់ត្រចៀកទាំងសងខាងមកដែរឬទេ?",
+  "arm": "A",
+  "conversation": "7cb4ca01-f9f3-4679-8d98-150ccc09858d",
+  "client": "669f487e-2bf3-447e-b2ad-bb68b5c6ae23",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] For a BambooHush BH623 exchange, bring both ear cushions. A torn headband disqualifies the exchange.",
+  "citations": [
+    {
+      "documentId": "b011dce2-f833-4c8e-bc07-eeb492c1bb70",
+      "chunkIndex": 1,
+      "title": "bamboo.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 1416.53,
+  "spent_or_reserved_before": "0.004491960",
+  "utc": "2026-12-30T05:23:50.381000+00:00",
+  "completion_ms": 1434.61,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "bamboo.pdf#2",
+        "bamboo.pdf#1",
+        "bamboo.pdf#3",
+        "mist.pdf#1"
+      ]
+    },
+    {
+      "vector": [
+        "bamboo.pdf#2",
+        "bamboo.pdf#1",
+        "bamboo.pdf#3",
+        "reed.pdf#3",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "bamboo.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "bamboo.pdf#2",
+        "bamboo.pdf#3",
+        "bamboo.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vm": 0,
+        "ms": 236.743872,
+        "rm": 0,
+        "vh": 0
+      }
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 270,
+        "cached": 256,
+        "output": 1,
+        "input": 269,
+        "uncached": 13
+      }
+    }
+  ],
+  "ledger": {
+    "id": "3a0aa112-537d-4389-a019-4fa015292adb",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 269,
+    "cached_tokens": 256,
+    "output_tokens": 1,
+    "estimated_usd": 3.2384e-05,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

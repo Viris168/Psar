@@ -1,0 +1,259 @@
+{
+  "id": "EN06",
+  "lang": "en",
+  "question": "My FN241 arrived on 2026-11-26. Is a return request on 2026-12-10 on time, and what restrictions apply?",
+  "arm": "C",
+  "conversation": "0dc37e3a-39a9-4850-9a81-89bceff3c259",
+  "client": "f96cae63-bfc5-4398-8175-b9274ef957c0",
+  "status": "done",
+  "answer": "Timing comparison: 14 days equals the stated limit of 14 days [1]. The request is on time under the stated inclusive limit. This compares timing only; verify the start event, exact cutoff and other cited conditions.\n\nPolicy excerpts\n\n[1] FernNote Mini FN241 return requests must be submitted within 14 days from receipt.\n\n[2] For a FernNote Mini FN241 return, include the power adapter. A painted casing disqualifies the return.",
+  "citations": [
+    {
+      "documentId": "9010d24f-94ff-4eb5-8abd-3b07df3ee20d",
+      "chunkIndex": 0,
+      "title": "mini.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "9010d24f-94ff-4eb5-8abd-3b07df3ee20d",
+      "chunkIndex": 1,
+      "title": "mini.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 161.71,
+  "spent_or_reserved_before": "0.000482240",
+  "utc": "2026-12-30T09:12:30.536744+00:00",
+  "http": 200,
+  "completion_ms": 187.42,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "My FN241 arrived on 2026-11-26. Is a return request on 2026-12-10 on time, and what restrictions apply?"
+    },
+    {
+      "referenceNs": 821776
+    },
+    {
+      "embedNs": 53191751
+    },
+    {
+      "sqlNs": 8103301
+    },
+    {
+      "candidates": [
+        [
+          "mini.pdf#2",
+          true,
+          0.5368939086072374
+        ],
+        [
+          "mini.pdf#1",
+          true,
+          0.6654735209691295
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.3728548288345337
+        ],
+        [
+          "plus.pdf#3",
+          true,
+          0.6024287702100747
+        ],
+        [
+          "glow.pdf#3",
+          true,
+          0.4397705865179824
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.4343962566863919
+        ],
+        [
+          "dew.pdf#1",
+          true,
+          0.5528175171831269
+        ],
+        [
+          "dew.pdf#3",
+          true,
+          0.3169247130245335
+        ],
+        [
+          "cloud.pdf#1",
+          true,
+          0.2239937844291311
+        ],
+        [
+          "plus.pdf#1",
+          true,
+          0.40069274931250987
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.25378440388162615
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.2294793177892469
+        ],
+        [
+          "palm.pdf#2",
+          true,
+          0.3963958312260778
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.6654735209691295
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.6024287702100747
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.5528175171831269
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.5368939086072374
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.4397705865179824
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.4343962566863919
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.4267324717918035
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.40069274931250987
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.3963958312260778
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.3876418884885875
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.3728548288345337
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.3274116017643096
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.3169247130245335
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.2673902532327497
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.25378440388162615
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.2294793177892469
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.2239937844291311
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "mini.pdf#1",
+        "mini.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "mini.pdf#2",
+        "mini.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 767765
+    },
+    {
+      "ranked": [
+        "mini.pdf#2",
+        "mini.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "mini.pdf#2",
+        "mini.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 89.602159,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "selectionNs": 32360247
+    },
+    {
+      "selected": [
+        "mini.pdf#1",
+        "mini.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "2e45d56e-e6f4-4401-9b25-9f5355b51b8e",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

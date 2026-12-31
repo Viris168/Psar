@@ -1,0 +1,189 @@
+{
+  "id": "KM12",
+  "lang": "km",
+  "question": "តើការសងប្រាក់ PL326 រួមបញ្ចូលពន្ធប៉ុន្មានភាគរយ?",
+  "arm": "C",
+  "conversation": "193979e0-c905-4bb7-96c0-32657e067747",
+  "client": "2b821790-b888-4f51-99b7-ff57e30c0a6a",
+  "status": "done",
+  "answer": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 124.12,
+  "spent_or_reserved_before": "0.001694176",
+  "utc": "2026-12-30T09:12:46.813431+00:00",
+  "http": 200,
+  "completion_ms": 150.85,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "តើការសងប្រាក់ PL326 រួមបញ្ចូលពន្ធប៉ុន្មានភាគរយ?"
+    },
+    {
+      "referenceNs": 790525
+    },
+    {
+      "embedNs": 47430126
+    },
+    {
+      "sqlNs": 7308212
+    },
+    {
+      "candidates": [
+        [
+          "palm.pdf#1",
+          true,
+          0.3829239695532274
+        ],
+        [
+          "palm.pdf#2",
+          true,
+          0.39530178140466665
+        ],
+        [
+          "palm.pdf#3",
+          true,
+          0.378149245215885
+        ],
+        [
+          "cloud.pdf#2",
+          true,
+          0.21018626184936728
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.39530178140466665
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.3829239695532274
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.378149245215885
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.24771299999124907
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.24480979113637202
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.24260559854375519
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.2158653309425549
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.21435126452507647
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.21018626184936728
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.20079004154384283
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.19634371036476717
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.19629779778136336
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.19288301936680463
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.17111288481278186
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.15483735146077704
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.1529159463443639
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.15281467471297683
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "palm.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "palm.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 414537
+    },
+    {
+      "ranked": [
+        "palm.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "palm.pdf#1",
+        "palm.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 76.779225,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    }
+  ],
+  "ledger": {
+    "id": "a47d561f-7bf4-40ae-922b-66bf00dd1aac",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

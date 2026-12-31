@@ -1,0 +1,11 @@
+import com.psar.ai.service.chat.TurnBudget;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.File;
+class CheckLimits {
+ public static void main(String[] args)throws Exception{
+    for(String path:args){
+      var r=new ObjectMapper().readTree(new File(path));
+      System.out.println(path+" estimate="+TurnBudget.tokens(r.path("answer").asText())+" actual="+r.path("ledger").path("output_tokens"));
+    }
+ }
+}

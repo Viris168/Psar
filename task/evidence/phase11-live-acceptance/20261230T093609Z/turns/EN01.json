@@ -1,0 +1,240 @@
+{
+  "id": "EN01",
+  "lang": "en",
+  "question": "If my FM637 refund is approved, which account gets it and how soon?",
+  "arm": "C",
+  "conversation": "84329c05-2330-46a8-a056-8e14cc7db19d",
+  "client": "d341f321-b7e7-4831-acf5-0770b48c2964",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] FogMill FM637 refunds are sent to the original debit card within nine business days after approval.",
+  "citations": [
+    {
+      "documentId": "5b3311ac-fd46-4c68-b52a-fa283c282059",
+      "chunkIndex": 0,
+      "title": "fog.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1750.03,
+  "spent_or_reserved_before": "0",
+  "utc": "2026-12-30T09:38:21.333786+00:00",
+  "http": 200,
+  "completion_ms": 1784.52,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "If my FM637 refund is approved, which account gets it and how soon?"
+    },
+    {
+      "referenceNs": 11999055
+    },
+    {
+      "embedNs": 322738202
+    },
+    {
+      "sqlNs": 10970760
+    },
+    {
+      "candidates": [
+        [
+          "fog.pdf#1",
+          true,
+          0.7239673722875833
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.43030324090606076
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.20974312627917635
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.206409315726926
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.5090490286975529
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.22062697041744872
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.7239673722875833
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.5090490286975529
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.43030324090606076
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.3999718546775318
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.36787580038597834
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.36722777505916615
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.3090181995370276
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.25221824645996094
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.2387697145023262
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.22874588630971915
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.22239050269126892
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.22062697041744872
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.20974312627917635
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.20730260523526756
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.206409315726926
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.20133075718077298
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.19283384084701538
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 6724688
+    },
+    {
+      "ranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "fog.pdf#1",
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 431.130317
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 193,
+        "uncached": 64,
+        "input": 192,
+        "output": 1,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 1045539650
+    },
+    {
+      "selectionNs": 1146279587
+    },
+    {
+      "selected": [
+        "fog.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "fcb90a3c-8cc9-4f4d-8634-acd5f13174b8",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 192,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 9.4072e-05,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

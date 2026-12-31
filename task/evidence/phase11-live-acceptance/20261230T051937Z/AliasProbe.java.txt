@@ -1,0 +1,64 @@
+package com.psar.catalog.service;
+import com.psar.catalog.dto.response.PublicProductAlias;
+import com.psar.catalog.entity.*;
+import com.psar.catalog.repository.ProductRepository;
+import org.hibernate.cfg.Configuration;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Query;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
+public class AliasProbe {
+    public static void main(String[] args) throws Exception {
+        String url = System.getenv("PSAR_TEST_PG_URL");
+        org.flywaydb.core.Flyway.configure().dataSource(url,null,null).load().migrate();
+        var hql = ProductRepository.class.getMethod("findPublicAliases",Collection.class,Pageable.class)
+            .getAnnotation(Query.class).value();
+        var sql = new AtomicReference<String>();
+        try (var factory = new Configuration().addAnnotatedClass(Product.class).addAnnotatedClass(Category.class)
+            .setProperty("hibernate.connection.url",url)
+            .setStatementInspector(q -> {sql.set(q); return q;}).buildSessionFactory();
+            var session = factory.openSession()) {
+            var tx=session.beginTransaction();
+            session.createNativeMutationQuery("""
+                insert into categories (id,name,slug,parent_id,is_active) values
+                (101,'Visible','visible',null,true),(102,'Hidden','hidden',null,false),
+                (103,'Child','child',102,true),(104,'Visible child','visible-child',101,true)
+            """).executeUpdate();
+            session.createNativeMutationQuery("""
+                insert into products(sku,name,name_kh,slug,category_id,cost_price,sell_price,is_active)
+                select 'PK'||i,'Peacock Kite','ខ្លែងក្ងោក','kite-'||i,
+                    case when i=5 then 101 else 100+i end,1,2,i<>5 from generate_series(1,5) i
+            """).executeUpdate();
+            session.createNativeMutationQuery("""
+                insert into products(sku,name,name_kh,slug,category_id,cost_price,sell_price)
+                select 'NOISE'||i,'Noise '||i,'ទំនិញ'||i,'noise-'||i,101,1,2 from generate_series(1,50000) i
+            """).executeUpdate();
+            session.createNativeMutationQuery("analyze products").executeUpdate();
+            session.createNativeMutationQuery("analyze categories").executeUpdate();
+            for(String ask:List.of("Peacock Kite","តើខ្លែងក្ងោកមានធានាទេ","PK1 PK2 PK3 PK4 PK5")){
+                var phrases=PublicProductAliasService.phrases(ask);
+                var times=new ArrayList<Double>();
+                for(int i=0;i<11;i++){
+                    long start=System.nanoTime();
+                    var hits=session.createQuery(hql,PublicProductAlias.class).setParameterList("phrases",phrases)
+                        .setMaxResults(101).getResultList().stream().map(PublicProductAlias::sku).toList();
+                    if(!hits.equals(List.of("PK1","PK4"))) throw new AssertionError(hits);
+                    if(i>0) times.add((System.nanoTime()-start)/1e6);
+                }
+                times.sort(null);
+                System.out.printf("PROBE %s phrases=%d hits=PK1,PK4 ms=%s%n",ask,phrases.size(),times);
+                session.doWork(c->{
+                    try(var p=c.prepareStatement("explain (analyze,buffers) "+sql.get())){
+                        int index=1;
+                        for(int k=0;k<3;k++) for(var phrase:phrases) p.setString(index++,phrase);
+                        p.setInt(index,101);
+                        try(var rs=p.executeQuery()){
+                            while(rs.next()) System.out.println("PLAN "+rs.getString(1));
+                        }
+                    }
+                });
+            }
+            tx.rollback();
+        }
+    }
+}

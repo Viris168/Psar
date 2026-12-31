@@ -1,0 +1,78 @@
+{
+  "id": "D330-08",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបកាបូបស្ពាយ និងវ៉ាលីកង់សម្រាប់ការធ្វើដំណើរតាមរថភ្លើង។",
+  "lang": "km",
+  "client": "225ae9cf-1467-47e6-a5b8-5afde2a4d312",
+  "status": "done",
+  "first_ms": 3181.6831959999945,
+  "answer": "កាបូបស្ពាយងាយស្រួលយកតាមខ្លួន និងដាក់លើធ្នើរខាងលើកៅអីបានរហ័ស ស័ក្តិសមសម្រាប់ដំណើរខ្លី ឬកន្លែងដែលមានជណ្តើរច្រើន។ វ៉ាលីកង់ជួយកាត់បន្ថយកម្លាំងលី ហើយល្អសម្រាប់អីវ៉ាន់ធ្ងន់ឬច្រើន តែត្រូវការកន្លែងទុកធំជាងមុខកៅអី។",
+  "citations": [],
+  "spent_before": "0.002395800",
+  "utc": "2026-12-31T08:14:00.977030+00:00",
+  "conversation": "cd473074-8b45-49e7-aa96-078debf63da1",
+  "completion_ms": 5285.571021000123,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "5b425048"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2062911399754
+    },
+    {
+      "requestNs": 2061949730118
+    },
+    {
+      "bufferStartNs": 2062911776318
+    },
+    {
+      "releaseNs": 2065099115921
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 451,
+        "uncached": 67,
+        "input": 195,
+        "output": 256,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 5238922653
+    }
+  ],
+  "ledger": {
+    "id": "736de015-6fa5-4193-995d-1eda0be4ff69",
+    "user_id": 4,
+    "conversation_id": "cd473074-8b45-49e7-aa96-078debf63da1",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 195,
+    "cached_tokens": 128,
+    "output_tokens": 256,
+    "estimated_usd": "0.001107832",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

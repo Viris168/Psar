@@ -1,0 +1,133 @@
+[
+  {
+    "id": "D330-01",
+    "arm": "C",
+    "lang": "km",
+    "question": "ក្រោយអនុម័តការសងប្រាក់សម្រាប់ FM637 តើហាងសងប្រាក់តាមរបៀបណា ហើយក្នុងប៉ុន្មានថ្ងៃធ្វើការ?",
+    "cap": 0,
+    "page": "fog.pdf#1",
+    "candidates": [
+      "fog.pdf#1",
+      "fog.pdf#2"
+    ],
+    "review": "Original debit card within nine business days after approval."
+  },
+  {
+    "id": "D330-02",
+    "arm": "C",
+    "lang": "km",
+    "question": "តើខ្ញុំត្រូវយកអ្វីខ្លះទៅប្ដូរ SL253 ហើយក្នុងករណីណាហាងមិនទទួលប្ដូរ?",
+    "cap": 0,
+    "page": "lily.pdf#1",
+    "candidates": [
+      "lily.pdf#1",
+      "lily.pdf#2"
+    ],
+    "review": "Both charger and cloth required. Scratched glass excluded."
+  },
+  {
+    "id": "D330-03",
+    "arm": "C",
+    "lang": "km",
+    "question": "ពេលទាមទារការធានា SW925 តើហាងត្រូវការឯកសារអ្វី ហើយតើអាចប្រើតែច្បាប់ថតចម្លងបានទេ?",
+    "cap": 0,
+    "page": "pro.pdf#3",
+    "candidates": [
+      "pro.pdf#1",
+      "pro.pdf#2",
+      "pro.pdf#3"
+    ],
+    "review": "Original digital invoice required. A photocopy alone is insufficient."
+  },
+  {
+    "lang": "km",
+    "question": "តើពាក្យ backlit មានន័យដូចម្តេច?",
+    "cap": 200,
+    "id": "D330-04",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "តើពាក្យ foldable មានន័យដូចម្តេច?",
+    "cap": 200,
+    "id": "D330-05",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "តើពាក្យ rechargeable មានន័យដូចម្តេច?",
+    "cap": 200,
+    "id": "D330-06",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "តើពាក្យ water-resistant មានន័យដូចម្តេច?",
+    "cap": 200,
+    "id": "D330-07",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "ប្រៀបធៀបកាបូបស្ពាយ និងវ៉ាលីកង់សម្រាប់ការធ្វើដំណើរតាមរថភ្លើង។",
+    "cap": 500,
+    "id": "D330-08",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "ប្រៀបធៀបកណ្ដុរមានខ្សែ និងកណ្ដុរឥតខ្សែសម្រាប់ការិយាល័យ។",
+    "cap": 500,
+    "id": "D330-09",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "ប្រៀបធៀបដបទឹកកែវ និងដបទឹកដែកសម្រាប់យកទៅរៀន។",
+    "cap": 500,
+    "id": "D330-10",
+    "arm": "C"
+  },
+  {
+    "lang": "km",
+    "question": "ប្រៀបធៀបកង្ហារដាក់តុ និងកង្ហារឈរសម្រាប់បន្ទប់តូច។",
+    "cap": 500,
+    "id": "D330-11",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "Compare a backpack and a rolling suitcase for train travel.",
+    "cap": 500,
+    "id": "D330-12",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "Compare glass and steel water bottles for school.",
+    "cap": 500,
+    "id": "D330-13",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "Compare a desk fan and a pedestal fan for a small room.",
+    "cap": 500,
+    "id": "D330-14",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "What does backlit mean?",
+    "cap": 200,
+    "id": "D330-15",
+    "arm": "C"
+  },
+  {
+    "lang": "en",
+    "question": "What does foldable mean?",
+    "cap": 200,
+    "id": "D330-16",
+    "arm": "C"
+  }
+]

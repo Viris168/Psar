@@ -1,0 +1,78 @@
+{
+  "id": "D331-04",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ adjustable មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "77ac8d26-d907-457c-b0ec-6eef4f085a0b",
+  "status": "done",
+  "first_ms": 1805.1986979999128,
+  "answer": "អាចកែសម្រួលបានតាមតម្រូវការ។",
+  "citations": [],
+  "spent_before": "0E-9",
+  "utc": "2026-12-31T08:24:42.736002+00:00",
+  "conversation": "7330b016-1c08-49d9-90b9-e55a9ceed2b3",
+  "completion_ms": 1828.8602369998443,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "d3ab3943"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2705065534569
+    },
+    {
+      "requestNs": 2703751022883
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "bufferStartNs": 2705073093818
+    },
+    {
+      "releaseNs": 2705472729442
+    },
+    {
+      "usage": {
+        "input": 163,
+        "output": 29,
+        "cached": 0,
+        "total": 192,
+        "uncached": 163
+      }
+    },
+    {
+      "providerNs": 1728234670
+    }
+  ],
+  "ledger": {
+    "id": "2d9fcaea-a9f1-41bb-a8e7-6430ddef0458",
+    "user_id": 4,
+    "conversation_id": "7330b016-1c08-49d9-90b9-e55a9ceed2b3",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 163,
+    "cached_tokens": 0,
+    "output_tokens": 29,
+    "estimated_usd": "0.000330000",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

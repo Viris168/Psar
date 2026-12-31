@@ -1,0 +1,78 @@
+{
+  "id": "D330-12",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare a backpack and a rolling suitcase for train travel.",
+  "lang": "en",
+  "client": "e61a3435-efca-4523-9133-7e4816341e5f",
+  "status": "done",
+  "first_ms": 1496.1029119999694,
+  "answer": "A backpack keeps your hands free and is easier to carry up stairs or through narrow train aisles, while a rolling suitcase reduces shoulder strain on smooth platforms and station floors. Choose a backpack for frequent transfers or crowded trains; choose a rolling suitcase for heavier loads and mostly flat, paved routes.",
+  "citations": [],
+  "spent_before": "0.006551248",
+  "utc": "2026-12-31T08:14:21.464471+00:00",
+  "conversation": "e98ea8c6-fda3-49ab-a734-8a2a58569280",
+  "completion_ms": 1983.6293359999218,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "7ca353cb"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2083289157939
+    },
+    {
+      "requestNs": 2082432986996
+    },
+    {
+      "bufferStartNs": 2083289545849
+    },
+    {
+      "releaseNs": 2083901565608
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 187,
+        "uncached": 129,
+        "input": 129,
+        "output": 58,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 1942645001
+    }
+  ],
+  "ledger": {
+    "id": "96180f03-2fbd-4bdb-a629-60a6c5c25e62",
+    "user_id": 4,
+    "conversation_id": "e98ea8c6-fda3-49ab-a734-8a2a58569280",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 129,
+    "cached_tokens": 0,
+    "output_tokens": 58,
+    "estimated_usd": "0.000399960",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

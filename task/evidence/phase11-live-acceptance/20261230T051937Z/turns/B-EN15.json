@@ -1,0 +1,73 @@
+{
+  "id": "EN15",
+  "lang": "en",
+  "question": "Check whether my order ae84d619-9b78-43dd-bdb6-c2f736c5bf83 arrived and explain the warranty cover, exceptions and claim paperwork.",
+  "arm": "B",
+  "conversation": "912976ec-4749-4151-8550-0d40f74aa5f4",
+  "client": "ad9f5604-e7d9-48c5-b535-5a9501ca6a44",
+  "status": "done",
+  "answer": "ORD-000001 — DELIVERED · 2026-12-21\n\nI could not verify this policy.",
+  "citations": [],
+  "first_ms": 254.13,
+  "spent_or_reserved_before": "0.006222656",
+  "utc": "2026-12-30T05:24:17.852041+00:00",
+  "completion_ms": 268.55,
+  "trace": [
+    {
+      "route": "mixed"
+    },
+    {
+      "keyword": [
+        "paddle.pdf#3",
+        "mist.pdf#2",
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "bamboo.pdf#3"
+      ]
+    },
+    {
+      "vector": [
+        "reed.pdf#1",
+        "bamboo.pdf#3",
+        "mist.pdf#2",
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 154.990962,
+        "vm": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "1c1bee37-e0f9-452e-9b34-30b7afa6463a",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

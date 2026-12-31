@@ -1,0 +1,83 @@
+ M .env.example
+ M backend/src/main/java/com/psar/ai/config/AiProperties.java
+ M backend/src/main/java/com/psar/ai/config/ChatProviderConfig.java
+ M backend/src/main/java/com/psar/ai/service/chat/ChatStreamService.java
+ M backend/src/main/java/com/psar/ai/service/chat/OrderQuestion.java
+ M backend/src/main/java/com/psar/ai/service/cost/CostLedger.java
+ M backend/src/main/java/com/psar/ai/service/cost/CostSettings.java
+ M backend/src/main/java/com/psar/ai/service/memory/MemoryManager.java
+ M backend/src/main/java/com/psar/ai/service/metrics/AiMetrics.java
+ M backend/src/main/java/com/psar/ai/service/rag/HybridRetriever.java
+ M backend/src/main/java/com/psar/ai/service/rag/PolicyAnswers.java
+ M backend/src/main/java/com/psar/ai/service/rag/PolicyEvidence.java
+ M backend/src/main/java/com/psar/ai/service/rag/PolicyVocabulary.java
+ M backend/src/main/java/com/psar/ai/service/tool/StoreTools.java
+ M backend/src/main/java/com/psar/catalog/repository/ProductRepository.java
+ M backend/src/main/resources/application.yml
+ M backend/src/test/java/com/psar/ai/AiConfigTest.java
+ M backend/src/test/java/com/psar/ai/ChatControllerTest.java
+ M backend/src/test/java/com/psar/ai/HistoryCacheTest.java
+ M backend/src/test/java/com/psar/ai/config/BenchmarkProviders.java
+ M backend/src/test/java/com/psar/ai/config/ChatProviderConfigTest.java
+ M backend/src/test/java/com/psar/ai/config/UsageDashboardIT.java
+ M backend/src/test/java/com/psar/ai/service/cost/CostLedgerIT.java
+ M backend/src/test/java/com/psar/ai/service/cost/CostLedgerTest.java
+ M backend/src/test/java/com/psar/ai/service/memory/PromptPrefixTest.java
+ M backend/src/test/java/com/psar/ai/service/metrics/AiMetricsTest.java
+ M backend/src/test/java/com/psar/ai/service/rag/PolicyBenchmarkIT.java
+ M backend/src/test/java/com/psar/ai/service/rag/PolicyTest.java
+ M backend/src/test/java/com/psar/ai/service/rag/PolicyVocabularyTest.java
+ M docker-compose.yml
+ M frontend/src/api/aiMetrics.ts
+ M frontend/src/features/dashboard/AiMetricsPage.test.tsx
+ M frontend/src/features/dashboard/AiMetricsPage.tsx
+ M frontend/src/i18n/en.json
+ M frontend/src/i18n/km.json
+ M phase-11-architecture.md
+ M scripts/report-phase11-m3.py
+ M scripts/report-phase11-m317.py
+ M scripts/verify-phase11-m3.sh
+ M task/M5-cost.md
+ M task/PSAR-Phase-11-Milestones.md
+ M task/task11.md
+?? backend/src/main/java/com/psar/ai/config/DeepSeekChatModel.java
+?? backend/src/main/java/com/psar/ai/service/chat/LocalReplies.java
+?? backend/src/main/java/com/psar/ai/service/chat/OutputBudget.java
+?? backend/src/main/java/com/psar/ai/service/rag/KhmerPolicySummary.java
+?? backend/src/main/java/com/psar/ai/service/rag/PolicyDeadline.java
+?? backend/src/main/java/com/psar/catalog/dto/response/PublicProductAlias.java
+?? backend/src/main/java/com/psar/catalog/service/PublicProductAliasService.java
+?? backend/src/test/java/com/psar/ai/config/AdaptiveProviderOptionsTest.java
+?? backend/src/test/java/com/psar/ai/config/DeepSeekChatModelTest.java
+?? backend/src/test/java/com/psar/ai/config/DeepSeekStreamFixtureTest.java
+?? backend/src/test/java/com/psar/ai/service/chat/LocalRepliesTest.java
+?? backend/src/test/java/com/psar/ai/service/chat/OrderQuestionTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/BilingualPolicyDiagnostic.java
+?? backend/src/test/java/com/psar/ai/service/rag/HistoricalFailureReplayTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/KhmerEvidenceReplayTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/M320EvidenceTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/M322DeadlineTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/M323EvidenceTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/M324KhmerSummaryTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/M325ParaphraseTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/M326KhmerCompletenessTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/PolicyTargetedFixTest.java
+?? backend/src/test/java/com/psar/catalog/service/PublicAliasVisibilityTest.java
+?? backend/src/test/java/com/psar/catalog/service/PublicProductAliasServiceTest.java
+?? backend/src/test/resources/rag/
+?? no
+?? scripts/m513/
+?? scripts/phase11_usage.py
+?? scripts/report-phase11-m5-ab.py
+?? scripts/verify-phase11-m5-ab.py
+?? task/M3.17-M5-remediation.md
+?? task/M3.18-M3.22-remediation.md
+?? task/M3.25-offline.md
+?? task/PSAR-RAG-System-Design.docx
+?? task/PSAR-RAG-System-Design.pdf
+?? task/acceptance/
+?? task/evidence/m3.17/20261230-offline/
+?? task/evidence/m5-13/
+?? task/evidence/m5-ab/
+?? task/evidence/m5-deepseek/
+?? task/evidence/phase11-live-acceptance/

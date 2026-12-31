@@ -1,0 +1,67 @@
+{
+  "id": "KM11",
+  "lang": "km",
+  "question": "កំឡុងពេលជួសជុល RG637 តាមការធានា មានសេវាដឹកឲ្យដល់ផ្ទះឥតគិតថ្លៃអត់?",
+  "arm": "B",
+  "conversation": "e14cff39-310f-4664-afc6-49cd69d1accb",
+  "client": "69b393e2-38d6-417f-9e30-1573ab9a04e6",
+  "status": "done",
+  "answer": "សូមបញ្ជាក់លេខសម្គាល់ការបញ្ជាទិញ។\n\nខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 69.8,
+  "spent_or_reserved_before": "0.006529160",
+  "utc": "2026-12-30T05:24:28.189822+00:00",
+  "completion_ms": 92.13,
+  "trace": [
+    {
+      "route": "mixed"
+    },
+    {
+      "keyword": []
+    },
+    {
+      "vector": [
+        "paddle.pdf#1",
+        "bamboo.pdf#2",
+        "reed.pdf#1",
+        "river-max.pdf#2",
+        "river-air.pdf#1"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 46.580083,
+        "vm": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "02534508-9147-489b-bc45-dd75515d6cf9",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "M020",
+  "lang": "en",
+  "question": "What does refurbished mean?",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 20,
+  "arm": "A",
+  "conversation": "36d5cb7e-9cba-4ee3-b0b4-ed0c52484d08",
+  "client": "170dbceb-b5df-4968-9ab0-430447e93f9a",
+  "status": "done",
+  "answer": "Refurbished typically means an item was previously owned or used, then returned, inspected, repaired if needed, and restored to a working condition before being resold.\n\nFor electronics like laptops, refurbished often means:\n\n* It may have been a customer return, a display model, or had a minor defect that was fixed.\n* It has been tested to make sure it functions properly.\n* It may have minor cosmetic signs of use, such as light scratches or scuffs.\n* It usually comes with some warranty, but sometimes shorter than a new item’s warranty.\n\nI can’t verify a specific product’s exact refurbishment process or warranty unless the store listing states it. If you’re looking at a refurbished laptop, I can help explain what to check before buying.",
+  "citations": [],
+  "first_ms": 695.21,
+  "spent_or_reserved_before": "0.005060000",
+  "utc": "2026-12-30T10:09:55.119275+00:00",
+  "http": 200,
+  "completion_ms": 3530.74,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "reservation": 0.01486848
+    },
+    {
+      "userHashes": [
+        "2ab8447a"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 158,
+        "input": 90,
+        "uncached": 90,
+        "total": 248
+      }
+    },
+    {
+      "providerNs": 3462744653
+    }
+  ],
+  "ledger": {
+    "id": "1268ae8f-cc02-4c67-ae6b-28378c3f0991",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 90,
+    "cached_tokens": 0,
+    "output_tokens": 158,
+    "estimated_usd": 0.00074448,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "KM11",
+  "lang": "km",
+  "question": "តើការសងប្រាក់ FM637 រួមបញ្ចូលពន្ធលើតម្លៃបន្ថែមប៉ុន្មានភាគរយ?",
+  "arm": "C",
+  "conversation": "5506fd75-1ce7-40e3-bf65-1eddaa15afe0",
+  "client": "c5505a29-840c-4b70-8a6f-a56e64558ba7",
+  "status": "done",
+  "answer": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 159.49,
+  "spent_or_reserved_before": "0.001261128",
+  "utc": "2026-12-30T09:38:41.408893+00:00",
+  "http": 200,
+  "completion_ms": 180.3,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "តើការសងប្រាក់ FM637 រួមបញ្ចូលពន្ធលើតម្លៃបន្ថែមប៉ុន្មានភាគរយ?"
+    },
+    {
+      "referenceNs": 774684
+    },
+    {
+      "embedNs": 113246187
+    },
+    {
+      "sqlNs": 4547893
+    },
+    {
+      "candidates": [
+        [
+          "fog.pdf#1",
+          true,
+          0.33027189833160386
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.45765627440069767
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.1880596765386483
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.45765627440069767
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.37138861671909196
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.33027189833160386
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2653163811375985
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.25512367731270436
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.22692588246753687
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.22406766177232085
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.21782873187407792
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.21686630902475412
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.21503766553298054
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.21400776493873663
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.1880596765386483
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.17992646156865022
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.16529535237495452
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.15175030139843626
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.12858229875564942
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.10092850029468825
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 530187
+    },
+    {
+      "ranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "fog.pdf#1",
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 136.436954
+      }
+    }
+  ],
+  "ledger": {
+    "id": "478ae20c-8e9a-451c-8e3d-fc736afcdf18",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

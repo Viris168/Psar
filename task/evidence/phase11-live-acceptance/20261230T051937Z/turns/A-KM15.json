@@ -1,0 +1,67 @@
+{
+  "id": "KM15",
+  "lang": "km",
+  "question": "ការបញ្ជាទិញរបស់ខ្ញុំលេខ ae84d619-9b78-43dd-bdb6-c2f736c5bf83 ដឹកមកដល់ថ្ងៃណា? បើបានប្ដូរក្ដារចុចហើយ អាចបង្វិលវិញក្នុងប៉ុន្មានថ្ងៃ?",
+  "arm": "A",
+  "conversation": "bfc307a8-f559-4731-85f3-16b9202c557b",
+  "client": "4c798da9-c623-413f-8155-f1466e4a8da6",
+  "status": "done",
+  "answer": "ORD-000001 — DELIVERED · 2026-12-21\n\nខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 77.03,
+  "spent_or_reserved_before": "0.004830144",
+  "utc": "2026-12-30T05:24:01.591915+00:00",
+  "completion_ms": 90.21,
+  "trace": [
+    {
+      "route": "mixed"
+    },
+    {
+      "keyword": []
+    },
+    {
+      "vector": [
+        "bamboo.pdf#2",
+        "paddle.pdf#1",
+        "river-air.pdf#2",
+        "paddle.pdf#2",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vm": 0,
+        "ms": 53.219523,
+        "rm": 0,
+        "vh": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "d8532aef-6304-473d-953c-75f67279e0e5",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

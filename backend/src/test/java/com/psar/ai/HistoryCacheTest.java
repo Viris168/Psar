@@ -73,8 +73,13 @@ class HistoryCacheTest {
     }
 
     private void verifyCustomer() {
-        assertThat(prompt(owner,Actor.Role.CUSTOMER)).containsExactly("system","q3","a3","q4","a4","q5","a5",
+        verifyPrompt(prompt(owner,Actor.Role.CUSTOMER),"q3","a3","q4","a4","q5","a5",
                 "q6","a6","q7","a7","q8","a8","next");
+    }
+
+    private static void verifyPrompt(List<String> prompt, String... history) {
+        assertThat(prompt.getFirst()).startsWith("system\nFor laptop searches");
+        assertThat(prompt.subList(1,prompt.size())).containsExactly(history);
     }
 
     private void verifyScopeAndFallback() {
@@ -83,7 +88,7 @@ class HistoryCacheTest {
         String snapshot = cache.get(key);
         assertThat(snapshot).contains("q3","a8").doesNotContain("q2","a9","a10");
         verifyCustomer();
-        assertThat(prompt(owner,Actor.Role.STAFF)).containsExactly("system","q9","a9","next");
+        verifyPrompt(prompt(owner,Actor.Role.STAFF),"q9","a9","next");
         assertThatThrownBy(() -> prompt(owner+1,Actor.Role.CUSTOMER))
                 .isInstanceOf(EmptyResultDataAccessException.class);
         cache.delete(key);
@@ -117,7 +122,7 @@ class HistoryCacheTest {
         verifyCustomer();
         assertThat(values).containsKey(key);
         jdbc.update("update chat_conversations set memory_floor=100,memory_revision=1 where id=?",chat);
-        assertThat(prompt(owner,Actor.Role.CUSTOMER)).containsExactly("system","next");
+        verifyPrompt(prompt(owner,Actor.Role.CUSTOMER),"next");
     }
 
     @Test

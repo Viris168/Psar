@@ -1,0 +1,69 @@
+{
+  "id": "M006",
+  "lang": "km",
+  "question": "ជំរាបសួរ",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 6,
+  "arm": "A",
+  "conversation": "e7ebd202-dda7-4866-aab8-98811f523754",
+  "client": "9bf628ff-5ec0-456f-96a6-a174f09dd2c8",
+  "status": "done",
+  "answer": "សួស្តី! ខ្ញុំជាជំនួយការទិញទំនិញរបស់ PSAR។ តើខ្ញុំអាចជួយអ្វីខ្លះសម្រាប់អ្នក?",
+  "citations": [],
+  "first_ms": 857.25,
+  "spent_or_reserved_before": "0.001311200",
+  "utc": "2026-12-30T10:09:34.730156+00:00",
+  "http": 200,
+  "completion_ms": 2107.07,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "reservation": 0.01486848
+    },
+    {
+      "userHashes": [
+        "3ba0b683"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 92,
+        "input": 97,
+        "uncached": 97,
+        "total": 189
+      }
+    },
+    {
+      "providerNs": 2045461029
+    }
+  ],
+  "ledger": {
+    "id": "e99cf2e3-8325-4081-8ae7-ed004317bcf4",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 97,
+    "cached_tokens": 0,
+    "output_tokens": 92,
+    "estimated_usd": 0.00049236,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

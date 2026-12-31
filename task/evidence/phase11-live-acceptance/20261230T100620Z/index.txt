@@ -1,0 +1,19 @@
+faf68f6f-9a4c-4e67-afd7-8a5dac566381|1|CUSTOMER|SW925|DELIVERED|2026-12-24 06:00:00+00
+amber.pdf|6080a888-2e6b-4507-bae8-5b258c07ca8e|PUBLIC|0|1|768|AR456 exchange requirements: bring the travel sleeve. Exceptions: a torn zip rules out an exchange.
+amber.pdf|6080a888-2e6b-4507-bae8-5b258c07ca8e|PUBLIC|1|2|768|AmberRing AR456 warranty provides three free cable repairs per purchase.
+amber.pdf|6080a888-2e6b-4507-bae8-5b258c07ca8e|PUBLIC|2|3|768|AR456 refunds are issued as store credit within five business days of approval.
+fog.pdf|e59295f4-9b8d-426c-b74d-4f54ec8904d9|PUBLIC|0|1|768|FogMill FM637 refunds are sent to the original debit card within nine business days after approval.
+fog.pdf|e59295f4-9b8d-426c-b74d-4f54ec8904d9|PUBLIC|1|2|768|FM637 exchanges require the original tank and filter.
+internal.pdf|c02a9d9e-2eac-4826-b672-6751eaf1471b|INTERNAL|0|1|768|[withheld]
+lily.pdf|96febaf1-0f0c-4704-a2cc-462d97079bfa|PUBLIC|0|1|768|SL253 exchange - Required items: charger and cloth - Exclusions: scratched glass
+lily.pdf|96febaf1-0f0c-4704-a2cc-462d97079bfa|PUBLIC|1|2|768|SunLily SL253 warranty coverage lasts 19 months from purchase.
+lite.pdf|18a05a63-25f5-4296-98ad-03e6a3d9e641|PUBLIC|0|1|768|SilkWing Lite SW683 return requests are due within 11 days from receipt.
+lite.pdf|18a05a63-25f5-4296-98ad-03e6a3d9e641|PUBLIC|1|2|768|SW683 return: include the charger.
+lite.pdf|18a05a63-25f5-4296-98ad-03e6a3d9e641|PUBLIC|2|3|768|A missing serial label invalidates a SW683 return.
+pebble.pdf|bf6bd364-7948-4d69-aafe-edce9cbd845d|PUBLIC|0|1|768|PK794 exchange: a wet sensor disqualifies the exchange.
+pebble.pdf|bf6bd364-7948-4d69-aafe-edce9cbd845d|PUBLIC|1|2|768|For a PK794 exchange, submit the calibration card.
+pebble.pdf|bf6bd364-7948-4d69-aafe-edce9cbd845d|PUBLIC|2|3|768|PebbleKeys PK794 warranty repairs are handled at the north service desk on Wednesdays.
+pro.pdf|b0c00c32-393f-4c1e-a1fd-60756677be68|PUBLIC|0|1|768|SilkWing Pro SW925 warranty covers the switch and the base.
+pro.pdf|b0c00c32-393f-4c1e-a1fd-60756677be68|PUBLIC|1|2|768|SW925 warranty excludes modified plugs.
+pro.pdf|b0c00c32-393f-4c1e-a1fd-60756677be68|PUBLIC|2|3|768|SW925 warranty claims: present the original digital invoice. A photocopy is insufficient.
+pro.pdf|b0c00c32-393f-4c1e-a1fd-60756677be68|PUBLIC|3|4|768|SW925 returns are accepted within 24 days from receipt, except units with a replaced screen.

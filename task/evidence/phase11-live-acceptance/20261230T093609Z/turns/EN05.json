@@ -1,0 +1,254 @@
+{
+  "id": "EN05",
+  "lang": "en",
+  "question": "When does the SunLily warranty start and how many months does it run?",
+  "arm": "C",
+  "conversation": "a37ee0bf-8ce8-42c2-b992-f07597db4b0d",
+  "client": "8c274d4d-7b04-4648-9688-74497b6d81c4",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] SunLily SL253 warranty coverage lasts 19 months from purchase.",
+  "citations": [
+    {
+      "documentId": "86f1e6bf-b8da-4662-8087-3255873b5fb9",
+      "chunkIndex": 1,
+      "title": "lily.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 307.78,
+  "spent_or_reserved_before": "0.000400048",
+  "utc": "2026-12-30T09:38:27.150712+00:00",
+  "http": 200,
+  "completion_ms": 365.0,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "When does the SunLily warranty start and how many months does it run?"
+    },
+    {
+      "referenceNs": 848452
+    },
+    {
+      "embedNs": 196399304
+    },
+    {
+      "sqlNs": 8151734
+    },
+    {
+      "candidates": [
+        [
+          "lily.pdf#2",
+          true,
+          0.7462541825705953
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.3540897717261884
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.5340008339287285
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.4444403813957103
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.26715750276432515
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.43549392780770235
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.454390544746081
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.26734439925286824
+        ],
+        [
+          "amber.pdf#2",
+          true,
+          0.44153668160627424
+        ],
+        [
+          "fog.pdf#1",
+          true,
+          0.27741910507597467
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.28962455453726377
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.30337379554666355
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.35645996875465735
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.7462541825705953
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.5340008339287285
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.454390544746081
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.4444403813957103
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.44153668160627424
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.43549392780770235
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.4181932736557876
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.411495641798561
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.35645996875465735
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.3540897717261884
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3061353582547449
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.30337379554666355
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.28962455453726377
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.27741910507597467
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.26734439925286824
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.26715750276432515
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.26050996780395685
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 900294
+    },
+    {
+      "ranked": [
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "lily.pdf#2",
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 239.531694
+      }
+    },
+    {
+      "selectionNs": 27904182
+    },
+    {
+      "selected": [
+        "lily.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "79e5a08c-eb50-440c-809f-863a2f23adeb",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

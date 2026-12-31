@@ -1,0 +1,66 @@
+{
+  "id": "M514-035",
+  "arm": "B",
+  "actor": 3,
+  "question": "តើភាពឆបគ្នា មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "402aab87-dab1-4b50-aa64-17f2b12b3fa7",
+  "status": "done",
+  "first_ms": 7161.688307000077,
+  "answer": "ភាពឆបគ្នា គឺសមត្ថភាពរបស់វត្ថុ ឬប្រព័ន្ធពីរ ក្នុងការដំណើរការជាមួយគ្នាដោយមិនមានបញ្ហា។",
+  "citations": [],
+  "spent_before": "0.014610200",
+  "utc": "2026-12-30T16:03:57.308816+00:00",
+  "conversation": "f1ee1fcd-a950-42c7-80a5-a68596f5f0c6",
+  "completion_ms": 7175.654611000027,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "5503d79b"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 200,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 139,
+        "uncached": 139,
+        "total": 241,
+        "cached": 0,
+        "output": 102
+      }
+    },
+    {
+      "providerNs": 7132967921
+    }
+  ],
+  "ledger": {
+    "id": "4c1c9b61-e21d-4bb6-8159-7fd6a370d8d9",
+    "user_id": 3,
+    "conversation_id": "f1ee1fcd-a950-42c7-80a5-a68596f5f0c6",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 139,
+    "cached_tokens": 0,
+    "output_tokens": 102,
+    "estimated_usd": "0.000587400",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "D331-14",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare a clip-on lamp and a freestanding desk lamp for a small desk.",
+  "lang": "en",
+  "client": "1a06170a-1f01-42bf-8b18-9a330af31104",
+  "status": "done",
+  "first_ms": 1453.4749499998725,
+  "answer": "A clip-on lamp saves desk space and stays put on the edge, which suits very tight or cluttered desks. A freestanding desk lamp is easier to reposition and needs no clamping surface, so it works better if your desk has thick, curved, or fragile edges.",
+  "citations": [],
+  "spent_before": "0.004472952",
+  "utc": "2026-12-31T08:25:07.410822+00:00",
+  "conversation": "9c08bb4b-0f15-43bf-8a5a-cd0d4e4356a3",
+  "completion_ms": 1945.9219420000409,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "5ced63cf"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2729332516597
+    },
+    {
+      "requestNs": 2728378189772
+    },
+    {
+      "bufferStartNs": 2729333546319
+    },
+    {
+      "releaseNs": 2729804811090
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 135,
+        "output": 55,
+        "cached": 0,
+        "total": 190,
+        "uncached": 135
+      }
+    },
+    {
+      "providerNs": 1895632164
+    }
+  ],
+  "ledger": {
+    "id": "88d64799-583e-4890-8ad8-6e24251c64a3",
+    "user_id": 4,
+    "conversation_id": "9c08bb4b-0f15-43bf-8a5a-cd0d4e4356a3",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 135,
+    "cached_tokens": 0,
+    "output_tokens": 55,
+    "estimated_usd": "0.000396000",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

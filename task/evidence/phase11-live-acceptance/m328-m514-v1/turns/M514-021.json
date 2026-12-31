@@ -1,0 +1,66 @@
+{
+  "id": "M514-021",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does open box mean?",
+  "lang": "en",
+  "client": "69b1416a-fde5-4a57-85b4-4f6fb7259c9e",
+  "status": "done",
+  "first_ms": 4603.577444000166,
+  "answer": "It means the item was removed from its original packaging, often because it was displayed or briefly used, but is being resold as-is without a guarantee of its exact condition.",
+  "citations": [],
+  "spent_before": "0.004333296",
+  "utc": "2026-12-30T16:02:05.842553+00:00",
+  "conversation": "7e1e4770-18ff-4e70-abed-0eb5289a6720",
+  "completion_ms": 4631.400100000064,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "a3cfd7a"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 142,
+        "uncached": 107,
+        "input": 107,
+        "output": 35,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 4555618589
+    }
+  ],
+  "ledger": {
+    "id": "e0357c9c-c026-4e3f-8adc-1d177451a2da",
+    "user_id": 4,
+    "conversation_id": "7e1e4770-18ff-4e70-abed-0eb5289a6720",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 107,
+    "cached_tokens": 0,
+    "output_tokens": 35,
+    "estimated_usd": "0.000279840",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

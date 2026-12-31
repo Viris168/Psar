@@ -1,0 +1,264 @@
+{
+  "id": "EN07",
+  "lang": "en",
+  "question": "I received DC492 25 days ago. How far past the return deadline am I?",
+  "arm": "C",
+  "conversation": "5d701871-f679-4307-a7b0-c9045b0d2678",
+  "client": "6413c0b2-0862-4e33-bf0d-4c4c671c5889",
+  "status": "done",
+  "answer": "Timing comparison: 25 days exceeds the stated limit of 21 days [1] by 4 days. This compares timing only; verify the start event, exact cutoff and other cited conditions.\n\nPolicy excerpts\n\n[1] Submit DewClick DC492 return requests within 21 days from receipt.\n\n[2] For a DewClick DC492 return, include the USB receiver. Painted keycaps invalidate a return.",
+  "citations": [
+    {
+      "documentId": "09b166bc-f8ad-4fcb-b357-685bce045255",
+      "chunkIndex": 0,
+      "title": "dew.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "09b166bc-f8ad-4fcb-b357-685bce045255",
+      "chunkIndex": 1,
+      "title": "dew.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 153.81,
+  "spent_or_reserved_before": "0.000482240",
+  "utc": "2026-12-30T09:12:30.981889+00:00",
+  "http": 200,
+  "completion_ms": 199.31,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "I received DC492 25 days ago. How far past the return deadline am I?"
+    },
+    {
+      "referenceNs": 787260
+    },
+    {
+      "embedNs": 44867703
+    },
+    {
+      "sqlNs": 4928078
+    },
+    {
+      "candidates": [
+        [
+          "dew.pdf#1",
+          true,
+          0.6799950766575154
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.5310796667601153
+        ],
+        [
+          "dew.pdf#3",
+          true,
+          0.4666245659292779
+        ],
+        [
+          "plus.pdf#3",
+          true,
+          0.4105693155187842
+        ],
+        [
+          "mini.pdf#1",
+          true,
+          0.45776562161278167
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.3285038769245241
+        ],
+        [
+          "palm.pdf#1",
+          true,
+          0.4669987261295452
+        ],
+        [
+          "cloud.pdf#1",
+          true,
+          0.21241590234664742
+        ],
+        [
+          "cloud.pdf#2",
+          true,
+          0.3767973443748983
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.24432173439005378
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.20303979236125613
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.1687518499785018
+        ],
+        [
+          "glow.pdf#3",
+          true,
+          0.37758386073497285
+        ],
+        [
+          "palm.pdf#3",
+          true,
+          0.260395503604817
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.6799950766575154
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.5310796667601153
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.4669987261295452
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.4666245659292779
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.45776562161278167
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.4105693155187842
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.37758386073497285
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.3767973443748983
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.3285038769245241
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.3221443871518155
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.27628636360169234
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.260395503604817
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.24432173439005378
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.23718724763016763
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.21241590234664742
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.20303979236125613
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.1687518499785018
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "dew.pdf#1",
+        "dew.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "dew.pdf#1",
+        "dew.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 1410244
+    },
+    {
+      "ranked": [
+        "dew.pdf#1",
+        "dew.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "dew.pdf#1",
+        "dew.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 84.26067,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "selectionNs": 28491455
+    },
+    {
+      "selected": [
+        "dew.pdf#1",
+        "dew.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "70e20342-ca6f-49fd-8010-94914981d2fe",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

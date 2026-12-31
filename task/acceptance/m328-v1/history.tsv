@@ -1,0 +1,10 @@
+en	What does CPU mean?	Central processing unit executes instructions.
+km	តើពាក្យ GPU មានន័យដូចម្តេច?	Graphics processing unit handles parallel graphics work.
+km	ប្រៀបធៀប RAM 16 GB និង 32 GB សម្រាប់ម៉ាស៊ីននិម្មិត។	32 GB gives more headroom for multiple VMs.
+en	Why do virtual machines need separate memory allocations?	Each guest needs working memory.
+en	How would a faster disk help boot those guests?	Faster image reads can reduce startup time.
+en	When could more cores help these workloads?	Concurrent CPU-bound work can run in parallel.
+en	How can I avoid excessive swapping on that host?	Reduce allocations or increase physical memory.
+en	Which resources should I monitor while adding another guest?	CPU, memory pressure and disk IO.
+en	Where and on which weekday can I get PebbleKeys warranty service?	EN04
+km	សម្រាប់កងពណ៌ទុំ តើការធានាអនុញ្ញាតឱ្យជួសជុលខ្សែកាសឥតគិតថ្លៃប៉ុន្មានដងក្នុងមួយការទិញ?	KM04

@@ -1,0 +1,78 @@
+{
+  "id": "D330-09",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបកណ្ដុរមានខ្សែ និងកណ្ដុរឥតខ្សែសម្រាប់ការិយាល័យ។",
+  "lang": "km",
+  "client": "3f114327-4acb-403a-b0a0-cec156a7f7e2",
+  "status": "done",
+  "first_ms": 3309.6676600002866,
+  "answer": "កណ្ដុរមានខ្សែមានភាពជឿជាក់ខ្ពស់ និងមិនត្រូវការបញ្ចូលថ្ម ដែលស័ក្តិសមសម្រាប់ការងារការិយាល័យប្រចាំថ្ងៃដោយមិនបារម្ភពីការជ្រៀតជ្រែក ឬថ្មអស់។ កណ្ដុរឥតខ្សែផ្ដល់ភាពវ័យឆ្លាតក្នុងការផ្លាស់ទី និងសម្អាតតុកាន់តែងាយស្រួល ស័ក្តិសមសម្រាប់អ្នកដែលត្រូវធ្វើបទបង្ហាញ ឬផ្លាស់ទីញឹកញាប់។",
+  "citations": [],
+  "spent_before": "0.003503632",
+  "utc": "2026-12-31T08:14:06.465727+00:00",
+  "conversation": "6bf13f21-64c3-4524-874d-3e5daabf0279",
+  "completion_ms": 5694.111673999942,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "5a2ee51b"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2068237210937
+    },
+    {
+      "requestNs": 2067434621567
+    },
+    {
+      "bufferStartNs": 2068238477220
+    },
+    {
+      "releaseNs": 2070716393012
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 503,
+        "uncached": 60,
+        "input": 188,
+        "output": 315,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 5617317995
+    }
+  ],
+  "ledger": {
+    "id": "2c73932f-925a-44ce-94fd-b736dfb737a7",
+    "user_id": 4,
+    "conversation_id": "6bf13f21-64c3-4524-874d-3e5daabf0279",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 188,
+    "cached_tokens": 128,
+    "output_tokens": 315,
+    "estimated_usd": "0.001332232",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

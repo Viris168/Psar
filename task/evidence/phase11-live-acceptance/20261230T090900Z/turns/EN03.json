@@ -1,0 +1,240 @@
+{
+  "id": "EN03",
+  "lang": "en",
+  "question": "What parts must I bring to exchange CW358?",
+  "arm": "C",
+  "conversation": "6a101728-e42b-4bde-b5f7-688ae4150ac1",
+  "client": "7c2b19d0-1c05-4cc9-a7d6-2a4b0e6f9451",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] CloudWell CW358 exchanges require the original filter and tank.",
+  "citations": [
+    {
+      "documentId": "18f26e80-89a1-439e-aa94-3cc22d17dcc7",
+      "chunkIndex": 0,
+      "title": "cloud.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1154.48,
+  "spent_or_reserved_before": "0.000210584",
+  "utc": "2026-12-30T09:12:26.327860+00:00",
+  "http": 200,
+  "completion_ms": 1169.8,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "What parts must I bring to exchange CW358?"
+    },
+    {
+      "referenceNs": 1061249
+    },
+    {
+      "embedNs": 122302535
+    },
+    {
+      "sqlNs": 3264167
+    },
+    {
+      "candidates": [
+        [
+          "cloud.pdf#1",
+          true,
+          0.7620216125185574
+        ],
+        [
+          "cloud.pdf#2",
+          true,
+          0.46244125180121687
+        ],
+        [
+          "cloud.pdf#3",
+          true,
+          0.4838978042541703
+        ],
+        [
+          "palm.pdf#2",
+          true,
+          0.5361858692612679
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.3247621461890855
+        ],
+        [
+          "mini.pdf#1",
+          true,
+          0.2683315531417023
+        ],
+        [
+          "palm.pdf#1",
+          true,
+          0.2140039631130708
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.7620216125185574
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.5361858692612679
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.4838978042541703
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.46244125180121687
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.37183503919779914
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.36190273846935006
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.3420696854591394
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.32534398873330017
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.3247621461890855
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.3237166001627855
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.3148710760704745
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.30944506042541675
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.28489960106022383
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.2752525300690952
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.2739016928106053
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.2683315531417023
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.2140039631130708
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "cloud.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "cloud.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 740974
+    },
+    {
+      "ranked": [
+        "cloud.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "cloud.pdf#1",
+        "cloud.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 148.818067,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 187,
+        "uncached": 58,
+        "input": 186,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 917901189
+    },
+    {
+      "selectionNs": 963239923
+    },
+    {
+      "selected": [
+        "cloud.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "c8ca3cfb-175f-4137-a4da-89cd32e3e7ae",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 186,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 8.6152e-05,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

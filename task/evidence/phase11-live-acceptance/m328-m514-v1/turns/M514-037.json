@@ -1,0 +1,66 @@
+{
+  "id": "M514-037",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare optical and mechanical keyboard switches.",
+  "lang": "en",
+  "client": "0d7a2f48-1c6a-4157-b8bf-a22ded190f7d",
+  "status": "done",
+  "first_ms": 5844.110939999609,
+  "answer": "Optical and mechanical keyboard switches differ mainly in how they register a keypress.\n\n**Mechanical switches** are purely physical. A metal contact leaf inside the switch must physically touch to complete the circuit and register the keypress. The feel is defined by the stem, spring, and internal mechanism. Common types include linear, tactile, and clicky switches. They are generally easier to find, more customizable, and available in a huge variety of feels and brands.\n\n**Optical switches** use an infrared light beam. Pressing the key interrupts or redirects the beam, and a sensor detects the change. Because there’s no physical metal-on-metal contact, there’s less mechanical wear and theoretically faster response; the signal can register earlier in the key travel depending on the design. However, optical switches are less universally compatible, often limited to specific hot-swap keyboards, and have fewer aftermarket options than mechanical switches.\n\nIn short: mechanical is the established standard with maximum choice and compatibility; optical prioritizes speed, durability, and smoother actuation but comes with a more limited ecosystem.",
+  "citations": [],
+  "spent_before": "0.015685032",
+  "utc": "2026-12-30T16:04:12.777528+00:00",
+  "conversation": "4ec46452-75bd-42e5-85b4-6744b5c12df6",
+  "completion_ms": 9965.531816999828,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "6f72dd58"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 309,
+        "uncached": 91,
+        "input": 91,
+        "output": 218,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 9921389034
+    }
+  ],
+  "ledger": {
+    "id": "ae72c495-91b7-4b0a-ad7b-db5736cfe94a",
+    "user_id": 4,
+    "conversation_id": "4ec46452-75bd-42e5-85b4-6744b5c12df6",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 91,
+    "cached_tokens": 0,
+    "output_tokens": 218,
+    "estimated_usd": "0.000983400",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

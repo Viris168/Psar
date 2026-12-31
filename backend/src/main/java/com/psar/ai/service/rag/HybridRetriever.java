@@ -3,6 +3,7 @@ package com.psar.ai.service.rag;
 import com.psar.catalog.service.CategoryService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.service.memory.MemoryCache;
+import com.psar.ai.service.metrics.CacheCounters;
 import org.springframework.beans.factory.annotation.Autowired;
 import java.util.concurrent.FutureTask;
 import com.psar.ai.config.AiProperties;
@@ -32,6 +33,10 @@ public class HybridRetriever implements Retriever {
     @Value("${app.ai.rag.lexical-fallback:false}") private boolean lexicalFallback;
 
     private PolicyCache cache;
+    @Autowired(required=false)
+    private com.psar.catalog.service.PublicProductAliasService catalogAliases;
+    @Autowired(required=false)
+    private CacheCounters cacheCounters = new CacheCounters();
     @Value("${app.ai.rag.parallel:false}") private boolean parallel;
 
     @Autowired(required=false)
@@ -106,7 +111,12 @@ public class HybridRetriever implements Retriever {
     }
 
     PolicyVocabulary.Match scope(String query) {
-        return PolicyVocabulary.match(query,PolicyText.terms(query),categories.activeTree());
+        return PolicyVocabulary.match(query,PolicyText.terms(query),categories.activeTree(),aliases(query));
+    }
+
+    private List<PolicyVocabulary.Alias> aliases(String query) {
+        return catalogAliases==null?List.of():catalogAliases.find(query).stream()
+                .map(a->new PolicyVocabulary.Alias(a.sku(),a.name(),a.nameKh())).toList();
     }
 
     @Override public List<Passage> search(Actor actor,String query) {
@@ -114,13 +124,17 @@ public class HybridRetriever implements Retriever {
         var terms=PolicyText.terms(query);
         if (terms.isEmpty() || terms.size()>256) return List.of();
         var tree=categories.activeTree();
-        var scope=PolicyVocabulary.match(query,terms,tree);
+        var aliases=aliases(query);
+        var scope=PolicyVocabulary.match(query,terms,tree,aliases);
+        if (scope.ambiguous()) return List.of();
         String key=null;
         if (cache!=null) {
             key=PolicyCache.key(actor,ai.embeddingModel(),query)+":refs:"+
-                    PolicyCache.digest(List.of(revision(),tree,minEn,minKm,rerank,lexicalFallback));
+                    PolicyCache.digest(List.of("scope-v4",revision(),tree,aliases,minEn,minKm,rerank,lexicalFallback));
             var cached=cache.lookup(key,this::passage);
-            if (cached.isPresent() && scope.coversRequest(cached.get())) {
+            boolean usable = cached.isPresent() && scope.coversRequest(cached.get());
+            cacheCounters.reference(usable);
+            if (usable) {
                 check(actor);
                 return cached.get();
             }
@@ -176,7 +190,7 @@ public class HybridRetriever implements Retriever {
 
     private String embed(Actor actor,String query) {
         var vector=cache==null?embeddings.embed(query):
-                cache.vector(PolicyCache.key(actor,ai.embeddingModel(),query),()->embeddings.embed(query));
+                cache.vector(PolicyCache.key(actor,ai.embeddingModel(),query),()->embeddings.embed(query),cacheCounters);
         return PolicyEmbeddings.vector(vector);
     }
 
@@ -197,11 +211,21 @@ public class HybridRetriever implements Retriever {
     // cross-language cosine scores. Never admit a passage on product overlap alone.
     static List<Passage> rank(List<Hit> hits,List<String> terms,PolicyVocabulary.Match scope,
                               double floor,boolean rerank) {
-        var fused=fuse(hits,terms,floor,rerank);
+        if (scope.ambiguous()) return List.of();
         var exact=exactMatches(scope,hits.stream().filter(h->Double.isFinite(h.similarity()))
                 .map(Hit::passage).distinct().toList());
-        if (exact.isEmpty()) return fused;
-        var result=new LinkedHashSet<>(fused);
+        // Fusion is a ranking signal, not an authorization or evidence decision.
+        // A weak lexical-only hit may reach the answer stage only if the scoped
+        // subject and requested topics are corroborated. Preserve the cosine
+        // gate for otherwise unsupported/unscoped hits and the opt-in fallback.
+        var admissible = new HashSet<Citation>();
+        for (var hit:hits) if (Double.isFinite(hit.similarity()) && hit.similarity()>=floor)
+            admissible.add(hit.passage().source());
+        exact.forEach(p->admissible.add(p.source()));
+        var top = fusedOrder(hits,floor).stream().filter(p->admissible.contains(p.source())).limit(20).toList();
+        var ranked = rerank ? rerank(top,terms) : top.stream().limit(5).toList();
+        if (exact.isEmpty()) return ranked;
+        var result=new LinkedHashSet<>(ranked);
         result.retainAll(exact);
         result.addAll(exact);
         return result.stream().limit(5).toList();
@@ -214,14 +238,16 @@ public class HybridRetriever implements Retriever {
 
     // Optional lexical recovery after an empty fusion. Never admit an arbitrary nearest neighbour.
     static List<Passage> literalMatches(List<Hit> hits,List<String> terms) {
-        var lexical=hits.stream().filter(Hit::lexical).map(Hit::passage).distinct().toList();
+        var lexical=hits.stream().filter(h->h.lexical() && Double.isFinite(h.similarity()))
+                .map(Hit::passage).distinct().toList();
         var codes=Arrays.stream(PolicyText.codes(terms))
                 .filter(code->code.matches(".*[a-z].*")).toList();
         if (!codes.isEmpty()) {
             return lexical.stream().filter(p->PolicyText.terms(p.source().title()+" "+p.text())
                     .containsAll(codes)).limit(5).toList();
         }
-        var semantic=hits.stream().filter(h->!h.lexical()).map(Hit::passage).toList();
+        var semantic=hits.stream().filter(h->!h.lexical() && Double.isFinite(h.similarity()))
+                .map(Hit::passage).toList();
         if (lexical.isEmpty() || semantic.isEmpty()) return List.of();
         var best=semantic.getFirst();
         if (!lexical.contains(best)) return List.of();
@@ -244,18 +270,28 @@ public class HybridRetriever implements Retriever {
     }
 
     static List<Passage> fusedCandidates(List<Hit> hits,double floor) {
+        return fusedOrder(hits,floor).stream().limit(20).toList();
+    }
+
+    private static List<Passage> fusedOrder(List<Hit> hits,double floor) {
         if (!Double.isFinite(floor) || floor<0 || floor>1) throw new IllegalArgumentException("Invalid threshold");
         var seenLex=new HashSet<Citation>();
         var seenVec=new HashSet<Citation>();
-        var scores=new HashMap<Passage,Double>();
+        var scores=new HashMap<Citation,Double>();
+        var passages=new HashMap<Citation,Passage>();
         for (Hit h:hits) {
+            // Lexical membership was established by the authorized SQL branch.
+            // The semantic branch alone is subject to its cosine threshold.
+            if (!Double.isFinite(h.similarity()) || (!h.lexical() && h.similarity()<floor)) continue;
+            var key=h.passage().source();
             var seen=h.lexical()?seenLex:seenVec;
-            if (!seen.add(h.passage().source()) || !(h.similarity()>=floor)) continue;
-            scores.merge(h.passage(),1.0/(60+seen.size()),Double::sum);
+            if (!seen.add(key)) continue;
+            passages.putIfAbsent(key,h.passage());
+            scores.merge(key,1.0/(60+seen.size()),Double::sum);
         }
-        Comparator<Passage> byRank=Comparator.<Passage>comparingDouble(scores::get).reversed()
-                .thenComparing(p->p.source().documentId()).thenComparingInt(p->p.source().chunkIndex());
-        return scores.keySet().stream().sorted(byRank).limit(20).toList();
+        Comparator<Citation> byRank=Comparator.<Citation>comparingDouble(scores::get).reversed()
+                .thenComparing(Citation::documentId).thenComparingInt(Citation::chunkIndex);
+        return scores.keySet().stream().sorted(byRank).map(passages::get).toList();
     }
 
     static List<Passage> rerank(List<Passage> top,List<String> terms) {

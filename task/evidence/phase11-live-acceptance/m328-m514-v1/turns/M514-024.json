@@ -1,0 +1,66 @@
+{
+  "id": "M514-024",
+  "arm": "A",
+  "actor": 2,
+  "question": "តើពាក្យ open box មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "3bfbce43-c063-4d47-bcb6-5c8c5056da76",
+  "status": "done",
+  "first_ms": 6764.5860470001935,
+  "answer": "ពាក្យ \"open box\" មានន័យថា ទំនិញដែលត្រូវបានបើកប្រអប់ ឬវេចខ្ចប់រួចហើយ ប៉ុន្តែមិនទាន់បានប្រើប្រាស់ ឬប្រើតិចតួច។ វាអាចជាទំនិញដែលអតិថិជនបានបើកមើល ឬសាកល្បង រួចប្រគល់មកវិញ ឬទំនិញដែលហាងបានបើកសម្រាប់បង្ហាញ។ ជាទូទៅទំនិញ open box មានតម្លៃថោកជាងទំនិញថ្មី ប៉ុន្តែគុណភាពនៅល្អ។\n\nខ្ញុំមិនអាចបញ្ជាក់ពីទំនិញ open box ជាក់លាក់ណាមួយនៅ PSAR បានទេ ព្រោះខ្ញុំមិនមានទិន្នន័យហាងផ្ទាល់។ បើអ្នកចង់ដឹងថាមានទំនិញ open box អ្វីខ្លះ សូមសួរខ្ញុំអំពីប្រភេទទំនិញ ហើយខ្ញុំនឹងជួយតាមដែលអាចធ្វើបាន។",
+  "citations": [],
+  "spent_before": "0.005705128",
+  "utc": "2026-12-30T16:02:25.147120+00:00",
+  "conversation": "1a4c75ff-5799-45a1-824d-f94340cc93a4",
+  "completion_ms": 15150.598781000099,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "4060d8cf"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 528,
+        "input": 118,
+        "uncached": 118,
+        "total": 646,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 15108740678
+    }
+  ],
+  "ledger": {
+    "id": "8641ce47-5bb3-427c-bc9f-a6e4ef5d321e",
+    "user_id": 2,
+    "conversation_id": "1a4c75ff-5799-45a1-824d-f94340cc93a4",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 118,
+    "cached_tokens": 0,
+    "output_tokens": 528,
+    "estimated_usd": "0.002246640",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

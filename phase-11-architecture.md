@@ -176,9 +176,13 @@ sequenceDiagram
 
 ## 5. Document publication and retrieval
 
-**29 December 2026 · M3.17 deferred.** M3 stays open. Freeze RAG tuning and full live runs. The [M4 plan](task/PSAR-Phase-11-Milestones.md#m4--prove-readiness-and-roll-out) allows independent verification in an isolated environment with `AI_RAG_ENABLED=false`, synthetic users and controlled providers. Keep order authorization, memory consent and purchase confirmation enforced by the application. Exercise store fallback separately with `AI_ENABLED=false`. These checks cannot certify policy answers or authorize rollout.
+**30 December 2026 · M3.17 remediation history.** M3 stays open. Focused RAG fixes and offline checks are allowed; full live runs remain deferred. The [M4 plan](task/PSAR-Phase-11-Milestones.md#m4--prove-readiness-and-roll-out) allows independent verification in an isolated environment with `AI_RAG_ENABLED=false`, synthetic users and controlled providers. Keep order authorization, memory consent and purchase confirmation enforced by the application. Exercise store fallback separately with `AI_ENABLED=false`. These checks cannot certify policy answers or authorize rollout.
 
-**Last live result · FAILED.** [Measurements](task/evidence/m3.17/20261229T102037Z/final-summary.md) keep cache and parallel retrieval off by default. Exact sentence-final trade names and Khmer shipping rules can supply lexical evidence. Explicit model uncertainty blocks selection. The validator accepts either plain or bracketed lists of evidence indices with range and duplicate checks. Unsupported aliases, mixed-language conditions and provider latency still prevent rollout.
+**30 December focused live result · FAIL.** [Independent evidence](task/evidence/phase11-live-acceptance/20261230T051937Z/final-summary.md) shows incomplete bilingual evidence and answers. After the run, explicit product policy scope gained priority over pronoun-only order carryover. Explicit order requests still require ownership checks. Comparable elapsed times and limits now include the magnitude of a nonzero difference. Only offline regressions cover these changes.
+
+**M3.18–M3.22 quality remediation · 30 December.** The [offline work and verification](task/M3.18-M3.22-remediation.md) separates candidate admission from final evidence validation. Lexical ranks contribute to RRF independently of vector similarity; cross-language exact subject/topic evidence must still pass scope and current-publication checks. Khmer free-of-charge repair requests are distinct from unsupported price requests. Validate coverage of requested facts, requirements and exclusions before emitting source-grounded text; verify citation identities and visibility again before rendering. For mixed order/policy requests, resolve authorized order context first and pass only the verified public catalog identity and policy topic to retrieval, not a private order ID or delivery facts. Compare unambiguous elapsed time with a sourced compatible limit and expose the difference and exact boundary, without claiming unconditional return eligibility. Original source excerpts remain available; localized summaries must be derived from verified facts. These controls have focused offline verification only; the latest live FAIL and release gates remain unchanged.
+
+**Earlier live result · FAILED.** [Measurements](task/evidence/m3.17/20261229T102037Z/final-summary.md) keep cache and parallel retrieval off by default. Exact sentence-final trade names and Khmer shipping rules can supply lexical evidence. Explicit model uncertainty blocks selection. The validator accepts either plain or bracketed lists of evidence indices with range and duplicate checks. Unsupported aliases, mixed-language conditions and provider latency still prevent rollout.
 
 **M3.14–M3.16 follow-up.** A narrow rule-based path returns verified excerpts for directly supported policy questions. More complex requests use Gemini to select indexed passages. Malformed output is a provider failure. Explicit NONE is an abstention. Khmer summaries can state a directly extracted duration while source excerpts retain the original language. Conflict and injection checks are heuristic and require further adversarial evaluation.
 
@@ -190,7 +194,7 @@ Uncatalogued mixed-case Latin trade names can anchor an exact token match when t
 
 The embedding HTTP request uses at most 15 seconds, bounded by the configured turn timeout. The three-second SSE gate still applies. Gemini uses one SDK attempt and one Spring attempt. Empty selector streams fail the turn. The memory listener inherits the global listener startup switch unless explicitly configured.
 
-**M3 design, December 28, 2026.** PSAR combines keyword and vector retrieval in Spring Boot. V14 already defines `documents`, `vector_store` and message citations. The chat branch defines `Retriever` and the document queue route. The chat branch connects [policy indexing and retrieval](task/task11.md#m3-backend-preview) to [both chat surfaces, administrative controls and an evaluation harness](task/task11.md#m3-chat-and-evaluation). For mixed order questions the server reads order facts with the current actor’s permissions and sends only the policy topic to retrieval. It combines the results after passage selection. The diagrams show the target design. See the [live M3 results and release blockers](task/PSAR-Phase-11-Milestones.md#m3-acceptance-run). See the [engineering tasks](task/task11.md#agent-c--pdf-retrieval-and-chat-ui) and [delivery milestones](task/PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces).
+**M3 design, December 28, 2026.** PSAR combines keyword and vector retrieval in Spring Boot. V14 already defines `documents`, `vector_store` and message citations. The chat branch defines `Retriever` and the document queue route. The chat branch connects [policy indexing and retrieval](task/task11.md#m3-backend-preview) to [both chat surfaces, administrative controls and an evaluation harness](task/task11.md#m3-chat-and-evaluation). For mixed order questions the server reads order facts with the current actor’s permissions and sends the policy topic and recognized conditions to retrieval. A single owned line can supply a verified active public SKU and name. An allowlisted product category can serve as fallback. Private order details stay outside the policy query. It combines the results after passage selection. The diagrams show the target design. See the [live M3 results and release blockers](task/PSAR-Phase-11-Milestones.md#m3-acceptance-run). See the [engineering tasks](task/task11.md#agent-c--pdf-retrieval-and-chat-ui) and [delivery milestones](task/PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces).
 
 ### Publish a policy
 
@@ -255,7 +259,7 @@ flowchart TD
 
 **Experimental retrieval.** With `AI_RAG_LEXICAL_FALLBACK=true`, only an empty unscoped result triggers a second check of the same authorized hits. It requires all requested alphanumeric codes in an exact lexical hit, or a top vector hit also found by keyword with two shared terms and one term absent from competing documents. This is a candidate selection rule, never proof of an answer. Leave it off pending independent Khmer, unsupported-question and citation review.
 
-**Current behavior and rollback.** Docker Ollama embeds passages and questions locally with `embeddinggemma:300m` (768 values). Gemini selects passage numbers. The server returns the selected original excerpts with server-built citations. A valid number proves provenance only. A wrong but valid selection still requires relevance checks. With `AI_RAG_ENABLED=false`, restart the backend to disable retrieval. Recognized policy requests receive a localized insufficient-evidence response, and mixed questions can still return verified order facts. Test both languages and ownership before restoring the flag. Keep the worker on the matching embedding model and pipeline. Reindex incompatible versions before restoring search.
+**Current behavior and rollback.** Docker Ollama embeds passages and questions locally with `embeddinggemma:300m` (768 values). The configured chat provider selects passage numbers when deterministic evidence selection is insufficient. The focused live evaluation used DeepSeek Pro. The server returns the selected original excerpts with server-built citations. A valid number proves provenance only. A wrong but valid selection still requires relevance checks. With `AI_RAG_ENABLED=false`, restart the backend to disable retrieval. Recognized policy requests receive a localized insufficient-evidence response, and mixed questions can still return verified order facts. Test both languages and ownership before restoring the flag. Keep the worker on the matching embedding model and pipeline. Reindex incompatible versions before restoring search.
 
 **Example with synthetic data.** A customer asks whether a laptop delivered five days ago qualifies for return. M2 checks delivery for the signed-in owner. M3 finds a seven-day rule on page 1 and an unopened-box condition on page 2. The answer can confirm the date falls within the window and ask whether the box was opened. Cite both pages. If page 2 is missing, leave eligibility unresolved. No refund or order change follows.
 
@@ -263,6 +267,30 @@ flowchart TD
 
 Keep policy chunks separate from M1 episode vectors. Build a complete replacement corpus under new version IDs when the embedding model, tokenizer or chunking rules change. Validate retrieval against a fixed bilingual set before switching. Pause publication during cutover, verify the source versions have not changed, then switch the current set and active search configuration together. Pin each request to one configuration and retry on a mismatch. Retain the prior compatible set for rollback within the approved retention window. Never restore withdrawn content.
 
+
+## 5.1. AI cost controls and observability
+
+The three independent workstreams share one chat path. M4 exercises store and memory behavior. M5 records one server-generated usage ID per running chat turn. M6 reads aggregates from the same PostgreSQL ledger. The RAG acceptance decision is unchanged.
+
+```mermaid
+flowchart TD
+    A[Authorized chat turn] --> B{Needs a model?}
+    B -->|No| C[Local tools or verified evidence]
+    B -->|Yes| D[Select configured route and reserve budget]
+    D -->|Blocked| E[Return controlled error]
+    D -->|Admitted| F[Stream text and observe token usage]
+    C --> G[(PostgreSQL ai_usage)]
+    D --> G
+    F --> G
+    G --> H[Admin metrics]
+    I[Process cache counters] --> H
+```
+
+**M5.** V20 adds the ledger. Reserve against request, user, conversation and UTC daily limits in a short database transaction. Release the admission lock before inference. Reconcile once using cumulative usage metadata and the price snapshot. Retain uncertain charges for review. The estimate uses configured token ceilings and prices. It cannot guarantee a provider invoice amount. Zero limits disable caps. With a monetary cap, an unpriced paid route must fail closed. Disable new paid inference with `AI_COST_PAID_ENABLED=false` and restart. Local tools retain their own authorization.
+
+Stable instructions precede language selection. Reusable history precedes changing recall, evidence and current input. Cache reuse depends on the provider; distinguish reported cache hits, misses and unknown metadata in the daily ledger aggregate. The optional routing experiment assigns conversations to cohorts. M5.9 adds an opt-in deterministic standalone bilingual acknowledgment path before inference; mixed requests continue through the normal authorization and evidence path. M5.10 adds opt-in per-route generation ceilings bounded by the global limit; policy evidence selection has a separate budget from the final grounded response. Reserve the same generation ceiling used by the provider. Keep experiments off until bilingual safety and quality are verified. See [targeted remediation](task/M3.17-M5-remediation.md).
+
+**M6.** The ADMIN view at `/admin/ai-metrics` uses `GET /api/admin/ai/metrics`. The controller and service check access. Trace a turn using the client message UUID and usage UUID in debug logs. Never log raw messages or credentials. Report successful turn completion percentiles separately from M3 first meaningful text. Cache counters cover the current process lifetime. Usage aggregates cover UTC windows. Review retention for user and conversation IDs before rollout.
 
 ## 6. Operations and release gates
 
@@ -297,3 +325,15 @@ Record request IDs, timings, tool names, error classes, token counts and model v
 **Release blockers** include any cross-account disclosure, unauthorized action, duplicate order, unsupported monetary value or inaccessible citation in the acceptance suite. Review quality separately in each language. Start with read-only access, then enable manager proposals after concurrency tests pass. Use separate feature switches for staged rollout. The existing global switch is the emergency stop.
 
 Add MCP when a second client needs the same governed tools. Split a specialist agent out only if a measured improvement on the same bilingual evaluation set justifies the extra latency and cost.
+
+## Post-M3.22 focused live diagnostic · 30 December 2026 UTC · FAIL
+
+[Evidence](task/evidence/phase11-live-acceptance/20261230T090900Z/final-summary.md) on c462099e1f5d8d0a98258cd2f8dad2d8e14cb785 plus existing working changes. All 30 streams completed (15 EN, 15 KM). Strict success 29/30 (96.67%). Complete Recall@5 11/11 in each language. Answerable correctness and complete citations each reached 10/11 EN (90.91%, FAIL) and 11/11 KM (100%). Six Khmer answers relied on English excerpts for substance. First meaningful P95 1377.56 ms, completion P95 1390.37 ms. 13 DeepSeek Pro calls and 17 local turns, USD 0.001694176 estimated, zero outstanding. No observed disclosure, fabricated policy or unauthorized action.
+
+M3.18 PASS, M3.19 PASS within sample, M3.20 FAIL, M3.21 PASS (2/2), M3.22 PASS (4/4). [EN09](task/evidence/phase11-live-acceptance/20261230T090900Z/failures.md) abstained despite complete exchange evidence. Prioritize offline evidence validation and Khmer localization, then independent acceptance. [Historical comparison](task/evidence/phase11-live-acceptance/20261230T090900Z/before-after-comparison.md) uses different questions. M3 remains open, M5.13 still requires controlled cost verification, and M4.5 and production remain blocked pending independent staging and release gates.
+
+## M3.23–M3.24 · Evidence validation and Khmer rendering
+
+A scoped request for requirements and exceptions can be satisfied by both facts on one page or supported adjacent evidence in the same document. Explicit requests for a base rule, deadline or coverage retain their own checks. Debug logs distinguish local selection, provider abstention and validation rejection without including question text or provider output.
+
+After evidence validation, KhmerPolicySummary recognizes bounded English clause patterns and maps supported quantities, parts and conditions to cited Khmer text. Unsupported patterns fall back to the existing heading and excerpt path. Answers retain original passages, output limits and source revalidation. [Focused offline verification](task/task11.md#m323m324-offline-verification) covers the implementation. Independent live acceptance remains open.

@@ -1,0 +1,78 @@
+{
+  "id": "D330-13",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare glass and steel water bottles for school.",
+  "lang": "en",
+  "client": "74b445e5-239d-4300-b758-f9d2b8018ce0",
+  "status": "done",
+  "first_ms": 1345.2715070002341,
+  "answer": "Glass bottles keep water tasting cleaner and are see-through, but they’re heavier and can break if dropped. Steel bottles are lighter, more durable, and better for rough school bags, though water may pick up a slight metallic taste over time.",
+  "citations": [],
+  "spent_before": "0.006951208",
+  "utc": "2026-12-31T08:14:23.656912+00:00",
+  "conversation": "79b268b5-41ed-4cf6-9433-ffc5b068126d",
+  "completion_ms": 1836.754490000203,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "31b618a"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2085439415257
+    },
+    {
+      "requestNs": 2084632176149
+    },
+    {
+      "bufferStartNs": 2085439781768
+    },
+    {
+      "releaseNs": 2085942868394
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 176,
+        "uncached": 127,
+        "input": 127,
+        "output": 49,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 1788156974
+    }
+  ],
+  "ledger": {
+    "id": "2552e01b-8453-47d5-bc02-f1d8598860ee",
+    "user_id": 4,
+    "conversation_id": "79b268b5-41ed-4cf6-9433-ffc5b068126d",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 127,
+    "cached_tokens": 0,
+    "output_tokens": 49,
+    "estimated_usd": "0.000361680",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

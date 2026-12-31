@@ -1,0 +1,78 @@
+{
+  "id": "D331-11",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបចង្កៀងគាបតុ និងចង្កៀងជើងទម្រសម្រាប់តុតូច។",
+  "lang": "km",
+  "client": "fbc041dd-dd16-4229-a558-5b1dde1c1bb6",
+  "status": "done",
+  "first_ms": 1706.7716309998104,
+  "answer": "ចង្កៀងគាបតុសន្សំកន្លែងលើតុតូច។ ចង្កៀងជើងទម្រត្រូវការកន្លែងជាន់ដាច់ដោយឡែក។",
+  "citations": [],
+  "spent_before": "0.003237080",
+  "utc": "2026-12-31T08:25:00.757340+00:00",
+  "conversation": "7f6205c7-ffde-46a6-8451-b6f1b8637632",
+  "completion_ms": 2419.224480000139,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "3bc4b5ee"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2722889236138
+    },
+    {
+      "requestNs": 2721725743848
+    },
+    {
+      "bufferStartNs": 2722890567355
+    },
+    {
+      "releaseNs": 2723397948468
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 224,
+        "output": 92,
+        "cached": 128,
+        "total": 316,
+        "uncached": 96
+      }
+    },
+    {
+      "providerNs": 2363454308
+    }
+  ],
+  "ledger": {
+    "id": "2a1309f5-edfe-437c-a2ca-22cb805dffc4",
+    "user_id": 4,
+    "conversation_id": "7f6205c7-ffde-46a6-8451-b6f1b8637632",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 224,
+    "cached_tokens": 128,
+    "output_tokens": 92,
+    "estimated_usd": "0.000496672",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

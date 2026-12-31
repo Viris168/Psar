@@ -1,0 +1,118 @@
+{
+  "id": "EN08",
+  "lang": "en",
+  "question": "Which parts does the RG637 warranty protect, and what changes if I fitted a third-party plug?",
+  "arm": "B",
+  "conversation": "698fcab0-b052-4aaf-9087-1708b6c61922",
+  "client": "737541f7-6cb4-4a28-a3f0-f9124d7ec816",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] ReedGlow RG637 warranty coverage includes the dimmer and base.\n\n[2] The ReedGlow RG637 warranty excludes bulbs and lamps fitted with a third-party plug.",
+  "citations": [
+    {
+      "documentId": "b90e2158-aa15-4344-9304-97ba16bdb158",
+      "chunkIndex": 0,
+      "title": "reed.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "b90e2158-aa15-4344-9304-97ba16bdb158",
+      "chunkIndex": 1,
+      "title": "reed.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 1344.38,
+  "spent_or_reserved_before": "0.005535816",
+  "utc": "2026-12-30T05:24:10.953853+00:00",
+  "completion_ms": 1358.43,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "reed.pdf#2",
+        "reed.pdf#1",
+        "reed.pdf#3",
+        "river-air.pdf#2",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "vector": [
+        "reed.pdf#2",
+        "reed.pdf#1",
+        "reed.pdf#3",
+        "bamboo.pdf#3",
+        "river-max.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "reed.pdf#2",
+        "reed.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "reed.pdf#2",
+        "reed.pdf#1"
+      ]
+    },
+    {
+      "ranked": [
+        "reed.pdf#2",
+        "reed.pdf#1",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "reed.pdf#2",
+        "reed.pdf#1",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 80.521326,
+        "vm": 0
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 227,
+        "uncached": 96,
+        "input": 224,
+        "output": 3,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "2267a57e-3979-422b-98f0-72c3f2ed8e0c",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 224,
+    "cached_tokens": 128,
+    "output_tokens": 3,
+    "estimated_usd": 0.000144232,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

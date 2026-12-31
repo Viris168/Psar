@@ -1,0 +1,102 @@
+{
+  "id": "KM01",
+  "lang": "km",
+  "question": "បើយក MM487 ទៅសងវិញ តើហាងសងប្រាក់ជាអ្វី ហើយធុងទឹកត្រូវទុកយ៉ាងម៉េច?",
+  "arm": "C",
+  "conversation": "aed63025-30a7-4f4c-93ca-bdae975b41e3",
+  "client": "f2bf4793-6500-499f-ae33-3e8b240e93df",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] MangoMist MM487 refunds are issued as store credit once the water tank is returned empty.",
+  "citations": [
+    {
+      "documentId": "48497819-8328-4560-8768-81f39534bc24",
+      "chunkIndex": 2,
+      "title": "mist.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 1326.34,
+  "spent_or_reserved_before": "0.001547920",
+  "utc": "2026-12-30T05:23:19.099768+00:00",
+  "completion_ms": 1348.3,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "mist.pdf#3",
+        "mist.pdf#1",
+        "mist.pdf#2",
+        "bamboo.pdf#1"
+      ]
+    },
+    {
+      "vector": [
+        "mist.pdf#3",
+        "mist.pdf#1",
+        "mist.pdf#2",
+        "river-air.pdf#2",
+        "paddle.pdf#1"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "mist.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "mist.pdf#3",
+        "mist.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 142.435508
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 272,
+        "uncached": 143,
+        "input": 271,
+        "output": 1,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "01d7e5d4-6f78-4b86-b7f5-b31bc0ffb753",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 271,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000198352,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "M514-015",
+  "arm": "B",
+  "actor": 3,
+  "question": "Understood.",
+  "lang": "en",
+  "client": "1ec96f9b-e0d8-45c4-b45c-6aad04612e5a",
+  "status": "done",
+  "first_ms": 19.074185000135913,
+  "answer": "I've received your message.",
+  "citations": [],
+  "spent_before": "0.002802096",
+  "utc": "2026-12-30T16:01:47.263056+00:00",
+  "conversation": "91873484-6116-4686-8ef1-9069f56d26e8",
+  "completion_ms": 29.873422000036953,
+  "trace": [
+    {
+      "route": "social"
+    }
+  ],
+  "ledger": {
+    "id": "07d9d1f1-4fcb-4574-9ec6-1b98867af633",
+    "user_id": 3,
+    "conversation_id": "91873484-6116-4686-8ef1-9069f56d26e8",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

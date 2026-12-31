@@ -1,0 +1,12 @@
+{
+  "source": "https://platform.deepseek.com/usage",
+  "method": "Signed-in dashboard tooltip, Today, all projects and keys, one billed key series, GMT+7. Transcribed aggregate values, no individual invoice.",
+  "start": "2026-12-30T17:00:00+07:00",
+  "model": "deepseek-v4-pro",
+  "requests": 15,
+  "input_hit": 640,
+  "input_miss": 1749,
+  "output": 1321,
+  "total": 3710,
+  "displayed_cost_usd": "<0.01"
+}

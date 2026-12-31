@@ -1,0 +1,260 @@
+{
+  "id": "EN04",
+  "lang": "en",
+  "question": "Which day and which service counter should I use for PebbleKeys warranty repairs?",
+  "arm": "C",
+  "conversation": "20327ec1-ad08-42fd-9562-0f89caf86f3f",
+  "client": "522140aa-5aa1-44c3-af90-71aeabea04a4",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] PebbleKeys PK794 warranty repairs are handled at the north service desk on Wednesdays.",
+  "citations": [
+    {
+      "documentId": "ab8389d3-462e-4a5d-b0fc-db5b34234bd5",
+      "chunkIndex": 2,
+      "title": "pebble.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 1313.36,
+  "spent_or_reserved_before": "0.000305976",
+  "utc": "2026-12-30T09:38:25.604315+00:00",
+  "http": 200,
+  "completion_ms": 1332.89,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "Which day and which service counter should I use for PebbleKeys warranty repairs?"
+    },
+    {
+      "referenceNs": 873736
+    },
+    {
+      "embedNs": 57182710
+    },
+    {
+      "sqlNs": 3785059
+    },
+    {
+      "candidates": [
+        [
+          "pebble.pdf#3",
+          true,
+          0.7180653626685088
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.39615871997864893
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.3797629166214773
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.42062367735438744
+        ],
+        [
+          "amber.pdf#2",
+          true,
+          0.41558969291665115
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.4058250430718674
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.4673052586053569
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.22657386864789375
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.3735352686198432
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.39305872896493743
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.7180653626685088
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.4673052586053569
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.42966821324770277
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.42062367735438744
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.41558969291665115
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.4134205949385168
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.4058250430718674
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.39615871997864893
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.39305872896493743
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.3797629166214773
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.3735352686198432
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.33501229643529506
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.3296342691888463
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.30672071060194583
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.2826004417061141
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.2672832549170018
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.22657386864789375
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "pebble.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "pebble.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "pebble.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 924603
+    },
+    {
+      "ranked": [
+        "pebble.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "pebble.pdf#3",
+        "pebble.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 90.579095
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 193,
+        "uncached": 64,
+        "input": 192,
+        "output": 1,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 1139487430
+    },
+    {
+      "selectionNs": 1173396390
+    },
+    {
+      "selected": [
+        "pebble.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "146bd48b-c5ce-4044-bd22-57f6e9b29927",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 192,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 9.4072e-05,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

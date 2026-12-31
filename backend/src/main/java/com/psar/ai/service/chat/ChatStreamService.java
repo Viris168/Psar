@@ -1,6 +1,7 @@
 package com.psar.ai.service.chat;
 
 import com.psar.ai.config.AiProperties;
+import com.psar.ai.service.cost.CostLedger;
 import com.psar.ai.service.rag.PolicyAnswers;
 import com.psar.ai.dto.request.SendMessage;
 import com.psar.ai.service.chat.ConversationService.Turn;
@@ -26,6 +27,8 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 public class ChatStreamService {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(ChatStreamService.class);
+    private final CostLedger costs;
     private final ConversationService conversations;
     private final ChatMemory memory;
     private final AiProperties settings;
@@ -38,7 +41,8 @@ public class ChatStreamService {
 
     public ChatStreamService(ConversationService conversations, ChatMemory memory, AiProperties settings,
                              ObjectProvider<ChatProvider> providers, StoreTools tools, PurchaseActions actions,
-                             ObjectProvider<PolicyAnswers> rag) {
+                             ObjectProvider<PolicyAnswers> rag, CostLedger costs) {
+        this.costs = costs;
         this.rag = rag;
         this.tools = tools;
         this.actions = actions;
@@ -116,6 +120,7 @@ public class ChatStreamService {
         // The deadline thread can race a provider callback. Serialize sequence numbers with event writes.
         private final Object output = new Object();
         private int seq = 1;
+        private volatile int maxReplyTokens = settings.maxOutputTokens();
         private PolicyAnswers.Answer policy;
 
         Session(Turn turn, TurnBudget budget, ChatLimits.Permit permit) {
@@ -152,13 +157,15 @@ public class ChatStreamService {
         private PolicyAnswers.Answer mixed(OrderQuestion request, PolicyAnswers service, ChatProvider provider) {
             boolean km = turn.input().language().equals("km");
             String fact = km ? "សូមបញ្ជាក់លេខសម្គាល់ការបញ្ជាទិញ។" : "Please specify one order ID to check its status.";
+            String compactFact = null;
             String topic=request.topic();
             UUID id = request.followUp() ? conversations.previousOrder(turn) : request.order();
             if (id != null) {
                 new TurnBudget.Tools(settings).claim(1);
                 try {
                     var owned=tools.ownedOrder(turn.actor(),id);
-                    fact=owned.summary();
+                    fact=owned.summary(km);
+                    compactFact=owned.conciseSummary(km);
                     if (owned.publicProduct().isPresent()) topic+=" "+owned.publicProduct().get();
                 } catch (com.psar.common.exception.ForbiddenException denied) {
                     throw denied;
@@ -166,6 +173,7 @@ public class ChatStreamService {
                     fact = km ? "មិនអាចផ្ទៀងផ្ទាត់ការបញ្ជាទិញបានទេ។" : "I could not verify that order.";
                 }
             }
+            if (compactFact == null) compactFact = fact;
             conversations.checkAccess(turn.actor());
             budget.remaining();
             var answer = new PolicyAnswers.Answer(km ? "មិនអាចផ្ទៀងផ្ទាត់គោលការណ៍បានទេ។"
@@ -173,6 +181,8 @@ public class ChatStreamService {
             if (service != null) {
                 try {
                     var retrieved = service.answer(turn,topic,provider);
+                    if (TurnBudget.tokens(fact + "\n\n" + retrieved.text()) > settings.maxOutputTokens())
+                        fact = compactFact;
                     if (TurnBudget.tokens(fact + "\n\n" + retrieved.text()) <= settings.maxOutputTokens())
                         answer = retrieved;
                 } catch (ApiException denied) {
@@ -182,20 +192,29 @@ public class ChatStreamService {
                     budget.remaining();
                 }
             }
+            if (TurnBudget.tokens(fact + "\n\n" + answer.text()) > settings.maxOutputTokens())
+                fact = compactFact;
             return new PolicyAnswers.Answer(fact + "\n\n" + answer.text(),answer.citations());
         }
 
         private void run(ChatProvider provider) {
+            var meter = costs.turn(key);
+            boolean success = false;
             try {
                 if (terminal) return;
                 budget.remaining();
-                var tool = StoreTools.parse(turn.input().text());
-                var service = tool == null ? rag.getIfAvailable() : null;
-                var order = tool == null && turn.actor().role()==Actor.Role.CUSTOMER
+                String local = costs.localRepliesEnabled()
+                        ? LocalReplies.answer(turn.input().text(), turn.input().language()) : null;
+                var tool = local == null ? StoreTools.parse(turn.input().text()) : null;
+                var service = local == null && tool == null ? rag.getIfAvailable() : null;
+                var order = local == null && tool == null && turn.actor().role()==Actor.Role.CUSTOMER
                         ? OrderQuestion.parse(turn.input().text(),turn.input().language()) : null;
                 String query = service == null || order != null ? null : service.query(turn);
-                if (order != null) {
-                    policy = mixed(order,service,provider);
+                if (local != null) {
+                    conversations.checkAccess(turn.actor());
+                    delta(local);
+                } else if (order != null) {
+                    policy = mixed(order,service,meter.wrap(provider, OutputBudget.Kind.POLICY_SELECTOR));
                     if (!policy.citations().isEmpty()) service.check(turn.actor(),policy.citations());
                     delta(policy.text());
                 } else if (tool == null && service == null && PolicyAnswers.isPolicyQuestion(turn.input().text())) {
@@ -205,7 +224,7 @@ public class ChatStreamService {
                     delta(policy.text());
                 } else if (query != null) {
                     conversations.checkAccess(turn.actor());
-                    policy = service.answer(turn,query,provider);
+                    policy = service.answer(turn,query,meter.wrap(provider, OutputBudget.Kind.POLICY_SELECTOR));
                     service.check(turn.actor(),policy.citations());
                     delta(policy.text());
                 } else if (tool != null) {
@@ -219,7 +238,17 @@ public class ChatStreamService {
                     conversations.checkAccess(turn.actor());
                     budget.remaining();
                     if (terminal) return;
-                    provider.stream(messages, this::delta);
+                    var kind = OutputBudget.classify(turn.input().text());
+                    maxReplyTokens = costs.outputTokens(kind);
+                    var metered = meter.wrap(provider, kind);
+                    if (kind == OutputBudget.Kind.COMPARISON)
+                        messages = OutputBudget.conciseComparison(messages, settings.maxContextTokens(), turn.input().language());
+                    else if (costs.adaptiveOutputEnabled() && kind == OutputBudget.Kind.SIMPLE)
+                        messages = OutputBudget.conciseDefinition(messages, settings.maxContextTokens(), turn.input().language());
+                    // Sentence safety applies independently of adaptive pricing and routing.
+                    var bounded = new BoundedReply(maxReplyTokens, this::delta);
+                    metered.stream(messages, bounded);
+                    bounded.complete();
                 }
                 if (reply.isEmpty() || reply.toString().isBlank()) throw new Unavailable();
                 if (finish()) {
@@ -234,6 +263,7 @@ public class ChatStreamService {
                             send(emitter,new ChatEvent.Proposal(turn.clientMessageId(),++seq,proposal));
                         }
                         send(emitter, new ChatEvent.Done(turn.clientMessageId(), ++seq));
+                        success = true;
                     } catch (ApiException revoked) {
                         send(emitter, new ChatEvent.Error(turn.clientMessageId(), ++seq,
                                 ErrorResponse.of(revoked.getErrorCode(), "Source unavailable")));
@@ -245,6 +275,8 @@ public class ChatStreamService {
                 stop(null);
             } catch (TurnBudget.Timeout timeout) {
                 stop(ErrorCode.AI_TIMEOUT);
+            } catch (OutputBudget.Incomplete incomplete) {
+                stop(ErrorCode.AI_OUTPUT_INCOMPLETE);
             } catch (ChatLimits.Limited limit) {
                 stop(ErrorCode.AI_RATE_LIMITED);
             } catch (ApiException rejected) {
@@ -252,6 +284,8 @@ public class ChatStreamService {
             } catch (RuntimeException failure) {
                 stop(ErrorCode.AI_UNAVAILABLE);
             } finally {
+                LOG.debug("AI turn request={} usage={} completed={}", key.clientMessageId(), meter.id(), success);
+                meter.finish(success);
                 // Keep the permit until the provider actually exits, even if it ignores cancellation.
                 permit.close();
                 active.remove(key, this);
@@ -264,7 +298,7 @@ public class ChatStreamService {
             budget.remaining();
             conversations.checkAccess(turn.actor());
             if (text.isEmpty()) return;
-            if (TurnBudget.tokens(reply.toString() + text) > settings.maxOutputTokens()) {
+            if (TurnBudget.tokens(reply.toString() + text) > maxReplyTokens) {
                 throw new ChatLimits.Limited();
             }
             synchronized (output) {
@@ -295,6 +329,9 @@ public class ChatStreamService {
                 conversations.stop(turn, code != null);
                 if (code != null) {
                     String message = switch (code) {
+                        case AI_OUTPUT_INCOMPLETE -> turn.input().language().equals("km")
+                                ? "ចម្លើយមិនពេញលេញទេ ដោយសារដល់កម្រិតប្រវែង។"
+                                : "Response incomplete. Output limit reached.";
                         case AI_TIMEOUT -> "Chat timed out";
                         case AI_RATE_LIMITED -> "Chat limit reached";
                         default -> "Chat unavailable";

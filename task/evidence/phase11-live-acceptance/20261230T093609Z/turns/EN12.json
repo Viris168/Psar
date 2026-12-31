@@ -1,0 +1,199 @@
+{
+  "id": "EN12",
+  "lang": "en",
+  "question": "How much VAT is included in my AR456 refund?",
+  "arm": "C",
+  "conversation": "0ebb2864-c589-4329-bd4d-241b1d504ab5",
+  "client": "f56f1d8d-1167-49bd-8e9a-04f5afbddb81",
+  "status": "done",
+  "answer": "I could not verify this policy.",
+  "citations": [],
+  "first_ms": 143.61,
+  "spent_or_reserved_before": "0.000540320",
+  "utc": "2026-12-30T09:38:31.522453+00:00",
+  "http": 200,
+  "completion_ms": 180.77,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "How much VAT is included in my AR456 refund?"
+    },
+    {
+      "referenceNs": 756583
+    },
+    {
+      "embedNs": 90341053
+    },
+    {
+      "sqlNs": 4293685
+    },
+    {
+      "candidates": [
+        [
+          "amber.pdf#2",
+          true,
+          0.4162550842381979
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.6014515636621213
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.47115704932981606
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.2435317513512223
+        ],
+        [
+          "fog.pdf#1",
+          true,
+          0.3573492701872554
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.6014515636621213
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.47115704932981606
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.4162550842381979
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.3573492701872554
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.3469734593324165
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.3325740892550909
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3227431159156636
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.2874987162653462
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.28467759119878744
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.26377132699150785
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.25124981954700254
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2435317513512223
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2256307496492751
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.20462774079692092
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.20371360193831067
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2029978418950158
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.17009570595750068
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "amber.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "amber.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "amber.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 553563
+    },
+    {
+      "ranked": [
+        "amber.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "amber.pdf#3",
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 113.57262
+      }
+    }
+  ],
+  "ledger": {
+    "id": "d2fcea0f-bc97-4ebf-bd2c-71b23edc567b",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

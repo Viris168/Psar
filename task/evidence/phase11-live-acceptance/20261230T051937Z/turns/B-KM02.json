@@ -1,0 +1,73 @@
+{
+  "id": "KM02",
+  "lang": "km",
+  "question": "ខ្សែកាស BH623 ដាច់ តើការធានាឲ្យជួសជុលឥតគិតថ្លៃប៉ុន្មានដង?",
+  "arm": "B",
+  "conversation": "cdb57e86-e9c6-465a-a399-318f8ee2f43e",
+  "client": "dc82d3a1-cd48-465b-bfff-9e9394d95a87",
+  "status": "done",
+  "answer": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 151.18,
+  "spent_or_reserved_before": "0.006257680",
+  "utc": "2026-12-30T05:24:19.818719+00:00",
+  "completion_ms": 186.37,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "bamboo.pdf#3",
+        "bamboo.pdf#1",
+        "bamboo.pdf#2",
+        "paddle.pdf#3",
+        "mist.pdf#2"
+      ]
+    },
+    {
+      "vector": [
+        "bamboo.pdf#3",
+        "bamboo.pdf#2",
+        "bamboo.pdf#1",
+        "river-max.pdf#1",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 122.664233,
+        "vm": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "1c8be7db-9637-4bcc-afda-bfdd33be580e",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

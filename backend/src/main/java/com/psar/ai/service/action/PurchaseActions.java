@@ -4,6 +4,7 @@ import com.psar.user.service.UserLookupService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.psar.ai.config.AiProperties;
+import com.psar.ai.config.AiRollout;
 import com.psar.ai.service.tool.Actor;
 import com.psar.audit.service.AuditService;
 import com.psar.common.exception.*;
@@ -36,13 +37,15 @@ public class PurchaseActions implements Proposals, Proposals.Decisions {
     private final PurchaseOrderService purchases;
     private final AuditService audit;
     private final Clock clock;
+    private final AiRollout rollout;
     private final AiProperties ai;
     private static final String SELECT = """
             select id,payload,status,expires_at,po_no from ai_pending_actions
             where user_id=? and action_type='CREATE_PURCHASE_ORDER'
             """;
 
-    private void authorize(long user) {
+    public void authorize(long user) {
+        rollout.requireProposals();
         if (!ai.enabled() || !actors.requireActive(user).allows(Actor.Capability.PURCHASE_PROPOSAL))
             throw new ForbiddenException("Purchase proposals unavailable");
     }
@@ -67,6 +70,8 @@ public class PurchaseActions implements Proposals, Proposals.Decisions {
     }
 
     public Summary lookup(Actor.Turn turn) {
+        // History stays readable during a pause, without an actionable draft.
+        if (rollout.purchaseProposalsPaused() || !ai.enabled()) return null;
         authorize(turn.userId());
         return jdbc.query(SELECT+" and conversation_id=? and client_message_id=?",this::read,
                 turn.userId(),turn.conversationId(),turn.clientMessageId()).stream().findFirst().orElse(null);

@@ -1,0 +1,66 @@
+{
+  "id": "M514-034",
+  "arm": "A",
+  "actor": 2,
+  "question": "តើភាពឆបគ្នា មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "f8ba8fd9-2c18-4c89-86bc-969009492f88",
+  "status": "done",
+  "first_ms": 5653.981383999962,
+  "answer": "\"ភាពឆបគ្នា\" មានន័យថា ស្ថានភាពដែលវត្ថុ ឬមនុស្សពីរ ឬច្រើនអាចដំណើរការរួមគ្នា រស់នៅជាមួយគ្នា ឬបំពេញគ្នាទៅវិញទៅមកបានដោយរលូន មិនមានការប៉ះទង្គិច ឬឧបសគ្គធំដុំ។\n\nឧទាហរណ៍៖\n- ក្នុងបច្ចេកវិទ្យា៖ កម្មវិធី ឬឧបករណ៍អាចប្រើជាមួយគ្នាបាន (Compatibility)។\n- ក្នុងទំនាក់ទំនង៖ មនុស្សពីរនាក់មាននិស្ស័យ ទស្សនៈ ឬរបៀបរស់នៅដែលត្រូវគ្នា។\n\nសរុបមក \"ភាពឆបគ្នា\" គឺសំដៅទៅលើការអាចរួមរស់ ឬធ្វើការជាមួយគ្នាបានដោយគ្មានបញ្ហា។",
+  "citations": [],
+  "spent_before": "0.012587960",
+  "utc": "2026-12-30T16:03:44.077971+00:00",
+  "conversation": "6a1f1b6f-182d-4e0d-a068-6da706d51bd3",
+  "completion_ms": 13042.10222699976,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "5503d79b"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 470,
+        "input": 122,
+        "uncached": 122,
+        "total": 592,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 13007950362
+    }
+  ],
+  "ledger": {
+    "id": "65ba095c-6768-45ea-aea5-99565c08daa3",
+    "user_id": 2,
+    "conversation_id": "6a1f1b6f-182d-4e0d-a068-6da706d51bd3",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 122,
+    "cached_tokens": 0,
+    "output_tokens": 470,
+    "estimated_usd": "0.002022240",
+    "reserved_usd": "0.014868480",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

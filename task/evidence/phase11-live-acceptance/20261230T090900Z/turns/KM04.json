@@ -1,0 +1,250 @@
+{
+  "id": "KM04",
+  "lang": "km",
+  "question": "តើខ្ញុំអាចយកចុចទឹកសន្សើមទៅជួសជុលក្រោមការធានានៅកន្លែងណា និងថ្ងៃណា?",
+  "arm": "C",
+  "conversation": "31cab442-a71f-4213-b723-8010ee5f6f92",
+  "client": "c2fdce04-5a5b-4292-82ef-83f8f0131b62",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] DewClick DC492 warranty repairs are handled at the south desk on Fridays.",
+  "citations": [
+    {
+      "documentId": "09b166bc-f8ad-4fcb-b357-685bce045255",
+      "chunkIndex": 2,
+      "title": "dew.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 1034.05,
+  "spent_or_reserved_before": "0.001129480",
+  "utc": "2026-12-30T09:12:40.846131+00:00",
+  "http": 200,
+  "completion_ms": 1046.23,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "តើខ្ញុំអាចយកចុចទឹកសន្សើមទៅជួសជុលក្រោមការធានានៅកន្លែងណា និងថ្ងៃណា?"
+    },
+    {
+      "referenceNs": 821829
+    },
+    {
+      "embedNs": 84426515
+    },
+    {
+      "sqlNs": 6941434
+    },
+    {
+      "candidates": [
+        [
+          "dew.pdf#3",
+          true,
+          0.29173315064125105
+        ],
+        [
+          "dew.pdf#1",
+          true,
+          0.3282040785526972
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.223019546314833
+        ],
+        [
+          "palm.pdf#3",
+          true,
+          0.18971880239900296
+        ],
+        [
+          "cloud.pdf#3",
+          true,
+          0.24951750057314281
+        ],
+        [
+          "plus.pdf#1",
+          true,
+          0.18024512051082187
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.2034646494557376
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.17468658844039964
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.14842402749727612
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.3282040785526972
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.2943872667396239
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.29173315064125105
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.28375462263492723
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.2773821306010853
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.2723190244297675
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.2530595803751071
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.24951750057314281
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.2460288280076971
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.223019546314833
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.2108904859219618
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.20804370950093043
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.2034646494557376
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.18971880239900296
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.18024512051082187
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.17468658844039964
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.14842402749727612
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "dew.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "dew.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 897456
+    },
+    {
+      "ranked": [
+        "dew.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "dew.pdf#3",
+        "dew.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 118.34782,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 268,
+        "uncached": 139,
+        "input": 267,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 868105414
+    },
+    {
+      "selectionNs": 894020789
+    },
+    {
+      "selected": [
+        "dew.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "746011c0-858d-4962-8058-9e25abc14f68",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 267,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000193072,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

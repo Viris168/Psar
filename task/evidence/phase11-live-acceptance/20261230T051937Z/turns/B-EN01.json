@@ -1,0 +1,107 @@
+{
+  "id": "EN01",
+  "lang": "en",
+  "question": "After a BH623 refund is approved, where does the money land and how long should I wait?",
+  "arm": "B",
+  "conversation": "5fbf1678-f2fd-4d07-a8d6-914cb9aa3903",
+  "client": "f89e4452-7df7-4e0b-a0af-f3be245fc18f",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] BambooHush BH623 refunds go to the original payment card within six business days of approval.",
+  "citations": [
+    {
+      "documentId": "b011dce2-f833-4c8e-bc07-eeb492c1bb70",
+      "chunkIndex": 0,
+      "title": "bamboo.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 2018.57,
+  "spent_or_reserved_before": "0.004830144",
+  "utc": "2026-12-30T05:24:02.127214+00:00",
+  "completion_ms": 2056.12,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "bamboo.pdf#1",
+        "bamboo.pdf#2",
+        "bamboo.pdf#3",
+        "river-air.pdf#2",
+        "mist.pdf#3"
+      ]
+    },
+    {
+      "vector": [
+        "bamboo.pdf#1",
+        "mist.pdf#3",
+        "bamboo.pdf#2",
+        "bamboo.pdf#3",
+        "river-max.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "bamboo.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "bamboo.pdf#1"
+      ]
+    },
+    {
+      "ranked": [
+        "bamboo.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "bamboo.pdf#1",
+        "bamboo.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 156.284574,
+        "vm": 0
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 212,
+        "uncached": 83,
+        "input": 211,
+        "output": 1,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "d57ccaf7-f248-4e95-a3e8-4e1947929bab",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 211,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000119152,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

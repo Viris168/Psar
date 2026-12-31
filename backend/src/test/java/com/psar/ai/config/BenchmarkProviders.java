@@ -20,6 +20,7 @@ public final class BenchmarkProviders {
             public ChatResponse call(Prompt prompt) { return delegate.call(prompt); }
             public Flux<ChatResponse> stream(Prompt prompt) {
                 metrics.put("calls",1);
+                metrics.put("providerModel",context.getBean(AiProperties.class).chatModel());
                 long start=System.nanoTime();
                 return delegate.stream(prompt).doOnNext(response->{
                     var usage=response.getMetadata().getUsage();
@@ -27,8 +28,10 @@ public final class BenchmarkProviders {
                         metrics.put("input",usage.getPromptTokens());
                         metrics.put("output",usage.getCompletionTokens());
                         metrics.put("total",usage.getTotalTokens());
+                        if (usage.getNativeUsage() instanceof com.psar.ai.service.cost.CostLedger.CacheHit hit)
+                            metrics.put("cached",hit.tokens());
                     }
-                }).doOnComplete(()->metrics.put("geminiUs",(System.nanoTime()-start)/1000));
+                }).doOnComplete(()->metrics.put("providerUs",(System.nanoTime()-start)/1000));
             }
         };
         return new ChatProviderConfig().chatProvider(measured,context.getBean(AiProperties.class));
@@ -37,7 +40,7 @@ public final class BenchmarkProviders {
     public static AnnotationConfigApplicationContext open(AiProperties settings) {
         var context = new AnnotationConfigApplicationContext();
         context.getEnvironment().getPropertySources().addFirst(new MapPropertySource("benchmark",
-                Map.of("app.ai.enabled", "true", "app.ai.provider", "gemini")));
+                Map.of("app.ai.enabled", "true", "app.ai.provider", settings.provider().name().toLowerCase(java.util.Locale.ROOT))));
         context.registerBean(AiProperties.class, () -> settings);
         context.register(ChatProviderConfig.class);
         context.refresh();

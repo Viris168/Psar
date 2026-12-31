@@ -1,0 +1,37 @@
+{
+  "id": "M018",
+  "lang": "km",
+  "question": "យល់ហើយ។",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 18,
+  "arm": "B",
+  "conversation": "c13dc2b4-eeee-456e-b0e3-e70c649a0e8a",
+  "client": "22f3d556-1a86-4e58-a940-6cb3a92156c0",
+  "status": "done",
+  "answer": "ខ្ញុំបានទទួលសាររបស់អ្នក។",
+  "citations": [],
+  "first_ms": 18.19,
+  "spent_or_reserved_before": "0.004204640",
+  "utc": "2026-12-30T10:09:50.206828+00:00",
+  "http": 200,
+  "completion_ms": 27.48,
+  "trace": [
+    {
+      "route": "social"
+    }
+  ],
+  "ledger": {
+    "id": "4259b03a-99ef-4242-801d-625df61a5992",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

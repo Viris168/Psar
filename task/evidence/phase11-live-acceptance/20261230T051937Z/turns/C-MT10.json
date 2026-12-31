@@ -1,0 +1,104 @@
+{
+  "id": "MT10",
+  "lang": "km",
+  "question": "តើខ្ញុំត្រូវមានឯកសារអ្វីដើម្បីទាមទារការធានា RK934?",
+  "arm": "C",
+  "conversation": "0b822ff1-5cf1-42af-b9b6-4bdd457afb45",
+  "client": "d5789b3a-0802-4464-8d73-5601eb1f2ad7",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] The RiverKite Max RK934 warranty runs for 23 months from purchase. It covers display faults but excludes bent hinges.",
+  "citations": [
+    {
+      "documentId": "5dd3f0b3-e21d-4d4f-a298-adcc9f66ffe6",
+      "chunkIndex": 0,
+      "title": "river-max.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1621.33,
+  "spent_or_reserved_before": "0.024883232",
+  "utc": "2026-12-30T05:25:14.165303+00:00",
+  "completion_ms": 1644.02,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "paddle.pdf#3",
+        "river-air.pdf#1"
+      ]
+    },
+    {
+      "vector": [
+        "river-max.pdf#2",
+        "river-max.pdf#1",
+        "river-max.pdf#3",
+        "reed.pdf#3",
+        "river-air.pdf#2"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 203.439589
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 250,
+        "uncached": 121,
+        "input": 249,
+        "output": 1,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "4592a049-56cd-407f-8219-45a6aef4e18a",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 249,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000169312,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

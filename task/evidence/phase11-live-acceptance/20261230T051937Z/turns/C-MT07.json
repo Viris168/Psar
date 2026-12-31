@@ -1,0 +1,97 @@
+{
+  "id": "MT07",
+  "lang": "km",
+  "question": "តើការធានា RK934 គ្របដណ្ដប់លើត្រចៀកអេក្រង់កោងដែរទេ?",
+  "arm": "C",
+  "conversation": "0b822ff1-5cf1-42af-b9b6-4bdd457afb45",
+  "client": "3d7d4c1f-d68e-4cb7-aa33-9e1a47c60a4d",
+  "status": "done",
+  "answer": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 1102.95,
+  "spent_or_reserved_before": "0.024487496",
+  "utc": "2026-12-30T05:25:10.602406+00:00",
+  "completion_ms": 1116.86,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "paddle.pdf#3",
+        "river-air.pdf#1"
+      ]
+    },
+    {
+      "vector": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "river-air.pdf#2",
+        "river-air.pdf#1"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 309.591749
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 251,
+        "uncached": 121,
+        "input": 249,
+        "output": 2,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "28da5122-4c72-4c12-a6cc-0f55a32de391",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 249,
+    "cached_tokens": 128,
+    "output_tokens": 2,
+    "estimated_usd": 0.000173272,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

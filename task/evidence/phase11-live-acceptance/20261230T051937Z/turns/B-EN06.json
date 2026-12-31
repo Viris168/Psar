@@ -1,0 +1,101 @@
+{
+  "id": "EN06",
+  "lang": "en",
+  "question": "My RK831 arrived on 2026-10-24. Is a return request on 2026-11-06 on time, and what restrictions remain?",
+  "arm": "B",
+  "conversation": "84573302-333c-426b-b2f5-f87321ce0d3f",
+  "client": "0b69eccc-9db4-472d-aab7-dd7c274a806f",
+  "status": "done",
+  "answer": "I could not verify this policy.",
+  "citations": [],
+  "first_ms": 1021.31,
+  "spent_or_reserved_before": "0.005392904",
+  "utc": "2026-12-30T05:24:09.409275+00:00",
+  "completion_ms": 1034.71,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "river-air.pdf#2",
+        "river-air.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "vector": [
+        "river-air.pdf#1",
+        "river-max.pdf#3",
+        "river-air.pdf#2",
+        "paddle.pdf#1",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "river-air.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "river-air.pdf#1"
+      ]
+    },
+    {
+      "ranked": [
+        "river-air.pdf#1",
+        "river-air.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "river-air.pdf#1",
+        "river-air.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vh": 0,
+        "rm": 0,
+        "ms": 111.459197,
+        "vm": 0
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 226,
+        "uncached": 95,
+        "input": 223,
+        "output": 3,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "8ed814f2-feb6-4894-bf6a-3fb0557de6bc",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 223,
+    "cached_tokens": 128,
+    "output_tokens": 3,
+    "estimated_usd": 0.000142912,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

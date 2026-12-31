@@ -1,0 +1,9 @@
+lang,question,expected
+en,What does RAM mean?,Random access memory for active tasks.
+km,តើ SSD មានន័យដូចម្តេច?,Solid state drive for persistent storage.
+km,ប្រៀបធៀប RAM 8 GB និង 16 GB សម្រាប់ការសរសេរកម្មវិធី។,16 GB gives larger projects and IDEs more room.
+en,How does memory affect running several programs?,More RAM reduces reliance on swapping under memory pressure.
+en,How does storage speed affect startup?,Faster reads reduce time loading startup files.
+en,Why might a developer need more memory?,IDEs and concurrent builds consume working memory.
+en,What is the role of the processor in compiling code?,CPU executes compiler instructions and can run parallel builds.
+en,Which components matter most for a developer running containers?,Memory and CPU capacity for concurrent containers plus storage for images.

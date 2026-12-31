@@ -1,0 +1,30 @@
+{
+  "schedule": "be6f96dc6ea57a9bbd48a9e9e85ca4779b2b0e3d26d4a18acb94effbfa0da2d8",
+  "prior": {
+    "attempts": 90,
+    "settled_estimates": "0.023288672",
+    "reservations": {
+      "M022": "0.011605440",
+      "M514-038": "0.014868480"
+    },
+    "held": "0.026473920",
+    "exposure": "0.049762592",
+    "headroom": "0.450237408",
+    "admission": "BLOCKED"
+  },
+  "capUSD": "0.039267360",
+  "attempts": [
+    "D329-01",
+    "D329-02",
+    "D329-03",
+    "D329-04",
+    "D329-05",
+    "D329-06"
+  ],
+  "pending": null,
+  "heldUSD": 0,
+  "settledUSD": "0.002695440",
+  "started": "2026-12-31T08:03:45.307100+00:00",
+  "authorization": "six positions only",
+  "localReview": true
+}

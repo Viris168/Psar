@@ -1,0 +1,78 @@
+{
+  "id": "D331-10",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបប្រអប់អាហារកែវ និងប្រអប់អាហារប្លាស្ទិកសម្រាប់យកទៅរៀន។",
+  "lang": "km",
+  "client": "6c518b5b-e5a9-46df-b597-0ad3aa9a4a49",
+  "status": "done",
+  "first_ms": 2132.9980860000433,
+  "answer": "កែវមិនជ្រាបសារធាតុ ហើយសម្អាតក្លិនបានស្រួលជាង ។ ប្លាស្ទិកមានទម្ងន់ស្រាល ស្រួលយកតាមកាបូបសិស្សប្រចាំថ្ងៃ ។",
+  "citations": [],
+  "spent_before": "0.002648008",
+  "utc": "2026-12-31T08:24:57.440358+00:00",
+  "conversation": "6433b454-b859-47a4-95c3-ea54bfae5445",
+  "completion_ms": 3100.2232579999145,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "b3db4f96"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2719324165436
+    },
+    {
+      "requestNs": 2718415668478
+    },
+    {
+      "bufferStartNs": 2719325392403
+    },
+    {
+      "releaseNs": 2720507560202
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 234,
+        "output": 112,
+        "cached": 128,
+        "total": 346,
+        "uncached": 106
+      }
+    },
+    {
+      "providerNs": 3054913799
+    }
+  ],
+  "ledger": {
+    "id": "3ef98f11-544c-43f8-9c3b-06f491e68fea",
+    "user_id": 4,
+    "conversation_id": "6433b454-b859-47a4-95c3-ea54bfae5445",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 234,
+    "cached_tokens": 128,
+    "output_tokens": 112,
+    "estimated_usd": "0.000589072",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

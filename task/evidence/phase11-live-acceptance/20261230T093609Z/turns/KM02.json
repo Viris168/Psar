@@ -1,0 +1,219 @@
+{
+  "id": "KM02",
+  "lang": "km",
+  "question": "បើចង់ប្ដូរ SL253 តើត្រូវយកអ្វីទៅជាមួយ ហើយមានករណីលើកលែងអ្វីខ្លះ?",
+  "arm": "C",
+  "conversation": "0ac9d7b1-4ec7-411f-acce-6d9123777c66",
+  "client": "c2aa7676-562b-4216-ad63-4c21138a6082",
+  "status": "done",
+  "answer": "ដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់ឆ្នាំងសាក និងក្រណាត់មកជាមួយ។ ទំនិញដែលមានកញ្ចក់ឆ្កូតមិនអាចប្ដូរវិញបានទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SL253 exchange - Required items: charger and cloth - Exclusions: scratched glass",
+  "citations": [
+    {
+      "documentId": "86f1e6bf-b8da-4662-8087-3255873b5fb9",
+      "chunkIndex": 0,
+      "title": "lily.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 245.7,
+  "spent_or_reserved_before": "0.000830104",
+  "utc": "2026-12-30T09:38:35.721693+00:00",
+  "http": 200,
+  "completion_ms": 293.62,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "បើចង់ប្ដូរ SL253 តើត្រូវយកអ្វីទៅជាមួយ ហើយមានករណីលើកលែងអ្វីខ្លះ?"
+    },
+    {
+      "referenceNs": 804392
+    },
+    {
+      "embedNs": 143733025
+    },
+    {
+      "sqlNs": 6093714
+    },
+    {
+      "candidates": [
+        [
+          "lily.pdf#1",
+          true,
+          0.5571169384965494
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.5020133408924332
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.31993123055324424
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.3183611603445333
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.278001930951844
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.23962018017528464
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.5571169384965494
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.5020133408924332
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.35973635551958427
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.3231898880517906
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.31993123055324424
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.319455561540553
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.3183611603445333
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.309149747015514
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3056947125661036
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.28709538886657027
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.278001930951844
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.25164013370635674
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.23962018017528464
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.21965442778740119
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.21437345446988643
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.1812204258542892
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.1693616552682745
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 532556
+    },
+    {
+      "ranked": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "lily.pdf#1",
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 175.774259
+      }
+    },
+    {
+      "selectionNs": 36366896
+    },
+    {
+      "selected": [
+        "lily.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "b9459bd0-d88c-44d1-83e7-9f8093e8cc2e",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

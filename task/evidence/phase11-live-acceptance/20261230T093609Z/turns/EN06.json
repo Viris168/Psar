@@ -1,0 +1,272 @@
+{
+  "id": "EN06",
+  "lang": "en",
+  "question": "My SW683 arrived on 2026-09-25. Would a return request on 2026-10-06 be on time, and what else is required?",
+  "arm": "C",
+  "conversation": "082bd8a0-6fc4-47a8-9001-a9115b700088",
+  "client": "30449867-9c6b-4662-bf58-9d3040d86d66",
+  "status": "done",
+  "answer": "Timing comparison: 11 days equals the stated limit of 11 days [1]. The request is on time under the stated inclusive limit. This compares timing only; verify the start event, exact cutoff and other cited conditions.\n\nPolicy excerpts\n\n[1] SilkWing Lite SW683 return requests are due within 11 days from receipt.\n\n[2] SW683 return: include the charger.\n\n[3] A missing serial label invalidates a SW683 return.",
+  "citations": [
+    {
+      "documentId": "af1cbebb-c005-41dd-9c3a-932a8c806828",
+      "chunkIndex": 0,
+      "title": "lite.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "af1cbebb-c005-41dd-9c3a-932a8c806828",
+      "chunkIndex": 1,
+      "title": "lite.pdf",
+      "page": 2
+    },
+    {
+      "documentId": "af1cbebb-c005-41dd-9c3a-932a8c806828",
+      "chunkIndex": 2,
+      "title": "lite.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 159.73,
+  "spent_or_reserved_before": "0.000400048",
+  "utc": "2026-12-30T09:38:27.763968+00:00",
+  "http": 200,
+  "completion_ms": 205.18,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "My SW683 arrived on 2026-09-25. Would a return request on 2026-10-06 be on time, and what else is required?"
+    },
+    {
+      "referenceNs": 909161
+    },
+    {
+      "embedNs": 49111394
+    },
+    {
+      "sqlNs": 7644943
+    },
+    {
+      "candidates": [
+        [
+          "lite.pdf#1",
+          true,
+          0.6769813326845675
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.5277652525202652
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.6108715252387036
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.37638169175114966
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.4542643266128593
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.6224898178893664
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.4087273696118934
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.35741195932555503
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.2865253683520934
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.29486529261676764
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.3422546182719106
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.3429234010714177
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.6769813326845675
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.6224898178893664
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.6108715252387036
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.5277652525202652
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.4542643266128593
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.42529186606407465
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.4087273696118934
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.40461816315545107
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.37638169175114966
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3597689532683015
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.35741195932555503
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.35735352341757143
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.3429234010714177
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.3422546182719106
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.30701335349639325
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.29486529261676764
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.2865253683520934
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "lite.pdf#1",
+        "lite.pdf#3",
+        "lite.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "lite.pdf#1",
+        "lite.pdf#3",
+        "lite.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "lite.pdf#3",
+        "lite.pdf#1",
+        "lite.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 779305
+    },
+    {
+      "ranked": [
+        "lite.pdf#3",
+        "lite.pdf#1",
+        "lite.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "lite.pdf#3",
+        "lite.pdf#1",
+        "lite.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 86.365984
+      }
+    },
+    {
+      "selectionNs": 30069957
+    },
+    {
+      "selected": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "64d342e5-393e-4dbe-92c0-7ed7f48a94e7",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

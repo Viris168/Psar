@@ -1,0 +1,78 @@
+{
+  "id": "D331-06",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ refillable មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "0374c941-2224-4077-84a2-124ebe9529ca",
+  "status": "done",
+  "first_ms": 1478.1935710002472,
+  "answer": "អាចបំពេញបន្ថែមវិញបាន។",
+  "citations": [],
+  "spent_before": "0.000537592",
+  "utc": "2026-12-31T08:24:46.553941+00:00",
+  "conversation": "49f3989a-2c0d-46ae-b484-728ebc60a665",
+  "completion_ms": 1504.1450940002505,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "fa80da6a"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2708545693704
+    },
+    {
+      "requestNs": 2707524191788
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "bufferStartNs": 2708547127593
+    },
+    {
+      "releaseNs": 2708966106658
+    },
+    {
+      "usage": {
+        "input": 165,
+        "output": 28,
+        "cached": 128,
+        "total": 193,
+        "uncached": 37
+      }
+    },
+    {
+      "providerNs": 1443981263
+    }
+  ],
+  "ledger": {
+    "id": "da7486cf-32bb-4c06-9e5b-9f15f20e2035",
+    "user_id": 4,
+    "conversation_id": "49f3989a-2c0d-46ae-b484-728ebc60a665",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 165,
+    "cached_tokens": 128,
+    "output_tokens": 28,
+    "estimated_usd": "0.000165352",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

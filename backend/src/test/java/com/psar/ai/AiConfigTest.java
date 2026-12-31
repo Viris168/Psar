@@ -15,6 +15,18 @@ class AiConfigTest {
             .withPropertyValues("app.ai.gemini-api-key=", "app.ai.chat-model=demo", "app.ai.embedding-model=embed");
 
     @Test
+    void defaultProviderRequiresItsOwnKeyAndRedactsIt() {
+        var ai = runner.withPropertyValues("app.ai.enabled=true", "app.ai.gemini-api-key=other",
+                "app.ai.deepseek-api-key=");
+        ai.run(ctx -> assertThat(ctx).hasFailed());
+        ai.withPropertyValues("app.ai.deepseek-api-key=fixture-secret").run(ctx -> {
+            var settings = ctx.getBean(AiProperties.class);
+            assertThat(settings.provider()).isEqualTo(AiProperties.Provider.DEEPSEEK);
+            assertThat(settings.toString()).doesNotContain("fixture-secret");
+        });
+    }
+
+    @Test
     void bind_disabled_startsWithoutKey() {
         runner.withPropertyValues("app.ai.enabled=false").run(ctx ->
                 assertThat(ctx.getBean(AiProperties.class).enabled()).isFalse());

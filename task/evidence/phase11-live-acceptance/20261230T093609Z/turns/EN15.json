@@ -1,0 +1,273 @@
+{
+  "id": "EN15",
+  "lang": "en",
+  "question": "Please confirm the delivery date for my order faf68f6f-9a4c-4e67-afd7-8a5dac566381 and explain the warranty coverage, exclusions and claim documents.",
+  "arm": "C",
+  "conversation": "4e5c52c0-d42d-40a8-a798-e078b7995523",
+  "client": "44ae2e31-38f3-4aa5-890a-38be8b05f3c7",
+  "status": "done",
+  "answer": "ORD-000001 — DELIVERED · 2026-12-24\n\nPolicy excerpts\n\n[1] SilkWing Pro SW925 warranty covers the switch and the base.\n\n[2] SW925 warranty excludes modified plugs.\n\n[3] SW925 warranty claims: present the original digital invoice. A photocopy is insufficient.",
+  "citations": [
+    {
+      "documentId": "302d1810-50de-460e-bf71-4d50cebfa6bc",
+      "chunkIndex": 0,
+      "title": "pro.pdf",
+      "page": 1
+    },
+    {
+      "documentId": "302d1810-50de-460e-bf71-4d50cebfa6bc",
+      "chunkIndex": 1,
+      "title": "pro.pdf",
+      "page": 2
+    },
+    {
+      "documentId": "302d1810-50de-460e-bf71-4d50cebfa6bc",
+      "chunkIndex": 2,
+      "title": "pro.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 283.2,
+  "spent_or_reserved_before": "0.000635712",
+  "utc": "2026-12-30T09:38:33.658249+00:00",
+  "http": 200,
+  "completion_ms": 326.95,
+  "trace": [
+    {
+      "route": "mixed"
+    },
+    {
+      "tool": "ownedOrder"
+    },
+    {
+      "owned": "SW925 SilkWing Pro"
+    },
+    {
+      "search": "warranty policy coverage and exceptions and claim paperwork SW925 SilkWing Pro"
+    },
+    {
+      "referenceNs": 828607
+    },
+    {
+      "embedNs": 173106938
+    },
+    {
+      "sqlNs": 6077567
+    },
+    {
+      "candidates": [
+        [
+          "pro.pdf#1",
+          true,
+          0.696638851356169
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.5682803209914145
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.6268659492037113
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.4606999617606513
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.46401100063718137
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.34632983919947047
+        ],
+        [
+          "amber.pdf#2",
+          true,
+          0.42023094537627115
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.28115765659755565
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.4446672995686125
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.42056383429278354
+        ],
+        [
+          "lite.pdf#1",
+          true,
+          0.42818155868477314
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.696638851356169
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.6268659492037113
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.5682803209914145
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.46401100063718137
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.4606999617606513
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.4446672995686125
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.42895335821907765
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.42818155868477314
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.42056383429278354
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.42023094537627115
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.34632983919947047
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.344145898884204
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.33382973079351297
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2994021444978259
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.28115765659755565
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.25117463636020376
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.2218699933940208
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "pro.pdf#1",
+        "pro.pdf#2",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "pro.pdf#1",
+        "pro.pdf#2",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "pro.pdf#1",
+        "pro.pdf#2",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 651449
+    },
+    {
+      "ranked": [
+        "pro.pdf#1",
+        "pro.pdf#2",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "pro.pdf#1",
+        "pro.pdf#2",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 206.679208
+      }
+    },
+    {
+      "selectionNs": 17502079
+    },
+    {
+      "selected": [
+        "pro.pdf#1",
+        "pro.pdf#2",
+        "pro.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "8aae3075-ff5e-4c72-8490-d73381fdb55c",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

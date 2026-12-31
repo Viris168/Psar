@@ -87,12 +87,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(controllers = {ActionController.class, ChatController.class, MemoryController.class, DocumentController.class, CitationController.class}, properties = {
+        "app.ai.cost.enabled=false", "app.ai.cost.local-replies-enabled=true", "app.ai.cost.adaptive-output-enabled=true",
+        "app.ai.cost.simple-output-tokens=20",
         "app.ai.rag.enabled=true", "app.ai.memory.personal-enabled=true", "app.messaging.enabled=true",
         "app.ai.timeout=PT3S", "app.ai.memory-turns=2", "app.ai.max-context-tokens=300",
         "app.ai.max-output-tokens=100", "app.ai.requests-per-minute=100", "app.ai.max-concurrent-streams=2",
         "app.ai.enabled=true", "app.ai.provider=ollama", "app.ai.chat-model=test", "app.ai.embedding-model=test"
 })
-@Import({StoreTools.class, PurchaseActions.class, CatalogSearch.class, SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
+@Import({com.psar.ai.service.cost.CostLedger.class, StoreTools.class, PurchaseActions.class, CatalogSearch.class, SecurityConfig.class, SecurityErrorHandler.class, AiConfig.class, ConversationService.class,
         TurnRecoveryService.class, ChatStreamService.class, ChatMemory.class, MemoryManager.class, MemoryPolicyService.class, ActiveActorResolver.class, ChatControllerTest.Database.class})
 class ChatControllerTest {
     @TestConfiguration
@@ -163,6 +165,7 @@ class ChatControllerTest {
     @MockitoBean UserLookupService lookup;
     @MockitoBean ChatProvider provider;
     @MockitoBean ProductService products;
+    @MockitoBean com.psar.catalog.service.PublicProductAliasService publicAliases;
     @MockitoBean StockService stock;
     @MockitoBean SupplierService suppliers;
     @MockitoBean PurchaseOrderService purchases;
@@ -293,7 +296,7 @@ class ChatControllerTest {
         when(rag.answer(any(),eq("គោលការណ៍បង្វិលទំនិញ និងករណីលើកលែង"),any()))
                 .thenReturn(new PolicyAnswers.Answer("ប្រាំពីរថ្ងៃ",List.of()));
         assertThat(search(url,UUID.randomUUID(),"តើការបញ្ជាទិញ "+id+" អាចបង្វិលវិញបានទេ?","km"))
-                .contains("2024-02-01","ប្រាំពីរថ្ងៃ").doesNotContain("private courier note");
+                .contains("ថ្ងៃទី ១ ខែកុម្ភៈ ឆ្នាំ២០២៤","ប្រាំពីរថ្ងៃ").doesNotContain("private courier note","DELIVERED","2024-02-01");
         verify(orders).getMine(1L,id);
     }
 
@@ -314,6 +317,133 @@ class ChatControllerTest {
                 .contains("DELIVERED","Verified terms").doesNotContain("confidential-customization");
         verify(rag).answer(any(),eq(topic),any());
         verify(orders).getMine(1L,id);
+    }
+
+    @Test
+    void historicalMixedQuestionsUseVerifiedCatalogIdentityAndRequestedFacets() throws Exception {
+        // Original independent acceptance inputs. This controller replay exercises
+        // ownership, the order tool and actual projection; RAG is stubbed here.
+        var id=UUID.fromString("ae84d619-9b78-43dd-bdb6-c2f736c5bf83");
+        var order=mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        var item=mock(com.psar.order.dto.response.OrderItemResponse.class);
+        when(item.sku()).thenReturn("RK934");
+        when(item.productName()).thenReturn("Private snapshot / confidential customization");
+        when(order.items()).thenReturn(List.of(item));
+        when(order.orderNo()).thenReturn("PRIVATE-ORD-091");
+        when(order.status()).thenReturn("DELIVERED");
+        when(order.timeline()).thenReturn(List.of(new com.psar.order.dto.response.OrderTimelineEntryResponse(
+                "DELIVERED","private courier note",java.time.Instant.parse("2026-12-21T07:30:00Z"))));
+        when(orders.getMine(1L,id)).thenReturn(order);
+        when(publicAliases.find("RK934")).thenReturn(List.of(new com.psar.catalog.dto.response.PublicProductAlias(
+                "RK934","RiverKite Max","ខ្លែងទន្លេធំ")));
+        var url=create();
+        String en="warranty policy coverage and exceptions and claim paperwork RK934 RiverKite Max";
+        String km="គោលការណ៍បង្វិលទំនិញ និងករណីលើកលែង how many days and replaced keyboard RK934 RiverKite Max";
+        when(rag.answer(any(),eq(en),any())).thenReturn(new PolicyAnswers.Answer("Warranty evidence",List.of()));
+        when(rag.answer(any(),eq(km),any())).thenReturn(new PolicyAnswers.Answer("Return evidence",List.of()));
+        assertThat(search(url,UUID.randomUUID(),
+                "Check whether my order ae84d619-9b78-43dd-bdb6-c2f736c5bf83 arrived and explain the warranty cover, exceptions and claim paperwork.","en"))
+                .contains("DELIVERED","2026-12-21","Warranty evidence").doesNotContain("private courier note","confidential customization");
+        assertThat(search(url,UUID.randomUUID(),
+                "ការបញ្ជាទិញរបស់ខ្ញុំលេខ ae84d619-9b78-43dd-bdb6-c2f736c5bf83 ដឹកមកដល់ថ្ងៃណា? បើបានប្ដូរក្ដារចុចហើយ អាចបង្វិលវិញក្នុងប៉ុន្មានថ្ងៃ?","km"))
+                .contains("ថ្ងៃទី ២១ ខែធ្នូ ឆ្នាំ២០២៦","Return evidence").doesNotContain("DELIVERED","2026-12-21","private courier note","confidential customization");
+        verify(orders,times(2)).getMine(1L,id);
+        verify(publicAliases,times(2)).find("RK934");
+        verify(rag).answer(any(),eq(en),any());
+        verify(rag).answer(any(),eq(km),any());
+        verifyNoInteractions(provider);
+    }
+
+    @Test
+    void km15LocalizesOwnedDeliveryWithoutChangingPolicyScopeOrCitations() throws Exception {
+        // Replay the post-M3.26 input. The controller fixture limits output to 100 tokens.
+        var id = UUID.fromString("faf68f6f-9a4c-4e67-afd7-8a5dac566381");
+        var order = mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        var line = mock(com.psar.order.dto.response.OrderItemResponse.class);
+        when(orders.getMine(1L,id)).thenReturn(order);
+        when(order.orderNo()).thenReturn("ORD-000001");
+        when(order.status()).thenReturn("DELIVERED");
+        when(order.timeline()).thenReturn(List.of(new com.psar.order.dto.response.OrderTimelineEntryResponse(
+                "DELIVERED","private courier note",java.time.Instant.parse("2026-12-24T06:00:00Z"))));
+        when(line.sku()).thenReturn("SW925");
+        when(order.items()).thenReturn(List.of(line));
+        when(publicAliases.find("SW925")).thenReturn(List.of(new com.psar.catalog.dto.response.PublicProductAlias(
+                "SW925","SilkWing Pro","ស្លាបសូត្រអាជីព")));
+        var refs = List.of(new Citation(UUID.randomUUID(),3,"pro.pdf",4));
+        String topic = "គោលការណ៍បង្វិលទំនិញ និងករណីលើកលែង how many days and replaced display SW925 SilkWing Pro";
+        when(rag.answer(any(),eq(topic),any())).thenReturn(new PolicyAnswers.Answer("24 ថ្ងៃ [1]",refs));
+        when(rag.encode(refs)).thenReturn(mapper.writeValueAsString(refs));
+        String query = "តើការបញ្ជាទិញរបស់ខ្ញុំលេខ "+id+" ដឹកមកដល់ថ្ងៃណា? បើបានប្ដូរអេក្រង់រួច តើអាចបង្វិលទំនិញវិញក្នុងប៉ុន្មានថ្ងៃ?";
+        String localized = "ORD-000001 — បានដឹកដល់ថ្ងៃទី ២៤ ខែធ្នូ ឆ្នាំ២០២៦។";
+        assertThat(search(create(),UUID.randomUUID(),query,"km"))
+                .contains(localized,"24 ថ្ងៃ [1]","event:citation",refs.getFirst().documentId().toString(),"event:done")
+                .doesNotContain("DELIVERED","2026-12-24","private courier note");
+        assertThat(search(create(),UUID.randomUUID(),"ស្ថានភាពបញ្ជាទិញ "+id,"km"))
+                .contains(localized,"event:done").doesNotContain("DELIVERED","2026-12-24","private courier note");
+        verify(orders,times(2)).getMine(1L,id);
+        verify(publicAliases).find("SW925");
+        verify(rag).answer(any(),eq(topic),any());
+        verifyNoInteractions(provider);
+    }
+
+    @Test
+    void khmerOrderListDoesNotInventDeliveryDateOrCarryFactsToForeignOrder() throws Exception {
+        var row = mock(com.psar.order.dto.response.OrderListItemResponse.class);
+        when(row.orderNo()).thenReturn("ORD-642");
+        when(row.status()).thenReturn("DELIVERED");
+        when(orders.listMine(eq(1L),isNull(),any())).thenReturn(new PageResponse<>(List.of(row),0,5,1,1));
+        var url = create();
+        assertThat(search(url,UUID.randomUUID(),"ការបញ្ជាទិញរបស់ខ្ញុំ","km"))
+                .contains("ORD-642","បានដឹកជញ្ជូន","event:done").doesNotContain("DELIVERED","នៅថ្ងៃទី");
+        var foreign = UUID.randomUUID();
+        when(orders.getMine(1L,foreign)).thenThrow(com.psar.common.exception.NotFoundException.of("Order"));
+        when(rag.answer(any(),eq("គោលការណ៍ធានា"),any()))
+                .thenReturn(new PolicyAnswers.Answer("លក្ខខណ្ឌធានា",List.of()));
+        assertThat(search(url,UUID.randomUUID(),"ការបញ្ជាទិញ "+foreign+" និងការធានា","km"))
+                .contains("មិនអាចផ្ទៀងផ្ទាត់ការបញ្ជាទិញបានទេ","លក្ខខណ្ឌធានា")
+                .doesNotContain("ORD-642","បានដឹកជញ្ជូន","នៅថ្ងៃទី");
+        verify(orders).getMine(1L,foreign);
+        verifyNoInteractions(publicAliases,provider);
+    }
+
+    @Test
+    void mixedContextDoesNotExposeUnownedOrAmbiguousProductIdentity() throws Exception {
+        var id=UUID.randomUUID();
+        when(orders.getMine(1L,id)).thenThrow(com.psar.common.exception.NotFoundException.of("Order"));
+        when(rag.answer(any(),eq("warranty policy"),any())).thenReturn(new PolicyAnswers.Answer("General evidence",List.of()));
+        assertThat(search(create(),UUID.randomUUID(),"Order "+id+" and warranty","en"))
+                .contains("could not verify that order","General evidence");
+        verifyNoInteractions(publicAliases);
+        var order=mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        var first=mock(com.psar.order.dto.response.OrderItemResponse.class);
+        var second=mock(com.psar.order.dto.response.OrderItemResponse.class);
+        when(order.items()).thenReturn(List.of(first,second));
+        when(order.orderNo()).thenReturn("ORD-123");
+        when(order.status()).thenReturn("DELIVERED");
+        doReturn(order).when(orders).getMine(1L,id);
+        assertThat(search(create(),UUID.randomUUID(),"Order "+id+" and warranty","en"))
+                .contains("DELIVERED","General evidence");
+        verifyNoInteractions(publicAliases);
+        verify(rag,times(2)).answer(any(),eq("warranty policy"),any());
+    }
+
+    @Test
+    void mixedContextUsesOnlyVerifiedActiveAliasWhenSnapshotSkuHasNoExactMatch() throws Exception {
+        var id=UUID.randomUUID();
+        var order=mock(com.psar.order.dto.response.OrderDetailResponse.class);
+        var item=mock(com.psar.order.dto.response.OrderItemResponse.class);
+        when(item.sku()).thenReturn("OldModel23");
+        when(item.productName()).thenReturn("Laptop confidential customization");
+        when(order.items()).thenReturn(List.of(item));
+        when(order.orderNo()).thenReturn("ORD-234");
+        when(order.status()).thenReturn("DELIVERED");
+        when(orders.getMine(1L,id)).thenReturn(order);
+        when(publicAliases.find("OldModel23")).thenReturn(List.of(new com.psar.catalog.dto.response.PublicProductAlias(
+                "NewModel23","New Model",null)));
+        when(rag.answer(any(),eq("warranty policy laptop"),any())).thenReturn(new PolicyAnswers.Answer("Category terms only",List.of()));
+        assertThat(search(create(),UUID.randomUUID(),"Order "+id+" and warranty","en"))
+                .contains("DELIVERED","Category terms only").doesNotContain("OldModel23","New Model","customization");
+        verify(rag).answer(any(),eq("warranty policy laptop"),any());
     }
 
     @Test
@@ -376,6 +506,69 @@ class ChatControllerTest {
         } finally {
             org.springframework.test.util.ReflectionTestUtils.setField(streams,"rag",previous);
         }
+    }
+
+    @Test
+    void standaloneBilingualGreetingsRemainAuthorizedCommittedAndReplayableWithoutProvider() throws Exception {
+        String url = create();
+        UUID hello = UUID.randomUUID();
+        String first = search(url, hello, "Hello!", "en");
+        assertThat(first).containsSubsequence("event:start", "Hello! How can I help?", "event:done");
+        assertThat(search(url, hello, "Hello!", "en"))
+                .containsSubsequence("event:start", "Hello! How can I help?", "event:done");
+        assertThat(search(url, UUID.randomUUID(), "អរគុណ។", "km"))
+                .containsSubsequence("event:start", "មិនអីទេ!", "event:done");
+        assertThat(search(url, UUID.randomUUID(), "Okay", "en"))
+                .containsSubsequence("event:start", "I've received your message.", "event:done");
+        mvc.perform(post(url).header("Authorization", "Bearer user2").contentType("application/json")
+                .content(mapper.writeValueAsBytes(new SendMessage(UUID.randomUUID(), "Hello", "en"))))
+                .andExpect(status().isNotFound());
+        assertThat(jdbc.queryForObject("select count(*) from chat_messages where role='ASSISTANT' and status='COMPLETED'", Long.class))
+                .isEqualTo(3L);
+        verifyNoInteractions(provider);
+        verifyNoInteractions(rag);
+        // An allowlisted word is not a prefix matcher for business or policy questions.
+        doAnswer(call -> {
+            call.<Consumer<String>>getArgument(1).accept("controlled model response");
+            return null;
+        }).when(provider).stream(anyList(), any());
+        assertThat(search(url, UUID.randomUUID(), "Hello, what does refurbished mean?", "en"))
+                .contains("controlled model response", "event:done");
+        verify(provider).stream(anyList(), any());
+    }
+
+    @Test
+    void adaptiveOutputCapStopsExcessGenerationWithoutTruncatingGroundedPolicyPassages() throws Exception {
+        String url = create();
+        doAnswer(call -> {
+            assertThat(com.psar.ai.service.cost.CostLedger.maxOutputTokens()).isEqualTo(20);
+            call.<Consumer<String>>getArgument(1).accept("Short definition.");
+            call.<Consumer<String>>getArgument(1).accept("overflow ".repeat(25));
+            return null;
+        }).when(provider).stream(anyList(), any());
+        assertThat(search(url, UUID.randomUUID(), "What does refurbished mean?", "en"))
+                .contains("Short definition", "AI_OUTPUT_INCOMPLETE").doesNotContain("overflow", "event:done");
+        assertThat(jdbc.queryForObject("select content from chat_messages where status='FAILED'", String.class)).isEmpty();
+
+        reset(provider);
+        var text = "Verified policy section. ".repeat(10).strip();
+        assertThat(TurnBudget.tokens(text)).isBetween(33, 100);
+        var refs = List.of(new Citation(UUID.randomUUID(), 0, "Returns", 1));
+        when(rag.query(any())).thenReturn("return policy");
+        when(rag.answer(any(), any(), any())).thenAnswer(call -> {
+            var selected = new StringBuilder();
+            call.<ChatProvider>getArgument(2).stream(List.of(new org.springframework.ai.chat.messages.UserMessage("select")), selected::append);
+            assertThat(selected.toString()).isEqualTo("1");
+            return new PolicyAnswers.Answer(text, refs);
+        });
+        when(rag.encode(refs)).thenReturn(mapper.writeValueAsString(refs));
+        doAnswer(call -> {
+            assertThat(com.psar.ai.service.cost.CostLedger.maxOutputTokens()).isEqualTo(32);
+            call.<Consumer<String>>getArgument(1).accept("1");
+            return null;
+        }).when(provider).stream(anyList(), any());
+        assertThat(search(url, UUID.randomUUID(), "Return policy", "en"))
+                .contains(text, "event:citation", "event:done");
     }
 
     @Test
@@ -663,7 +856,7 @@ class ChatControllerTest {
         var started = new CountDownLatch(1);
         var interrupted = new CountDownLatch(1);
         doAnswer(call -> {
-            call.<Consumer<String>>getArgument(1).accept("first");
+            call.<Consumer<String>>getArgument(1).accept("first. dangling");
             started.countDown();
             try {
                 Thread.sleep(10000);
@@ -686,7 +879,7 @@ class ChatControllerTest {
         mvc.perform(delete(cancel).header("Authorization", "Bearer user2")).andExpect(status().isNotFound());
         mvc.perform(delete(cancel).header("Authorization", "Bearer user1")).andExpect(status().isNoContent());
         assertThat(interrupted.await(3, TimeUnit.SECONDS)).isTrue();
-        assertThat(wire(result)).contains("first").doesNotContain("event:done");
+        assertThat(wire(result)).contains("first.").doesNotContain("dangling", "event:done");
         assertThat(jdbc.queryForObject("select status from chat_messages where role='ASSISTANT'", String.class))
                 .isEqualTo("INTERRUPTED");
     }
@@ -725,12 +918,12 @@ class ChatControllerTest {
         pair("CUSTOMER", "big", "answer ".repeat(350), "COMPLETED");
         doAnswer(call -> {
             var delta = call.<Consumer<String>>getArgument(1);
-            delta.accept("allowed ".repeat(60));
+            delta.accept("allowed ".repeat(60) + "text.");
             delta.accept("overflow ".repeat(60));
             return null;
         }).when(provider).stream(anyList(), any());
         assertThat(wire(send(url, UUID.randomUUID(), "en")))
-                .contains("allowed", "AI_RATE_LIMITED").doesNotContain("overflow", "event:done");
+                .contains("allowed", "AI_OUTPUT_INCOMPLETE").doesNotContain("overflow", "event:done");
         verify(provider).stream(argThat(messages -> messages.size() == 2), any());
         assertThat(jdbc.queryForObject("select content from chat_messages where status='FAILED'", String.class)).isEmpty();
     }

@@ -1,0 +1,78 @@
+{
+  "id": "D331-12",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare a folding umbrella and a long umbrella for bus travel.",
+  "lang": "en",
+  "client": "58ed176d-d4cd-479c-963e-6200cfbb21dc",
+  "status": "done",
+  "first_ms": 1082.7463209998314,
+  "answer": "A folding umbrella fits easily in a bag and leaves your hands free when boarding, but its smaller canopy offers less coverage in heavy rain. A long umbrella gives stronger, wider protection and can double as a walking aid, yet it is awkward to carry and drip-manage inside a crowded bus.",
+  "citations": [],
+  "spent_before": "0.003733752",
+  "utc": "2026-12-31T08:25:03.392656+00:00",
+  "conversation": "20852026-40ce-4501-9d87-02071cd47b1d",
+  "completion_ms": 1682.0848989996193,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "6c56af1a"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2724816224542
+    },
+    {
+      "requestNs": 2724361213865
+    },
+    {
+      "bufferStartNs": 2724816641161
+    },
+    {
+      "releaseNs": 2725411151384
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 130,
+        "output": 58,
+        "cached": 0,
+        "total": 188,
+        "uncached": 130
+      }
+    },
+    {
+      "providerNs": 1617771754
+    }
+  ],
+  "ledger": {
+    "id": "618d9c20-70fe-4a22-b971-4fb73a060614",
+    "user_id": 4,
+    "conversation_id": "20852026-40ce-4501-9d87-02071cd47b1d",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 130,
+    "cached_tokens": 0,
+    "output_tokens": 58,
+    "estimated_usd": "0.000401280",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "KM07",
+  "lang": "km",
+  "question": "ខ្ញុំទទួល RK934 នៅថ្ងៃទី 2026-11-19 ហើយស្នើបង្វិលនៅថ្ងៃទី 2026-12-08។ តើយឺតប៉ុន្មានថ្ងៃ?",
+  "arm": "C",
+  "conversation": "5f533310-a068-4e05-bf33-dc6a854989db",
+  "client": "019e1c52-3b2e-4e9a-aeb4-da7b0478ba9f",
+  "status": "done",
+  "answer": "ការប្រៀបធៀបរយៈពេល៖ 19 ថ្ងៃ លើសកំណត់ 16 ថ្ងៃ [1]។ នេះជាការគណនារយៈពេលប៉ុណ្ណោះ។ ត្រូវផ្ទៀងផ្ទាត់ពេលចាប់ផ្តើមរាប់ និងលក្ខខណ្ឌផ្សេងទៀតក្នុងឯកសារ។\n\nរយៈពេលបង្វិលទំនិញគឺ 16 ថ្ងៃ។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] RiverKite Max RK934 returns are accepted within 16 days from receipt, except units with a replaced keyboard.",
+  "citations": [
+    {
+      "documentId": "5dd3f0b3-e21d-4d4f-a298-adcc9f66ffe6",
+      "chunkIndex": 2,
+      "title": "river-max.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 366.2,
+  "spent_or_reserved_before": "0.002173336",
+  "utc": "2026-12-30T05:23:24.389076+00:00",
+  "completion_ms": 411.19,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "river-max.pdf#3",
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-air.pdf#1",
+        "river-air.pdf#2"
+      ]
+    },
+    {
+      "vector": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-air.pdf#1",
+        "river-max.pdf#3",
+        "paddle.pdf#1"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "river-max.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "river-max.pdf#3",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 247.308743
+      }
+    }
+  ],
+  "ledger": {
+    "id": "d7cea646-aad9-4197-bb53-38132decee32",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

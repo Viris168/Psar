@@ -1,0 +1,78 @@
+{
+  "id": "D330-05",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ foldable មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "19da744c-9ea9-4796-b313-60e71026d48c",
+  "status": "done",
+  "first_ms": 2954.9027339999157,
+  "answer": "Foldable គឺជាពាក្យសម្រាប់ហៅឧបករណ៍ដែលអាចបត់ ឬបត់ចុះឡើងបាន ដូចជាកុំព្យូទ័រយួរដៃ ឬទូរសព្ទដែលមានអេក្រង់អាចបត់បាន។",
+  "citations": [],
+  "spent_before": "0.000661320",
+  "utc": "2026-12-31T08:13:52.760252+00:00",
+  "conversation": "55d14a9e-a089-4607-9457-c119696d97d2",
+  "completion_ms": 3007.051940999645,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "cf960ab5"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2054556554914
+    },
+    {
+      "requestNs": 2053734818439
+    },
+    {
+      "bufferStartNs": 2054556967198
+    },
+    {
+      "releaseNs": 2056659269921
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 269,
+        "uncached": 135,
+        "input": 135,
+        "output": 134,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 2961639351
+    }
+  ],
+  "ledger": {
+    "id": "77fb7c3f-cb35-4e68-b82b-f0ea5053e208",
+    "user_id": 4,
+    "conversation_id": "55d14a9e-a089-4607-9457-c119696d97d2",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 135,
+    "cached_tokens": 0,
+    "output_tokens": 134,
+    "estimated_usd": "0.000708840",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

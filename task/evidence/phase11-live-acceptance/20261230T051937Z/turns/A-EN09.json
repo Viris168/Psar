@@ -1,0 +1,115 @@
+{
+  "id": "EN09",
+  "lang": "en",
+  "question": "I still have the keycap puller but swapped the switches myself. What is the full SP574 return rule and does the modification matter?",
+  "arm": "A",
+  "conversation": "1088c13a-8df7-41ba-9678-408cca7adf41",
+  "client": "23501d10-3d43-4efb-806f-c2c0eb5035eb",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] For a SunPaddle SP574 return, include the keycap puller. Switches modified by the buyer invalidate a return.\n\n[2] Submit SunPaddle SP574 return requests within 17 days from receipt.",
+  "citations": [
+    {
+      "documentId": "22330de7-bda6-43aa-bde7-bcc079f4efa1",
+      "chunkIndex": 1,
+      "title": "paddle.pdf",
+      "page": 2
+    },
+    {
+      "documentId": "22330de7-bda6-43aa-bde7-bcc079f4efa1",
+      "chunkIndex": 0,
+      "title": "paddle.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1257.51,
+  "spent_or_reserved_before": "0.003914328",
+  "utc": "2026-12-30T05:23:41.692375+00:00",
+  "completion_ms": 1275.39,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "paddle.pdf#2",
+        "paddle.pdf#1",
+        "paddle.pdf#3",
+        "river-air.pdf#2",
+        "mist.pdf#3"
+      ]
+    },
+    {
+      "vector": [
+        "paddle.pdf#2",
+        "paddle.pdf#1",
+        "river-max.pdf#3",
+        "paddle.pdf#3",
+        "bamboo.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "paddle.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "paddle.pdf#2"
+      ]
+    },
+    {
+      "ranked": [
+        "paddle.pdf#2",
+        "paddle.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "paddle.pdf#2",
+        "paddle.pdf#1",
+        "paddle.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vm": 0,
+        "ms": 102.672986,
+        "rm": 0,
+        "vh": 0
+      }
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 241,
+        "cached": 128,
+        "output": 3,
+        "input": 238,
+        "uncached": 110
+      }
+    }
+  ],
+  "ledger": {
+    "id": "01c135e1-dded-407b-913a-75f94b4b6d95",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 238,
+    "cached_tokens": 128,
+    "output_tokens": 3,
+    "estimated_usd": 0.000162712,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

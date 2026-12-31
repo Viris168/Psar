@@ -1,0 +1,72 @@
+{
+  "id": "KM12",
+  "lang": "km",
+  "question": "បើប្ដូរកាស BH623 ទៅពណ៌ផ្សេង ត្រូវបង់ថ្លៃបន្ថែមប៉ុន្មានរៀល?",
+  "arm": "A",
+  "conversation": "1f152815-ee49-4101-8206-5bca07fb3b94",
+  "client": "e5b66720-0069-4329-adb0-3222d53d5fea",
+  "status": "done",
+  "answer": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 156.05,
+  "spent_or_reserved_before": "0.004751560",
+  "utc": "2026-12-30T05:23:59.053215+00:00",
+  "completion_ms": 172.95,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "bamboo.pdf#2",
+        "bamboo.pdf#1",
+        "bamboo.pdf#3",
+        "mist.pdf#1"
+      ]
+    },
+    {
+      "vector": [
+        "bamboo.pdf#2",
+        "bamboo.pdf#3",
+        "bamboo.pdf#1",
+        "river-max.pdf#1",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vm": 0,
+        "ms": 92.28804,
+        "rm": 0,
+        "vh": 0
+      }
+    }
+  ],
+  "ledger": {
+    "id": "abf5a62c-5785-4726-b05d-5f84faa08db2",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

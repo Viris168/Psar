@@ -1,0 +1,37 @@
+{
+  "id": "M003",
+  "lang": "en",
+  "question": "Hello!",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 3,
+  "arm": "C",
+  "conversation": "62d3cfb3-03ff-4e97-ab93-dad3ba467e58",
+  "client": "f56c8598-8d24-4f44-834f-2bda4de45936",
+  "status": "done",
+  "answer": "Hello! How can I help?",
+  "citations": [],
+  "first_ms": 166.97,
+  "spent_or_reserved_before": "0.001311200",
+  "utc": "2026-12-30T10:09:33.808888+00:00",
+  "http": 200,
+  "completion_ms": 206.66,
+  "trace": [
+    {
+      "route": "social"
+    }
+  ],
+  "ledger": {
+    "id": "6b8b3146-71d6-4015-8f41-e1c9adf1cb92",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

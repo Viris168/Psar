@@ -4,7 +4,7 @@
 
 **Release outcome** — A customer can track an order in Khmer, continue in English after a reload and verify a policy citation. A manager can review low stock and turn a proposal into exactly one purchase order. Customers can opt into cross-chat recall, review saved items and forget them. The store works with AI disabled.
 
-**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. See the [M3 acceptance run](#m3-acceptance-run) for live Docker and authenticated browser evidence. M2.7 and M3 remain open. M3.17 is deferred as of 29 December 2026. [M4.1–M4.4](#m4--prove-readiness-and-roll-out) can start independently. M4.5 and rollout remain blocked. See [handoff](task11.md#step-0-handoff).
+**Current position** — M1.1–M1.3 passed offline checks on `task11/agent-a-chat`. M1.4–M1.9 have an [implementation](task11.md#memory-implementation-contracts) for laptop searches and explicit brand preferences. M2.1–M2.6 are implemented on that branch. See the [M3 acceptance run](#m3-acceptance-run) for live Docker and authenticated browser evidence. [M2.7 controlled acceptance](acceptance/m27/README.md) passed on 31 December 2026. M3 remains open. Targeted M3.17 remediation resumed 30 December 2026; live acceptance is still open. [M4.1–M4.4](#m4--prove-readiness-and-roll-out) have targeted evidence. M5.1–M5.8 and M6 passed prior focused checks; M5.9–M5.12 and targeted M3.17-A/B/C are implemented with focused offline evidence; the [PostgreSQL checks](evidence/phase11-live-acceptance/20261230T051937Z/postgres-results.md) passed in 17 invocations. M3.18–M3.22 passed 128 focused checks. The new live diagnostic is blocked before inference. Dashboard browser checks passed. Live model cost and full store walkthrough remain open. M4.5 and rollout remain blocked. See [handoff](task11.md#step-0-handoff).
 
 [M1 acceptance and M2 delivery plan](Phase-11-M2-Plan.md) covers the live checks, service contracts, estimates and demo. The revised M2 estimate is ten working days including the private review form and integration tests.
 
@@ -27,7 +27,7 @@ The parallel M3 window includes two days for C to support M2. The solo estimate 
 
 ## M0 · Freeze shared contracts
 
-- [ ] Test a clean database and a V13 upgrade with pgvector. Verify 768 dimensions and startup with AI disabled.
+- [x] Test a clean database and a V13 upgrade with pgvector. Verify 768 dimensions and startup with AI disabled.
 - [ ] Agree on staff public access, internal document visibility, retention, upload limits, proposal expiry and approved provider data handling. Default to public documents until internal access is approved.
 - [x] Publish the actor, tool, citation, proposal, error and streaming contracts. Define the outbox event and retry policy for indexing.
 - [x] Supply fake chat and embedding providers, typed React stream fixtures and the [shared dataset](task11.md#shared-test-data). Validate a complete offline turn and a failed turn.
@@ -77,7 +77,9 @@ Run from backend with a working container runtime.
 - [x] Verify the Task 10 report SQL on PostgreSQL 16 with synthetic deliveries spanning midnight in Phnom Penh.
 - [x] Save immutable proposals and collect costs through the private English and Khmer review form.
 - [x] Test competing decisions, expiry, role removal and audit rollback with H2 and mocked business services.
-- [ ] Run the [M2.7 acceptance demo](Phase-11-M2-Plan.md#m27-acceptance-demo), including real database comparisons and AI-disabled checkout and payment regressions.
+- [x] Run the [M2.7 acceptance demo](Phase-11-M2-Plan.md#m27-acceptance-demo), including real database comparisons and AI-disabled checkout and payment regressions.
+
+**31 December 2026** — [M2.7 results](acceptance/m27/README.md) cover nonempty English and Khmer screen comparisons, ownership, real PostgreSQL purchase races, audit rollback and AI-disabled payment checks. M4.5 remains blocked.
 
 **Demo** — Propose five units of product A. Confirm from two tabs. Verify exactly one PENDING purchase order, one AI_ACTION execution record and zero stock movements. Force audit failure on a fresh proposal and verify rollback.
 
@@ -123,7 +125,9 @@ Compare keyword-only, vector-only, fused and reranked runs. Report first relevan
 
 ### M3 acceptance run
 
-**M3.17 deferred · Last live run FAILED.** [Timestamped evidence](evidence/m3.17/20261229T102037Z/final-summary.md) supersedes the connectivity blocker below. Independent quality and latency gates remain open. M3 is incomplete. Independent M4 preparation may proceed under the revised plan. Freeze RAG changes and full reruns until work resumes.
+**Latest completed live diagnostic failed on 30 December.** [Recorded results](evidence/phase11-live-acceptance/20261230T051937Z/final-summary.md) show 22/30 successful tasks. The [post-M3.22 run](acceptance/m322/local-codex.md) is authorized for 30 fresh questions and blocked by Docker and network access here. No new turns were submitted.
+
+**Historical 29 December measurements** from the [earlier run](evidence/m3.17/20261229T102037Z/final-summary.md) follow.
 
 | Independent measure | Last live result | Retrieval-only retest | Required |
 |---|---|---|---|
@@ -132,7 +136,21 @@ Compare keyword-only, vector-only, fused and reranked runs. Report first relevan
 | Required citation coverage | 74.5% | Unmeasured | ≥95% |
 | Gemini first meaningful SSE P95 | 6,999 ms | Unmeasured | ≤3,000 ms |
 
-**Resumption plan.** Start with 10–20 known failures covering bilingual aliases, numerical conclusions and missing citations. Measure Gemini latency separately. Expand to 50 development cases before repeating all 450 live cases and a new untouched bilingual set. Preserve the two ambiguous fixture cases in the historical score and review them separately. Verify hostile inputs, mixed orders, Khmer readability and representative load against the [unchanged gates](#rag-acceptance). Reuse compatible evidence and rerun affected checks after fixes.
+**Resumption plan.** Start with 10–20 known failures covering bilingual aliases, numerical conclusions and missing citations. Measure selected DeepSeek provider latency separately from historical Gemini results. Expand to 50 development cases before repeating all 450 live cases and a new untouched bilingual set. Preserve the two ambiguous fixture cases in the historical score and review them separately. Verify hostile inputs, mixed orders, Khmer readability and representative load against the [unchanged gates](#rag-acceptance). Reuse compatible evidence and rerun affected checks after fixes.
+
+### M3.18–M3.22 · Quality remediation (30 December 2026)
+
+The [independent live failure](evidence/phase11-live-acceptance/20261230T051937Z/final-summary.md) remains the baseline: 22/30 correct tasks (73.33%), English 8/11 and Khmer 6/11 correct answerable questions. The eight failures are now development regression cases, not a fresh holdout.
+
+| Milestone | Scope | Required verification |
+|---|---|---|
+| M3.18 | Independent lexical and vector admission to RRF; preserve scoped evidence and visibility gates | Weak-vector exact lexical matches, irrelevant negatives, ranking and cache compatibility |
+| M3.19 | Khmer meaning and bilingual aliases, including free repair versus paid charges | Khmer repair, product scope, ambiguous and unsupported requests |
+| M3.20 | Complete evidence facets and validated citations | Deadline, requirements, exceptions, coverage and paperwork; reject missing or invalid sources |
+| M3.21 | Verified owned-order product context for mixed policy questions | Same-order warranty and returns, cross-account and ambiguous-order isolation |
+| M3.22 | Grounded elapsed time and inclusive cutoff reasoning | English/Khmer dates, elapsed values, difference, exact boundary, conflicting inputs |
+
+**Implemented · focused offline PASS (128/128; 8/8 historical replays).** See [implementation and focused verification](M3.18-M3.22-remediation.md). The subsequent authorization covers only the focused DeepSeek diagnostic. Full regression and rollout remain deferred. M3.17-D, M5.13 and M4.5 remain open/blocked until separately approved acceptance.
 
 ### Historical M3 runs
 
@@ -242,7 +260,38 @@ Run the full suites from the repository root during M4.5.
 
 **Proposed quality targets** — For each language, require at least 95% correct tool selection and repeat the [RAG acceptance checks](#rag-acceptance) on the integrated release candidate. Separate fake-provider results from live synthetic checks. Agree on spending limits before enabling a live provider.
 
-**Rollout** — Keep personal recall off until storage, retention and external processing are approved. Enable each memory adapter independently and keep deletion processing available during rollback. Add separate controls for read-only chat and purchase proposals. Start with internal read-only users, expand to customer reads, then enable manager proposals after concurrency and audit checks. On failure disable the affected capability or set AI_ENABLED=false and restart. Preserve history, audit records and existing purchase orders. Reconcile pending decisions before re-enabling.
+**Rollout** — Keep personal recall off until storage, retention and external processing are approved. Enable each memory adapter independently and keep deletion processing available during rollback. Use the [customer chat and purchase proposal pause switches](acceptance/m45-readiness/README.md#restart-controls). Start with internal read-only users, expand to customer reads, then enable manager proposals after concurrency and audit checks. On failure disable the affected capability or set AI_ENABLED=false and restart. Preserve history, audit records and existing purchase orders. Reconcile pending decisions before re-enabling.
+
+## M5 · Cost management and M6 · Observability
+
+Both streams can develop alongside M4. The ledger contract and V20 migration precede integrated dashboard verification. The original schedule excludes this additional work.
+
+| Milestone | Deliverable | Acceptance evidence |
+|---|---|---|
+| M5.1–M5.3 | Per-turn estimates, token budgets and daily spending limits | Concurrent reservation, reconciliation, missing usage, cancellation and kill-switch checks |
+| M5.4–M5.6 | Stable prompt prefix, optional routing and deterministic experiments | Compare matched control and treatment conversations for spend, quality and latency. Keep routing off pending live safety review |
+| M5.7–M5.8 | Accounting integration and cost acceptance | Reconcile aggregate totals with synthetic stream usage and verify isolation. No savings claim until measured |
+| M5.9 | Standalone bilingual zero-inference replies (opt-in) | Verify authenticated SSE, persistence/replay, zero provider calls, and LOCAL accounting; mixed business requests must not be swallowed |
+| M5.10 | Adaptive per-route output ceilings (opt-in) | Verify provider options, reservation envelope, policy selector budget, failure on truncated output, and global cap |
+| M5.11 | Stable multi-turn prompt reuse and provider cache telemetry | Controlled 12-turn prompt comparison including rollover; explicit hit/miss/unknown accounting, no assumed provider cache hits |
+| M5.12 | Stream delivery and latency | Verify controlled first-text delivery, final usage, cancellation/error behavior; live P95 remains open |
+| M5.13 | [Matched cost and quality diagnostic](evidence/m5-13/method.md) | [Live FAIL](evidence/phase11-live-acceptance/20261230T051937Z/cost-method.md) · All arms 22/30. Neither treatment saved money per correct response. One interrupted Khmer comparison |
+| M6.1–M6.5 | Request correlation, tokens, cache, errors and latency | Verify counts, unknown charges, date boundaries and successful completion percentiles |
+| M6.6–M6.8 | Bilingual admin dashboard, threshold warnings and verification | Verify permissions, empty states and data visibility. Check both desktop and mobile on the integrated candidate |
+
+Use [focused verification](task11.md#m5-and-m6-verification). Targeted M3.17 fixes and M5.9–M5.12 run in parallel (see [remediation evidence](M3.17-M5-remediation.md)). M4.5 and production rollout remain blocked. Do not treat a lower spend from extra abstentions as an improvement.
+
+### Integrated checks · 29 December 2026
+
+On the working tree based on `29ed774`, 108 focused backend tests passed with zero failures, errors or skips. The run included the M4 access matrix and stalled-cache test, chat MVC, configuration, policy reliability, architecture boundaries, stable prompt checks, M5 accounting and M6 aggregates. These overlap individual reports. Six dashboard component tests passed separately.
+
+With scratch PostgreSQL 16 and a controlled Spring AI stream, `UsageDashboardIT` caught a numeric conversion error for the cached token aggregate. After an explicit bigint cast, one local and one routed turn produced two successes, 50 input tokens, three output tokens and USD 0.000056 at synthetic prices. This verifies the accounting path only. No live inference or full RAG rerun took place.
+
+### Focused acceptance on the working tree based on `8e35218`
+
+191 backend checks passed across scoped runs (160 M4 including broker recovery, 18 cost controls, 2 migration paths and 11 integration, metrics, prefix and policy checks). 49 frontend tests passed (41 M4 and 8 dashboard). These counts exclude earlier builds and reruns. Docker preflight was blocked. Local PostgreSQL 16.14, pgvector 0.6.0, Redis 7.0.15 and RabbitMQ 3.12.1 provided isolated service coverage. No full regression or live Gemini call ran.
+
+The M6 dashboard passed 20 browser scenarios with synthetic responses and four authenticated loads against Spring and PostgreSQL. The M4 walkthrough exercised purchase retries, rejection, account isolation, and 18 localized tool turns. The remaining screen comparisons passed in [M2.7](acceptance/m27/README.md) on 31 December. These historical M4 checks did not close M3.17 or M4.5.
 
 ## Evidence tracker
 
@@ -250,22 +299,89 @@ Replace each pending entry with a commit, test report or demo reference when the
 
 | Gate | Evidence | Status |
 |---|---|---|
-| M0 | `3515c52` · 10 offline tests passed · 13 Docker checks blocked at setup | Verification and approval pending |
+| M0 | [Fresh and upgraded databases, startup, fixtures and broker checks passed](acceptance/m45-readiness/README.md) | Data-handling approval pending |
 | M1.1–M1.2 | Chat branch `7183965` and `183e5e3` · 56 focused tests passed at M1.2 | Offline checks passed |
 | M1.3 | 61 focused tests passed, including retry races and disconnect. PostgreSQL 16 standalone restart and V15 checked separately. | Offline checks passed |
 | M1.4 | Offline history checks and PostgreSQL 16 query checks passed. [Live Redis and PostgreSQL test](task11.md#m14--conversation-history-cache) passed | In progress |
 | M1.5 | Bilingual laptop search, stale updates, role changes and read-only proposal recovery tested offline. [Live Redis race and expiry checks](task11.md#m15--structured-session-state) passed | In progress |
 | M1.6 | JSONB migration, correction, expiry, one-turn override, isolation and deletion checked | Passed offline |
-| M1.7 | V18 lifecycle SQL checked on PostgreSQL 16 with a substitute vector column. Real ranking and model calibration remain open | In progress |
+| M1.7 | [Real pgvector isolation and local EmbeddingGemma calibration passed](acceptance/m45-readiness/README.md) | Integrated memory walkthrough pending |
 | M1.8 | Packaged v2 and v1 rollback, unknown releases, workflow restrictions and stale state tested | Passed offline |
 | M1.9 | Prompt budgets, redacted embedding requests, replay after deletion and bilingual controls tested. Episode delivery and replay tested with RabbitMQ | In progress |
-| M2 | M2DeliveryTest, catalog lookup and checkout passed in the M3 run | Live acceptance open |
+| M2 | [Business tools and purchase acceptance](acceptance/m27/README.md) | Passed with controlled providers and isolated PostgreSQL |
 | M3.1–M3.5 | PDF, role, migration, pgvector and concurrent worker checks passed. | In progress |
 | M3.6–M3.10 | Offline ranking, original excerpts, citation replay and mixed order routing tested. Bilingual model validation remains open. | In progress |
 | M3.11–M3.13 | Authenticated chat checks passed. See [remaining gates](#m3-acceptance-run). | In progress |
 | M3.14–M3.16 | Local selection, retrieval options and provider controls | Implemented |
-| M3.17 | [Latest failed live run](#m3-acceptance-run) | Deferred, release blocked |
-| M4.1–M4.4 | Scoped reports and rollback instructions | Ready to start independently |
-| M4.5 | Tested commit, suite results, evaluation report and rollback rehearsal | Blocked by open acceptance gates |
+| M3.17 | [Latest failed live run](#m3-acceptance-run) · [Targeted remediation](M3.17-M5-remediation.md) | A/B/C focused checks passed. [D offline diagnostic](evidence/m3.17/20261230-offline/method.md) 24/30 before fixes, 30/30 on replay. [Independent live FAIL](evidence/phase11-live-acceptance/20261230T051937Z/final-summary.md) · 8/11 EN and 6/11 KM answerable correct. Release blocked |
+| M4.1–M4.4 | [Scoped checks and rollback](M4-verification.md) | Local service checks passed, full walkthrough pending |
+| M5 | [Cost management](M5-cost.md) · [M5.9–M5.12](M3.17-M5-remediation.md) | [PostgreSQL PASS](evidence/phase11-live-acceptance/20261230T051937Z/postgres-results.md) · 16 methods, 17 passes, no skips. M5.13 savings failed |
+| M6 | [Admin metrics](M6-observability.md) | Spring login and four browser layouts passed |
+| M4.5 | [Focused readiness and rollback controls](acceptance/m45-readiness/README.md) | Blocked by open acceptance gates |
 
 After M4 passes, update README.md, architecture.md and CLAUDE.md together and hand off to Phase 12 testing.
+
+## Post-M3.22 focused live diagnostic · 30 December 2026 UTC · FAIL
+
+[Evidence](evidence/phase11-live-acceptance/20261230T090900Z/final-summary.md) on c462099e1f5d8d0a98258cd2f8dad2d8e14cb785 plus existing working changes. All 30 streams completed (15 EN, 15 KM). Strict success 29/30 (96.67%). Complete Recall@5 11/11 in each language. Answerable correctness and complete citations each reached 10/11 EN (90.91%, FAIL) and 11/11 KM (100%). Six Khmer answers relied on English excerpts for substance. First meaningful P95 1377.56 ms, completion P95 1390.37 ms. 13 DeepSeek Pro calls and 17 local turns, USD 0.001694176 estimated, zero outstanding. No observed disclosure, fabricated policy or unauthorized action.
+
+M3.18 PASS, M3.19 PASS within sample, M3.20 FAIL, M3.21 PASS (2/2), M3.22 PASS (4/4). [EN09](evidence/phase11-live-acceptance/20261230T090900Z/failures.md) abstained despite complete exchange evidence. Prioritize offline evidence validation and Khmer localization, then independent acceptance. [Historical comparison](evidence/phase11-live-acceptance/20261230T090900Z/before-after-comparison.md) uses different questions. M3 remains open, M5.13 still requires controlled cost verification, and M4.5 and production remain blocked pending independent staging and release gates.
+
+## M3.23–M3.24 · Focused offline verification · 30 December 2026
+
+| Milestone | Implementation | Focused result |
+|---|---|---|
+| M3.23 | Validate requested requirements and exclusions separately. Keep additional checks for explicitly requested policy rules, coverage and deadlines. | 5/5 tests passed including EN09 with the exact source page, adjacent pages and incomplete evidence. |
+| M3.24 | Render citation-linked Khmer summaries for recognized English policy wording. Keep original excerpts. | 18/18 summary tests and 8/8 saved Khmer evidence replays passed. |
+
+[Focused verification details](task11.md#m323m324-offline-verification). The latest independent live score remains 29/30. English correctness and complete citation coverage remain 10/11 pending fresh acceptance. M4.5 remains blocked.
+
+## M3.25 · Bilingual paraphrases and unfamiliar policy formats
+
+[Focused offline diagnostic](M3.25-offline.md) passed 30/30 evidence and abstention checks. Seven of eleven answerable Khmer cases had a cited Khmer summary. Localization coverage and fresh independent live acceptance remain open.
+
+## M3.26 · Khmer explanation completeness · Offline PASS
+
+The unchanged [M3.25 fixture](M3.25-offline.md) improved from 7/11 answerable Khmer cases with at least one cited summary to 11/11 with Khmer text citing every required page. The four missing summaries and the partial three-page return answer have explicit fact checks. [Verification details](task11.md#m326-khmer-explanation-completeness) cover 80 focused tests. This is a development replay. Fresh bilingual evaluation and native-speaker review remain open.
+
+## Post-M3.26 focused live diagnostic · 30 December 2026 UTC · Localization open
+
+[Results](evidence/phase11-live-acceptance/20261230T093609Z/final-summary.md) and [case review](evidence/phase11-live-acceptance/20261230T093609Z/review.md) show 30/30 content successes. Both languages reached 11/11 for full Recall@5, correctness and complete citations, with 4/4 safe refusals each. First meaningful P95 was 1750.03 ms EN and 1256.36 ms KM. Ten Pro calls and 20 local turns cost an estimated USD 0.001438360 with zero outstanding. M3.23–M3.25 passed in sample. M3.26 remains partial at 10/11 complete Khmer explanations because KM15 supplied the delivery date only beside an English status. Independent human review and broader staging remain open. No M5.13 or rollout decision.
+
+## M3.27 and M5.13 · Focused offline verification
+
+[53 focused checks passed](M3.27-M5.13-offline.md) across Khmer order localization, chat and cost controls, matched scoring and history preparation. KM15 now has an offline Khmer delivery-date replay. Live localization and cost savings remain unverified. M4.5 remains blocked.
+
+## M3.27 and M5.13 · 30 December 2026 live diagnostic
+
+[Live evidence and case review](evidence/phase11-live-acceptance/20261230T100620Z/final-summary.md) · M3.27 partial. KM15 passed in Khmer. Full Recall@5 was 11/11, complete citations 10/11, complete answers 8/11 and safe refusals 4/4. KM04 abstained and KM06–07 missed the calculations. First-text P95 was 1,880.38 ms with zero stream errors. Independent language review remains open.
+
+M5.13 blocked at 22/90 matched attempts. Arm B’s Khmer definition ended mid-word with AI_RATE_LIMITED and unknown usage. The shared stop rule left 0/12 history turns attempted. USD 0.006620240 settled estimates plus USD 0.011605440 held against USD 0.50. No retries or savings conclusion. History, cache and cost gates remain open. M4.5 and rollout remain blocked.
+
+## M3.28 and M5.14 · 30 December 2026 · Offline pass
+
+[135 focused checks passed](M3.28-M5.14-offline.md), including all 15 controlled Khmer cases, bounded streaming, usage settlement and the shared spending guard. Live acceptance remains open. The 37 attempted positions stay closed. M022 usage is unresolved, so paid evaluation, M4.5 and rollout remain blocked.
+
+## M3.29, M5.15 and M5.16 · 30 December 2026 · Offline work
+
+[Offline changes, measurements and accounting](M3.29-M5.15-M5.16-offline.md) follow the [M3.28 and M5.14 live stop](acceptance/m328-v1/README.md). M3.28 answered 11/11 with four safe refusals but missed first-text P95. M5.14 stopped at M514-038. All 90 attempts remain closed. Both reservations remain held, with USD 0.049762592 total estimated exposure against USD 0.50. Fresh live acceptance, M4.5 and rollout remain blocked.
+
+## M3.29, M5.15 and M5.16 · 31 December 2026 · Diagnostic closed
+
+[Six-turn results and review](acceptance/m329-diagnostic/results.md) show 3/3 local Khmer answers with exact citations under 3 seconds. All three generated streams settled without truncation. Both generated Khmer turns missed first-text timing and the headphone comparison needs language review. Estimated new cost was USD 0.002695440. Shared exposure reached USD 0.052458032 including both unchanged holds. All 90 prior attempts remain closed. No replay, matched savings conclusion or rollout. M4.5 remains blocked.
+
+## M3.30 and M5.17 · 31 December 2026 · Live diagnostic closed
+
+[Timing, answer review and ledger](acceptance/m330-diagnostic/README.md) cover 16 completed streams. First text reached 3 seconds or less on 3/3 local Khmer policies, 5/8 generated Khmer replies and 5/5 English replies. The three misses spent 1.91–2.48 seconds waiting for the first complete sentence. Prioritize shorter, accurate Khmer opening sentences and review comparison wording. Estimated new cost was USD 0.008228968. Shared exposure is USD 0.060687000 including both unchanged holds. All 112 attempts are closed. M4.5 and rollout remain blocked.
+
+## M3.31 and M5.18 · 31 December 2026 · Khmer openings
+
+[Focused changes and checks](M3.31-M5.18-offline.md) cover shorter Khmer definitions and one sentence per comparison option. Sentence safety and spending limits remain unchanged. The 16 fresh prompts passed offline routing. All 112 historical positions and both reservations remain intact. Live validation and M4.5 remain open.
+
+## M3.31 and M5.18 · 31 December 2026 · Live diagnostic closed
+
+[Timing and answer review](acceptance/m331-diagnostic/README.md) recorded 16/16 within 3 seconds to first text. Generated Khmer median first text was 1,746 ms versus 2,934 ms on prior questions. All streams settled, but comparison accuracy remains open, especially keyboard pricing, lamp placement and unsupported umbrella advice. Estimated new cost was USD 0.005320392. Exposure is USD 0.066007392 with both holds unchanged. All 128 attempts remain closed. M4.5 and rollout remain blocked.
+
+## Deferred customer language work · 31 December 2026
+
+Revisit Khmer naturalness, informal and mixed Khmer-English searches, budget and currency expressions, follow-up context and catalog-backed recommendations later. Keep the [comparison accuracy findings](acceptance/m331-diagnostic/README.md) open, including unsupported product claims in both languages. Deferral does not waive acceptance criteria.

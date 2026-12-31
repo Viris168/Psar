@@ -1,0 +1,17 @@
+DeepSeek peak-rate estimates. Off-peak charges may be lower.
+Overall A 30 in cached out USD 1972 0 6795 0.02951124 P50 P95 mean 6737.5 14229 7929.5 correct 30
+Overall B 30 in cached out USD 1980 0 7251 0.02825880 P50 P95 mean 6250.5 13770 7537.3 correct 27
+Savings % 4.24
+Changed A 8 in cached out USD 430 0 399 0.00214764 P50 P95 mean 5017.5 6211 5099.6 correct 8
+Changed B 8 in cached out USD 438 0 950 0.0012714 P50 P95 mean 3747.5 5118 3931.9 correct 8
+Savings % 40.80
+Unchanged A 22 in cached out USD 1542 0 6396 0.02736360 P50 P95 mean 8104.0 14229 8958.6 correct 22
+Unchanged B 22 in cached out USD 1542 0 6301 0.02698740 P50 P95 mean 8596.5 13770 8848.4 correct 19
+Savings % 1.37
+English A 15 in cached out USD 780 0 1684 0.00769824 P50 P95 mean 5104 10758 6103.9 correct 15
+English B 15 in cached out USD 784 0 1950 0.00826002 P50 P95 mean 5189 13740 6044 correct 14
+Savings % -7.30
+Khmer A 15 in cached out USD 1192 0 5111 0.02181300 P50 P95 mean 9516 16525 9755.1 correct 15
+Khmer B 15 in cached out USD 1196 0 5301 0.01999878 P50 P95 mean 9164 13824 9030.7 correct 13
+Savings % 8.32
+Holding baseline answers fixed for unchanged routes 0.02863500 savings % 2.97

@@ -1,0 +1,254 @@
+{
+  "id": "KM06",
+  "lang": "km",
+  "question": "ខ្ញុំទទួលបាន SW683 កាលពី ៨ ថ្ងៃមុន។ បើគិតតែពេលកំណត់ តើខ្ញុំនៅសល់ប៉ុន្មានថ្ងៃទៀតដើម្បីស្នើបង្វិលទំនិញ?",
+  "digest": "01d54665b97c4fe460030051d07e0c14d1def45ad32f4d6bb543c623cfb284f4",
+  "position": 6,
+  "arm": "K",
+  "conversation": "c2d98df6-d502-4330-b7ac-cf54e76f1d09",
+  "client": "250b9edc-a831-4541-aa19-1ba64e24c4ef",
+  "status": "done",
+  "answer": "ត្រូវស្នើបង្វិលទំនិញក្នុងរយៈពេល 11 ថ្ងៃ គិតចាប់ពីថ្ងៃទទួលទំនិញ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SilkWing Lite SW683 return requests are due within 11 days from receipt.",
+  "citations": [
+    {
+      "documentId": "18a05a63-25f5-4296-98ad-03e6a3d9e641",
+      "chunkIndex": 0,
+      "title": "lite.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 1217.17,
+  "spent_or_reserved_before": "0.000233992",
+  "utc": "2026-12-30T10:09:21.881434+00:00",
+  "http": 200,
+  "completion_ms": 1232.97,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "ខ្ញុំទទួលបាន SW683 កាលពី ៨ ថ្ងៃមុន។ បើគិតតែពេលកំណត់ តើខ្ញុំនៅសល់ប៉ុន្មានថ្ងៃទៀតដើម្បីស្នើបង្វិលទំនិញ?"
+    },
+    {
+      "referenceNs": 794709
+    },
+    {
+      "embedNs": 126459656
+    },
+    {
+      "sqlNs": 9031920
+    },
+    {
+      "candidates": [
+        [
+          "lite.pdf#1",
+          true,
+          0.4991698113837707
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.4496946706913083
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.5186453219191651
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.2491484059614637
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.3475671683131758
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.5186453219191651
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.4991698113837707
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.4496946706913083
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.3475671683131758
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.33621820884837883
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.30840459215504656
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.2776530683040639
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.25939476266032346
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.25535803400000034
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.2544853101933905
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.25162388374663136
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.2491484059614637
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.23411893017099283
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.22445236298725868
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.22278537342809956
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.20569421615039052
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.15450164215261875
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 747334
+    },
+    {
+      "ranked": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "lite.pdf#1",
+        "lite.pdf#2",
+        "lite.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 171.202233,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "reservation": 0.01094016
+    },
+    {
+      "userHashes": [
+        "b7c0752d"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "output": 1,
+        "input": 306,
+        "uncached": 178,
+        "total": 307
+      }
+    },
+    {
+      "providerNs": 942067948
+    },
+    {
+      "selectionNs": 1018914214
+    },
+    {
+      "selected": [
+        "lite.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "8303ddc6-6b86-4fc4-a270-fccab9b33165",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 306,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000244552,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

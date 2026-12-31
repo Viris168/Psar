@@ -1,0 +1,78 @@
+{
+  "id": "D331-09",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបក្តារចុចមានខ្សែ និងក្តារចុចឥតខ្សែសម្រាប់តុធ្វើការ។",
+  "lang": "km",
+  "client": "17f75a03-a9a5-4289-b8b1-641809092c99",
+  "status": "done",
+  "first_ms": 1922.746398000072,
+  "answer": "ក្តារចុចមានខ្សែភ្ជាប់តាម USB មានតម្លៃទាបជាង និងមិនបាច់បារម្ភពីថ្ម។ ក្តារចុចឥតខ្សែសម្រាប់តុធ្វើការជួយកាត់បន្ថយភាពរញ៉េរញ៉ៃនៃខ្សែ ប៉ុន្តែអាចត្រូវការថ្មឬសាកថ្មជាប្រចាំ។",
+  "citations": [],
+  "spent_before": "0.001730256",
+  "utc": "2026-12-31T08:24:53.503416+00:00",
+  "conversation": "6664e083-f723-45f3-a67c-8d860d421773",
+  "completion_ms": 3723.555127000054,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "50a154d9"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2715201713993
+    },
+    {
+      "requestNs": 2714473763879
+    },
+    {
+      "bufferStartNs": 2715203017128
+    },
+    {
+      "releaseNs": 2716360504657
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 234,
+        "output": 195,
+        "cached": 128,
+        "total": 429,
+        "uncached": 106
+      }
+    },
+    {
+      "providerNs": 3676868643
+    }
+  ],
+  "ledger": {
+    "id": "332fa260-d978-47ce-b04a-fdd3ec65cfa5",
+    "user_id": 4,
+    "conversation_id": "6664e083-f723-45f3-a67c-8d860d421773",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 234,
+    "cached_tokens": 128,
+    "output_tokens": 195,
+    "estimated_usd": "0.000917752",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

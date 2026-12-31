@@ -2,6 +2,7 @@ package com.psar.ai.config;
 
 import com.google.genai.errors.ApiException;
 import com.psar.ai.service.chat.ChatProvider;
+import com.psar.ai.service.chat.OutputBudget;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import java.time.*;
@@ -63,6 +64,8 @@ final class ProviderGuard {
 
     private synchronized void failure(RuntimeException failure,boolean probe) {
         if (probe) probing=false;
+        // Output limits use an attempt, but do not establish a provider outage.
+        if (failure instanceof OutputBudget.Incomplete) return;
         int code=0;
         String retry=null;
         for (Throwable e=failure;e!=null;e=e.getCause()) {

@@ -1,0 +1,108 @@
+{
+  "id": "MT06",
+  "lang": "en",
+  "question": "What is the warranty period for RK934?",
+  "arm": "C",
+  "conversation": "0b822ff1-5cf1-42af-b9b6-4bdd457afb45",
+  "client": "9ec8333b-e721-4a7a-9132-da24e4b40317",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] The RiverKite Max RK934 warranty runs for 23 months from purchase. It covers display faults but excludes bent hinges.",
+  "citations": [
+    {
+      "documentId": "5dd3f0b3-e21d-4d4f-a298-adcc9f66ffe6",
+      "chunkIndex": 0,
+      "title": "river-max.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 6183.34,
+  "spent_or_reserved_before": "0.024376264",
+  "utc": "2026-12-30T05:25:04.142551+00:00",
+  "completion_ms": 6217.42,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "river-air.pdf#2",
+        "mist.pdf#2"
+      ]
+    },
+    {
+      "vector": [
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "river-max.pdf#3",
+        "reed.pdf#1",
+        "bamboo.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "river-max.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "river-max.pdf#1"
+      ]
+    },
+    {
+      "ranked": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "river-max.pdf#1",
+        "river-max.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 5031.07754
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 206,
+        "uncached": 77,
+        "input": 205,
+        "output": 1,
+        "cached": 128
+      }
+    }
+  ],
+  "ledger": {
+    "id": "9b94d801-31cb-4a48-ab64-2b44cfc94f69",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 205,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000111232,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

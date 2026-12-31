@@ -1,0 +1,270 @@
+{
+  "id": "EN05",
+  "lang": "en",
+  "question": "How many free cable repairs come with a PalmLoop warranty per purchase?",
+  "arm": "C",
+  "conversation": "21a053db-d0d2-4cc6-b4ba-77173ae4532a",
+  "client": "89852509-6ab4-4056-b4d3-ac345df648c9",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] The PalmLoop PL326 warranty provides two free cable repairs per purchase.",
+  "citations": [
+    {
+      "documentId": "c35446f4-c67d-4d2f-af4e-09c14da3f297",
+      "chunkIndex": 2,
+      "title": "palm.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 832.63,
+  "spent_or_reserved_before": "0.000380248",
+  "utc": "2026-12-30T09:12:29.481083+00:00",
+  "http": 200,
+  "completion_ms": 848.9,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "How many free cable repairs come with a PalmLoop warranty per purchase?"
+    },
+    {
+      "referenceNs": 774844
+    },
+    {
+      "embedNs": 117982196
+    },
+    {
+      "sqlNs": 3403263
+    },
+    {
+      "candidates": [
+        [
+          "palm.pdf#3",
+          true,
+          0.8187170000796198
+        ],
+        [
+          "palm.pdf#2",
+          true,
+          0.4491913258065885
+        ],
+        [
+          "palm.pdf#1",
+          true,
+          0.3574283506019065
+        ],
+        [
+          "dew.pdf#3",
+          true,
+          0.46132646163509516
+        ],
+        [
+          "cloud.pdf#3",
+          true,
+          0.4085947627666915
+        ],
+        [
+          "plus.pdf#1",
+          true,
+          0.46626513392102276
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.3754146023843463
+        ],
+        [
+          "plus.pdf#3",
+          true,
+          0.3913284669723065
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.3443769958605811
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.34350205400575407
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.4492533206939985
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.4067714901327837
+        ],
+        [
+          "glow.pdf#3",
+          true,
+          0.3209778305954252
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.8187170000796198
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.46626513392102276
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.46132646163509516
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.4492533206939985
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.4491913258065885
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.4085947627666915
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.4067714901327837
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.3913284669723065
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.3754146023843463
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.36827726117454196
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.3574283506019065
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.3443769958605811
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.34350205400575407
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.3333778679211612
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.3209778305954252
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.29408077983845216
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.2151318934009524
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "palm.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "palm.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 914813
+    },
+    {
+      "ranked": [
+        "palm.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "palm.pdf#3",
+        "palm.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 141.702979,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 199,
+        "uncached": 70,
+        "input": 198,
+        "output": 1
+      }
+    },
+    {
+      "providerNs": 613416971
+    },
+    {
+      "selectionNs": 654178382
+    },
+    {
+      "selected": [
+        "palm.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "a6766fc9-b308-4bc8-8af8-82691d13656f",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 198,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000101992,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

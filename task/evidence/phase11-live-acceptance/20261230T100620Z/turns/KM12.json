@@ -1,0 +1,200 @@
+{
+  "id": "KM12",
+  "lang": "km",
+  "question": "បើខ្ញុំបង្វិល SW925 ទៅហាងវិញ តើអ្នកណាជាអ្នកទទួលបន្ទុកថ្លៃផ្ញើ?",
+  "digest": "01d54665b97c4fe460030051d07e0c14d1def45ad32f4d6bb543c623cfb284f4",
+  "position": 12,
+  "arm": "K",
+  "conversation": "45a9dce9-eb0e-4528-8cff-7016fac99c83",
+  "client": "677f6d32-59af-4ffb-8e4d-cf06eef604f4",
+  "status": "done",
+  "answer": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 97.87,
+  "spent_or_reserved_before": "0.000941248",
+  "utc": "2026-12-30T10:09:28.345069+00:00",
+  "http": 200,
+  "completion_ms": 134.85,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "បើខ្ញុំបង្វិល SW925 ទៅហាងវិញ តើអ្នកណាជាអ្នកទទួលបន្ទុកថ្លៃផ្ញើ?"
+    },
+    {
+      "referenceNs": 790324
+    },
+    {
+      "embedNs": 47454560
+    },
+    {
+      "sqlNs": 11150725
+    },
+    {
+      "candidates": [
+        [
+          "pro.pdf#1",
+          true,
+          0.44393160284591837
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.4355217227832333
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.4735344068090499
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.48910415822020026
+        ],
+        [
+          "lite.pdf#1",
+          true,
+          0.28686254361688257
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.4007309078081732
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.3066839873791525
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.48910415822020026
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.4735344068090499
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.44393160284591837
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.4355217227832333
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.4007309078081732
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.3238631835717818
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3066839873791525
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.29409088107675485
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.2889514605148886
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.28686254361688257
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.28028467049805317
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2747221798698434
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2648193783214101
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.2542176216476286
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.24130662200135822
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.20004558561875607
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.18712041714433014
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 1046392
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 76.595101,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    }
+  ],
+  "ledger": {
+    "id": "58e72b32-21ea-43ba-af7f-4e592a4891d3",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

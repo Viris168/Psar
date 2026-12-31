@@ -1,0 +1,104 @@
+{
+  "id": "KM05",
+  "lang": "km",
+  "question": "គម្របខ្លែងទន្លេស្រាលខ្ញុំបានឆ្លាក់ឈ្មោះរួចហើយ។ បើមានឆ្នាំងសាកគ្រប់ តើអាចបង្វិលវិញបានទេ?",
+  "arm": "A",
+  "conversation": "b5e9b104-d671-4771-889e-1934a304a023",
+  "client": "19e3a40e-7214-49bf-93b7-b0b668bc5653",
+  "status": "done",
+  "answer": "សូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] Return the RiverKite Air RK831 with its charger. An etched lid rules out a return, even if the charger is present.",
+  "citations": [
+    {
+      "documentId": "3813a344-8a27-434f-8882-03fde209591d",
+      "chunkIndex": 1,
+      "title": "river-air.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 1183.97,
+  "spent_or_reserved_before": "0.004524344",
+  "utc": "2026-12-30T05:23:52.368793+00:00",
+  "completion_ms": 1194.38,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "river-air.pdf#1",
+        "river-air.pdf#2",
+        "river-max.pdf#3",
+        "paddle.pdf#1",
+        "paddle.pdf#2"
+      ]
+    },
+    {
+      "vector": [
+        "mist.pdf#3",
+        "river-air.pdf#1",
+        "river-air.pdf#2",
+        "river-max.pdf#3",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": [
+        "river-air.pdf#1",
+        "river-air.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "river-air.pdf#1",
+        "river-air.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vm": 0,
+        "ms": 150.924075,
+        "rm": 0,
+        "vh": 0
+      }
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 297,
+        "cached": 256,
+        "output": 1,
+        "input": 296,
+        "uncached": 40
+      }
+    }
+  ],
+  "ledger": {
+    "id": "f3e7946e-b6be-4973-9bf9-e4b2ddd5d31a",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 296,
+    "cached_tokens": 256,
+    "output_tokens": 1,
+    "estimated_usd": 6.8024e-05,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

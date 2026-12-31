@@ -1,0 +1,7 @@
+# Cost and caches
+
+[Official pricing](https://api-docs.deepseek.com/quick_start/pricing/) verified for deepseek-v4-pro. At 09:12 UTC Wednesday the configured peak estimate in USD is (1177 × 1.32 + 1664 × 0.044 + 17 × 3.96) / 1000000 = 0.001694176. No invoice checked. All 13 provider reports reconciled to the ledger. 2841 input, 17 output, 2858 total. Zero missing reports or unknown charges. 17 local turns, 17 correct. 12/13 paid turns correct.
+
+Exclusive file lock, fsynced turn checkpoint and manifest before POST, one consumable provider permit per turn, no redirects or fallback. Before each turn check the 30-attempt limit and ledger including unsettled reservations plus USD 0.01486848 for 8192 uncached input and 1024 output. Database trigger also enforces model, limit and reservation. No lower configured budget found. Daily and per-user USD 0.50, conversation 0.02. Actual initial selector reservations 13 × 0.01094016 = 0.14222208 cumulatively, settled serially. Outstanding USD 0. Remaining USD 0.498305824. USD 0.000056473 per submission, 0.000058420 per correct task. No further submissions authorized.
+
+DeepSeek reported both hits and misses on all 13 calls. 1664/2841 input tokens hit (58.57%), 1177 missed, zero unknown. Provider prefix reuse is observable even on fresh questions. Both Redis caches recorded 0 hits, 28 misses, 2 injection bypasses and 0 unknowns. Post-run key scan showed 28 embedding keys and 27 reference keys. Repeated-query performance and controlled M5.13 savings remain unmeasured.

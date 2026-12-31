@@ -1,0 +1,78 @@
+{
+  "id": "D331-07",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ splash-resistant មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "af1a9485-546c-4342-bd19-d8e66f50ae14",
+  "status": "done",
+  "first_ms": 1786.2082729998292,
+  "answer": "មានន័យថាអាចទប់ទល់នឹងការប៉ះទឹកតិចតួចបាន។",
+  "citations": [],
+  "spent_before": "0.000702944",
+  "utc": "2026-12-31T08:24:48.271484+00:00",
+  "conversation": "db539889-a8ba-4e6f-b42f-121a21279069",
+  "completion_ms": 1812.74311199968,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "a7ca07b1"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2710012913940
+    },
+    {
+      "requestNs": 2709245716525
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "bufferStartNs": 2710014044559
+    },
+    {
+      "releaseNs": 2710996809908
+    },
+    {
+      "usage": {
+        "input": 164,
+        "output": 50,
+        "cached": 128,
+        "total": 214,
+        "uncached": 36
+      }
+    },
+    {
+      "providerNs": 1752453791
+    }
+  ],
+  "ledger": {
+    "id": "e8b110e7-6bbd-41b6-89e8-0b40773ca7d2",
+    "user_id": 4,
+    "conversation_id": "db539889-a8ba-4e6f-b42f-121a21279069",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 164,
+    "cached_tokens": 128,
+    "output_tokens": 50,
+    "estimated_usd": "0.000251152",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

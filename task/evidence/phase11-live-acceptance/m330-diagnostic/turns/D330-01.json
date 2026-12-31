@@ -1,0 +1,206 @@
+{
+  "id": "D330-01",
+  "arm": "C",
+  "actor": 1,
+  "question": "ក្រោយអនុម័តការសងប្រាក់សម្រាប់ FM637 តើហាងសងប្រាក់តាមរបៀបណា ហើយក្នុងប៉ុន្មានថ្ងៃធ្វើការ?",
+  "lang": "km",
+  "client": "be649b73-8e4f-4312-9121-73522e837ef5",
+  "status": "done",
+  "first_ms": 583.2279549999839,
+  "answer": "សងប្រាក់ទៅកាតឥណពន្ធដើម ក្នុងរយៈពេល 9 ថ្ងៃធ្វើការ បន្ទាប់ពីការអនុម័ត [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] FogMill FM637 refunds are sent to the original debit card within nine business days after approval.",
+  "citations": [
+    {
+      "documentId": "2b07d8b9-a0a6-4490-8635-15b90c325467",
+      "chunkIndex": 0,
+      "title": "fog.pdf",
+      "page": 1
+    }
+  ],
+  "spent_before": "0",
+  "utc": "2026-12-31T08:13:47.183789+00:00",
+  "conversation": "7de5d7df-14b9-42a3-857d-1fd06d7abbcc",
+  "completion_ms": 673.5545920000732,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "ក្រោយអនុម័តការសងប្រាក់សម្រាប់ FM637 តើហាងសងប្រាក់តាមរបៀបណា ហើយក្នុងប៉ុន្មានថ្ងៃធ្វើការ?"
+    },
+    {
+      "referenceNs": 12160469
+    },
+    {
+      "embedNs": 210074395
+    },
+    {
+      "sqlNs": 9630565
+    },
+    {
+      "candidates": [
+        [
+          "fog.pdf#1",
+          true,
+          0.5240996467439341
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.4641780299928977
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.3282137001197689
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.5240996467439341
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.4641780299928977
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.35187666671445117
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.3282137001197689
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2603879428141309
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.25584351532616423
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.24766121665312024
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.24304595506740634
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.21776088183924536
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2107981051917387
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.20100459456446074
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.1900085663815949
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.178268882763984
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.1636670426925576
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.1585212306196142
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.1564923003893659
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.13625733685076402
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 9900367
+    },
+    {
+      "ranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "fog.pdf#1",
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 342.10365
+      }
+    },
+    {
+      "selectionNs": 73425801
+    },
+    {
+      "selected": [
+        "fog.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "0e970afc-bd93-4811-86e9-a25ed4cc3ded",
+    "user_id": 1,
+    "conversation_id": "7de5d7df-14b9-42a3-857d-1fd06d7abbcc",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

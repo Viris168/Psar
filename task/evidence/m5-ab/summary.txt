@@ -1,0 +1,21 @@
+Excluded attempt (1, 'B') ReadTimeout None
+Excluded attempt (2, 'A') UNAVAILABLE 6023
+Excluded attempt (3, 'A') UNAVAILABLE 7168
+Excluded attempt (10, 'A') UNAVAILABLE 5483
+Excluded attempt (24, 'B') UNAVAILABLE 5134
+Overall A 30 in cached out USD 1741 0 4345 0.0113848 P50 P95 mean 6480.5 13414 7593.8 correct 26
+Overall B 30 in cached out USD 1741 0 4696 0.01179605 P50 P95 mean 6703.5 12593 7062.5 correct 28
+Savings % -3.61
+Changed A 8 in cached out USD 425 0 438 0.0012225 P50 P95 mean 8167.0 14008 8403.9 correct 7
+Changed B 8 in cached out USD 425 0 445 0.00077375 P50 P95 mean 3841.5 4487 3902.1 correct 8
+Savings % 36.71
+Unchanged A 22 in cached out USD 1316 0 3907 0.0101623 P50 P95 mean 6403.0 12357 7299.2 correct 19
+Unchanged B 22 in cached out USD 1316 0 4251 0.0110223 P50 P95 mean 8632.5 12593 8211.7 correct 20
+Savings % -8.46
+English A 15 in cached out USD 809 0 1883 0.0049502 P50 P95 mean 5736 13414 6912.2 correct 13
+English B 15 in cached out USD 809 0 1918 0.00484835 P50 P95 mean 5224 13208 6917.9 correct 14
+Savings % 2.06
+Khmer A 15 in cached out USD 932 0 2462 0.0064346 P50 P95 mean 8395 14008 8275.3 correct 13
+Khmer B 15 in cached out USD 932 0 2778 0.00694770 P50 P95 mean 7712 12593 7207 correct 14
+Savings % -7.97
+Holding baseline answers fixed for unchanged routes 0.01093605 savings % 3.94

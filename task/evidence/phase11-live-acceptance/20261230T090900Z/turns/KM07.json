@@ -1,0 +1,224 @@
+{
+  "id": "KM07",
+  "lang": "km",
+  "question": "ខ្ញុំទទួល FN865 នៅថ្ងៃទី 2026-10-22 ហើយស្នើបង្វិលនៅថ្ងៃទី 2026-11-14។ តើហួសកំណត់ប៉ុន្មានថ្ងៃ?",
+  "arm": "C",
+  "conversation": "473bfc10-a2ca-46da-8a7a-49cb57106e6c",
+  "client": "df2228f0-0298-433d-96f7-e5a4233de4fc",
+  "status": "done",
+  "answer": "ការប្រៀបធៀបរយៈពេល៖ 23 ថ្ងៃ លើសកំណត់ 18 ថ្ងៃ [1] (ខុសគ្នា 5 ថ្ងៃ)។ នេះជាការគណនារយៈពេលប៉ុណ្ណោះ។ ត្រូវផ្ទៀងផ្ទាត់ពេលចាប់ផ្តើមរាប់ និងលក្ខខណ្ឌផ្សេងទៀតក្នុងឯកសារ។\n\nរយៈពេលបង្វិលទំនិញគឺ 18 ថ្ងៃ (មានករណីលើកលែង សូមមើលប្រភព) [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] FernNote Plus FN865 returns are allowed within 18 days from receipt, except units with a replaced battery.",
+  "citations": [
+    {
+      "documentId": "29e764da-c003-4320-a1fe-2249fa86bec2",
+      "chunkIndex": 2,
+      "title": "plus.pdf",
+      "page": 3
+    }
+  ],
+  "first_ms": 171.57,
+  "spent_or_reserved_before": "0.001481304",
+  "utc": "2026-12-30T09:12:43.856820+00:00",
+  "http": 200,
+  "completion_ms": 203.64,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "ខ្ញុំទទួល FN865 នៅថ្ងៃទី 2026-10-22 ហើយស្នើបង្វិលនៅថ្ងៃទី 2026-11-14។ តើហួសកំណត់ប៉ុន្មានថ្ងៃ?"
+    },
+    {
+      "referenceNs": 977863
+    },
+    {
+      "embedNs": 53162549
+    },
+    {
+      "sqlNs": 13730952
+    },
+    {
+      "candidates": [
+        [
+          "plus.pdf#3",
+          true,
+          0.3946237438468627
+        ],
+        [
+          "plus.pdf#1",
+          true,
+          0.38452882029002755
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.32128407485986266
+        ],
+        [
+          "mini.pdf#1",
+          true,
+          0.3386095358598882
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.231754776553174
+        ],
+        [
+          "dew.pdf#1",
+          true,
+          0.2560274448378458
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.17821336013953393
+        ],
+        [
+          "glow.pdf#3",
+          true,
+          0.15957983377100282
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.3946237438468627
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.38452882029002755
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.3386095358598882
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.32128407485986266
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.2560274448378458
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.231754776553174
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.22753556759437998
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.22705240137322014
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.220998753994592
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.20850492271869037
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.19141538662451985
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.17821336013953393
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.1776611401044671
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.15957983377100282
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.1508712498775937
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.14964527479297618
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.13855639602726189
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "plus.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "plus.pdf#3"
+      ]
+    },
+    {
+      "rankNs": 393799
+    },
+    {
+      "ranked": [
+        "plus.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "plus.pdf#3",
+        "plus.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 87.660717,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "selectionNs": 26840238
+    },
+    {
+      "selected": [
+        "plus.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "43100868-f57a-434d-83d2-3e4562f83e4f",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

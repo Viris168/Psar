@@ -1,0 +1,224 @@
+{
+  "id": "KM09",
+  "lang": "km",
+  "question": "តើការប្ដូរ AR456 មានករណីលើកលែងអ្វីខ្លះ ហើយត្រូវយកអ្វីមកជាមួយ?",
+  "arm": "C",
+  "conversation": "8df73c11-be11-4b88-bacb-e26e66ce0dc4",
+  "client": "9edaf6d3-2945-4dfc-a9d6-ca22f511aa50",
+  "status": "done",
+  "answer": "ដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់ស្រោមសម្រាប់ធ្វើដំណើរមកជាមួយ។ ទំនិញដែលមានខ្សែរ៉ូតរហែកមិនអាចប្ដូរវិញបានទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] AR456 exchange requirements: bring the travel sleeve. Exceptions: a torn zip rules out an exchange.",
+  "citations": [
+    {
+      "documentId": "3deaecbc-05f5-41cb-8fdf-54bf17e03c11",
+      "chunkIndex": 0,
+      "title": "amber.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 155.7,
+  "spent_or_reserved_before": "0.001065416",
+  "utc": "2026-12-30T09:38:40.005236+00:00",
+  "http": 200,
+  "completion_ms": 204.24,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "តើការប្ដូរ AR456 មានករណីលើកលែងអ្វីខ្លះ ហើយត្រូវយកអ្វីមកជាមួយ?"
+    },
+    {
+      "referenceNs": 768640
+    },
+    {
+      "embedNs": 58087258
+    },
+    {
+      "sqlNs": 6109133
+    },
+    {
+      "candidates": [
+        [
+          "amber.pdf#1",
+          true,
+          0.5884061806444048
+        ],
+        [
+          "amber.pdf#2",
+          true,
+          0.4779941568965458
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.5652871805771804
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.22784898345204685
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.2424082765092589
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.24713681621174954
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.1665451029864018
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.5884061806444048
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.5652871805771804
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.4779941568965458
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.2545314815873929
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.24713681621174954
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2424082765092589
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.2349083211635603
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.22784898345204685
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.2274882780715194
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.21271922360911888
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.20487053568502134
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.20408673858125903
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.188124610353117
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.1665451029864018
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.13812275288553189
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.13801639449498904
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.1327414123616445
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 456113
+    },
+    {
+      "ranked": [
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "amber.pdf#1",
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 86.922977
+      }
+    },
+    {
+      "selectionNs": 32559840
+    },
+    {
+      "selected": [
+        "amber.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "4f1849b7-5428-4206-9f09-716df3862629",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

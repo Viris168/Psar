@@ -1,0 +1,66 @@
+{
+  "id": "D329-05",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបកាសមានខ្សែ និងកាសឥតខ្សែសម្រាប់ការធ្វើដំណើរ។",
+  "lang": "km",
+  "client": "6e9f2801-e579-48a7-861d-683cba5a49f6",
+  "status": "done",
+  "first_ms": 4139.43373699999,
+  "answer": "កាសមានខ្សែមិនចាំបាច់បារម្ភពីថ្មអស់ ហើយជាទូទៅមានតម្លៃថោកជាង ប៉ុន្តែខ្សែអាចទាក់ទាញពេលធ្វើដំណើរកកស្ទះ។ កាសឥតខ្សែងាយស្រួលជាងពេលដើរ ឬឡើងរថយន្តក្រុង តែត្រូវចាំសាកថ្មជាប្រចាំ និងមានតម្លៃខ្ពស់ជាង។ បើអ្នកចង់បានសំឡេងស្ថិរភាព និងមិនចង់ចំណាយច្រើន កាសមានខ្សែសមរម្យ រីឯកាសឥតខ្សែសម្រាប់អ្នកត្រូវការភាពរហ័សរហួនដោយមិនជាប់ខ្សែ។",
+  "citations": [],
+  "spent_before": "0.000561000",
+  "utc": "2026-12-31T08:03:51.590038+00:00",
+  "conversation": "75c59123-dd29-4727-b84a-a059195d282b",
+  "completion_ms": 10241.125258000011,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "8a9c4bf1"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 383,
+        "cached": 0,
+        "total": 567,
+        "uncached": 184,
+        "input": 184
+      }
+    },
+    {
+      "providerNs": 10136231123
+    }
+  ],
+  "ledger": {
+    "id": "aee38bcf-2316-4085-8fa0-d6f9327f3ea2",
+    "user_id": 4,
+    "conversation_id": "75c59123-dd29-4727-b84a-a059195d282b",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 184,
+    "cached_tokens": 0,
+    "output_tokens": 383,
+    "estimated_usd": "0.001759560",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

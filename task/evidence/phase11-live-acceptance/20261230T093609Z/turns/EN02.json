@@ -1,0 +1,286 @@
+{
+  "id": "EN02",
+  "lang": "en",
+  "question": "How many free cable repairs does the AR456 warranty grant for a single purchase?",
+  "arm": "C",
+  "conversation": "4ad6f32c-df3b-4128-9adb-36508797649f",
+  "client": "3329908c-5cb4-464f-963d-4da542261ec4",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] AmberRing AR456 warranty provides three free cable repairs per purchase.",
+  "citations": [
+    {
+      "documentId": "3deaecbc-05f5-41cb-8fdf-54bf17e03c11",
+      "chunkIndex": 1,
+      "title": "amber.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 966.98,
+  "spent_or_reserved_before": "0.000094072",
+  "utc": "2026-12-30T09:38:23.334808+00:00",
+  "http": 200,
+  "completion_ms": 982.23,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "How many free cable repairs does the AR456 warranty grant for a single purchase?"
+    },
+    {
+      "referenceNs": 872233
+    },
+    {
+      "embedNs": 54767200
+    },
+    {
+      "sqlNs": 6560455
+    },
+    {
+      "candidates": [
+        [
+          "amber.pdf#2",
+          true,
+          0.8302347120153313
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.5678039627542746
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.5880434057635201
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.3728644262006635
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.2725925391691908
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.38340194222857904
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.4258166424687142
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.4033132017646712
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.26826637547818577
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.43896674746083064
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.36085762589301396
+        ],
+        [
+          "fog.pdf#1",
+          true,
+          0.25121798377201865
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.25708987886317025
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.348239113442959
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.28407529402681797
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.8302347120153313
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.5880434057635201
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.5678039627542746
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.43896674746083064
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.4258166424687142
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.4033132017646712
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.38340194222857904
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.3728644262006635
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.36085762589301396
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.348239113442959
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.3366382423018377
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.3258831333409593
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.28407529402681797
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2725925391691908
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.26826637547818577
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.25708987886317025
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.25121798377201865
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 950883
+    },
+    {
+      "ranked": [
+        "amber.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "amber.pdf#2",
+        "amber.pdf#3",
+        "amber.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 90.392346
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 216,
+        "uncached": 87,
+        "input": 215,
+        "output": 1,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 780289630
+    },
+    {
+      "selectionNs": 847711256
+    },
+    {
+      "selected": [
+        "amber.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "7599f551-1169-4b80-8299-ef2bb116525d",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 215,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000124432,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

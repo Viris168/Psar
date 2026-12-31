@@ -1,0 +1,69 @@
+{
+  "id": "M011",
+  "lang": "km",
+  "question": "អរគុណច្រើន។",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 11,
+  "arm": "A",
+  "conversation": "eea13733-94fc-43c7-825d-05225b45e1f1",
+  "client": "7c11dbb3-e9ed-4c41-a3e9-0b4a49f3bb26",
+  "status": "done",
+  "answer": "អត់អីទេ! រីករាយជួយជានិច្ច។ បើមានអ្វីចង់សួរបន្ថែម ឬត្រូវការជំនួយរកទំនិញផ្សេងៗ ប្រាប់ខ្ញុំបានគ្រប់ពេល។ សូមឲ្យថ្ងៃរបស់អ្នកល្អប្រសើរ! 😊",
+  "citations": [],
+  "first_ms": 1132.73,
+  "spent_or_reserved_before": "0.002016080",
+  "utc": "2026-12-30T10:09:39.431250+00:00",
+  "http": 200,
+  "completion_ms": 3561.91,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "reservation": 0.01486848
+    },
+    {
+      "userHashes": [
+        "639294af"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 164,
+        "input": 100,
+        "uncached": 100,
+        "total": 264
+      }
+    },
+    {
+      "providerNs": 3515314940
+    }
+  ],
+  "ledger": {
+    "id": "51ce288b-a19f-4892-bd39-8ce57b91d9c6",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 100,
+    "cached_tokens": 0,
+    "output_tokens": 164,
+    "estimated_usd": 0.00078144,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

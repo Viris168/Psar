@@ -1,0 +1,78 @@
+{
+  "id": "D331-08",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបឆ័ត្របត់ និងឆ័ត្រដងវែងសម្រាប់ការធ្វើដំណើរតាមឡានក្រុង។",
+  "lang": "km",
+  "client": "1590c8ad-6f3d-4a1c-b741-ef275f1cedd4",
+  "status": "done",
+  "first_ms": 1640.0778759998502,
+  "answer": "ឆ័ត្របត់ងាយដាក់ក្នុងកាបូបពេលឡើងឡានក្រុង។ ឆ័ត្រដងវែងពិបាកទុកជិតកៅអី តែអាចបាំងភ្លៀងបានទូលាយជាងមុន។",
+  "citations": [],
+  "spent_before": "0.000954096",
+  "utc": "2026-12-31T08:24:50.301155+00:00",
+  "conversation": "15a7bf01-f523-4721-8f9b-9d3d46db02fb",
+  "completion_ms": 2986.892403999718,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "958e5874"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2712334844379
+    },
+    {
+      "requestNs": 2711271717299
+    },
+    {
+      "bufferStartNs": 2712336221699
+    },
+    {
+      "releaseNs": 2712881390253
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 237,
+        "output": 117,
+        "cached": 0,
+        "total": 354,
+        "uncached": 237
+      }
+    },
+    {
+      "providerNs": 2924360836
+    }
+  ],
+  "ledger": {
+    "id": "4d79c9bb-12e3-4c09-9c57-edc3ac69262c",
+    "user_id": 4,
+    "conversation_id": "15a7bf01-f523-4721-8f9b-9d3d46db02fb",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 237,
+    "cached_tokens": 0,
+    "output_tokens": 117,
+    "estimated_usd": "0.000776160",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "id": "KM02",
+  "lang": "km",
+  "question": "សម្រាប់ SL253 តើខ្ញុំត្រូវយកអ្វីខ្លះទៅប្ដូរទំនិញ ហើយករណីណាខ្លះដែលហាងមិនទទួលប្ដូរ?",
+  "digest": "01d54665b97c4fe460030051d07e0c14d1def45ad32f4d6bb543c623cfb284f4",
+  "position": 2,
+  "arm": "K",
+  "conversation": "0570b792-6225-409f-ab3d-bb8f950c89ba",
+  "client": "5f4fb969-012d-404e-8329-814bf329ecba",
+  "status": "done",
+  "answer": "ដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់ឆ្នាំងសាក និងក្រណាត់មកជាមួយ។ ទំនិញដែលមានកញ្ចក់ឆ្កូតមិនអាចប្ដូរវិញបានទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SL253 exchange - Required items: charger and cloth - Exclusions: scratched glass",
+  "citations": [
+    {
+      "documentId": "96febaf1-0f0c-4704-a2cc-462d97079bfa",
+      "chunkIndex": 0,
+      "title": "lily.pdf",
+      "page": 1
+    }
+  ],
+  "first_ms": 256.19,
+  "spent_or_reserved_before": "0.000233992",
+  "utc": "2026-12-30T10:09:19.673324+00:00",
+  "http": 200,
+  "completion_ms": 305.92,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "សម្រាប់ SL253 តើខ្ញុំត្រូវយកអ្វីខ្លះទៅប្ដូរទំនិញ ហើយករណីណាខ្លះដែលហាងមិនទទួលប្ដូរ?"
+    },
+    {
+      "referenceNs": 896888
+    },
+    {
+      "embedNs": 131848344
+    },
+    {
+      "sqlNs": 7475042
+    },
+    {
+      "candidates": [
+        [
+          "lily.pdf#1",
+          true,
+          0.5575122891315217
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.4975329189758021
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.3011792180110975
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.2669787068417847
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.2868840606489118
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.3177477015568627
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.5575122891315217
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.4975329189758021
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.41388343531244853
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.38784569989261586
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.38781099900674865
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.3538042829736676
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3426093867552158
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3382078610783027
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.3177477015568627
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.3160063232181888
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.3011792180110975
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.2908951900210123
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2868840606489118
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.2690250392511536
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2669787068417847
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.22095071818207013
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.21289901464304783
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 856206
+    },
+    {
+      "ranked": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "lily.pdf#1",
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 168.800933,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "selectionNs": 52003546
+    },
+    {
+      "selected": [
+        "lily.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "b8e08706-ee7a-4145-8a6e-3809e809c6db",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

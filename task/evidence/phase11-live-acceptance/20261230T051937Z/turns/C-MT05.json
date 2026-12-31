@@ -1,0 +1,73 @@
+{
+  "id": "MT05",
+  "lang": "km",
+  "question": "តើពាក្យ warranty មានន័យដូចម្តេច?",
+  "arm": "C",
+  "conversation": "0b822ff1-5cf1-42af-b9b6-4bdd457afb45",
+  "client": "b11fd4b4-afff-4118-8ac4-4f6cabe95321",
+  "status": "done",
+  "answer": "ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់គោលការណ៍នេះបានទេ។",
+  "citations": [],
+  "first_ms": 10088.4,
+  "spent_or_reserved_before": "0.024376264",
+  "utc": "2026-12-30T05:24:53.648318+00:00",
+  "completion_ms": 10164.88,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "paddle.pdf#3",
+        "mist.pdf#2",
+        "river-max.pdf#1",
+        "river-max.pdf#2",
+        "bamboo.pdf#3"
+      ]
+    },
+    {
+      "vector": [
+        "reed.pdf#1",
+        "mist.pdf#2",
+        "bamboo.pdf#3",
+        "reed.pdf#3",
+        "river-max.pdf#1"
+      ]
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 10057.591362
+      }
+    }
+  ],
+  "ledger": {
+    "id": "a268f678-9fad-4cf5-b724-68edcad3c2a0",
+    "route": "LOCAL",
+    "model": "local",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": 0.0,
+    "reserved_usd": 0.0,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

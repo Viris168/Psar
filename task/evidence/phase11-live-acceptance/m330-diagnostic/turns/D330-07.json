@@ -1,0 +1,78 @@
+{
+  "id": "D330-07",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ water-resistant មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "13409676-0a0f-4cbd-ad98-139b9a4528c0",
+  "status": "done",
+  "first_ms": 2913.1583430003047,
+  "answer": "Water-resistant មានន័យថាអាចទប់ទល់នឹងការជ្រាបចូលទឹកបានក្នុងកម្រិតណាមួយ ប៉ុន្តែមិនអាចការពារទឹកបានទាំងស្រុងនោះទេ។",
+  "citations": [],
+  "spent_before": "0.001774080",
+  "utc": "2026-12-31T08:13:57.837130+00:00",
+  "conversation": "e6b75bef-8cbe-4b3b-ae88-17ec5e1f8233",
+  "completion_ms": 2930.171284000153,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "b8fbc711"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2059578791660
+    },
+    {
+      "requestNs": 2058807839230
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 247,
+        "uncached": 135,
+        "input": 135,
+        "output": 112,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 2881573369
+    },
+    {
+      "bufferStartNs": 2059579187905
+    },
+    {
+      "releaseNs": 2061690071630
+    }
+  ],
+  "ledger": {
+    "id": "a71f8c7e-feea-4cd5-9eb7-becb4cb5d1be",
+    "user_id": 4,
+    "conversation_id": "e6b75bef-8cbe-4b3b-ae88-17ec5e1f8233",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 135,
+    "cached_tokens": 0,
+    "output_tokens": 112,
+    "estimated_usd": "0.000621720",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

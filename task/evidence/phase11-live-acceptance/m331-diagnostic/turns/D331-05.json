@@ -1,0 +1,78 @@
+{
+  "id": "D331-05",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ detachable មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "ac1a448d-09fd-4a6e-aabb-338046444364",
+  "status": "done",
+  "first_ms": 1528.1497910000326,
+  "answer": "អាចដកចេញ ឬបំបែកចេញពីគ្នាបាន។",
+  "citations": [],
+  "spent_before": "0.000330000",
+  "utc": "2026-12-31T08:24:44.782629+00:00",
+  "conversation": "f7f1de78-fa40-4004-97ea-0bdf5bdc29ea",
+  "completion_ms": 1559.4622379999237,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "6a0fef47"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2706805305900
+    },
+    {
+      "requestNs": 2705759393172
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "input": 164,
+        "output": 39,
+        "cached": 128,
+        "total": 203,
+        "uncached": 36
+      }
+    },
+    {
+      "bufferStartNs": 2706806683624
+    },
+    {
+      "releaseNs": 2707244476232
+    },
+    {
+      "providerNs": 1486584544
+    }
+  ],
+  "ledger": {
+    "id": "da276984-efa1-43b0-a3b7-af4f8b15cd88",
+    "user_id": 4,
+    "conversation_id": "f7f1de78-fa40-4004-97ea-0bdf5bdc29ea",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 164,
+    "cached_tokens": 128,
+    "output_tokens": 39,
+    "estimated_usd": "0.000207592",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

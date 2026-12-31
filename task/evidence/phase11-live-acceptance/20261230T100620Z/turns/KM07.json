@@ -1,0 +1,255 @@
+{
+  "id": "KM07",
+  "lang": "km",
+  "question": "ខ្ញុំទទួលបាន SW925 នៅថ្ងៃទី ២០២៦-០៨-២៨ ហើយបានស្នើបង្វិលទំនិញនៅថ្ងៃទី ២០២៦-០៩-២៣។ តើហួសកំណត់ប៉ុន្មានថ្ងៃ?",
+  "digest": "01d54665b97c4fe460030051d07e0c14d1def45ad32f4d6bb543c623cfb284f4",
+  "position": 7,
+  "arm": "K",
+  "conversation": "ffb2b716-5ec5-4f02-83e5-6fb574a558f7",
+  "client": "e3f05d56-07b6-44f3-a912-9d5bcbd51755",
+  "status": "done",
+  "answer": "មិនអាចគណនារយៈពេលជាក់លាក់ពីព័ត៌មាននេះបានទេ។\n\nត្រូវស្នើបង្វិលទំនិញក្នុងរយៈពេល 24 ថ្ងៃ គិតចាប់ពីថ្ងៃទទួលទំនិញ។ មិនអាចបង្វិលទំនិញដែលបានប្ដូរអេក្រង់រួចទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SW925 returns are accepted within 24 days from receipt, except units with a replaced screen.",
+  "citations": [
+    {
+      "documentId": "b0c00c32-393f-4c1e-a1fd-60756677be68",
+      "chunkIndex": 3,
+      "title": "pro.pdf",
+      "page": 4
+    }
+  ],
+  "first_ms": 1668.56,
+  "spent_or_reserved_before": "0.000478544",
+  "utc": "2026-12-30T10:09:23.324746+00:00",
+  "http": 200,
+  "completion_ms": 1686.18,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "ខ្ញុំទទួលបាន SW925 នៅថ្ងៃទី ២០២៦-០៨-២៨ ហើយបានស្នើបង្វិលទំនិញនៅថ្ងៃទី ២០២៦-០៩-២៣។ តើហួសកំណត់ប៉ុន្មានថ្ងៃ?"
+    },
+    {
+      "referenceNs": 784622
+    },
+    {
+      "embedNs": 144082345
+    },
+    {
+      "sqlNs": 7478459
+    },
+    {
+      "candidates": [
+        [
+          "pro.pdf#1",
+          true,
+          0.3624715346903098
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.4518423636805453
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.3972834471127278
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.40456059872111805
+        ],
+        [
+          "lite.pdf#1",
+          true,
+          0.40173825010028463
+        ],
+        [
+          "lite.pdf#2",
+          true,
+          0.27260068332543996
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.3095625454449066
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.4518423636805453
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.40456059872111805
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.40173825010028463
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3972834471127278
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.3624715346903098
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3095625454449066
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.30134220075293605
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2959027545858115
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2886795469048422
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.28668695647667186
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.2841562970737742
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.280194032163383
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.27260068332543996
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.2633486169494774
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.25306500366600415
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.22983141279793995
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.19606059498860073
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "rrf": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "reranked": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "rankNs": 988324
+    },
+    {
+      "ranked": [
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "complete": [
+        "pro.pdf#4",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 178.907722,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "reservation": 0.01094016
+    },
+    {
+      "userHashes": [
+        "9fd079c5"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "output": 1,
+        "input": 320,
+        "uncached": 192,
+        "total": 321
+      }
+    },
+    {
+      "providerNs": 1393668237
+    },
+    {
+      "selectionNs": 1454511561
+    },
+    {
+      "selected": [
+        "pro.pdf#4"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "37473894-27fb-47a1-be2c-d8230c0f2490",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 320,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 0.000263032,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

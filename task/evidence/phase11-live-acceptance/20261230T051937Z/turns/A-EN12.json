@@ -1,0 +1,100 @@
+{
+  "id": "EN12",
+  "lang": "en",
+  "question": "Is a loaner provided during SP574 warranty repairs?",
+  "arm": "A",
+  "conversation": "16f56c39-7084-49cc-b7fd-a0c45dbcafad",
+  "client": "2abb91b5-cd84-4577-9ce7-f8befacc9b36",
+  "status": "done",
+  "answer": "I could not verify this policy.",
+  "citations": [],
+  "first_ms": 1312.82,
+  "spent_or_reserved_before": "0.004344384",
+  "utc": "2026-12-30T05:23:46.346981+00:00",
+  "completion_ms": 1323.34,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "keyword": [
+        "paddle.pdf#3",
+        "paddle.pdf#2",
+        "paddle.pdf#1",
+        "river-max.pdf#2",
+        "reed.pdf#3"
+      ]
+    },
+    {
+      "vector": [
+        "paddle.pdf#3",
+        "paddle.pdf#1",
+        "paddle.pdf#2",
+        "reed.pdf#1",
+        "mist.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "paddle.pdf#3"
+      ]
+    },
+    {
+      "reranked": [
+        "paddle.pdf#3"
+      ]
+    },
+    {
+      "ranked": [
+        "paddle.pdf#3"
+      ]
+    },
+    {
+      "complete": [
+        "paddle.pdf#3",
+        "paddle.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "rh": 0,
+        "vm": 0,
+        "ms": 159.512731,
+        "rm": 0,
+        "vh": 0
+      }
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 205,
+        "cached": 128,
+        "output": 2,
+        "input": 203,
+        "uncached": 75
+      }
+    }
+  ],
+  "ledger": {
+    "id": "f1ba6eaf-fb4f-4b42-8b3e-4ef48c5202cd",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261230:1.32:0.044:3.96",
+    "input_tokens": 203,
+    "cached_tokens": 128,
+    "output_tokens": 2,
+    "estimated_usd": 0.000112552,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "M014",
+  "lang": "en",
+  "question": "Got it.",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 14,
+  "arm": "A",
+  "conversation": "92446044-ca94-4185-9b8f-9e185c0a6b02",
+  "client": "fc7ed493-11fe-4e92-b16b-da9cb07a4584",
+  "status": "done",
+  "answer": "Understood. What are we shopping for today?",
+  "citations": [],
+  "first_ms": 880.7,
+  "spent_or_reserved_before": "0.002797520",
+  "utc": "2026-12-30T10:09:43.712970+00:00",
+  "http": 200,
+  "completion_ms": 1169.17,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "reservation": 0.01486848
+    },
+    {
+      "userHashes": [
+        "6fb726af"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1024,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 10,
+        "input": 87,
+        "uncached": 87,
+        "total": 97
+      }
+    },
+    {
+      "providerNs": 1109120953
+    }
+  ],
+  "ledger": {
+    "id": "9a9d941b-073f-465b-ab2b-30cc15cbe912",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 87,
+    "cached_tokens": 0,
+    "output_tokens": 10,
+    "estimated_usd": 0.00015444,
+    "reserved_usd": 0.01486848,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

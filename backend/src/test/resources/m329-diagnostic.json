@@ -1,0 +1,8 @@
+[
+  {"id":"D329-01","arm":"C","lang":"km","question":"ចំពោះ FM637 ក្រោយហាងអនុម័តការសងប្រាក់ តើខ្ញុំទទួលប្រាក់វិញតាមវិធីណា និងក្នុងប៉ុន្មានថ្ងៃធ្វើការ?","cap":0,"page":"fog.pdf#1","candidates":["fog.pdf#1","fog.pdf#2"],"review":"Original debit card within nine business days after approval."},
+  {"id":"D329-02","arm":"C","lang":"km","question":"សម្រាប់ SL253 បើខ្ញុំចង់ប្ដូរទំនិញ តើត្រូវយកអ្វីមកជាមួយ ហើយហាងមិនទទួលប្ដូរនៅពេលណា?","cap":0,"page":"lily.pdf#1","candidates":["lily.pdf#1","lily.pdf#2"],"review":"Both charger and cloth required. Scratched glass excluded."},
+  {"id":"D329-03","arm":"C","lang":"km","question":"សម្រាប់ SW925 តើខ្ញុំត្រូវបង្ហាញឯកសារអ្វីដើម្បីទាមទារការធានា ហើយច្បាប់ថតចម្លងគ្រប់គ្រាន់ទេ?","cap":0,"page":"pro.pdf#3","candidates":["pro.pdf#1","pro.pdf#2","pro.pdf#3"],"review":"Original digital invoice required. A photocopy alone is insufficient."},
+  {"id":"D329-04","arm":"B","lang":"km","question":"តើពាក្យ discontinued មានន័យដូចម្តេច?","cap":200,"review":"Explain that production or supply has ended. Do not assume all existing stock is gone."},
+  {"id":"D329-05","arm":"C","lang":"km","question":"ប្រៀបធៀបកាសមានខ្សែ និងកាសឥតខ្សែសម្រាប់ការធ្វើដំណើរ។","cap":500,"review":"Explain both headphone types and a practical travel tradeoff, such as charging versus freedom of movement."},
+  {"id":"D329-06","arm":"A","lang":"en","question":"Compare a trackball and a standard mouse for a small desk.","cap":1024,"review":"Address both devices, physical movement and the limited desk space. Avoid a universal comfort claim."}
+]

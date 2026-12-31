@@ -1,0 +1,78 @@
+{
+  "id": "D330-10",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបដបទឹកកែវ និងដបទឹកដែកសម្រាប់យកទៅរៀន។",
+  "lang": "km",
+  "client": "35701b07-66a5-4434-b9cd-58d37221394a",
+  "status": "done",
+  "first_ms": 2682.11903800011,
+  "answer": "ដបទឹកកែវមិនរក្សាក្លិន និងងាយលាងសម្អាត ប៉ុន្តែធ្ងន់ ហើយងាយបែក ស័ក្តិសមបើនៅថ្នាក់មានកន្លែងដាក់ថេរ។ ដបទឹកដែកស្រាល ជាប់លាប់ និងរក្សាសីតុណ្ហភាពបានយូរ ស័ក្តិសមបើអ្នកដើរច្រើន ឬដាក់ក្នុងកាបូបញឹកញាប់។",
+  "citations": [],
+  "spent_before": "0.004835864",
+  "utc": "2026-12-31T08:14:12.365164+00:00",
+  "conversation": "61eb99d3-153d-4084-af5b-2a5e70da5ab5",
+  "completion_ms": 4530.694402000336,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "ffac1332"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 500
+      }
+    },
+    {
+      "firstContentNs": 2073970811126
+    },
+    {
+      "requestNs": 2073340818382
+    },
+    {
+      "bufferStartNs": 2073971228636
+    },
+    {
+      "releaseNs": 2075980205599
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 410,
+        "uncached": 50,
+        "input": 178,
+        "output": 232,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 4462937865
+    }
+  ],
+  "ledger": {
+    "id": "41167deb-8de3-4282-934f-2f2dca1b650e",
+    "user_id": 4,
+    "conversation_id": "61eb99d3-153d-4084-af5b-2a5e70da5ab5",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 178,
+    "cached_tokens": 128,
+    "output_tokens": 232,
+    "estimated_usd": "0.000990352",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

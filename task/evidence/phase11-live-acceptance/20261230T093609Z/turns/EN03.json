@@ -1,0 +1,240 @@
+{
+  "id": "EN03",
+  "lang": "en",
+  "question": "What should I take along for an FM637 exchange?",
+  "arm": "C",
+  "conversation": "379d5f45-1508-45a3-a04d-406fe9c362bf",
+  "client": "ca4756eb-96ef-41bc-8ee9-cb87dab1cc47",
+  "status": "done",
+  "answer": "Policy excerpts\n\n[1] FM637 exchanges require the original tank and filter.",
+  "citations": [
+    {
+      "documentId": "5b3311ac-fd46-4c68-b52a-fa283c282059",
+      "chunkIndex": 1,
+      "title": "fog.pdf",
+      "page": 2
+    }
+  ],
+  "first_ms": 823.54,
+  "spent_or_reserved_before": "0.000218504",
+  "utc": "2026-12-30T09:38:24.550843+00:00",
+  "http": 200,
+  "completion_ms": 839.65,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "What should I take along for an FM637 exchange?"
+    },
+    {
+      "referenceNs": 886075
+    },
+    {
+      "embedNs": 115684142
+    },
+    {
+      "sqlNs": 2966299
+    },
+    {
+      "candidates": [
+        [
+          "fog.pdf#1",
+          true,
+          0.362780939143056
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.7351520631709444
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.519975320100049
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.46447367860298416
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.5298775837007901
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.37647910048005295
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.7351520631709444
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.5298775837007901
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.519975320100049
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.46447367860298416
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.46447365629045656
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3864161677184963
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.37647910048005295
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.362780939143056
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.33604185723386415
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.33563664637924007
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3328054148215045
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.27576441087445236
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.2521792204486859
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.25144028697974774
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.24624667949876278
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.24261706256422966
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.2178641958954184
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "rrf": [
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 784262
+    },
+    {
+      "ranked": [
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "fog.pdf#2",
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1,
+        "ms": 151.505327
+      }
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 32
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 188,
+        "uncached": 59,
+        "input": 187,
+        "output": 1,
+        "cached": 128
+      }
+    },
+    {
+      "providerNs": 586878250
+    },
+    {
+      "selectionNs": 630782273
+    },
+    {
+      "selected": [
+        "fog.pdf#2"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "a172265a-461d-4566-9cc0-52aabffe35ee",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 187,
+    "cached_tokens": 128,
+    "output_tokens": 1,
+    "estimated_usd": 8.7472e-05,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "M021",
+  "lang": "en",
+  "question": "What does refurbished mean?",
+  "digest": "a2435d342d16b2d677c9fcfd6763054708d160a923c40748870ff51ba7fad4a3",
+  "position": 21,
+  "arm": "C",
+  "conversation": "180f6923-8268-4c52-a41c-382e1b687b8f",
+  "client": "cee96a79-1ec9-41c3-83cd-25fbfffd386f",
+  "status": "done",
+  "answer": "Refurbished generally means an item was previously owned, returned, or used as a display/demo unit, then inspected, repaired if needed, cleaned, and restored to a working, sellable condition before being offered for sale again.\n\nThat can include things like laptops, phones, other electronics, and sometimes non-electronic goods. Refurbished items are usually not brand-new and may have cosmetic signs of use, but they should function properly and often go through testing. Depending on the seller or manufacturer, they may come with a warranty, shorter warranty, or no warranty.\n\nI can’t verify the specific condition, warranty, or testing process for any particular product or retailer from here, since I don’t have access to live store data. If you’re looking at a specific refurbished laptop or item, I can help you evaluate what to check or ask about.",
+  "citations": [],
+  "first_ms": 1001.11,
+  "spent_or_reserved_before": "0.005804480",
+  "utc": "2026-12-30T10:09:58.862708+00:00",
+  "http": 200,
+  "completion_ms": 3911.66,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "reservation": 0.01160544
+    },
+    {
+      "userHashes": [
+        "2ab8447a"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "output": 176,
+        "cached": 0,
+        "total": 266,
+        "uncached": 90,
+        "input": 90
+      }
+    },
+    {
+      "providerNs": 3784321741
+    }
+  ],
+  "ledger": {
+    "id": "f940c444-1e75-4c01-afb9-d10c7198bf77",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 90,
+    "cached_tokens": 0,
+    "output_tokens": 176,
+    "estimated_usd": 0.00081576,
+    "reserved_usd": 0.01160544,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

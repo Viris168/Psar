@@ -1,0 +1,241 @@
+{
+  "id": "EN09",
+  "lang": "en",
+  "question": "Explain the PL326 exchange requirements and exceptions together.",
+  "arm": "C",
+  "conversation": "a3752489-c3a9-4efb-8f2b-dc9bc6040732",
+  "client": "808818cc-1188-485f-abf4-67bdec94ec32",
+  "status": "done",
+  "answer": "I could not verify this policy.",
+  "citations": [],
+  "first_ms": 1302.72,
+  "spent_or_reserved_before": "0.000576312",
+  "utc": "2026-12-30T09:12:32.485380+00:00",
+  "http": 200,
+  "completion_ms": 1320.69,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "Explain the PL326 exchange requirements and exceptions together."
+    },
+    {
+      "referenceNs": 828784
+    },
+    {
+      "embedNs": 131291980
+    },
+    {
+      "sqlNs": 2267544
+    },
+    {
+      "candidates": [
+        [
+          "palm.pdf#1",
+          true,
+          0.3486989867953334
+        ],
+        [
+          "palm.pdf#2",
+          true,
+          0.6524064684297015
+        ],
+        [
+          "palm.pdf#3",
+          true,
+          0.3829758623809657
+        ],
+        [
+          "cloud.pdf#1",
+          true,
+          0.44273036081638917
+        ],
+        [
+          "glow.pdf#1",
+          true,
+          0.23350663785814563
+        ],
+        [
+          "glow.pdf#2",
+          true,
+          0.2710592342825031
+        ],
+        [
+          "dew.pdf#2",
+          true,
+          0.3265829001045383
+        ],
+        [
+          "dew.pdf#3",
+          true,
+          0.24017519533112586
+        ],
+        [
+          "plus.pdf#2",
+          true,
+          0.26366960379507676
+        ],
+        [
+          "mini.pdf#2",
+          true,
+          0.2843774554324803
+        ],
+        [
+          "palm.pdf#2",
+          false,
+          0.6524064684297015
+        ],
+        [
+          "cloud.pdf#1",
+          false,
+          0.44273036081638917
+        ],
+        [
+          "palm.pdf#3",
+          false,
+          0.3829758623809657
+        ],
+        [
+          "palm.pdf#1",
+          false,
+          0.3486989867953334
+        ],
+        [
+          "dew.pdf#2",
+          false,
+          0.3265829001045383
+        ],
+        [
+          "dew.pdf#1",
+          false,
+          0.31570129645761646
+        ],
+        [
+          "glow.pdf#3",
+          false,
+          0.2955874712590201
+        ],
+        [
+          "mini.pdf#2",
+          false,
+          0.2843774554324803
+        ],
+        [
+          "plus.pdf#3",
+          false,
+          0.2762991601674498
+        ],
+        [
+          "glow.pdf#2",
+          false,
+          0.2710592342825031
+        ],
+        [
+          "plus.pdf#2",
+          false,
+          0.26366960379507676
+        ],
+        [
+          "dew.pdf#3",
+          false,
+          0.24017519533112586
+        ],
+        [
+          "plus.pdf#1",
+          false,
+          0.2366461015636967
+        ],
+        [
+          "mini.pdf#1",
+          false,
+          0.2363357928691181
+        ],
+        [
+          "glow.pdf#1",
+          false,
+          0.23350663785814563
+        ],
+        [
+          "cloud.pdf#2",
+          false,
+          0.21982231376437156
+        ],
+        [
+          "cloud.pdf#3",
+          false,
+          0.19683740669077188
+        ]
+      ]
+    },
+    {
+      "rrf": [
+        "palm.pdf#2"
+      ]
+    },
+    {
+      "reranked": [
+        "palm.pdf#2"
+      ]
+    },
+    {
+      "rankNs": 607104
+    },
+    {
+      "ranked": [
+        "palm.pdf#2"
+      ]
+    },
+    {
+      "complete": [
+        "palm.pdf#2",
+        "palm.pdf#3",
+        "palm.pdf#1"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 155.175717,
+        "vm": 1,
+        "rh": 0,
+        "vh": 0,
+        "rm": 1
+      }
+    },
+    {
+      "provider": {
+        "cap": 32,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "total": 219,
+        "uncached": 89,
+        "input": 217,
+        "output": 2
+      }
+    },
+    {
+      "providerNs": 1081602157
+    }
+  ],
+  "ledger": {
+    "id": "cecbf1cb-8c2b-4c73-acb7-f5f80d4c53fb",
+    "route": "DEFAULT",
+    "model": "deepseek-v4-pro",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 217,
+    "cached_tokens": 128,
+    "output_tokens": 2,
+    "estimated_usd": 0.000131032,
+    "reserved_usd": 0.01094016,
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

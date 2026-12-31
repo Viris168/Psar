@@ -1,0 +1,78 @@
+{
+  "id": "D330-04",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ backlit មានន័យដូចម្តេច?",
+  "lang": "km",
+  "client": "28a13424-c38d-4555-a580-76af2fccf971",
+  "status": "done",
+  "first_ms": 3157.4431159997403,
+  "answer": "Backlit មានន័យថាមានភ្លើងបំភ្លឺពីក្រោយ ឬពីខាងក្រោយអេក្រង់/ក្ដារចុច ដើម្បីឲ្យមើលឃើញច្បាស់ក្នុងទីងងឹត។",
+  "citations": [],
+  "spent_before": "0E-9",
+  "utc": "2026-12-31T08:13:49.356501+00:00",
+  "conversation": "28c34bb2-bc43-410b-a737-887d056c6ef0",
+  "completion_ms": 3185.1823729998614,
+  "trace": [
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "2c58b8da"
+      ]
+    },
+    {
+      "provider": {
+        "model": "deepseek-v4-pro",
+        "cap": 200
+      }
+    },
+    {
+      "firstContentNs": 2051545408724
+    },
+    {
+      "requestNs": 2050369537636
+    },
+    {
+      "bufferStartNs": 2051547630575
+    },
+    {
+      "releaseNs": 2053454941798
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "total": 257,
+        "uncached": 135,
+        "input": 135,
+        "output": 122,
+        "cached": 0
+      }
+    },
+    {
+      "providerNs": 3088137548
+    }
+  ],
+  "ledger": {
+    "id": "c2c91281-a29e-4b26-a045-8a92ef373abc",
+    "user_id": 4,
+    "conversation_id": "28c34bb2-bc43-410b-a737-887d056c6ef0",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 135,
+    "cached_tokens": 0,
+    "output_tokens": 122,
+    "estimated_usd": "0.000661320",
+    "reserved_usd": "0.011605440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}
