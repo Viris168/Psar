@@ -70,6 +70,7 @@ export function KhqrPaymentPanel({ payment, refetch, onPaid }: Props) {
   let statusText: string
   if (payment.status === 'SUCCESS') statusText = t('payment.paid')
   else if (expired) statusText = t('payment.expired')
+  else if (open && payment.verificationDelayed) statusText = t('payment.delayed')
   else if (open) statusText = t('payment.waiting')
   else statusText = t(`payment.closed.${payment.status}`)
 
@@ -113,7 +114,7 @@ export function KhqrPaymentPanel({ payment, refetch, onPaid }: Props) {
         {statusText}
       </p>
 
-      {import.meta.env.DEV && polling && (
+      {import.meta.env.DEV && payment.simulationEnabled && polling && (
         <div className="w-full border-t border-dashed border-gray-300 pt-4">
           <Button variant="secondary" size="sm" loading={simulate.isPending} onClick={() => simulate.mutate()}>
             {t('payment.simulate')}

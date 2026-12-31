@@ -114,6 +114,8 @@ export type DeliveryType = 'CITY' | 'PROVINCE'
  * {@code qrString} is present only while PENDING and not expired.
  */
 export interface CustomerPayment {
+  verificationDelayed?: boolean
+  simulationEnabled?: boolean
   publicId: string
   status: PaymentStatus
   method: string

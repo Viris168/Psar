@@ -68,6 +68,12 @@ public class BakongHttpClient implements BakongClient {
     private final Clock clock;
     private LocalDate budgetDay;
     private int callsToday;
+    private volatile Instant delayedUntil = Instant.MIN;
+
+    @Override
+    public boolean verificationDelayed() {
+        return clock.instant().isBefore(delayedUntil);
+    }
 
     @Autowired
     public BakongHttpClient(RestClient.Builder builder, PaymentProperties properties, Clock clock) {
@@ -121,7 +127,14 @@ public class BakongHttpClient implements BakongClient {
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
                     });
+            if (body != null && body.get("responseCode") != null) {
+                delayedUntil = Instant.MIN;
+            }
         } catch (RestClientResponseException ex) {
+            if (ex.getStatusCode().is5xxServerError()) {
+                // Expire stale warnings if no more payments are due for verification.
+                delayedUntil = clock.instant().plus(Duration.ofMinutes(5));
+            }
             if (ex.getStatusCode().value() == 401) {
                 log.error("Bakong rejected the API token (HTTP 401): renew BAKONG_API_TOKEN");
             } else {
@@ -129,6 +142,7 @@ public class BakongHttpClient implements BakongClient {
             }
             return Optional.empty();
         } catch (RestClientException ex) {
+            delayedUntil = clock.instant().plus(Duration.ofMinutes(5));
             log.warn("Bakong unreachable: {}", ex.getClass().getSimpleName());
             return Optional.empty();
         }

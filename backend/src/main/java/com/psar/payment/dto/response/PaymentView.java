@@ -18,6 +18,8 @@ public record PaymentView(
         String redirectUrl,
         Instant expiresAt,
         Instant paidAt,
-        boolean refundRequired
+        boolean refundRequired,
+        boolean verificationDelayed,
+        boolean simulationEnabled
 ) {
 }

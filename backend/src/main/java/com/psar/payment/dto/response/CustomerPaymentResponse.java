@@ -17,13 +17,16 @@ public record CustomerPaymentResponse(
         String currency,
         Instant expiresAt,
         String qrString,
-        Instant paidAt
+        Instant paidAt,
+        boolean verificationDelayed,
+        boolean simulationEnabled
 ) {
 
     public static CustomerPaymentResponse of(PaymentView payment, Instant now) {
         boolean scannable = "PENDING".equals(payment.status())
                 && (payment.expiresAt() == null || now.isBefore(payment.expiresAt()));
         return new CustomerPaymentResponse(payment.publicId(), payment.status(), payment.method(), payment.amount(), payment.currency(),
-                payment.expiresAt(), scannable ? payment.qrString() : null, payment.paidAt());
+                payment.expiresAt(), scannable ? payment.qrString() : null, payment.paidAt(),
+                scannable && payment.verificationDelayed(), scannable && payment.simulationEnabled());
     }
 }

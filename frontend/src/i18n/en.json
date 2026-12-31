@@ -127,6 +127,7 @@
     "scan": "Scan with any Bakong / KHQR banking app.",
     "qrAlt": "KHQR code to pay",
     "expiresIn": "QR expires in",
+    "delayed": "Bakong verification is delayed. We’ll retry automatically. If you already paid, don’t pay again.",
     "waiting": "Waiting for your payment…",
     "paid": "Payment received. Thank you!",
     "expired": "This QR has expired.",

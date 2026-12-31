@@ -191,7 +191,10 @@ class CustomerPaymentControllerTest extends IntegrationTest {
     private static void assertNoSecrets(JsonNode payment) {
         // the payment's own public id is fine (it is how the demo "simulate payment" finds it); md5 / refs are not
         assertThat(payment.fieldNames()).toIterable().containsExactlyInAnyOrder(
-                "publicId", "status", "method", "amount", "currency", "expiresAt", "qrString", "paidAt");
+                "publicId", "status", "method", "amount", "currency", "expiresAt", "qrString", "paidAt",
+                "verificationDelayed", "simulationEnabled");
+        assertThat(payment.get("verificationDelayed").isBoolean()).isTrue();
+        assertThat(payment.get("simulationEnabled").isBoolean()).isTrue();
     }
 
     private ResultActions getPayment(User customer, Order order) throws Exception {

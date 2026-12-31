@@ -107,6 +107,19 @@ class BakongHttpClientTest {
     }
 
     @Test
+    void outageClearsOnNextValidCheckWithoutConfirmingAnUnpaidOrder() {
+        server.expect(requestTo(BASE + "/v1/check_transaction_by_md5"))
+                .andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE));
+        server.expect(requestTo(BASE + "/v1/check_transaction_by_md5"))
+                .andRespond(withSuccess(NOT_FOUND, MediaType.APPLICATION_JSON));
+        assertThat(client.findPaid(MD5)).isEmpty();
+        assertThat(client.verificationDelayed()).isTrue();
+        assertThat(client.findPaid(MD5)).isEmpty();
+        assertThat(client.verificationDelayed()).isFalse();
+        server.verify();
+    }
+
+    @Test
     void findPaid_serverErrorOrExpiredToken_empty() {
         server.expect(requestTo(BASE + "/v1/check_transaction_by_md5"))
                 .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));

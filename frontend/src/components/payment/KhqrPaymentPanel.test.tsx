@@ -76,10 +76,19 @@ describe('KhqrPaymentPanel', () => {
     expect(screen.queryByRole('button', { name: 'Simulate payment' })).not.toBeInTheDocument()
   })
 
+  it('warns during a Bakong outage and keeps checking without offering simulation', () => {
+    const refetch = vi.fn()
+    renderWithProviders(<KhqrPaymentPanel payment={payment({ verificationDelayed: true })} refetch={refetch} />)
+    expect(screen.getByRole('status')).toHaveTextContent('don’t pay again')
+    expect(screen.queryByRole('button', { name: 'Simulate payment' })).not.toBeInTheDocument()
+    act(() => vi.advanceTimersByTime(PAYMENT_POLL_MS))
+    expect(refetch).toHaveBeenCalled()
+  })
+
   it('in dev, "Simulate payment" calls the API with the payment id and refetches', async () => {
     vi.mocked(simulatePayment).mockResolvedValue({ outcome: 'APPLIED', status: 'SUCCESS' })
     const refetch = vi.fn()
-    renderWithProviders(<KhqrPaymentPanel payment={payment()} refetch={refetch} />)
+    renderWithProviders(<KhqrPaymentPanel payment={payment({ simulationEnabled: true })} refetch={refetch} />)
 
     await userEvent.setup({ advanceTimers: vi.advanceTimersByTime }).click(screen.getByRole('button', { name: 'Simulate payment' }))
 

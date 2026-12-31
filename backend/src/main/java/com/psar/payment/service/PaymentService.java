@@ -11,6 +11,7 @@ import com.psar.payment.gateway.GatewayCharge;
 import com.psar.payment.gateway.PaymentGateway;
 import com.psar.payment.gateway.PaymentGateways;
 import com.psar.payment.repository.PaymentRepository;
+import com.psar.payment.service.bakong.BakongClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -37,6 +38,7 @@ public class PaymentService {
     private final PaymentRepository paymentRepository;
     private final PaymentGateways gateways;
     private final PaymentProperties properties;
+    private final BakongClient bakong;
 
     /**
      * Checkout: the order's payment, PENDING. Gateway methods (KHQR) get their charge here — generated locally,
@@ -114,7 +116,7 @@ public class PaymentService {
 
     @Transactional(readOnly = true)
     public Optional<PaymentView> findForOrder(Long orderId) {
-        return paymentRepository.findByOrderId(orderId).map(PaymentService::toView);
+        return paymentRepository.findByOrderId(orderId).map(this::toView);
     }
 
     /**
@@ -131,7 +133,7 @@ public class PaymentService {
 
     @Transactional(readOnly = true)
     public Optional<PaymentView> findForSubscription(Long subscriptionId) {
-        return paymentRepository.findByUserSubscriptionId(subscriptionId).map(PaymentService::toView);
+        return paymentRepository.findByUserSubscriptionId(subscriptionId).map(this::toView);
     }
 
     /**
@@ -150,9 +152,13 @@ public class PaymentService {
                 });
     }
 
-    static PaymentView toView(Payment payment) {
+    private PaymentView toView(Payment payment) {
+        boolean khqr = payment.getMethod() == PaymentMethod.KHQR;
+        boolean simulate = khqr && properties.simulate() != null && properties.simulate().enabled()
+                && properties.bakong() != null && "fake".equals(properties.bakong().mode());
         return new PaymentView(payment.getPublicId(), payment.getMethod().name(), payment.getStatus().name(),
                 payment.getAmount(), payment.getCurrency(), payment.getQrString(), payment.getRedirectUrl(),
-                payment.getExpiresAt(), payment.getPaidAt(), payment.isRefundRequired());
+                payment.getExpiresAt(), payment.getPaidAt(), payment.isRefundRequired(),
+                khqr && bakong.verificationDelayed(), simulate);
     }
 }

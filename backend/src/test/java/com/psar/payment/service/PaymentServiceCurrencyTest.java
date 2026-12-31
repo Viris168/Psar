@@ -80,6 +80,6 @@ class PaymentServiceCurrencyTest {
         PaymentProperties properties = new PaymentProperties(new PaymentProperties.Khqr("a@b",
                 PaymentProperties.Khqr.AccountType.INDIVIDUAL, null, null, "Psar Shop", "Phnom Penh", "5999",
                 "Psar", "WEB", currency, new BigDecimal("4100")), null, null, null, null);
-        return new PaymentService(repository, new PaymentGateways(List.of(khqr)), properties);
+        return new PaymentService(repository, new PaymentGateways(List.of(khqr)), properties, md5 -> java.util.Optional.empty());
     }
 }

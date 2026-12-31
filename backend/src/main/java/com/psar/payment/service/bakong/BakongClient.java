@@ -12,5 +12,10 @@ import java.util.Optional;
  */
 public interface BakongClient {
 
+    /** Recent service outage, independent of any individual transaction's status. */
+    default boolean verificationDelayed() {
+        return false;
+    }
+
     Optional<GatewayPayment> findPaid(String qrMd5);
 }
