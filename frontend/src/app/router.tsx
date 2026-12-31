@@ -1,3 +1,6 @@
+import { ChatPage } from '@/features/chat/pages/ChatPage'
+import { DocumentsPage } from '@/features/chat/pages/DocumentsPage'
+import { PurchaseApprovalsPage } from "@/features/admin/pages/PurchaseApprovalsPage"
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
 import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { DASHBOARD_ROLES } from '@/lib/auth'
@@ -50,6 +53,7 @@ export const router = createBrowserRouter([
           </RequireRole>
         ),
         children: [
+          { path: 'chat', element: <ChatPage /> },
           { path: 'cart', element: <CartPage /> },
           { path: 'checkout', element: <CheckoutPage /> },
           { path: 'orders/:publicId/pay', element: <OrderPaymentPage /> },
@@ -83,7 +87,10 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <Navigate to="/admin/orders" replace /> },
+      { path: 'chat', element: <ChatPage /> },
+      { path: 'documents', element: <RequireRole roles={['ADMIN']}><DocumentsPage /></RequireRole> },
       { path: 'dashboard', element: <RequireRole roles={DASHBOARD_ROLES}><DashboardPage /></RequireRole> },
+      { path: 'purchase-approvals', element: <RequireRole roles={DASHBOARD_ROLES}><PurchaseApprovalsPage /></RequireRole> },
       { path: 'orders', element: <AdminOrdersPage /> },
       { path: 'orders/:publicId', element: <AdminOrderDetailPage /> },
     ],

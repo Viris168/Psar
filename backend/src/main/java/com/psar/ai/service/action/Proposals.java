@@ -10,13 +10,13 @@ public interface Proposals {
     enum Status { WAITING, CONFIRMED, REJECTED, EXPIRED }
     record Line(UUID productId, int quantity) {
         public Line {
-            if (quantity < 1) throw new IllegalArgumentException("Invalid quantity");
+            if (productId == null || quantity < 1 || quantity > 1_000_000) throw new IllegalArgumentException("Invalid quantity");
         }
     }
     record Draft(UUID supplierId, List<Line> items) {
         public Draft {
             items = List.copyOf(items);
-            if (items.isEmpty()) throw new IllegalArgumentException("Missing items");
+            if (supplierId == null || items.isEmpty() || items.size() > 20 || items.stream().map(Line::productId).distinct().count() != items.size()) throw new IllegalArgumentException("Missing items");
         }
     }
     record Summary(UUID actionId, Draft draft, Status status, Instant expiresAt, String poNo) {}

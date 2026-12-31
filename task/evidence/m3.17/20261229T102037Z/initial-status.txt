@@ -1,0 +1,41 @@
+ M .env.example
+ M backend/src/main/java/com/psar/ai/config/ChatProviderConfig.java
+ M backend/src/main/java/com/psar/ai/service/chat/ChatStreamService.java
+ M backend/src/main/java/com/psar/ai/service/memory/MemoryWorker.java
+ M backend/src/main/java/com/psar/ai/service/rag/HybridRetriever.java
+ M backend/src/main/java/com/psar/ai/service/rag/PolicyAnswers.java
+ M backend/src/main/java/com/psar/ai/service/rag/PolicyEmbeddings.java
+ M backend/src/main/java/com/psar/ai/service/rag/PolicyText.java
+ M backend/src/main/resources/application.yml
+ M backend/src/test/java/com/psar/ai/AiMigrationTest.java
+ M backend/src/test/java/com/psar/ai/CatalogSearchIntegrationTest.java
+ M backend/src/test/java/com/psar/ai/ChatControllerTest.java
+ M backend/src/test/java/com/psar/ai/config/BenchmarkProviders.java
+ M backend/src/test/java/com/psar/ai/config/ChatProviderConfigTest.java
+ M backend/src/test/java/com/psar/ai/service/rag/PolicyBenchmarkIT.java
+ M backend/src/test/java/com/psar/ai/service/rag/PolicyIntegrationTest.java
+ M backend/src/test/java/com/psar/ai/service/rag/PolicyTest.java
+ M docker-compose.yml
+ M phase-11-architecture.md
+ M scripts/verify-phase11-m3.sh
+ M task/PSAR-Phase-11-Milestones.md
+ M task/task11.md
+?? backend/src/main/java/com/psar/ai/config/ProviderGuard.java
+?? backend/src/main/java/com/psar/ai/service/rag/PolicyCache.java
+?? backend/src/main/java/com/psar/ai/service/rag/PolicyEvidence.java
+?? backend/src/main/java/com/psar/ai/service/rag/PolicyVocabulary.java
+?? backend/src/test/java/com/psar/ai/config/ProviderGuardTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/AnswerReplayIT.java
+?? backend/src/test/java/com/psar/ai/service/rag/BenchmarkCheckpoint.java
+?? backend/src/test/java/com/psar/ai/service/rag/FreshLexicalIT.java
+?? backend/src/test/java/com/psar/ai/service/rag/FreshPolicies.java
+?? backend/src/test/java/com/psar/ai/service/rag/PolicyReliabilityTest.java
+?? backend/src/test/java/com/psar/ai/service/rag/PolicyReplayIT.java
+?? backend/src/test/java/com/psar/ai/service/rag/PolicyVocabularyTest.java
+?? scripts/report-phase11-m3.py
+?? scripts/verify-phase11-m3-browser.cjs
+?? scripts/verify-phase11-m3-controls.cjs
+?? task/PSAR-Phase-11-M3-Final-Acceptance.md
+?? task/PSAR-RAG-System-Design.docx
+?? task/PSAR-RAG-System-Design.pdf
+?? task/evidence/

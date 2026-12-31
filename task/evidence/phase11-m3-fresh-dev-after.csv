@@ -1,0 +1,31 @@
+language,question,expected,policy_route,lexical_pages,recall_at_5
+en,"How long is the warranty for Kettles?",AP81.pdf#1,true,AP81.pdf#1,1.0
+km,"តើកំសៀវអគ្គិសនីមានការធានាប៉ុន្មានខែ?",AP81.pdf#1,true,AP81.pdf#1,1.0
+en,"Warranty exceptions for AP81?",AP81.pdf#1,true,AP81.pdf#1,1.0
+km,"ការធានា AP81 លើកលែងអ្វី?",AP81.pdf#1,true,AP81.pdf#1,1.0
+en,"Exchange deadline for Kettles?",AP81.pdf#2,true,AP81.pdf#2,1.0
+km,"អាចប្ដូរកំសៀវអគ្គិសនីក្នុងប៉ុន្មានថ្ងៃ?",AP81.pdf#2,true,AP81.pdf#2,1.0
+en,"What must I bring to exchange Kettles?",AP81.pdf#2,true,AP81.pdf#2,1.0
+km,"បើចង់ប្តូរកំសៀវអគ្គិសនីត្រូវយកអ្វីមក?",AP81.pdf#2,true,AP81.pdf#2,1.0
+en,"Kettles warranty and exchange terms?",AP81.pdf#1 AP81.pdf#2,true,AP81.pdf#1 AP81.pdf#2,1.0
+km,"លក្ខខណ្ឌធានានិងប្តូរកំសៀវអគ្គិសនី?",AP81.pdf#1 AP81.pdf#2,true,AP81.pdf#1 AP81.pdf#2,1.0
+en,"Is a refund offered for Kettles?",,true,,
+km,"តើអាចសងប្រាក់សម្រាប់កំសៀវអគ្គិសនីទេ?",,true,,
+en,"Kettles warranty fee?",,true,,
+km,"ថ្លៃធានាកំសៀវអគ្គិសនីប៉ុន្មាន?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់កំសៀវអគ្គិសនី",AP81.pdf#1 AP81.pdf#2,true,AP81.pdf#1 AP81.pdf#2,1.0
+en,"How long is the warranty for Scooters?",SC62.pdf#1,true,SC62.pdf#1,1.0
+km,"តើម៉ូតូស្កូតឺមានការធានាប៉ុន្មានខែ?",SC62.pdf#1,true,SC62.pdf#1,1.0
+en,"Warranty exceptions for SC62?",SC62.pdf#1,true,SC62.pdf#1,1.0
+km,"ការធានា SC62 លើកលែងអ្វី?",SC62.pdf#1,true,SC62.pdf#1,1.0
+en,"Exchange deadline for Scooters?",SC62.pdf#2,true,SC62.pdf#2,1.0
+km,"អាចប្ដូរម៉ូតូស្កូតឺក្នុងប៉ុន្មានថ្ងៃ?",SC62.pdf#2,true,SC62.pdf#2,1.0
+en,"What must I bring to exchange Scooters?",SC62.pdf#2,true,SC62.pdf#2,1.0
+km,"បើចង់ប្តូរម៉ូតូស្កូតឺត្រូវយកអ្វីមក?",SC62.pdf#2,true,SC62.pdf#2,1.0
+en,"Scooters warranty and exchange terms?",SC62.pdf#1 SC62.pdf#2,true,SC62.pdf#1 SC62.pdf#2,1.0
+km,"លក្ខខណ្ឌធានានិងប្តូរម៉ូតូស្កូតឺ?",SC62.pdf#1 SC62.pdf#2,true,SC62.pdf#1 SC62.pdf#2,1.0
+en,"Is a refund offered for Scooters?",,true,,
+km,"តើអាចសងប្រាក់សម្រាប់ម៉ូតូស្កូតឺទេ?",,true,,
+en,"Scooters warranty fee?",,true,,
+km,"ថ្លៃធានាម៉ូតូស្កូតឺប៉ុន្មាន?",,true,,
+mixed,"សូមពន្យល់ warranty និង exchange សម្រាប់ម៉ូតូស្កូតឺ",SC62.pdf#1 SC62.pdf#2,true,SC62.pdf#1 SC62.pdf#2,1.0

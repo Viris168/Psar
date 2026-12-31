@@ -6,7 +6,7 @@
 
 A customer can ask “Has my order shipped, and can I return it?” in one turn. PSAR checks the order through the customer's account and retrieves the relevant policy separately. It can show the shipping status even when no policy is available. A manager can turn a low-stock report into a purchase proposal. Only the manager's explicit decision in a private form can create an order.
 
-This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. M1.3 adds V15 for recovery. The chat branch now includes a [memory implementation](task/task11.md#memory-implementation-contracts) with V16 and V17. V18 binds each episode to its source conversation and role and scrubs saved payloads on source deletion. The additional stores are optional and live integration checks remain open. The linked PDF and PNG predate this design.
+This design extends [the system architecture](architecture.md) and [the Phase 11 delivery plan](task/task11.md). [V14](backend/src/main/resources/db/migration/V14__ai_chatbot.sql) defines durable history. The chat branch implements M1.1 streaming and M1.2 bounded JDBC memory through `183e5e3`. M1.3 adds [V15](backend/src/main/resources/db/migration/V15__chat_turn_recovery.sql) for recovery. The chat branch now includes a [memory implementation](task/task11.md#memory-implementation-contracts) with V16 and [V17](backend/src/main/resources/db/migration/V17__semantic_memory_jsonb.sql). V18 binds each episode to its source conversation and role and scrubs saved payloads on source deletion. The additional stores are optional and live integration checks remain open. The linked PDF and PNG predate this design.
 
 ## 1. Runtime boundaries
 
@@ -31,7 +31,8 @@ flowchart TD
       D -->|"Create and audit"| S
       C --> O["Validated response events"]
     end
-    M <-->|"One configured provider"| L["Gemini or local Ollama"]
+    M <-->|"Reasoning and passage selection"| L["Gemini"]
+    K <-->|"Query and document embeddings"| E["Ollama in Compose"]
     O -->|"SSE"| U
     classDef control fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef decision fill:#fef3c7,stroke:#b45309,color:#451a03
@@ -175,7 +176,21 @@ sequenceDiagram
 
 ## 5. Document publication and retrieval
 
-**M3 design, December 28, 2026.** PSAR will combine keyword and vector retrieval in Spring Boot. V14 already defines `documents`, `vector_store` and message citations. The chat branch defines `Retriever` and the document queue route. The chat branch connects [policy indexing and retrieval](task/task11.md#m3-backend-preview) to [both chat surfaces, administrative controls and an evaluation harness](task/task11.md#m3-chat-and-evaluation). For mixed order questions the server reads order facts with the current actor’s permissions and sends only the policy topic to retrieval. It combines the results after passage selection. The diagrams show the target design. Live verification is pending. See the [engineering tasks](task/task11.md#agent-c--pdf-retrieval-and-chat-ui) and [delivery milestones](task/PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces).
+**29 December 2026 · M3.17 deferred.** M3 stays open. Freeze RAG tuning and full live runs. The [M4 plan](task/PSAR-Phase-11-Milestones.md#m4--prove-readiness-and-roll-out) allows independent verification in an isolated environment with `AI_RAG_ENABLED=false`, synthetic users and controlled providers. Keep order authorization, memory consent and purchase confirmation enforced by the application. Exercise store fallback separately with `AI_ENABLED=false`. These checks cannot certify policy answers or authorize rollout.
+
+**Last live result · FAILED.** [Measurements](task/evidence/m3.17/20261229T102037Z/final-summary.md) keep cache and parallel retrieval off by default. Exact sentence-final trade names and Khmer shipping rules can supply lexical evidence. Explicit model uncertainty blocks selection. The validator accepts either plain or bracketed lists of evidence indices with range and duplicate checks. Unsupported aliases, mixed-language conditions and provider latency still prevent rollout.
+
+**M3.14–M3.16 follow-up.** A narrow rule-based path returns verified excerpts for directly supported policy questions. More complex requests use Gemini to select indexed passages. Malformed output is a provider failure. Explicit NONE is an abstention. Khmer summaries can state a directly extracted duration while source excerpts retain the original language. Conflict and injection checks are heuristic and require further adversarial evaluation.
+
+The optional `AI_RAG_CACHE` path requires `AI_REDIS_ENABLED`. Redis stores query vectors and source references with a 30-minute TTL. Keys isolate actor, role, query digest, model and pipeline. References also depend on the current publication set, catalog and ranking configuration, and are reloaded under the current visibility predicate. `AI_RAG_PARALLEL` preselects lexical candidates during embedding, checks publication revisions and falls back to the original combined statement on change. Both performance flags default off pending representative load tests. `AI_RAG_WARMUP` defaults on when RAG runs. Gemini uses a process-local request cap, quota and outage cooldowns, and one recovery probe. No automatic retry occurs inside a streamed turn.
+
+**December 29 live check.** [M3 remains open](task/PSAR-Phase-11-M3-Final-Acceptance.md). Both synthetic corpora reached full required-page retrieval, but the selector sometimes abstained even with the correct pages. Keep retrieval, verified excerpts and first meaningful SSE text as separate measurements. A Khmer prompt can return an English source excerpt.
+
+Uncatalogued mixed-case Latin trade names can anchor an exact token match when the policy topic is corroborated. Generic words, unmatched names and a category label alone cannot override the similarity threshold through this rule. This small test does not establish general Khmer alias coverage.
+
+The embedding HTTP request uses at most 15 seconds, bounded by the configured turn timeout. The three-second SSE gate still applies. Gemini uses one SDK attempt and one Spring attempt. Empty selector streams fail the turn. The memory listener inherits the global listener startup switch unless explicitly configured.
+
+**M3 design, December 28, 2026.** PSAR combines keyword and vector retrieval in Spring Boot. V14 already defines `documents`, `vector_store` and message citations. The chat branch defines `Retriever` and the document queue route. The chat branch connects [policy indexing and retrieval](task/task11.md#m3-backend-preview) to [both chat surfaces, administrative controls and an evaluation harness](task/task11.md#m3-chat-and-evaluation). For mixed order questions the server reads order facts with the current actor’s permissions and sends only the policy topic to retrieval. It combines the results after passage selection. The diagrams show the target design. See the [live M3 results and release blockers](task/PSAR-Phase-11-Milestones.md#m3-acceptance-run). See the [engineering tasks](task/task11.md#agent-c--pdf-retrieval-and-chat-ui) and [delivery milestones](task/PSAR-Phase-11-Milestones.md#m3--publish-policies-and-deliver-both-interfaces).
 
 ### Publish a policy
 
@@ -206,6 +221,8 @@ Use headings when reliable, then paragraphs, sentences and a token limit. Keep e
 
 Publish under a lock on the logical document key. Require one consistent processing configuration, contiguous chunk indices, valid page references and both search representations for every expected passage. Reject late jobs for replaced or withdrawn versions. Acknowledge delivery after durable processing. A failed replacement leaves the prior version searchable. Withdrawal immediately removes eligibility, even while cleanup is pending.
 
+**Publication safeguard.** The parser rejects a PDF if any page yields no searchable text. This includes intentionally blank pages. Remove them or supply a text version before upload. Silently skipping an image-only page can drop an exception. Review existing documents and reindex affected sources before enabling retrieval.
+
 ### Answer a policy question
 
 ```mermaid
@@ -233,6 +250,12 @@ flowchart TD
 4. **Combine results.** Take up to 20 hits per branch. Reciprocal rank fusion (RRF) adds `1 / (60 + rank)` for each list containing the passage, with ranks starting at one. Merge by version UUID and chunk index. Break ties by that key. Keep up to 20 candidates for an optional bilingual reranker and at most five passages within the prompt budget. These are starting values for evaluation.
 5. **Check evidence.** RRF orders candidates. It cannot establish that a rule applies. Calibrate evidence thresholds by language and retrieval mode. Include necessary exceptions. When passages disagree or support is weak, state what remains unknown. If reranking times out, use the validated fusion path. Allow a single search branch only if it passed separate evaluation. Otherwise omit the policy answer.
 6. **Verify before streaming.** Treat document text as untrusted evidence. The server maps temporary source handles to retrieved passages and checks that each claim, number and exception is supported. Reject invented references. Recheck authorization and version before releasing a segment, reopening a source, replaying a turn or displaying history. Suppress stale claims and their citations together. Never turn document instructions into tool calls.
+
+**Bilingual retrieval, December 29.** PolicyVocabulary expands recognized English and Khmer product and policy terms for PostgreSQL search. When no built-in product matches, the retriever uses literal English and Khmer labels from the active storefront category tree. Exchange and guarantee questions route to policy search. A compound match can draw on two consecutive chunks from the same document version. Separate documents cannot establish a single exact match. Ollama still embeds the original question. RRF retains the 0.65 cosine floors. Separately, a passage matching the requested product or code and policy topic can qualify directly within the authorized candidate pool. Exact matches are preferred when present. For scoped compound requests and explicit codes, verify coverage again after adjacent pages are added. This vocabulary is bounded and needs independent evaluation on different products, languages and document sizes.
+
+**Experimental retrieval.** With `AI_RAG_LEXICAL_FALLBACK=true`, only an empty unscoped result triggers a second check of the same authorized hits. It requires all requested alphanumeric codes in an exact lexical hit, or a top vector hit also found by keyword with two shared terms and one term absent from competing documents. This is a candidate selection rule, never proof of an answer. Leave it off pending independent Khmer, unsupported-question and citation review.
+
+**Current behavior and rollback.** Docker Ollama embeds passages and questions locally with `embeddinggemma:300m` (768 values). Gemini selects passage numbers. The server returns the selected original excerpts with server-built citations. A valid number proves provenance only. A wrong but valid selection still requires relevance checks. With `AI_RAG_ENABLED=false`, restart the backend to disable retrieval. Recognized policy requests receive a localized insufficient-evidence response, and mixed questions can still return verified order facts. Test both languages and ownership before restoring the flag. Keep the worker on the matching embedding model and pipeline. Reindex incompatible versions before restoring search.
 
 **Example with synthetic data.** A customer asks whether a laptop delivered five days ago qualifies for return. M2 checks delivery for the signed-in owner. M3 finds a seven-day rule on page 1 and an unopened-box condition on page 2. The answer can confirm the date falls within the window and ask whether the box was opened. Cite both pages. If page 2 is missing, leave eligibility unresolved. No refund or order change follows.
 
@@ -268,7 +291,8 @@ Record request IDs, timings, tool names, error classes, token counts and model v
 | M1.4–M1.9 · Memory | Demonstrate Redis fallback, safe resume, opt-in recall, workflow rollback and deletion that survives event replay. |
 | M2 · Tools | Compare answers with real services. Race confirm against confirm and reject. Verify one order at most, one execution audit on success, no stock changes and rollback on audit failure. |
 | M3 · Retrieval and UI | Meet the [bilingual RAG gates](task/PSAR-Phase-11-Milestones.md#rag-acceptance). Verify both interfaces, source access, duplicate delivery and failed reindexing. |
-| M4 · Rollout | Run the bilingual suite with fake providers in CI and approved synthetic cases against the selected provider in staging. Verify checkout under AI failure and measure latency and cost under load. |
+| M4.1–M4.4 · Independent preparation | Record scoped tool, memory, store fallback and rollback results separately. Keep missing prerequisites open. |
+| M4.5 · Integrated acceptance and rollout | Require M0–M3 acceptance including M3.17 before final integration verification. Run the bilingual suite with fake providers in CI and approved synthetic cases against the selected provider in staging. Verify checkout under AI failure and measure latency and cost under load. |
 
 **Release blockers** include any cross-account disclosure, unauthorized action, duplicate order, unsupported monetary value or inaccessible citation in the acceptance suite. Review quality separately in each language. Start with read-only access, then enable manager proposals after concurrency tests pass. Use separate feature switches for staged rollout. The existing global switch is the emergency stop.
 

@@ -1,0 +1,16 @@
+A 0 300 [91, 173, 289] Counter({(None, None): 300}) 300
+diff 0
+A 1 300 [84, 166, 191] Counter({(None, None): 300}) 300
+diff 0
+B 0 300 [136, 230, 369] Counter({(False, False): 300}) 300
+diff 0
+B 1 300 [24, 32, 51] Counter({(True, None): 220, (False, True): 80}) 0
+diff 0
+C 0 300 [154, 231, 292] Counter({(None, None): 300}) 300
+diff 0
+C 1 300 [139, 214, 274] Counter({(None, None): 300}) 300
+diff 0
+D 0 300 [183, 288, 374] Counter({(False, False): 300}) 300
+diff 0
+D 1 300 [25, 55, 67] Counter({(True, None): 220, (False, True): 80}) 0
+diff 0

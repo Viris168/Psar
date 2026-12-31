@@ -94,6 +94,17 @@ public class AuditService {
         save(userIdIfKnown, AuditAction.LOGIN_FAILED, AUTH, null, details);
     }
 
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void recordAiPurchase(long actor, java.util.UUID action, String poNo) {
+        save(actor, AuditAction.AI_ACTION, "PURCHASE_ORDER", poNo,
+                Map.of("actionId", action.toString(), "operation", "CREATE_PURCHASE_ORDER"));
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void recordDocumentRetry(long actor, java.util.UUID id) {
+        save(actor, AuditAction.UPDATE, "POLICY_DOCUMENT", id.toString(),Map.of("operation","RETRY"));
+    }
+
     private void save(Long userId, AuditAction action, String entity, String entityId, Map<String, Object> details) {
         auditLogRepository.save(AuditLog.of(userId, action, entity, entityId, details, currentIp()));
     }

@@ -1,0 +1,3 @@
+dataset,completed_questions,stream_calls,input_tokens,output_tokens,total_tokens,cached_tokens,usd_per_question,usd_per_1000,usd_per_10000
+fresh,65,49,6126,69,6195,unavailable,3.09277e-05,0.0309277,0.309277
+original,25,19,2430,31,2461,unavailable,3.226e-05,0.03226,0.3226

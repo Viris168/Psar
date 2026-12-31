@@ -9,7 +9,7 @@ import com.psar.common.exception.ForbiddenException;
 import com.psar.messaging.config.RabbitConfig;
 import com.psar.messaging.event.DomainEvent;
 import com.psar.messaging.event.Route;
-import com.psar.user.entity.Role;
+import com.psar.ai.service.tool.Actor.Role;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;

@@ -1,0 +1,10 @@
+family,catalog_label,policy,question,expected_evidence
+coolers,,Ice chests (FrostBox) | Exchanges require the drain plug and are allowed through day 16.,What do I need for a FrostBox exchange?,drain plug
+coolers,,Ice chests (FrostBox) | Exchanges require the drain plug and are allowed through day 16.,តើអាចប្តូរ FrostBox បានដល់ថ្ងៃណា?,day 16
+coolers,,Ice chests (FrostBox) | Exchanges require the drain plug and are allowed through day 16.,What is the ice chest warranty?,NONE
+tripods,,Camera stands aka TriPodium. Warranty excludes bent legs. All other defects are covered for 90 days.,Is a bent leg under warranty for TriPodium?,excludes bent legs
+tripods,,Camera stands aka TriPodium. Warranty excludes bent legs. All other defects are covered for 90 days.,តើការធានា TriPodium មានរយៈពេលប៉ុន្មានថ្ងៃ?,90 days
+tripods,,Camera stands aka TriPodium. Warranty excludes bent legs. All other defects are covered for 90 days.,តើខ្ញុំអាចប្តូរ TriPodium ឬទេ?,NONE
+hammocks,,Camp sling (NestAway) | Returns require both straps. No returns after ten days.,NestAway return policy for missing straps?,require both straps
+hammocks,,Camp sling (NestAway) | Returns require both straps. No returns after ten days.,តើការបង្វិល NestAway ត្រូវមានអ្វីខ្លះ?,both straps
+hammocks,,Camp sling (NestAway) | Returns require both straps. No returns after ten days.,NestAway warranty for broken straps?,NONE

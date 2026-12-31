@@ -29,3 +29,15 @@ export type ChatEvent = { turnId: string; seq: number } & (
   | { event: 'done' }
   | { event: 'error'; error: ErrorResponse }
 )
+
+export interface Thread { id: string; title: string }
+export interface ChatMessage {
+  id: string
+  clientMessageId: string
+  role: 'USER' | 'ASSISTANT'
+  language: SendMessage['language']
+  status: 'STREAMING' | 'FAILED' | 'INTERRUPTED' | 'COMPLETED'
+  text: string
+  citations: Citation[]
+  proposal: Proposal | null
+}
