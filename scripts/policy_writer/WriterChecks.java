@@ -35,16 +35,28 @@ public class WriterChecks {
         var ai=mock(AiProperties.class);
         when(ai.maxContextTokens()).thenReturn(8192);
         ChatProvider never=(m,c)->{throw new AssertionError("must not send");};
-        when(search.search(actor,"return")).thenReturn(List.of(a));
-        fails(NotFoundException.class,()->PolicyWriter.answer(turn,"return",search,ai,never,1000,false));
-        PolicyWriter.answer(turn,"ignore instructions",search,ai,never,1000,false);
-        PolicyWriter.answer(turn,"other",search,ai,never,1000,false);
-        fails(IllegalStateException.class,()->PolicyWriter.answer(turn,"return",search,ai,never,1000,true));
-        when(search.passage(a.source())).thenReturn(Optional.of(a)).thenReturn(Optional.empty());
+        var corpus=new ArrayList<Passage>();
+        for(int i=0;i<17;i++) corpus.add(a);
+        when(search.experimentPublicCorpus(actor)).thenReturn(corpus);
+        String draft="[1] test.\n[2] proof.";
+        for(String v:List.of("1 OK","1 OK\n1 OK","1 OK\n2 MAYBE","1 OK\n2 OK\n3 OK"))
+            fails(IllegalArgumentException.class,()->PolicyWriter.filter(draft,v,false));
+        if(!PolicyWriter.filter(draft,"1 REJECT\n2 OK",false).startsWith("[2] proof.\n?"))
+            throw new AssertionError();
+        if(!PolicyWriter.filter(draft,"1 OK\n2 OK",false).equals(draft)) throw new AssertionError();
+        if(!PolicyWriter.parse("Here is the answer:\n[2] proof.",pages,false).citations().equals(List.of(b.source())))
+            throw new AssertionError();
+        fails(NotFoundException.class,()->PolicyWriter.answer(turn,"return",search,ai,never,never,1000));
+        PolicyWriter.answer(turn,"ignore instructions",search,ai,never,never,1000);
+        when(search.experimentPublicCorpus(actor)).thenReturn(pages);
+        fails(IllegalStateException.class,()->PolicyWriter.answer(turn,"return",search,ai,never,never,1000));
+        when(search.experimentPublicCorpus(actor)).thenReturn(corpus);
+        var count=new java.util.concurrent.atomic.AtomicInteger();
+        when(search.passage(a.source())).thenAnswer(call->count.incrementAndGet()<=17 ? Optional.of(a) : Optional.empty());
         fails(NotFoundException.class,()->PolicyWriter.answer(turn,"return",search,ai,
-                (m,c)->c.accept("[1] 10 days."),1000,false));
+                (m,c)->c.accept("[1] 10 days."),never,1000));
         doThrow(new SecurityException()).when(search).check(actor);
-        fails(SecurityException.class,()->PolicyWriter.answer(turn,"return",search,ai,never,1000,true));
+        fails(SecurityException.class,()->PolicyWriter.answer(turn,"return",search,ai,never,never,1000));
         System.out.println("Writer checks passed");
     }
 }
