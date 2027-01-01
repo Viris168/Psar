@@ -24,11 +24,13 @@ public class WriterChecks {
         var ans=PolicyWriter.parse("[2] Bring a receipt.\n[1][2] Return it with the receipt within 10 days.",pages,false);
         if(!ans.citations().equals(List.of(b.source(),a.source())) || !ans.text().endsWith("[2] [1]"))
             throw new AssertionError("citation mapping");
-        for(var s:List.of("[0] bad","[3] bad","[1][1] bad","[1] ok\nuncited claim","[1] ok [2]",""))
+        for(var s:List.of("[0] bad","[3] bad","[1][1] bad","[1] ok\nuncited claim","[1] ok [2]","[?] Free repairs are guaranteed.",""))
             fails(IllegalArgumentException.class,()->PolicyWriter.parse(s,pages,false));
         fails(IllegalArgumentException.class,()->PolicyWriter.parse("[1] English",pages,true));
         if(!PolicyWriter.parse("? មិនមានព័ត៌មាន។",pages,true).citations().isEmpty())
             throw new AssertionError("unknown should have no reference");
+        if(!PolicyWriter.parse("[?] The documents do not specify shipping.",pages,false).citations().isEmpty())
+            throw new AssertionError("explicit uncertainty");
         var actor=new Actor(11,Actor.Role.CUSTOMER);
         var turn=new Turn(actor,id,id,id,1,new ChatMemory.Input("","return",0,"en"));
         var search=mock(HybridRetriever.class);

@@ -53,6 +53,8 @@ for f in sorted((D/'paired').glob('*.json')):
     changes=[]
     for a,b,label in [(0,1,'Original to writer'),(0,2,'Original to checked'),(1,2,'Writer to checked')]:
         if quality(scores[a])>quality(scores[b]):changes.append(label)
+    if int(prev["bad_links"]) < sum(len(v.get("bad",[])) for k,v in issues.items() if k.startswith(str(n)+"-")):
+        why+=" Writer has more incorrect citation links than the original."
     pair=[]
     for j,(arm,answer,cites,ms) in enumerate([('Writer',before,verified['citations'],writer_ms),
                                             ('Checked',after,r['citations'],checked_ms)]):
@@ -135,11 +137,16 @@ table(['version','language','unsupported','links','bad_links','missing','calls',
 h.append('''<p>Unsupported counts factual lines without adequate evidence. Links count individual inline citations. Each citation was reviewed in the context of the customer's facts and other jointly cited pages. Missing counts facts with support in the corpus but no required inline citation. These judgments are a manual audit by the coding assistant. A correct abstention needs no citation.</p>
 <p>Times are seconds to an answer ready for display within the same turn. The checked time includes generation, separate metering, the second model call and validation. Times exclude shared request setup and final delivery, except on a blocked draft where the same end time is used for both. P95 uses nearest rank. USD is estimated from settled ledger rows with cache effects. The writer column is the first call alone, already included in the checked total. The earlier baseline was an independent run, so changes from it may include model variation.</p>
 <p><a href="answers.csv">All results</a> · <a href="audit.csv">Citation audit</a> · <a href="regressions.csv">Regressions</a> · <a href="summary.csv">Totals</a> · <a href="../writer-reproduction/raw.html">Original-prompt replays</a></p>
+<h2>Format and evidence checks</h2>
+<p>All ten previously affected questions produced valid drafts in the new run. The ten original drafts were discarded. Two format failures reproduced on fresh samples from the old prompt, and the revised parser accepted all ten captures offline.</p>
+<p>Five different prompts triggered local refusals during the measured run. Q008 used [?] for uncertainty. Q018 ended with an uncited conclusion. Q029 mixed an English fact into a Khmer answer. Q062 and Q080 echoed all 17 passages and exceeded the five-source limit. A subsequent offline change accepts Q008 with no new provider calls. The other four remain blocked. The measured scores have not been revised.</p>
+<p>The checker left unsupported statements on Q021 and Q024. It removed the unsupported printout claim on Q064. The writer supplied incorrect citation links on Q021, Q040 (two), Q064, Q065 and Q090. The checker left one on Q021. See the citation audit for the associated text.</p>
 <h2>Regressions</h2><p>A regression means correct to incorrect, or a wrong refusal becoming a wrong answer. The checker comparison uses paired observations. Each original comparison uses the prior all-passages version.</p>''')
 for tag in ['Writer to checked','Original to writer','Original to checked']:
     ids=[x['id'] for x,y in cases if tag in x['regression']]
     h.append(f'<p><b>{tag} ({len(ids)})</b> '+', '.join(f'<a href="#{k}">{k}</a>' for k in ids)+'</p>')
-h.append('''<nav><button onclick="pick('')">All</button><button onclick="pick('worse')">Any regression</button><button onclick="pick('checker')">Worse with checker</button><button onclick="pick('failed')">Any failure</button><button onclick="pick('format')">Format issues</button><button onclick="pick('changed')">Text changed</button><button onclick="pick('km')">Khmer</button><button onclick="pick('en')">English</button></nav>
+h.append('''<p>At unchanged scores the checker added a generic caveat or replaced a detailed explanation with generic uncertainty on Q023, Q043, Q044, Q046, Q048, Q049, Q050, Q056, Q060, Q077, Q088, Q094 and Q098. Check the Text changed filter for all edits, including removals of correct but optional details.</p>
+<nav><button onclick="pick('')">All</button><button onclick="pick('worse')">Any regression</button><button onclick="pick('checker')">Worse with checker</button><button onclick="pick('failed')">Any failure</button><button onclick="pick('format')">Format issues</button><button onclick="pick('changed')">Text changed</button><button onclick="pick('km')">Khmer</button><button onclick="pick('en')">English</button></nav>
 <script>function pick(k){for(const a of document.querySelectorAll('article'))a.hidden=k&&!a.classList.contains(k)}window.onhashchange=()=>{pick('');document.getElementById(location.hash.slice(1))?.scrollIntoView()}</script>''')
 for x,y in cases:
     cls=[x['language']]

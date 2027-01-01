@@ -55,6 +55,8 @@ final class PolicyWriter {
             if(i==0 && input.size()>1 && HEADER.matcher(s).matches()) continue;
             s=s.replaceFirst("^\\?\\s*","? ").replaceAll("\\]\\h+(?=\\[)","]")
                .replaceFirst("^(\\[\\d+\\](?:\\[\\d+\\])*)(?=[^\\s\\[])", "$1 ");
+            if(s.startsWith("[?]") && GAP.matcher(s.substring(3).strip()).find())
+                s="? "+s.substring(3).strip();
             if(!s.contains("[") && GAP.matcher(s).find()) s="? "+s;
             result.add(s);
         }
