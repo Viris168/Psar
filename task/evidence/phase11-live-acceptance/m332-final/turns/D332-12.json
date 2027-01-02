@@ -1,0 +1,256 @@
+{
+  "id": "D332-12",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare a folding umbrella and a long umbrella for storage on a crowded bus.",
+  "lang": "en",
+  "client": "50caae99-4b7d-4aab-9c9f-865b65b4514f",
+  "status": "done",
+  "first_ms": 1929.6958630002337,
+  "answer": "A folding umbrella is easier to stow in a bag or compact space on a crowded bus, while a long umbrella typically must be held or placed against a seat or wall. The folding style fits better when you need both hands free; the long style is more practical if you prefer quicker open coverage and don’t mind carrying it upright.",
+  "citations": [],
+  "spent_before": "0.002151600",
+  "utc": "2027-01-02T09:08:19.416176+00:00",
+  "conversation": "9fb45bef-be0b-4648-ab71-e8cba5c6b95e",
+  "completion_ms": 2599.9138610000045,
+  "trace": [
+    {
+      "search": "Compare a folding umbrella and a long umbrella for storage on a crowded bus."
+    },
+    {
+      "referenceNs": 958959
+    },
+    {
+      "embedNs": 121507932
+    },
+    {
+      "sqlNs": 8107525
+    },
+    {
+      "candidates": [
+        [
+          "pebble.pdf#2",
+          true,
+          0.1741556408034277
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.2613961798087805
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.2751221596903499
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.1733877245455494
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.09881827426495349
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.1593272779421353
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.13165589774681763
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.18338963585394108
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.11749017507189297
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.11583853403791267
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2751221596903499
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2613961798087805
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.2549565954519588
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.19254899598806574
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.18338963585394108
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.1741556408034277
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.1733877245455494
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.1593272779421353
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.15608790422274332
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.13165589774681763
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.12541938565623378
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.11749017507189297
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.11583853403791267
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.11467813638916091
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.1115736803109757
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.10560182681101704
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.09881827426495349
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 454108
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 155.016497,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "e3211483"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 500,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2683537260775
+    },
+    {
+      "requestNs": 2682570603059
+    },
+    {
+      "bufferStartNs": 2683537802550
+    },
+    {
+      "releaseNs": 2684280500491
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 68,
+        "input": 197,
+        "uncached": 197,
+        "total": 265
+      }
+    },
+    {
+      "providerNs": 2362621156
+    }
+  ],
+  "ledger": {
+    "id": "28983b37-f933-40ec-b7b8-802d15ef6e50",
+    "user_id": 4,
+    "conversation_id": "9fb45bef-be0b-4648-ab71-e8cba5c6b95e",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 197,
+    "cached_tokens": 0,
+    "output_tokens": 68,
+    "estimated_usd": "0.000529320",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

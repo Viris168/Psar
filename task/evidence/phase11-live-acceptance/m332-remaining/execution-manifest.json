@@ -1,0 +1,16 @@
+{
+  "attempts": [
+    "D332-05",
+    "D332-06",
+    "D332-07",
+    "D332-08",
+    "D332-09"
+  ],
+  "pending": "D332-09",
+  "heldUSD": "0.01279344",
+  "settledUSD": "0.005643000",
+  "capUSD": "0.16839456",
+  "previousHold": "0.01160544",
+  "priorExposure": "0.066007392",
+  "stop": "ValueError"
+}

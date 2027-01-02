@@ -1,0 +1,206 @@
+{
+  "id": "D332-05",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ detachable លើស្លាកមានន័យអ្វី?",
+  "lang": "km",
+  "client": "0124e545-6559-4a05-bfbb-2b602e81a3da",
+  "status": "done",
+  "first_ms": 2864.573253999879,
+  "answer": "ពាក្យ \"detachable\" នៅលើស្លាកមានន័យថា ផ្នែកណាមួយរបស់ផលិតផលអាចដកចេញ ឬបំបែកចេញពីគ្នាបាន។ ឧទាហរណ៍៖  \n- កុំព្យូទ័រយួរដៃដែលមានក្ដារចុចអាចដកចេញបាន (detachable keyboard)  \n- ខ្សែរថ្ពាល់កាបូបដែលអាចដោះចេញបាន  \n- គ្រឿងបន្លាស់ដែលអាចបំបែកចេញពីតួមេ  \n\nបើអ្នកចង់ដឹងថាផលិតផលជាក់លាក់ណាមួយមានលក្ខណៈ detachable ឬអត់ ខ្ញុំមិនអាចផ្ទៀងផ្ទាត់ទិន្នន័យហាងបានទេ សូមពិនិត្យព័ត៌មានលម្អិតនៅលើទំព័រផលិតផល ឬទាក់ទងផ្នែកសេវាអតិថិជនដោយផ្ទាល់។",
+  "citations": [],
+  "spent_before": "0",
+  "utc": "2027-01-02T09:06:05.710129+00:00",
+  "conversation": "9e6717de-160d-4b10-8d3f-b376c0085a25",
+  "completion_ms": 8514.99487000001,
+  "trace": [
+    {
+      "search": "តើពាក្យ detachable លើស្លាកមានន័យអ្វី?"
+    },
+    {
+      "referenceNs": 14914096
+    },
+    {
+      "embedNs": 304036484
+    },
+    {
+      "sqlNs": 10862522
+    },
+    {
+      "candidates": [
+        [
+          "pebble.pdf#1",
+          false,
+          0.3252504744307596
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.31031110572549747
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.30166318495902344
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3005209061783275
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2974268399727916
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.262066328114267
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.24255504760447044
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2166089182081774
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.21605210245433615
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2117702634910532
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.20714938747130218
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.19686525063270033
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.19389921731911564
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.19358208584252123
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.18867651808790342
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.18525083196904424
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.17474754139634485
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 6529520
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 447.098334,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "9f30a908"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1000,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2550289758686
+    },
+    {
+      "requestNs": 2549503907026
+    },
+    {
+      "bufferStartNs": 2550296972894
+    },
+    {
+      "releaseNs": 2551587767769
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 466,
+        "input": 120,
+        "uncached": 120,
+        "total": 586
+      }
+    },
+    {
+      "providerNs": 7699262622
+    }
+  ],
+  "ledger": {
+    "id": "22f8b6cd-b635-45c8-9e7a-8394b2bfbb5a",
+    "user_id": 4,
+    "conversation_id": "9e6717de-160d-4b10-8d3f-b376c0085a25",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 120,
+    "cached_tokens": 0,
+    "output_tokens": 466,
+    "estimated_usd": "0.002003760",
+    "reserved_usd": "0.014773440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

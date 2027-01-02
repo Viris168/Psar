@@ -1,0 +1,241 @@
+{
+  "id": "D332-15",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does adjustable mean on a product label?",
+  "lang": "en",
+  "client": "e321dce4-84cb-4444-b8c6-ebb95bfa384f",
+  "status": "done",
+  "first_ms": 1392.6454520001244,
+  "answer": "“Adjustable” on a product label means that some part of the product can be changed in size, position, angle, length, height, tightness, or another setting to better fit the user or the task.\n\nWhat it refers to depends on the product. For example:\n\n- **Clothing/accessories** — adjustable straps, waistbands, cuffs, or buckles can be loosened or tightened.\n- **Furniture** — adjustable shelves, chair height, armrests, or headrests can be repositioned.\n- **Tools/equipment** — adjustable wrenches, handles, or settings can be changed to suit different sizes or workloads.\n- **Electronics/lighting** — adjustable brightness, volume, color temperature, or direction.\n\nIf you’re looking at a specific product, I can help explain what “adjustable” likely means for that item — just tell me what it is.",
+  "citations": [],
+  "spent_before": "0.003345584",
+  "utc": "2027-01-02T09:08:27.033709+00:00",
+  "conversation": "08ad6890-787d-4a12-87da-043998d99e9d",
+  "completion_ms": 3217.981773000247,
+  "trace": [
+    {
+      "search": "What does adjustable mean on a product label?"
+    },
+    {
+      "referenceNs": 876876
+    },
+    {
+      "embedNs": 46015726
+    },
+    {
+      "sqlNs": 8356160
+    },
+    {
+      "candidates": [
+        [
+          "lite.pdf#3",
+          true,
+          0.3247555866109375
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.25772209419476466
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.2317352752843339
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.22079909021859856
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.18491981597188456
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.2039202141999592
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.2106571416871894
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.3247555866109375
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.2752722017872733
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.25772209419476466
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.2479997123479316
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.2479037568597876
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.2455706363616853
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2317352752843339
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.22185894846916354
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.22182815448566728
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.22079909021859856
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.220696419068227
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.2106571416871894
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2039202141999592
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.18844455308386665
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.18491981597188456
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.1766277410749164
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.14704684386914868
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 443791
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 74.028888,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "e916b36d"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1000,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2690673622813
+    },
+    {
+      "requestNs": 2690100982965
+    },
+    {
+      "bufferStartNs": 2690674153739
+    },
+    {
+      "releaseNs": 2691358511928
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 189,
+        "input": 93,
+        "uncached": 93,
+        "total": 282
+      }
+    },
+    {
+      "providerNs": 3072266384
+    }
+  ],
+  "ledger": {
+    "id": "618c3a52-c7ba-4a74-aec4-a7567efa1d00",
+    "user_id": 4,
+    "conversation_id": "08ad6890-787d-4a12-87da-043998d99e9d",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 93,
+    "cached_tokens": 0,
+    "output_tokens": 189,
+    "estimated_usd": "0.000871200",
+    "reserved_usd": "0.014773440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

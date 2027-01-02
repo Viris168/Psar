@@ -1,0 +1,256 @@
+{
+  "id": "D332-14",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare a clip-on lamp and a freestanding desk lamp when desk space is limited.",
+  "lang": "en",
+  "client": "1867ce26-084e-43a2-a1f8-2b2a80e305ea",
+  "status": "done",
+  "first_ms": 1527.3327459999564,
+  "answer": "A clip-on lamp clamps to the desk edge or shelf, leaving the desktop surface clear; a freestanding desk lamp uses a base that occupies desk area. The clip-on suits very tight or cluttered desks, while the freestanding works where there is a stable spot for a base and no suitable edge to clamp.",
+  "citations": [],
+  "spent_before": "0.002987512",
+  "utc": "2027-01-02T09:08:24.694045+00:00",
+  "conversation": "63c5132c-3cd7-4bc7-8ba8-981c745927da",
+  "completion_ms": 2157.0141470001545,
+  "trace": [
+    {
+      "search": "Compare a clip-on lamp and a freestanding desk lamp when desk space is limited."
+    },
+    {
+      "referenceNs": 951838
+    },
+    {
+      "embedNs": 117682036
+    },
+    {
+      "sqlNs": 3790102
+    },
+    {
+      "candidates": [
+        [
+          "pro.pdf#3",
+          true,
+          0.22017626942783575
+        ],
+        [
+          "lily.pdf#1",
+          true,
+          0.2507214919808072
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.20046561077600955
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.17112603433092488
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.16854854983193734
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.22852900921415775
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.15279367110751663
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.21598720216064726
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.17507340686066253
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.13800393563778757
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.27458599038564846
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2507214919808072
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.22852900921415775
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.22017626942783575
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.21598720216064726
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.20046561077600955
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.1974534973224985
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.1893533070615755
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.18880360620151626
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.17507340686066253
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.17112603433092488
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.16854854983193734
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.16781716120721069
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.15279367110751663
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.13800393563778757
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.11070701298687768
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.07354934120433054
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 329432
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 142.698665,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "42479e58"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 500,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2688573661173
+    },
+    {
+      "requestNs": 2687823709318
+    },
+    {
+      "bufferStartNs": 2688574622075
+    },
+    {
+      "releaseNs": 2689155948151
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "output": 66,
+        "input": 197,
+        "uncached": 69,
+        "total": 263
+      }
+    },
+    {
+      "providerNs": 1944596500
+    }
+  ],
+  "ledger": {
+    "id": "cb28f420-d8d5-4ae8-87ac-10a77bf742b7",
+    "user_id": 4,
+    "conversation_id": "63c5132c-3cd7-4bc7-8ba8-981c745927da",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 197,
+    "cached_tokens": 128,
+    "output_tokens": 66,
+    "estimated_usd": "0.000358072",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

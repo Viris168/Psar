@@ -1,0 +1,241 @@
+{
+  "id": "D332-03",
+  "arm": "C",
+  "actor": 1,
+  "question": "បើខ្ញុំមានតែច្បាប់ថតចម្លង តើអាចទាមទារការធានា SW925 បានទេ ហើយត្រូវមានឯកសារអ្វី?",
+  "lang": "km",
+  "client": "8a21a9de-1eb4-4533-97d5-f8bd055a425c",
+  "status": "done",
+  "first_ms": 644.0260140002465,
+  "answer": "ដើម្បីទាមទារការធានា ត្រូវបង្ហាញវិក្កយបត្រឌីជីថលច្បាប់ដើម។ ច្បាប់ថតចម្លងតែមួយមុខមិនគ្រប់គ្រាន់ទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SW925 warranty claims: present the original digital invoice. A photocopy is insufficient.",
+  "citations": [
+    {
+      "documentId": "81f624bf-7260-44ab-bb24-dd7ece41e86d",
+      "chunkIndex": 2,
+      "title": "pro.pdf",
+      "page": 3
+    }
+  ],
+  "spent_before": "0E-9",
+  "utc": "2027-01-02T09:03:50.515095+00:00",
+  "conversation": "12902f1a-f2a2-43b8-8cfe-24ceee3f8545",
+  "completion_ms": 697.9878440001812,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "បើខ្ញុំមានតែច្បាប់ថតចម្លង តើអាចទាមទារការធានា SW925 បានទេ ហើយត្រូវមានឯកសារអ្វី?"
+    },
+    {
+      "referenceNs": 1157552
+    },
+    {
+      "embedNs": 187164736
+    },
+    {
+      "sqlNs": 6904777
+    },
+    {
+      "candidates": [
+        [
+          "pro.pdf#1",
+          true,
+          0.638088966831938
+        ],
+        [
+          "pro.pdf#2",
+          true,
+          0.6780768502216639
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.7085073416536481
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.5288172713787905
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.47258028325514156
+        ],
+        [
+          "amber.pdf#2",
+          true,
+          0.4272035568725956
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.4211988606212853
+        ],
+        [
+          "lite.pdf#1",
+          true,
+          0.41978361652660223
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.7085073416536481
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.6780768502216639
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.638088966831938
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.5288172713787905
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.47258028325514156
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.4273838777996892
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.4272035568725956
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.4211988606212853
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.41978361652660223
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.3965668072005708
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.394022246256156
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.3810794509744423
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.3488984551723322
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.3397168933501673
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.3054309901338882
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.2883239525523098
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.2789840060074369
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "pro.pdf#1",
+        "pro.pdf#2",
+        "pro.pdf#3"
+      ]
+    },
+    {
+      "rrf": [
+        "pro.pdf#3",
+        "pro.pdf#2",
+        "pro.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "pro.pdf#3",
+        "pro.pdf#2",
+        "pro.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 941478
+    },
+    {
+      "ranked": [
+        "pro.pdf#3",
+        "pro.pdf#2",
+        "pro.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "pro.pdf#3",
+        "pro.pdf#2",
+        "pro.pdf#1",
+        "pro.pdf#4"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 569.182114,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 2
+      }
+    },
+    {
+      "selectionNs": 31812939
+    },
+    {
+      "selected": [
+        "pro.pdf#3"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "c038cd7d-a23a-4ffa-89fd-0800cf53ad68",
+    "user_id": 1,
+    "conversation_id": "12902f1a-f2a2-43b8-8cfe-24ceee3f8545",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

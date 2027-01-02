@@ -1,0 +1,157 @@
+{
+  "id": "D332-04",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ adjustable លើផលិតផលមានន័យអ្វី?",
+  "lang": "km",
+  "client": "5555e7cf-9b76-4af0-b539-dcfd0fd86315",
+  "status": "AI_UNAVAILABLE",
+  "first_ms": null,
+  "answer": "",
+  "citations": [],
+  "spent_before": "0E-9",
+  "utc": "2027-01-02T09:03:51.503565+00:00",
+  "conversation": "69538235-3662-4116-b385-61f126c81f3d",
+  "completion_ms": 169.44448899994313,
+  "trace": [
+    {
+      "search": "តើពាក្យ adjustable លើផលិតផលមានន័យអ្វី?"
+    },
+    {
+      "referenceNs": 1051324
+    },
+    {
+      "embedNs": 29525897
+    },
+    {
+      "sqlNs": 9861762
+    },
+    {
+      "candidates": [
+        [
+          "pro.pdf#2",
+          false,
+          0.2901940787532693
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2632618107355724
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.26041426602729567
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2568940077360877
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.24443587727119698
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.240655317345579
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.23926240077762617
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.23086606083890315
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.22225782276155015
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.22171532123411897
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.22041319262143422
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.21592136642271353
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.21085654432436896
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.19865870515744477
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.19170032989397356
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.17411325167037495
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.16878994293273109
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 238604
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 58.250052,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "71caf116"
+      ]
+    }
+  ]
+}

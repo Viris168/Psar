@@ -1,0 +1,251 @@
+{
+  "id": "D332-13",
+  "arm": "C",
+  "actor": 4,
+  "question": "Compare glass and plastic lunch boxes for carrying in a school backpack.",
+  "lang": "en",
+  "client": "55528557-ba3c-49ea-b250-064d4b2bc233",
+  "status": "done",
+  "first_ms": 1708.322323000175,
+  "answer": "For a school backpack, glass is much heavier than plastic, which makes plastic easier to carry and less tiring for the same volume. Plastic is also more impact-resistant in a bag that gets dropped or bumped, while glass needs a padded sleeve and careful handling to avoid breakage.",
+  "citations": [],
+  "spent_before": "0.002680920",
+  "utc": "2027-01-02T09:08:22.192777+00:00",
+  "conversation": "7125983f-a969-4c93-8c6e-1326d5dcc753",
+  "completion_ms": 2319.7310800001105,
+  "trace": [
+    {
+      "search": "Compare glass and plastic lunch boxes for carrying in a school backpack."
+    },
+    {
+      "referenceNs": 845233
+    },
+    {
+      "embedNs": 156041979
+    },
+    {
+      "sqlNs": 8325481
+    },
+    {
+      "candidates": [
+        [
+          "lily.pdf#1",
+          true,
+          0.2934002248167058
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.1814155444108193
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.23949964594850126
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.14212309905932374
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.16004287597961775
+        ],
+        [
+          "pro.pdf#1",
+          true,
+          0.1352350522507847
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.2166983495004895
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.18580233366406085
+        ],
+        [
+          "lite.pdf#3",
+          true,
+          0.15295754706356224
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.2934002248167058
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.2755113161948206
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.23949964594850126
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.22390841459412725
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2166983495004895
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.18580233366406085
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.1814155444108193
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.16004287597961775
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.15295754706356224
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.14842786779571926
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.1451613350260842
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.14212309905932374
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.13749911934168935
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.1352350522507847
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.09889313005650668
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.09362859839882098
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.06935655200690116
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 1176979
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 190.439994,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "b1ec1e7f"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 500,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2686275306804
+    },
+    {
+      "requestNs": 2685372658511
+    },
+    {
+      "bufferStartNs": 2686275775772
+    },
+    {
+      "releaseNs": 2686835037386
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 128,
+        "output": 56,
+        "input": 188,
+        "uncached": 60,
+        "total": 244
+      }
+    },
+    {
+      "providerNs": 2034772058
+    }
+  ],
+  "ledger": {
+    "id": "c50a9382-9f03-408e-813e-460516ba6b7b",
+    "user_id": 4,
+    "conversation_id": "7125983f-a969-4c93-8c6e-1326d5dcc753",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 188,
+    "cached_tokens": 128,
+    "output_tokens": 56,
+    "estimated_usd": "0.000306592",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

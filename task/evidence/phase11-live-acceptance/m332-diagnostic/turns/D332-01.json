@@ -1,0 +1,216 @@
+{
+  "id": "D332-01",
+  "arm": "C",
+  "actor": 1,
+  "question": "បន្ទាប់ពីអនុម័តសំណើសងប្រាក់ FM637 តើគេនឹងសងតាមអ្វី ហើយត្រូវរង់ចាំប៉ុន្មានថ្ងៃធ្វើការ?",
+  "lang": "km",
+  "client": "ac21d4b7-d93b-48c3-a66d-9074c1136243",
+  "status": "done",
+  "first_ms": 631.0825040000054,
+  "answer": "សងប្រាក់ទៅកាតឥណពន្ធដើម ក្នុងរយៈពេល 9 ថ្ងៃធ្វើការ បន្ទាប់ពីការអនុម័ត [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] FogMill FM637 refunds are sent to the original debit card within nine business days after approval.",
+  "citations": [
+    {
+      "documentId": "b5a16cd8-edc3-4c43-bb3f-7a9f61f5b5af",
+      "chunkIndex": 0,
+      "title": "fog.pdf",
+      "page": 1
+    }
+  ],
+  "spent_before": "0",
+  "utc": "2027-01-02T09:03:48.836300+00:00",
+  "conversation": "7af00d5e-b71e-4204-bc9e-4e452f964857",
+  "completion_ms": 703.4416989999954,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "បន្ទាប់ពីអនុម័តសំណើសងប្រាក់ FM637 តើគេនឹងសងតាមអ្វី ហើយត្រូវរង់ចាំប៉ុន្មានថ្ងៃធ្វើការ?"
+    },
+    {
+      "referenceNs": 12829564
+    },
+    {
+      "embedNs": 55431470
+    },
+    {
+      "sqlNs": 13738258
+    },
+    {
+      "candidates": [
+        [
+          "fog.pdf#1",
+          true,
+          0.6747375540045105
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.4633077877897045
+        ],
+        [
+          "amber.pdf#3",
+          true,
+          0.5435897655976253
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.4477678991055798
+        ],
+        [
+          "lite.pdf#1",
+          true,
+          0.5536974897530625
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.6747375540045105
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.5536974897530625
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.5435897655976253
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.4633077877897045
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.4477678991055798
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.38414985850158345
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.3747265450575199
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.3184875574432262
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.3119349758567206
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3099866282924323
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.29315064075876207
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.28690384498697097
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2797141469036123
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.267068811089893
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.2490613536445324
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.24886861477237543
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.2209188705956765
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 9495324
+    },
+    {
+      "ranked": [
+        "fog.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "fog.pdf#1",
+        "fog.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 345.056283,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 2
+      }
+    },
+    {
+      "selectionNs": 78452023
+    },
+    {
+      "selected": [
+        "fog.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "f6d10be6-22f6-4513-b21e-5f823b095500",
+    "user_id": 1,
+    "conversation_id": "7af00d5e-b71e-4204-bc9e-4e452f964857",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "D332-10",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបប្រអប់អាហារកែវ និងប្រអប់អាហារប្លាស្ទិក សម្រាប់ដាក់ក្នុងកាបូបសិស្ស។",
+  "lang": "km",
+  "client": "4639d4d0-5d27-4273-bda9-126085713c59",
+  "status": "done",
+  "first_ms": 4129.882994000127,
+  "answer": "ប្រអប់កែវមានទម្ងន់ធ្ងន់ជាងប្រអប់ប្លាស្ទិកដែលមានទំហំប៉ុនគ្នា។ ប្រអប់កែវអាចបែកបានបើធ្លាក់ក្នុងកាបូប ខណៈប្រអប់ប្លាស្ទិកស្រាលជាង និងធន់នឹងការប៉ះទង្គិច។ ខ្ញុំមិនអាចបញ្ជាក់តម្លៃ ឬគុណភាពជាក់លាក់សម្រាប់ម៉ូដែលនីមួយៗបានទេ។",
+  "citations": [],
+  "spent_before": "0",
+  "utc": "2027-01-02T09:08:08.184150+00:00",
+  "conversation": "9d0f710c-cfb6-4df3-874c-765c404a1e90",
+  "completion_ms": 7139.3122049998965,
+  "trace": [
+    {
+      "search": "ប្រៀបធៀបប្រអប់អាហារកែវ និងប្រអប់អាហារប្លាស្ទិក សម្រាប់ដាក់ក្នុងកាបូបសិស្ស។"
+    },
+    {
+      "referenceNs": 23780043
+    },
+    {
+      "embedNs": 350941353
+    },
+    {
+      "sqlNs": 9553057
+    },
+    {
+      "candidates": [
+        [
+          "lite.pdf#2",
+          false,
+          0.3247479490710625
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.28911787595812255
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.24216604326176294
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.24203615175384985
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.23937836795885392
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.22203921114931136
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.20502681837047387
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.19618057356112462
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.1907088203505718
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.1897285426310199
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.18152735984979784
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.14861152904733588
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.148463399387726
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.1390877928524511
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.1367430903468696
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.12732910027044486
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.11917542345743692
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 6813604
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 505.924814,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "35416c27"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 500,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2674192203561
+    },
+    {
+      "requestNs": 2672104970796
+    },
+    {
+      "bufferStartNs": 2674194214063
+    },
+    {
+      "releaseNs": 2675314108774
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 250,
+        "input": 279,
+        "uncached": 279,
+        "total": 529
+      }
+    },
+    {
+      "providerNs": 6186793681
+    }
+  ],
+  "ledger": {
+    "id": "9217970a-5594-481b-862e-334b08e75fde",
+    "user_id": 4,
+    "conversation_id": "9d0f710c-cfb6-4df3-874c-765c404a1e90",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 279,
+    "cached_tokens": 0,
+    "output_tokens": 250,
+    "estimated_usd": "0.001358280",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

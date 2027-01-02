@@ -1,0 +1,50 @@
+[
+  {
+    "id": "f6d10be6-22f6-4513-b21e-5f823b095500",
+    "user_id": 1,
+    "conversation_id": "7af00d5e-b71e-4204-bc9e-4e452f964857",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  },
+  {
+    "id": "44ee514a-aac7-418e-b5f6-18b09db779cc",
+    "user_id": 1,
+    "conversation_id": "0e80fc39-63cf-42e2-859d-12a294690cf1",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  },
+  {
+    "id": "c038cd7d-a23a-4ffa-89fd-0800cf53ad68",
+    "user_id": 1,
+    "conversation_id": "12902f1a-f2a2-43b8-8cfe-24ceee3f8545",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "id": "D332-08",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបឆ័ត្របត់ និងឆ័ត្រដងវែង ពេលត្រូវទុកឆ័ត្រក្នុងឡានក្រុង។",
+  "lang": "km",
+  "client": "535425bb-0b5b-4bfb-82a2-200c77136136",
+  "status": "done",
+  "first_ms": 2025.2363549998336,
+  "answer": "ឆ័ត្របត់ងាយស្រួលទុកក្នុងកាបូប ពេលជិះឡានក្រុង។ ឆ័ត្រដងវែងស្រួលកាន់ តែពិបាកទុកនៅកន្លែងចង្អៀត។",
+  "citations": [],
+  "spent_before": "0.004873440",
+  "utc": "2027-01-02T09:06:28.748034+00:00",
+  "conversation": "20af9451-c582-4509-80a9-5504320cb799",
+  "completion_ms": 2879.3342039998606,
+  "trace": [
+    {
+      "search": "ប្រៀបធៀបឆ័ត្របត់ និងឆ័ត្រដងវែង ពេលត្រូវទុកឆ័ត្រក្នុងឡានក្រុង។"
+    },
+    {
+      "referenceNs": 1119989
+    },
+    {
+      "embedNs": 151819997
+    },
+    {
+      "sqlNs": 10156573
+    },
+    {
+      "candidates": [
+        [
+          "lily.pdf#1",
+          false,
+          0.277955735739116
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.2729720013364656
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.2701447106097754
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2538426603252961
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.24407062661861412
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.2330449718504981
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.2246659136810939
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.2210158699239987
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2081092409188574
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.2043374147113889
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.17508311052856151
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.17160438310182302
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.1672943039502528
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.16572465965066485
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.15704699710712977
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.1567646583213429
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.15301546300194913
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 969417
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 202.767354,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "731392a5"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 500,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2572919397299
+    },
+    {
+      "requestNs": 2571972456330
+    },
+    {
+      "bufferStartNs": 2572919771583
+    },
+    {
+      "releaseNs": 2573707658411
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 103,
+        "input": 274,
+        "uncached": 274,
+        "total": 377
+      }
+    },
+    {
+      "providerNs": 2564501856
+    }
+  ],
+  "ledger": {
+    "id": "af4f38ec-452e-45f4-baec-17bb6f5f50f3",
+    "user_id": 4,
+    "conversation_id": "20af9451-c582-4509-80a9-5504320cb799",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 274,
+    "cached_tokens": 0,
+    "output_tokens": 103,
+    "estimated_usd": "0.000769560",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

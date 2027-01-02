@@ -1,0 +1,241 @@
+{
+  "id": "D332-16",
+  "arm": "C",
+  "actor": 4,
+  "question": "What does detachable mean on a product label?",
+  "lang": "en",
+  "client": "8a8ae84e-d8fa-4fc3-8b58-4e6eee6fcca5",
+  "status": "done",
+  "first_ms": 2462.0639449999544,
+  "answer": "On a product label, \"detachable\" means that a part or component is designed to be separated or removed from the main item without damaging it.  \n\nFor example, on a laptop, a “detachable keyboard” means the keyboard can be unclipped or disconnected from the screen/tablet portion. On clothing or bags, a “detachable hood,” “detachable strap,” or “detachable liner” means that piece can be taken off and reattached as needed.  \n\nIf you tell me what type of product you’re looking at, I can give a more specific explanation.",
+  "citations": [],
+  "spent_before": "0.004216784",
+  "utc": "2027-01-02T09:08:30.437917+00:00",
+  "conversation": "8b55b5f0-b898-4da9-82f2-8d77961c6895",
+  "completion_ms": 3697.2597769999993,
+  "trace": [
+    {
+      "search": "What does detachable mean on a product label?"
+    },
+    {
+      "referenceNs": 1035711
+    },
+    {
+      "embedNs": 1191874041
+    },
+    {
+      "sqlNs": 4045637
+    },
+    {
+      "candidates": [
+        [
+          "lite.pdf#3",
+          true,
+          0.35210983182315303
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.23580402474308093
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.2498353869115455
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.19170404870414115
+        ],
+        [
+          "pebble.pdf#3",
+          true,
+          0.16749834984600076
+        ],
+        [
+          "pro.pdf#3",
+          true,
+          0.17547768927684348
+        ],
+        [
+          "pro.pdf#4",
+          true,
+          0.20246516377979762
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.35210983182315303
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.2929018052547925
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2498353869115455
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.23580402474308093
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.23471455884411752
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.23382286631008564
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.20802159868769743
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.20246516377979762
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.19713590494349198
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.19170404870414115
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.17882657790822298
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.17556095646505687
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.17547768927684348
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.17355208160451585
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.17095657673609244
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.16749834984600076
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.16623458788717627
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 277803
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 1220.722341,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "4ac481e9"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1000,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2695286292821
+    },
+    {
+      "requestNs": 2694658200333
+    },
+    {
+      "bufferStartNs": 2695286712625
+    },
+    {
+      "releaseNs": 2695834773562
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 121,
+        "input": 94,
+        "uncached": 94,
+        "total": 215
+      }
+    },
+    {
+      "providerNs": 2393753854
+    }
+  ],
+  "ledger": {
+    "id": "f547430e-992e-4e88-b015-f1e258cfdca4",
+    "user_id": 4,
+    "conversation_id": "8b55b5f0-b898-4da9-82f2-8d77961c6895",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 94,
+    "cached_tokens": 0,
+    "output_tokens": 121,
+    "estimated_usd": "0.000603240",
+    "reserved_usd": "0.014773440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

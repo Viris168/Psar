@@ -1,0 +1,211 @@
+{
+  "id": "D332-11",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបចង្កៀងគាបតុ និងចង្កៀងជើងទម្រ បើលើតុរៀននៅសល់កន្លែងតិច។",
+  "lang": "km",
+  "client": "7e83ecc0-5778-4522-a4b4-5cb61f484012",
+  "status": "done",
+  "first_ms": 2953.004277999753,
+  "answer": "ចង្កៀងគាបតុមិនប្រើកន្លែងលើតុទេ គឺតោងជាប់គែមតុ។ ចង្កៀងជើងទម្រត្រូវការកន្លែងដាក់ជើងទម្រលើតុ។",
+  "citations": [],
+  "spent_before": "0.001358280",
+  "utc": "2027-01-02T09:08:15.571131+00:00",
+  "conversation": "f568edbb-da48-4fa7-ab8e-a5211ebd3bb4",
+  "completion_ms": 3666.882735999934,
+  "trace": [
+    {
+      "search": "ប្រៀបធៀបចង្កៀងគាបតុ និងចង្កៀងជើងទម្រ បើលើតុរៀននៅសល់កន្លែងតិច។"
+    },
+    {
+      "referenceNs": 922555
+    },
+    {
+      "embedNs": 78716541
+    },
+    {
+      "sqlNs": 5746048
+    },
+    {
+      "candidates": [
+        [
+          "pebble.pdf#3",
+          true,
+          0.41067477742589265
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.41067477742589265
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.35280368783487615
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.3098827096785155
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.30937037300401715
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3033213082935331
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.30098510974735704
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.29858118337953643
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2982787437468053
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.2905140595709026
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.2898256614544855
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.2871975220199382
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.2753823645755058
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.26720297903855206
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.26108107102883893
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.2603906005038973
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.2291073246460441
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.20151779633548883
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 1360181
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 262.246843,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 2
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "85568ff8"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 500,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2680547125329
+    },
+    {
+      "requestNs": 2678856941125
+    },
+    {
+      "bufferStartNs": 2680547557403
+    },
+    {
+      "releaseNs": 2681460252313
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 107,
+        "input": 280,
+        "uncached": 280,
+        "total": 387
+      }
+    },
+    {
+      "providerNs": 3295820038
+    }
+  ],
+  "ledger": {
+    "id": "90fadaeb-6e8c-4f75-b629-f7b043310d55",
+    "user_id": 4,
+    "conversation_id": "f568edbb-da48-4fa7-ab8e-a5211ebd3bb4",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 280,
+    "cached_tokens": 0,
+    "output_tokens": 107,
+    "estimated_usd": "0.000793320",
+    "reserved_usd": "0.012793440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

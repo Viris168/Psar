@@ -1,0 +1,206 @@
+{
+  "id": "D332-07",
+  "arm": "C",
+  "actor": 4,
+  "question": "តើពាក្យ splash-resistant លើស្លាកមានន័យអ្វី?",
+  "lang": "km",
+  "client": "0e9e7be9-fb2b-47e9-8dfe-ef4f3e1b9532",
+  "status": "done",
+  "first_ms": 5142.649624000114,
+  "answer": "ពាក្យ \"splash-resistant\" លើស្លាកមានន័យថា ឧបករណ៍នោះអាចទប់ទល់នឹងការប៉ះទឹកតិចតួចដូចជា តំណក់ទឹកភ្លៀង ឬទឹកហៀរបន្តិចបន្តួចបាន ប៉ុន្តែមិនអាចជ្រាបទឹក ឬការពារទឹកបានពេញលេញទេ (មិនមែន waterproof)។ ឧទាហរណ៍ កាសស្តាប់ត្រចៀក ឬទូរស័ព្ទដែលមានស្លាកនេះ អាចប្រើបានពេលភ្លៀងតិចៗ ឬបែកញើស ប៉ុន្តែមិនគួរដាក់ក្នុងទឹក ឬប្រើក្នុងអាងហែលទឹកឡើយ។",
+  "citations": [],
+  "spent_before": "0.003289440",
+  "utc": "2027-01-02T09:06:20.770227+00:00",
+  "conversation": "3d5cfe74-96c9-4034-bfaa-3769e1702ee0",
+  "completion_ms": 7788.5906649999015,
+  "trace": [
+    {
+      "search": "តើពាក្យ splash-resistant លើស្លាកមានន័យអ្វី?"
+    },
+    {
+      "referenceNs": 999417
+    },
+    {
+      "embedNs": 193022173
+    },
+    {
+      "sqlNs": 7929175
+    },
+    {
+      "candidates": [
+        [
+          "pebble.pdf#1",
+          false,
+          0.36234707116787934
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3570376825337913
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.32269067734354495
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.31038491172303184
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.28680416593850877
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.2819944673132795
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.2715225948007668
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.2692328943667748
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.26358232873607523
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.26071040002217627
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2511717459535826
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.24102362241332398
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.23725764704796581
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.22042111298918332
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.21919020010872292
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.20654848315551888
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.19018439427504363
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 258485
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 232.445898,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 1
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "da4fc05e"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 1000,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2565613473708
+    },
+    {
+      "requestNs": 2564027209216
+    },
+    {
+      "bufferStartNs": 2565613938024
+    },
+    {
+      "releaseNs": 2568849299715
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 360,
+        "input": 120,
+        "uncached": 120,
+        "total": 480
+      }
+    },
+    {
+      "providerNs": 7447985879
+    }
+  ],
+  "ledger": {
+    "id": "d40e3fd5-99f2-408f-a582-0c3771b8fe76",
+    "user_id": 4,
+    "conversation_id": "3d5cfe74-96c9-4034-bfaa-3769e1702ee0",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 120,
+    "cached_tokens": 0,
+    "output_tokens": 360,
+    "estimated_usd": "0.001584000",
+    "reserved_usd": "0.014773440",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "D332-09",
+  "arm": "C",
+  "actor": 4,
+  "question": "ប្រៀបធៀបក្តារចុចមានខ្សែ និងក្តារចុចឥតខ្សែ បើខ្ញុំមិនទាន់ដឹងតម្លៃ និងប្រភេទរន្ធភ្ជាប់។",
+  "lang": "km",
+  "client": "fc99bdbd-f02a-41e1-a06a-5d9c9b55f9a3",
+  "status": "AI_OUTPUT_INCOMPLETE",
+  "first_ms": 3264.1469750001306,
+  "answer": "ក្តារចុចមានខ្សែមិនត្រូវការសាកថ្ម ឬប្តូរថ្មទេ ដោយសារខ្សែផ្គត់ផ្គង់ថាមពលដោយផ្ទាល់។ ក្តារចុចឥតខ្សែត្រូវការថ្ម ឬការសាកថ្ម ហើយអាចមានការយឺតតិចតួចក្នុងការបញ្ជូនសញ្ញា។\n\nក្តារចុចមានខ្សែត្រូវការកន្លែងសម្រាប់ខ្សែ ដែលអាចធ្វើឲ្យតុរញ៉េរញ៉ៃ។",
+  "citations": [],
+  "spent_before": "0.005643000",
+  "utc": "2027-01-02T09:06:31.821561+00:00",
+  "conversation": "ecb3e040-fa34-45ab-ad5e-258701f4a26d",
+  "completion_ms": 7459.698418999778,
+  "trace": [
+    {
+      "search": "ប្រៀបធៀបក្តារចុចមានខ្សែ និងក្តារចុចឥតខ្សែ បើខ្ញុំមិនទាន់ដឹងតម្លៃ និងប្រភេទរន្ធភ្ជាប់។"
+    },
+    {
+      "referenceNs": 1206629
+    },
+    {
+      "embedNs": 167758070
+    },
+    {
+      "sqlNs": 4246387
+    },
+    {
+      "candidates": [
+        [
+          "lite.pdf#2",
+          false,
+          0.3555722640625584
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.3503719418132485
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.3370342546044187
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.3200150155994319
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.3085088270144489
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.30526416991908834
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.30517329296114715
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.2939180223321546
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.29323080697430215
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.2841844047362927
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.27731082018687103
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.2765628511552646
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.25917553238652546
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.25473068513551844
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.2514924330275661
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.19451138295405368
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.18759509174882805
+        ]
+      ]
+    },
+    {
+      "exact": []
+    },
+    {
+      "rrf": []
+    },
+    {
+      "reranked": []
+    },
+    {
+      "rankNs": 313150
+    },
+    {
+      "ranked": []
+    },
+    {
+      "complete": []
+    },
+    {
+      "retrieval": {
+        "ms": 465.716769,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 2
+      }
+    },
+    {
+      "route": "chat"
+    },
+    {
+      "messageCount": 2
+    },
+    {
+      "userHashes": [
+        "f695b66c"
+      ]
+    },
+    {
+      "provider": {
+        "cap": 500,
+        "model": "deepseek-v4-pro"
+      }
+    },
+    {
+      "firstContentNs": 2576603892129
+    },
+    {
+      "requestNs": 2575280675071
+    },
+    {
+      "bufferStartNs": 2576604326246
+    },
+    {
+      "releaseNs": 2578020579148
+    },
+    {
+      "finish": "stop"
+    },
+    {
+      "usage": {
+        "cached": 0,
+        "output": 402,
+        "input": 299,
+        "uncached": 299,
+        "total": 701
+      }
+    },
+    {
+      "providerNs": 6923827674
+    }
+  ],
+  "ledger": {
+    "id": "73e06582-599c-4c04-96fe-940899cfbbad",
+    "user_id": 4,
+    "conversation_id": "ecb3e040-fa34-45ab-ad5e-258701f4a26d",
+    "model": "deepseek-v4-pro",
+    "route": "DEFAULT",
+    "price_snapshot": "dsv4pro-peak-20261229:1.32:0.044:3.96",
+    "input_tokens": 299,
+    "cached_tokens": 0,
+    "output_tokens": 402,
+    "estimated_usd": "0.001986600",
+    "reserved_usd": "0.012793440",
+    "status": "FAILED",
+    "error_code": "OUTPUT_INCOMPLETE",
+    "settled": true
+  }
+}

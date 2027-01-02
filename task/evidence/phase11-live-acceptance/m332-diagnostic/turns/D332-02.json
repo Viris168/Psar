@@ -1,0 +1,221 @@
+{
+  "id": "D332-02",
+  "arm": "C",
+  "actor": 1,
+  "question": "សម្រាប់ SL253 តើខ្ញុំត្រូវយកអ្វីមកជាមួយដើម្បីប្ដូរ ហើយករណីណាខ្លះមិនអាចប្ដូរបាន?",
+  "lang": "km",
+  "client": "49977510-c3a6-40db-a2b8-1a7423e22dda",
+  "status": "done",
+  "first_ms": 337.5094079997325,
+  "answer": "ដើម្បីប្ដូរទំនិញ ត្រូវភ្ជាប់ឆ្នាំងសាក និងក្រណាត់មកជាមួយ។ ទំនិញដែលមានកញ្ចក់ឆ្កូតមិនអាចប្ដូរវិញបានទេ [1]។\nសូមពិនិត្យលក្ខខណ្ឌក្នុងអត្ថបទគោលការណ៍ដើមខាងក្រោម៖\n\n[1] SL253 exchange - Required items: charger and cloth - Exclusions: scratched glass",
+  "citations": [
+    {
+      "documentId": "14077443-3aea-49f7-b2ad-f94d91a82de7",
+      "chunkIndex": 0,
+      "title": "lily.pdf",
+      "page": 1
+    }
+  ],
+  "spent_before": "0E-9",
+  "utc": "2027-01-02T09:03:49.834146+00:00",
+  "conversation": "0e80fc39-63cf-42e2-859d-12a294690cf1",
+  "completion_ms": 379.00936699998056,
+  "trace": [
+    {
+      "route": "policy"
+    },
+    {
+      "search": "សម្រាប់ SL253 តើខ្ញុំត្រូវយកអ្វីមកជាមួយដើម្បីប្ដូរ ហើយករណីណាខ្លះមិនអាចប្ដូរបាន?"
+    },
+    {
+      "referenceNs": 936465
+    },
+    {
+      "embedNs": 105766612
+    },
+    {
+      "sqlNs": 6478984
+    },
+    {
+      "candidates": [
+        [
+          "lily.pdf#1",
+          true,
+          0.766473151252515
+        ],
+        [
+          "lily.pdf#2",
+          true,
+          0.49403674740586645
+        ],
+        [
+          "amber.pdf#1",
+          true,
+          0.502874687742401
+        ],
+        [
+          "pebble.pdf#1",
+          true,
+          0.4231161807650644
+        ],
+        [
+          "pebble.pdf#2",
+          true,
+          0.44758648389376954
+        ],
+        [
+          "fog.pdf#2",
+          true,
+          0.5683801180524117
+        ],
+        [
+          "lily.pdf#1",
+          false,
+          0.766473151252515
+        ],
+        [
+          "fog.pdf#2",
+          false,
+          0.5683801180524117
+        ],
+        [
+          "amber.pdf#1",
+          false,
+          0.502874687742401
+        ],
+        [
+          "lily.pdf#2",
+          false,
+          0.49403674740586645
+        ],
+        [
+          "pebble.pdf#2",
+          false,
+          0.44758648389376954
+        ],
+        [
+          "pebble.pdf#1",
+          false,
+          0.4231161807650644
+        ],
+        [
+          "pro.pdf#2",
+          false,
+          0.3913583120815405
+        ],
+        [
+          "lite.pdf#2",
+          false,
+          0.3819827313361406
+        ],
+        [
+          "pro.pdf#3",
+          false,
+          0.35572385587779665
+        ],
+        [
+          "pro.pdf#4",
+          false,
+          0.33989478170559384
+        ],
+        [
+          "lite.pdf#3",
+          false,
+          0.336669237614619
+        ],
+        [
+          "lite.pdf#1",
+          false,
+          0.3311781078234286
+        ],
+        [
+          "pro.pdf#1",
+          false,
+          0.32419445783893797
+        ],
+        [
+          "amber.pdf#3",
+          false,
+          0.27337050180415956
+        ],
+        [
+          "fog.pdf#1",
+          false,
+          0.2564584941666139
+        ],
+        [
+          "amber.pdf#2",
+          false,
+          0.21575770659882698
+        ],
+        [
+          "pebble.pdf#3",
+          false,
+          0.21072000733375607
+        ]
+      ]
+    },
+    {
+      "exact": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "rrf": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "reranked": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "rankNs": 1495253
+    },
+    {
+      "ranked": [
+        "lily.pdf#1"
+      ]
+    },
+    {
+      "complete": [
+        "lily.pdf#1",
+        "lily.pdf#2"
+      ]
+    },
+    {
+      "retrieval": {
+        "ms": 258.560489,
+        "rm": 1,
+        "vh": 0,
+        "rh": 0,
+        "vm": 2
+      }
+    },
+    {
+      "selectionNs": 33572153
+    },
+    {
+      "selected": [
+        "lily.pdf#1"
+      ]
+    }
+  ],
+  "ledger": {
+    "id": "44ee514a-aac7-418e-b5f6-18b09db779cc",
+    "user_id": 1,
+    "conversation_id": "0e80fc39-63cf-42e2-859d-12a294690cf1",
+    "model": "local",
+    "route": "LOCAL",
+    "price_snapshot": null,
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "estimated_usd": "0E-9",
+    "reserved_usd": "0E-9",
+    "status": "SUCCESS",
+    "error_code": null,
+    "settled": true
+  }
+}
