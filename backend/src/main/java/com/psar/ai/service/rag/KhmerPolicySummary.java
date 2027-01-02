@@ -72,6 +72,25 @@ final class KhmerPolicySummary {
     private static final Map<String,String> INVOICES = Map.of("sales invoice","វិក្កយបត្រលក់ច្បាប់ដើម",
             "digital invoice","វិក្កយបត្រឌីជីថលច្បាប់ដើម", "invoice","វិក្កយបត្រច្បាប់ដើម");
 
+    // Reuse the bilingual terminology for both questions and evidence. A card
+    // requirement cannot by itself answer a question about physical damage.
+    private static final List<Pattern> SUBJECTS = java.util.stream.Stream
+            .concat(PARTS.entrySet().stream(),DISQUALIFIERS.entrySet().stream())
+            .map(e -> Pattern.compile("(?iu)\\b"+Pattern.quote(e.getKey().replaceFirst("(?<!s)s$", ""))+"s?\\b|"+Pattern.quote(e.getValue())+"(?![\\p{M}])"))
+            .toList();
+
+    static List<Pattern> subjects(String question) {
+        // Khmer compounds can contain a different part name (e.g. cable in zipper).
+        // Keep the longest term at each occurrence, including repeated items.
+        record Hit(Pattern term, int start, int end) {}
+        var hits = SUBJECTS.stream().flatMap(p -> p.matcher(question).results()
+                .map(m -> new Hit(p,m.start(),m.end()))).toList();
+        return hits.stream().filter(h -> hits.stream().noneMatch(other ->
+                other.start() <= h.start() && other.end() >= h.end()
+                && other.end()-other.start() > h.end()-h.start()))
+                .map(Hit::term).distinct().toList();
+    }
+
     private static String parts(String source) {
         String[] words = source.toLowerCase(Locale.ROOT).split(" and ", -1);
         if (words.length > 2) return null;
@@ -97,7 +116,7 @@ final class KhmerPolicySummary {
         }
         var header = CONDITIONS.matcher(source);
         if (!header.matches()) return List.of();
-        String topic = (header.group(1) == null ? header.group(2) : header.group(1)).replaceFirst("s$", "");
+        String topic = (header.group(1) == null ? header.group(2) : header.group(1)).replaceFirst("(?<!s)s$", "");
         String action = topic.equals("exchange") ? "ប្ដូរ" : "បង្វិល";
         String required = null, excluded = null;
         String[] clauses = SEPARATOR.split(header.group(3), -1);

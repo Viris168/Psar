@@ -49,7 +49,6 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -60,9 +59,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * <p>
  * Only product-targeted automatic promotions and coupons are created: the database is shared by all tests, so
  * an automatic ALL / ORDER promotion would change other tests' totals.
- * <p>
- * Tests marked "needs pricing" assert the discounts PricingCalculator computes (task6.md "Pricing rules"); they
- * are skipped while PricingCalculator is still the Step 0 version that ignores offers.
  */
 class CheckoutPromotionControllerTest extends IntegrationTest {
 
@@ -240,10 +236,10 @@ class CheckoutPromotionControllerTest extends IntegrationTest {
 
     // ---- with real pricing -------------------------------------------------------------------------
 
-    /** Needs pricing. 10% off a $10 product, 3 units: $3 off the line, snapshotted on the order. */
+    /** 10% off a $10 product, 3 units: $3 off the line, snapshotted on the order. */
     @Test
     void checkout_automaticPercentage_discountSnapshotted() throws Exception {
-        assumePricingAppliesOffers();
+        assertPricingAppliesOffers();
         Product product = catalog.product(catalog.category("Auto percent"), "Auto coffee", "10.00", 10, 0);
         Promotion tenPercent = promotions.percentageOnProducts("10", product);
         User customer = orders.customer();
@@ -273,10 +269,10 @@ class CheckoutPromotionControllerTest extends IntegrationTest {
         assertThat(promotions.usedCount(tenPercent)).isEqualTo(1);
     }
 
-    /** Needs pricing. $5 off over $20 on a $25 order. */
+    /** $5 off over $20 on a $25 order. */
     @Test
     void checkout_coupon_orderDiscountAndUsageCounted() throws Exception {
-        assumePricingAppliesOffers();
+        assertPricingAppliesOffers();
         Product product = catalog.product(catalog.category("Coupon order"), "Coupon rice", "12.50", 10, 0);
         String code = promotions.uniqueCode("FIVE");
         Promotion coupon = promotions.coupon(code, "5.00", "20.00", 10, 1);
@@ -304,10 +300,10 @@ class CheckoutPromotionControllerTest extends IntegrationTest {
                 .andExpect(jsonPath("$.money.orderDiscount").value(5.00));
     }
 
-    /** Needs pricing. Below the coupon's minimum: the quote explains, checkout says 422. */
+    /** Below the coupon's minimum: the quote explains, checkout says 422. */
     @Test
     void checkout_couponBelowMinimum_422() throws Exception {
-        assumePricingAppliesOffers();
+        assertPricingAppliesOffers();
         Product product = catalog.product(catalog.category("Coupon minimum"), "Minimum rice", "5.00", 10, 0);
         String code = promotions.uniqueCode("MIN");
         promotions.coupon(code, "5.00", "20.00", null, null);
@@ -324,14 +320,14 @@ class CheckoutPromotionControllerTest extends IntegrationTest {
     }
 
     /**
-     * Needs pricing. Coupon with usage limit 1, ten buyers at once: exactly one order uses it. The others fail
+     * Coupon with usage limit 1, ten buyers at once: exactly one order uses it. The others fail
      * with 409 PROMOTION_EXHAUSTED (they priced the coupon before the winner committed, then lost the atomic
      * claim) or, if they started after the winner committed, 422 COUPON_INVALID ("fully used"); either way the
      * whole checkout rolls back, so their stock is untouched.
      */
     @Test
     void checkout_couponWithLimitOne_tenBuyersConcurrently_exactlyOneUses() throws Exception {
-        assumePricingAppliesOffers();
+        assertPricingAppliesOffers();
         Product product = catalog.product(catalog.category("Coupon race"), "Race mangoes", "3.00", 20, 0);
         String code = promotions.uniqueCode("RACE");
         Promotion coupon = promotions.coupon(code, "1.00", null, 1, null);
@@ -379,10 +375,10 @@ class CheckoutPromotionControllerTest extends IntegrationTest {
                 product.getId())).isEqualTo(1);
     }
 
-    /** Needs pricing. An item percentage, a buy 2 get 1 and a coupon: checkout charges exactly the quote. */
+    /** An item percentage, a buy 2 get 1 and a coupon: checkout charges exactly the quote. */
     @Test
     void quote_matchesCheckoutTotal_withPromotions() throws Exception {
-        assumePricingAppliesOffers();
+        assertPricingAppliesOffers();
         Category category = catalog.category("Quote equals checkout");
         Product coffee = catalog.product(category, "Match coffee", "7.35", 10, 0);
         Product noodles = catalog.product(category, "Match noodles", "1.20", 10, 0);
@@ -430,15 +426,15 @@ class CheckoutPromotionControllerTest extends IntegrationTest {
 
     // ---- helpers -----------------------------------------------------------------------------------
 
-    /** Skips the test while PricingCalculator is the Step 0 version (offers ignored). */
-    private void assumePricingAppliesOffers() {
+    /** A missing discount must fail the test even when the downstream totals agree. */
+    private void assertPricingAppliesOffers() {
         PricingInput.Offer probe = new PricingInput.Offer(1L, "probe", PricingInput.OfferType.PERCENTAGE,
                 PricingInput.OfferLevel.ITEM, BigDecimal.TEN, null, null, null, null, Set.of(1L), false,
                 Instant.now());
         BigDecimal discount = pricingCalculator.price(new PricingInput(
                 List.of(new PricingInput.Line(1L, 1, BigDecimal.TEN)), BigDecimal.ZERO, List.of(probe)))
                 .productDiscount();
-        assumeTrue(discount.signum() > 0, "PricingCalculator doesn't apply offers yet (Agent B)");
+        assertThat(discount).as("10% off a $10 item").isEqualByComparingTo("1.00");
     }
 
     /** An order for this customer (checkout-like fixture) that used {@code promotion}, claimed as checkout does. */

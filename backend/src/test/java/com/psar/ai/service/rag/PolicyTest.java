@@ -149,8 +149,7 @@ class PolicyTest {
         when(search.search(customer,q)).thenReturn(List.of(first,second));
         when(search.passage(first.source())).thenReturn(Optional.of(first));
         when(search.passage(second.source())).thenReturn(Optional.of(second));
-        assertThatThrownBy(()->policies.answer(turn,q,(messages,emit)->{}))
-                .isInstanceOf(IllegalStateException.class);
+        assertThat(policies.answer(turn,q,(messages,emit)->{})).isEqualTo(PolicyAnswers.unsupported(turn));
         assertThat(PolicyAnswers.select(List.of(first,second),"[1], [2]")).containsExactly(first,second);
         for (String invalid:List.of("[1], [1]","[5]","[1] prose","[1],2","[1] [2]"))
             assertThat(PolicyAnswers.select(List.of(first,second),invalid)).isEmpty();
@@ -161,8 +160,7 @@ class PolicyTest {
         var result=policies.answer(turn,q,(messages,emit)->emit.accept("1,2"));
         assertThat(result.text()).contains(first.text(),second.text());
         assertThat(policies.decode(policies.encode(result.citations()))).containsExactly(first.source(),second.source());
-        assertThatThrownBy(()->policies.answer(turn,q,(messages,emit)->emit.accept("3")))
-                .isInstanceOf(IllegalStateException.class);
+        assertThat(policies.answer(turn,q,(messages,emit)->emit.accept("3"))).isEqualTo(PolicyAnswers.unsupported(turn));
         assertThat(policies.answer(turn,q,(messages,emit)->emit.accept("NONE")).citations()).isEmpty();
         when(search.passage(second.source())).thenReturn(Optional.empty());
         assertThatThrownBy(()->policies.check(customer,result.citations())).isInstanceOf(NotFoundException.class);

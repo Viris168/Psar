@@ -82,8 +82,10 @@ final class DeepSeekChatModel implements ChatModel {
         Map<String, Object> request = Map.of("model", model == null ? settings.chatModel() : model,
                 "messages", messages, "stream", true, "stream_options", Map.of("include_usage", true),
                 "max_tokens", limit, "thinking", Map.of("type", "disabled"));
+        boolean selector = CostLedger.policySelector();
         return Flux.defer(() -> {
             var reader = new Frames();
+            reader.selector = selector;
             return transport.apply(request).filter(data -> !data.isBlank()).takeUntil("[DONE]"::equals)
                     // Decode synchronously: there is no per-frame asynchronous work
                     // to await. Keep only text/usage events in the downstream queue.
@@ -98,10 +100,11 @@ final class DeepSeekChatModel implements ChatModel {
     }
 
     private static final class Frames {
+        private boolean selector;
         private boolean stopped, done, hasText, limited, usageSeen;
         ChatResponse read(String data) {
             if ("[DONE]".equals(data)) {
-                if (!stopped || !hasText) throw invalid();
+                if (!stopped || (!hasText && !selector)) throw invalid();
                 // Length can be followed by a separate usage frame. Drain this same
                 // response until the terminal marker, then fail the answer exactly once.
                 if (limited) throw usageSeen ? OutputBudget.Incomplete.afterProviderDone()
@@ -136,7 +139,7 @@ final class DeepSeekChatModel implements ChatModel {
                 int input = count(usage, "prompt_tokens");
                 int output = count(usage, "completion_tokens");
                 int total = count(usage, "total_tokens");
-                if (input <= 0 || output <= 0 || total != (long) input + output) throw invalid();
+                if (input <= 0 || (output == 0 && (!selector || hasText)) || total != (long) input + output) throw invalid();
                 Integer misses = usage.hasNonNull("prompt_cache_miss_tokens")
                         ? count(usage, "prompt_cache_miss_tokens") : null;
                 if (misses != null && misses > input) throw invalid();

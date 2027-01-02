@@ -70,6 +70,23 @@ class CostLedgerIT {
         return new CostLedger(CostLedgerTest.ai(), settings, db, new DataSourceTransactionManager(ds));
     }
 
+    @Test void selectorCorrectionReservesAndSettlesTwoCallsOnly() {
+        var meter=limited(100,"0","0",true).turn(key);
+        var checks=new AtomicInteger();
+        var selector=meter.selector((messages,delta)->{
+            assertThat(CostLedger.policySelector()).isTrue();
+            CostLedger.observer().accept(new ChatResponse(List.of(),
+                    ChatResponseMetadata.builder().usage(new DefaultUsage(15,1)).build()));
+        },checks::incrementAndGet);
+        selector.stream(List.of(),s->{});
+        selector.stream(List.of(),s->{});
+        assertThatThrownBy(()->selector.stream(List.of(),s->{})).isInstanceOf(ApiException.class);
+        meter.finish(true);
+        assertThat(checks).hasValue(1);
+        assertThat(db.queryForList("select status from ai_usage where settled and input_tokens=15 and output_tokens=1",
+                String.class)).containsExactlyInAnyOrder("FAILED","SUCCESS");
+    }
+
     @Test void requestCap_andPaidSwitch_blockBeforeInference_withoutHoldingFunds() {
         assertThat(run(limited(99, "0", "0", true), key, "policy", (m,d) -> fail("request cap"))).isFalse();
         assertThat(run(limited(100, "0", "0", false), key, "policy", (m,d) -> fail("paid switch"))).isFalse();

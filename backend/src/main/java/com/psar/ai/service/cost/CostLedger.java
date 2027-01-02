@@ -84,6 +84,11 @@ public class CostLedger {
         return current == null ? ignored -> {} : current::observe;
     }
 
+    public static boolean policySelector() {
+        var current = CURRENT.get();
+        return current != null && current.selector;
+    }
+
     public static String model() {
         var current = CURRENT.get();
         return current != null && current.route.equals("FAST") ? current.model : null;
@@ -107,6 +112,7 @@ public class CostLedger {
         final String model, route;
         final Price price;
         final int maxOutputTokens;
+        boolean selector;
         volatile Tokens tokens;
         volatile boolean inconsistent;
         Call(String model, String route, Price price, int maxOutputTokens) {
@@ -177,10 +183,38 @@ public class CostLedger {
             return wrap(provider, OutputBudget.Kind.GLOBAL);
         }
 
+        /** A selector may request one correction before any text is streamed to the user.
+         * Settle the rejected answer first so the next reservation uses the actual balance. */
+        public ChatProvider selector(ChatProvider provider, Runnable beforeRetry) {
+            var first = wrap(provider, OutputBudget.Kind.POLICY_SELECTOR);
+            return new ChatProvider() {
+                private int attempts;
+
+                @Override public void stream(List<Message> messages, Consumer<String> delta) {
+                    if (++attempts == 1) {
+                        first.stream(messages, delta);
+                        return;
+                    }
+                    if (attempts != 2 || finished || call == null || error != null) throw new Blocked();
+                    beforeRetry.run();
+                    finish(false);
+                    var retry = turn(key);
+                    boolean completed = false;
+                    try {
+                        retry.wrap(provider, OutputBudget.Kind.POLICY_SELECTOR).stream(messages, delta);
+                        completed = true;
+                    } finally {
+                        retry.finish(completed);
+                    }
+                }
+            };
+        }
+
         public ChatProvider wrap(ChatProvider provider, OutputBudget.Kind kind) {
             return (messages, delta) -> {
                 if (finished || call != null) throw new Blocked();
                 call = route(messages, cohort, outputTokens(kind));
+                call.selector = kind == OutputBudget.Kind.POLICY_SELECTOR;
                 boolean disabled = paid() && !settings.paidEnabled();
                 if (settings.enabled()) {
                     admitted = reserve(id, key, call, cohort, disabled);

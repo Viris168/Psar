@@ -59,6 +59,18 @@ class DeepSeekStreamFixtureTest {
         assertThat(calls.get()).isEqualTo(2);
     }
 
+    @Test void completedEmptySelectorCanReachRetryButOrdinaryChatStillRejectsIt() {
+        var model=new DeepSeekChatModel(settings,request->Flux.just(STOP,USAGE
+                .replace("completion_tokens\":2","completion_tokens\":0")
+                .replace("total_tokens\":42","total_tokens\":40"),"[DONE]"));
+        var prompt=new Prompt("Select");
+        assertThatThrownBy(()->model.call(prompt)).isInstanceOf(IllegalStateException.class);
+        try(var context=org.mockito.Mockito.mockStatic(CostLedger.class)){
+            context.when(CostLedger::policySelector).thenReturn(true);
+            assertThat(model.call(prompt).getResult().getOutput().getText()).isEmpty();
+        }
+    }
+
     @Test void cacheUsageUnknownWhenHitMetadataIsMissing() {
         var model = model(USAGE.replace(",\"prompt_cache_hit_tokens\":10", ""));
         assertThat((Object) model.call(new Prompt("Hello")).getMetadata().getUsage().getNativeUsage()).isNull();

@@ -34,7 +34,7 @@ class PolicyReplayIT {
                 var hits=Arrays.asList(mapper.treeToValue(row.get("candidates"),Hit[].class));
                 var before=Arrays.asList(mapper.treeToValue(row.get("retrieved"),Citation[].class));
                 var search=new HybridRetriever(null,i->actor,null,ai,mock(com.psar.catalog.service.CategoryService.class)) {
-                    @Override List<Hit> candidates(Actor who,String query,List<String> terms) { return hits; }
+                    @Override List<Hit> candidates(Actor who,String query,List<String> terms,String english) { return hits; }
                     @Override Optional<Passage> read(UUID id,int index) {
                         return hits.stream().map(Hit::passage).filter(p->p.source().documentId().equals(id)
                                 && p.source().chunkIndex()==index).findFirst();

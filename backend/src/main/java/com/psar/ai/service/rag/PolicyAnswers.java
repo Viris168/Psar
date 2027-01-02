@@ -37,6 +37,9 @@ public class PolicyAnswers {
             "(?i)\\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\b|\\S+@\\S+|\\b(?:order|account)\\s*#?\\s*[a-z-]*\\d+|\\d{7,}");
     private static final String RULES="""
             Select the numbered evidence answering the question in English or Khmer.
+            Match the specific facts requested. A shared topic alone is insufficient.
+            If a question proposes a wrong value, choose evidence giving the correct value.
+            A stated period does not answer transferability. A document can be a required card.
             An explicit requirement answers what to bring or provide. A stated exclusion answers what is excluded.
             A deadline and its condition may be on separate pages. Select both when applicable.
             For comparisons select evidence for each requested rule. A different source language is acceptable.
@@ -80,7 +83,26 @@ public class PolicyAnswers {
         return match.find()?match.group()+" "+q:null;
     }
 
+    public record Discovery(String query,List<Passage> passages) {}
+
+    // Ordinary chat gets the same authorized, relevance-filtered retrieval as explicit
+    // policy questions. Only explicit policy requests must abstain on an empty search.
+    public Discovery discover(Turn turn) {
+        String q=PRIVATE.matcher(turn.input().text()).replaceAll(" ").strip();
+        if (q.isBlank() || PolicyEvidence.unsafe(q,List.of())) return null;
+        var pages=search.search(turn.actor(),q);
+        return pages.isEmpty() ? null : new Discovery(q,pages);
+    }
+
+    public Answer answerDiscovered(Turn turn,Discovery discovery,ChatProvider provider) {
+        return answer(turn,discovery.query(),provider,discovery.passages());
+    }
+
     public Answer answer(Turn turn,String query,ChatProvider provider) {
+        return answer(turn,query,provider,null);
+    }
+
+    private Answer answer(Turn turn,String query,ChatProvider provider,List<Passage> retrieved) {
         boolean km="km".equals(turn.input().language());
         var unknown=unsupported(turn);
         // Reject obvious injected or ambiguous requests before embeddings or chat
@@ -88,7 +110,7 @@ public class PolicyAnswers {
         if (PolicyEvidence.unsafe(query,List.of())) return unknown;
         var candidates=new ArrayList<Passage>();
         var prompt=new StringBuilder(query);
-        for (var p:search.search(turn.actor(),query)) {
+        for (var p:retrieved == null ? search.search(turn.actor(),query) : retrieved) {
             String entry="\n["+(candidates.size()+1)+"] "+p.text();
             if (TurnBudget.tokens(RULES+prompt+entry)+32>ai.maxContextTokens()) continue;
             candidates.add(p);
@@ -109,7 +131,7 @@ public class PolicyAnswers {
         }
         if (km && selected.isEmpty()) selected=PolicyEvidence.localizedLookup(query,candidates,scope);
         if (selected.isEmpty()) selected=PolicyEvidence.completeLookup(query,candidates,scope);
-        // Only log decision codes, never questions, source text or model output.
+        if (selected.isEmpty()) selected=PolicyFocus.correction(query,candidates,scope);
         if (selected.isEmpty()) {
             selected=choose(provider,prompt,candidates);
             log.debug("Policy selector outcome={}",selected.isEmpty()?"none":"selected");
@@ -126,6 +148,7 @@ public class PolicyAnswers {
             log.debug("Policy validation rejected=incomplete_or_inconsistent_evidence");
             return unknown;
         }
+        if (!PolicyFocus.answers(query,selected)) return unknown;
         String text=PolicyEvidence.heading(km,selected);
         if (PolicyDeadline.asksTiming(query)) {
             String timing=PolicyDeadline.compare(query,selected,km).orElse(km
@@ -148,18 +171,25 @@ public class PolicyAnswers {
     }
 
     private List<Passage> choose(ChatProvider provider,StringBuilder prompt,List<Passage> candidates) {
-        var ids=new StringBuilder();
-        provider.stream(List.of(new SystemMessage(RULES),new UserMessage(prompt.toString())),part->{
-            if (ids.length()+part.length()>64) throw new IllegalStateException("Invalid policy selection");
-            ids.append(part);
-        });
-        // A closed or empty stream is a failed turn, never evidence of missing support.
-        if (ids.toString().isBlank()) throw new IllegalStateException("Empty policy selection");
-        String selection=ids.toString().strip();
-        if (selection.equals("NONE")) return List.of();
-        var chosen=select(candidates,selection);
-        if (chosen.isEmpty()) throw new IllegalStateException("Malformed policy selection");
-        return chosen;
+        String user=prompt.toString();
+        for (int attempt=1;attempt<=2;attempt++) {
+            String reminder="\nChoose only positions 1 through "+candidates.size()+" or NONE.";
+            String rules=attempt==2 && TurnBudget.tokens(RULES+reminder+user)+32<=ai.maxContextTokens()
+                    ? RULES+reminder : RULES;
+            var ids=new StringBuilder();
+            provider.stream(List.of(new SystemMessage(rules),new UserMessage(user)),part->{
+                // Bound diagnostic storage separately from the selector grammar.
+                if (ids.length()<4096) ids.append(part,0,Math.min(part.length(),4096-ids.length()));
+            });
+            if (log.isDebugEnabled()) log.debug("Policy selector attempt={} raw={} truncated={}",
+                    attempt, com.fasterxml.jackson.databind.node.TextNode.valueOf(ids.toString()), ids.length()==4096);
+            String selection=ids.toString().strip();
+            if (ids.length()>64) continue;
+            if (selection.equals("NONE")) return List.of();
+            var chosen=select(candidates,selection);
+            if (!chosen.isEmpty()) return chosen;
+        }
+        return List.of();
     }
 
     static List<Passage> select(List<Passage> candidates,String ids) {

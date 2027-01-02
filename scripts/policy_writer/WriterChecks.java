@@ -21,6 +21,12 @@ public class WriterChecks {
         var a=new Passage(new Citation(id,0,"a",1),"Returns within 10 days.");
         var b=new Passage(new Citation(id,1,"a",2),"Receipt required.");
         var pages=List.of(a,b);
+        String valid="{\"answer\":[{\"text\":\"Receipt required.\",\"citations\":[2]}],\"uncovered\":[]}";
+        if(!PolicyWriter.decode(valid,pages,false,"return").text().equals("Receipt required. [1]")) throw new AssertionError();
+        for(String bad:List.of("{\"answer\":[],\"uncovered\":[\"Free returns.\"]}", "", "{}", valid+"{}",valid.replace("[2]","[]"),valid.replace("[2]","[3]"),
+                valid.replace("[2]","[2,2]"),valid.replace("Receipt required.","ត្រូវយកវិក្កយបត្រ។")))
+            fails(IllegalArgumentException.class,()->PolicyWriter.decode(bad,pages,false,"return"));
+        fails(IllegalArgumentException.class,()->PolicyWriter.decode(valid,pages,true,"return"));
         var ans=PolicyWriter.parse("[2] Bring a receipt.\n[1][2] Return it with the receipt within 10 days.",pages,false);
         if(!ans.citations().equals(List.of(b.source(),a.source())) || !ans.text().endsWith("[2] [1]"))
             throw new AssertionError("citation mapping");
@@ -53,6 +59,14 @@ public class WriterChecks {
         when(search.experimentPublicCorpus(actor)).thenReturn(pages);
         fails(IllegalStateException.class,()->PolicyWriter.answer(turn,"return",search,ai,never,never,1000));
         when(search.experimentPublicCorpus(actor)).thenReturn(corpus);
+        when(search.passage(a.source())).thenReturn(Optional.of(a));
+        ChatProvider invalid=(m,c)->c.accept("{}");
+        ChatProvider fixed=(m,c)->c.accept(valid.replace("[2]","[1]"));
+        if(PolicyWriter.answer(turn,"return",search,ai,invalid,fixed,1000).citations().size()!=1)
+            throw new AssertionError("retry");
+        if(!PolicyWriter.answer(turn,"return",search,ai,invalid,invalid,1000).citations().isEmpty())
+            throw new AssertionError("fallback");
+        PolicyWriter.answer(turn,"return",search,ai,fixed,never,1000);
         var count=new java.util.concurrent.atomic.AtomicInteger();
         when(search.passage(a.source())).thenAnswer(call->count.incrementAndGet()<=17 ? Optional.of(a) : Optional.empty());
         fails(NotFoundException.class,()->PolicyWriter.answer(turn,"return",search,ai,

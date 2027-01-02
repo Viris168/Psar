@@ -186,6 +186,26 @@ class OutboxRelayTest extends IntegrationTest {
     }
 
     @Test
+    void relay_confirmedMessageSurvivesBrokerRestartWithoutRepublishing() throws Exception {
+        var event = enqueue();
+        relay.run();
+        assertThat(state(event)).isEqualTo("SENT");
+        await().atMost(Duration.ofSeconds(5))
+                .until(() -> admin.getQueueInfo("q.notification").getMessageCount() == 1);
+
+        // Restart only this test's disposable broker. Do not run the relay again.
+        try {
+            assertThat(broker.execInContainer("rabbitmqctl", "stop_app").getExitCode()).isZero();
+        } finally {
+            assertThat(broker.execInContainer("rabbitmqctl", "start_app").getExitCode()).isZero();
+        }
+        await().atMost(Duration.ofSeconds(15)).ignoreExceptions()
+                .until(() -> admin.getQueueInfo("q.notification") != null);
+        verifyDelivered(event);
+        assertThat(rabbit.receive("q.notification", 250)).isNull();
+    }
+
+    @Test
     void relay_brokerDown_pendingThenSent() throws Exception {
         var event = enqueue();
         try {

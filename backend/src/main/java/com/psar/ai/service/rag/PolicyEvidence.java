@@ -97,12 +97,30 @@ final class PolicyEvidence {
     private static final Pattern RESTRICTIONS_ASKED=Pattern.compile(
             "(?iu)restrictions?|limitations?|fine print|លក្ខខណ្ឌ");
     private static final Pattern REQUIREMENTS_ASKED=Pattern.compile(
-            "(?iu)\\b(?:what (?:do|must|should).{0,50}(?:provide|bring|include|submit|attach)|"
+            "(?iu)\\b(?:(?:what|which) (?:[a-z]+ ){0,2}(?:do|must|should).{0,50}(?:provide|bring|include|submit|attach)|"
                     +"requirements?|required (?:items?|accessories)|what is required)\\b|គ្រឿងត្រូវភ្ជាប់|ត្រូវភ្ជាប់|ត្រូវយក");
+    static boolean asksForItems(String query) {
+        return REQUIREMENTS_ASKED.matcher(query).find();
+    }
+
+    static boolean statesRequirements(String text) {
+        return REQUIREMENT.matcher(text).find();
+    }
+
     private static final Pattern PAPERWORK_ASKED=Pattern.compile(
             "(?iu)\\b(?:paperwork|documents?|proof of purchase|invoices?)\\b|ឯកសារ|វិក្កយបត្រ");
     private static final Pattern PAPERWORK=Pattern.compile(
-            "(?iu)\\b(?:documents?|proof of purchase|receipts?|invoices?|certificates?|identity cards?|forms?|paperwork)\\b|ឯកសារ|វិក្កយបត្រ");
+            "(?iu)\\b(?:documents?|proof of purchase|receipts?|invoices?|certificates?|identity cards?|forms?|vouchers?|permits?|licenses?|licences?|passes|paperwork)\\b|ឯកសារ|វិក្កយបត្រ");
+    // A requested card can be documentary proof. A payment method or a
+    // disqualifying condition mentioning a card does not establish that.
+    private static final Pattern DOCUMENT_CARD=Pattern.compile(
+            "(?iu)\\b(?:submit|show|bring|provide|present|attach|include|requires?|need)\\b"
+            +"[^.!?;:]{0,60}\\bcards?\\b|(?:ភ្ជាប់|បង្ហាញ|យក|ដាក់).{0,36}(?:កាត|បណ្ណ)");
+    private static final Pattern PAYMENT_CARD=Pattern.compile(
+            "(?iu)\\b(?:credit|debit|payment|bank|gift|prepaid) cards?\\b|កាត(?:ឥណពន្ធ|ឥណទាន)");
+    static boolean documentCard(String text) {
+        return DOCUMENT_CARD.matcher(PAYMENT_CARD.matcher(text).replaceAll(" ")).find();
+    }
     private static final Pattern COVERAGE_ASKED=Pattern.compile(
             "(?iu)\\b(?:what (?:does|is).{0,70}cover(?:ed)?|coverage|cover(?=,))\\b|គ្របដណ្តប់អ្វី");
     private static final Pattern COVERAGE=Pattern.compile(
@@ -141,16 +159,19 @@ final class PolicyEvidence {
                 && (!RESTRICTIONS_ASKED.matcher(query).find() || CONDITION.matcher(combined).find())
                 && (!REQUIREMENTS_ASKED.matcher(query).find() || REQUIREMENT.matcher(combined).find())
                 && (!PAPERWORK_ASKED.matcher(query).find() ||
-                    Arrays.stream(combined.split("[.!?។]")).anyMatch(sentence->PAPERWORK.matcher(sentence).find()
-                            && CONDITION.matcher(sentence).find()))
+                    Arrays.stream(combined.split("[.!?។]")).anyMatch(sentence->documentCard(sentence) || (PAPERWORK.matcher(sentence).find()
+                            && CONDITION.matcher(sentence).find())))
                 && (!COVERAGE_ASKED.matcher(query).find() || COVERAGE.matcher(combined).find())
                 && (!REPAIR_COUNT_ASKED.matcher(query).find() || REPAIR_COUNT.matcher(combined).find())
                 && (!DURATION_ASKED.matcher(query).find() || DURATION.matcher(combined).find());
     }
 
+    // The suffix of ឥណពន្ធ (debit) is not a separate tax request. Match any
+    // independent occurrence, including a tax question mentioning a debit card.
+    private static final String KHMER_TAX = "(?<!ឥណ)ពន្ធ";
     private static final List<Pattern> REQUESTED_FACTS=List.of(
             Pattern.compile("(?iu)\\b(?:postage|return shipping|shipping (?:costs?|fees?|charges?))\\b|ថ្លៃផ្ញើ|ថ្លៃដឹកជញ្ជូន"),
-            Pattern.compile("(?iu)\\b(?:tax(?:es)?|vat)\\b|ពន្ធ"),
+            Pattern.compile("(?iu)\\b(?:tax(?:es)?|vat)\\b|"+KHMER_TAX),
             Pattern.compile("(?iu)\\b(?:minor|child|children|age|underage|adult)\\b|កុមារ|អាយុ"),
             Pattern.compile("(?iu)\\b(?:insurance|insured)\\b|ធានារ៉ាប់រង"));
 
@@ -247,7 +268,7 @@ final class PolicyEvidence {
     }
 
     private static final Pattern EXTRA_DETAIL = Pattern.compile(
-            "កន្លែង|នៅឯណា|ហេតុអ្វី|បញ្ចុះតម្លៃ|ពន្ធ|បង់ប្រាក់|សាច់ប្រាក់|គ្របដណ្តប់|គ្របដណ្ដប់|ជួសជុល|អាយុ|តម្លៃ|ប្រៀបធៀប|[;\\n]");
+            "កន្លែង|នៅឯណា|ហេតុអ្វី|បញ្ចុះតម្លៃ|"+KHMER_TAX+"|បង់ប្រាក់|សាច់ប្រាក់|គ្របដណ្តប់|គ្របដណ្ដប់|ជួសជុល|អាយុ|តម្លៃ|ប្រៀបធៀប|[;\\n]");
     private static final Pattern REFUND_METHOD = Pattern.compile("តាមរបៀបណា|តាមវិធីណា|ជាអ្វី|តាមមធ្យោបាយណា");
     private static final Pattern EXCHANGE_ITEMS = Pattern.compile("ភ្ជាប់អ្វី|យកអ្វី|ត្រូវភ្ជាប់|ត្រូវយក");
 

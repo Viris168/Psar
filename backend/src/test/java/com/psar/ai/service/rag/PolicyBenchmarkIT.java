@@ -203,9 +203,9 @@ class PolicyBenchmarkIT {
                 List<Hit> hits;
                 List<Passage> selected;
                 long retrievalMs;
-                @Override List<Hit> candidates(Actor who,String query,List<String> terms) {
+                @Override List<Hit> candidates(Actor who,String query,List<String> terms,String english) {
                     metrics.put("candidateSearch",true);
-                    hits=super.candidates(who,query,terms);
+                    hits=super.candidates(who,query,terms,english);
                     return hits;
                 }
                 @Override public List<Passage> search(Actor who,String query) {

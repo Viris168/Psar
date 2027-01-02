@@ -43,8 +43,8 @@ def turn(ctx,key,q,lang,actor):
     require(len(row['usage'])==max(1,paid) and all(x['conversation_id']==cid for x in ledger[n:]) and check(ledger)<=ctx.cap,'accounting')
     require(ctx.snapshot()==ctx.before,'business state')
     providers=[e['provider'] for e in row['trace'] if 'provider' in e]
-    require(len(providers)==paid and paid in (1,2) and all(p==providers[0] for p in providers),'writer/checker parity')
-    require(paid==2 or any('invalidFormat' in e for e in row['trace']) or row['status']!='done','missing checker')
+    require(len(providers)==paid and paid in (1,2) and all(p==providers[0] for p in providers),'writer/retry parity')
+    require(row['status']!='done' or (paid==2)==any('rejection' in e for e in row['trace']),'retry mismatch')
     print(key,row['status'],paid,check(ledger),flush=True)
 
 def insert(work,name,marker,replacement):
@@ -61,6 +61,9 @@ def build(w):
               if(!java.nio.file.Files.exists(permit)) permit=java.nio.file.Path.of("correction");
               String turnKey=java.nio.file.Files.readString(permit);""")
     insert(w,'DeepSeekChatModel','Files.move(java.nio.file.Path.of("permit"),','Files.move(permit,')
+    insert(w,'DeepSeekChatModel','"max_tokens", limit,','"response_format", Map.of("type","json_object"), "max_tokens", limit,')
+    # Pass completed empty responses to the JSON validator. Keep stream integrity checks.
+    insert(w,'DeepSeekChatModel','reader.selector = selector;', 'reader.selector = true;')
     insert(w,'HybridRetriever','    private Map<String,Object> parameters()', '''
     List<Passage> experimentPublicCorpus(Actor actor) {
         check(actor);
@@ -72,7 +75,7 @@ def build(w):
     }
     private Map<String,Object> parameters()''')
     insert(w,'PolicyAnswers','    public record Discovery', '''
-    public Answer experiment(Turn turn,ChatProvider provider,ChatProvider checker,int limit) {
+    public Answer experiment(Turn turn,ChatProvider provider,ChatProvider retry,int limit) {
         String text=turn.input().text();
 
         try {
@@ -83,7 +86,7 @@ def build(w):
 
         } catch(java.io.IOException ex) {throw NotFoundException.of("Request");}
         String query=PRIVATE.matcher(text).replaceAll(" ").strip();
-        return PolicyWriter.answer(turn,query,search,ai,provider,checker,limit);
+        return PolicyWriter.answer(turn,query,search,ai,provider,retry,limit);
     }
     public record Discovery''')
     # Test-only policy endpoint. No private order projection, shopping tools or fallback chat.
@@ -129,7 +132,7 @@ def main():
         prompts=[(r['id'],r['language'],r['question']) for r in csv.DictReader(f)]
     require(len(prompts)==102 and len(set(q for _,_,q in prompts))==102,'input')
     plan=[('paired',i,l,q) for i,l,q in prompts]
-    out=DATA/'writer-v2'
+    out=DATA/'json-single'
     out.mkdir(exist_ok=True)
     cfg=config()
     live.preflight()

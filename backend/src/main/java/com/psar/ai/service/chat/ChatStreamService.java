@@ -197,24 +197,33 @@ public class ChatStreamService {
             return new PolicyAnswers.Answer(fact + "\n\n" + answer.text(),answer.citations());
         }
 
+        private void checkRetry() {
+            budget.remaining();
+            if (terminal) throw new IllegalStateException("Stream closed");
+            conversations.checkAccess(turn.actor());
+        }
+
         private void run(ChatProvider provider) {
             var meter = costs.turn(key);
             boolean success = false;
             try {
                 if (terminal) return;
                 budget.remaining();
-                String local = costs.localRepliesEnabled()
-                        ? LocalReplies.answer(turn.input().text(), turn.input().language()) : null;
+                String social = LocalReplies.answer(turn.input().text(), turn.input().language());
+                String local = costs.localRepliesEnabled() ? social : null;
                 var tool = local == null ? StoreTools.parse(turn.input().text()) : null;
                 var service = local == null && tool == null ? rag.getIfAvailable() : null;
                 var order = local == null && tool == null && turn.actor().role()==Actor.Role.CUSTOMER
                         ? OrderQuestion.parse(turn.input().text(),turn.input().language()) : null;
                 String query = service == null || order != null ? null : service.query(turn);
+                var discovered = service != null && order == null && query == null && social == null
+                        ? service.discover(turn) : null;
+                if (discovered != null) query = discovered.query();
                 if (local != null) {
                     conversations.checkAccess(turn.actor());
                     delta(local);
                 } else if (order != null) {
-                    policy = mixed(order,service,meter.wrap(provider, OutputBudget.Kind.POLICY_SELECTOR));
+                    policy = mixed(order,service,meter.selector(provider, this::checkRetry));
                     if (!policy.citations().isEmpty()) service.check(turn.actor(),policy.citations());
                     delta(policy.text());
                 } else if (tool == null && service == null && PolicyAnswers.isPolicyQuestion(turn.input().text())) {
@@ -224,7 +233,9 @@ public class ChatStreamService {
                     delta(policy.text());
                 } else if (query != null) {
                     conversations.checkAccess(turn.actor());
-                    policy = service.answer(turn,query,meter.wrap(provider, OutputBudget.Kind.POLICY_SELECTOR));
+                    var selector = meter.selector(provider, this::checkRetry);
+                    policy = discovered == null ? service.answer(turn,query,selector)
+                            : service.answerDiscovered(turn,discovered,selector);
                     service.check(turn.actor(),policy.citations());
                     delta(policy.text());
                 } else if (tool != null) {

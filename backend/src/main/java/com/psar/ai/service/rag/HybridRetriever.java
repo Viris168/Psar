@@ -54,7 +54,7 @@ public class HybridRetriever implements Retriever {
     private static final String TEMPLATE = """
             with eligible as not materialized (
               select v.id as vector_id,d.id,d.file_name,v.chunk_index,v.content,v.metadata,v.terms,v.identifiers,
-                     1-(v.embedding <=> cast(:vector as vector)) as similarity
+                     %s as similarity
             """ + ELIGIBLE + """
             ), lexical as (
               select *,true as lexical,ts_rank_cd(terms,to_tsquery('simple',:query)) as score,
@@ -88,9 +88,14 @@ public class HybridRetriever implements Retriever {
             order by (v.identifiers && string_to_array(:codes,',')) desc,
                      ts_rank_cd(v.terms,to_tsquery('simple',:query)) desc,d.id,v.chunk_index limit 20
             """;
-    static final String SEARCH = TEMPLATE.formatted(
-            "terms @@ to_tsquery('simple',:query) or identifiers && string_to_array(:codes,',')");
-    static final String PRESELECTED = TEMPLATE.formatted("vector_id in (:ids)");
+    private static final String COSINE = "1-(v.embedding <=> cast(:vector as vector))";
+    private static final String BEST = "greatest("+COSINE+",1-(v.embedding <=> cast(:english as vector)))";
+    private static final String TERMS = "terms @@ to_tsquery('simple',:query) or identifiers && string_to_array(:codes,',')";
+    private static final String IDS = "vector_id in (:ids)";
+    static final String SEARCH = TEMPLATE.formatted(COSINE,TERMS);
+    static final String PRESELECTED = TEMPLATE.formatted(COSINE,IDS);
+    private static final String BILINGUAL = TEMPLATE.formatted(BEST,TERMS);
+    private static final String BILINGUAL_PRESELECTED = TEMPLATE.formatted(BEST,IDS);
 
     private String revision() {
         return PolicyCache.digest(jdbc.queryForObject(REVISION,parameters(),String.class));
@@ -130,7 +135,7 @@ public class HybridRetriever implements Retriever {
         String key=null;
         if (cache!=null) {
             key=PolicyCache.key(actor,ai.embeddingModel(),query)+":refs:"+
-                    PolicyCache.digest(List.of("scope-v4",revision(),tree,aliases,minEn,minKm,rerank,lexicalFallback));
+                    PolicyCache.digest(List.of("scope-v5",revision(),tree,aliases,minEn,minKm,rerank,lexicalFallback));
             var cached=cache.lookup(key,this::passage);
             boolean usable = cached.isPresent() && scope.coversRequest(cached.get());
             cacheCounters.reference(usable);
@@ -139,7 +144,15 @@ public class HybridRetriever implements Retriever {
                 return cached.get();
             }
         }
-        var hits=candidates(actor,query,scope.expand(terms));
+        String english=scope.englishSearch(query);
+        if (!english.isEmpty()) {
+            var expanded=new LinkedHashSet<>(terms);
+            expanded.addAll(PolicyText.terms(english));
+            if (expanded.size()<=256) terms=List.copyOf(expanded);
+        }
+        // Keep the original semantic search. Additional English hits must pass
+        // the same actor, score, product and evidence checks as the original.
+        var hits=candidates(actor,query,scope.expand(terms),english);
         var ranked=rank(hits,terms,scope,PolicyText.khmer(query)?minKm:minEn,rerank);
         if (ranked.isEmpty() && !scope.scoped() && lexicalFallback) ranked=literalMatches(hits,terms);
         var context=withContext(ranked);
@@ -149,12 +162,18 @@ public class HybridRetriever implements Retriever {
     }
 
     List<Hit> candidates(Actor actor, String query, List<String> terms) {
+        return candidates(actor,query,terms,"");
+    }
+
+    List<Hit> candidates(Actor actor,String query,List<String> terms,String english) {
         check(actor);
         var args=parameters();
+        if (!english.isEmpty()) args.put("english",embed(actor,english));
 
         args.put("query",String.join(" | ",terms));
         args.put("codes",String.join(",",PolicyText.codes(terms)));
-        String sql=SEARCH;
+        String full=english.isEmpty()?SEARCH:BILINGUAL;
+        String sql=full;
         String before=null;
         if (parallel) {
             var work=new FutureTask<>(()->embed(actor,query));
@@ -164,7 +183,7 @@ public class HybridRetriever implements Retriever {
                 var keys=jdbc.queryForList(KEYS,args,UUID.class);
                 args.put("vector",work.get());
                 args.put("ids",keys.isEmpty()?Collections.singletonList(null):keys);
-                sql=PRESELECTED;
+                sql=english.isEmpty()?PRESELECTED:BILINGUAL_PRESELECTED;
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
                 throw new IllegalStateException("Retrieval interrupted");
@@ -176,7 +195,7 @@ public class HybridRetriever implements Retriever {
         var hits=fetch(sql,args);
         if (before!=null && !before.equals(revision())) {
             check(actor);
-            return fetch(SEARCH,args);
+            return fetch(full,args);
         }
         return hits;
     }

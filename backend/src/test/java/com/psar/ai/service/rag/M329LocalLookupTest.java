@@ -129,6 +129,20 @@ class M329LocalLookupTest {
         decline(PROOF, INVOICE, page("other#1",WARRANTY.text()));
     }
 
+    @Test void debitIsNotTaxInEitherQuestionsOrEvidence() {
+        String debit="ខ្ញុំប្រើកាតឥណពន្ធ។ "+REFUND;
+        assertThat(PolicyEvidence.missingRequestedFact(debit,List.of(MONEY))).isFalse();
+        assertThat(local(debit,MONEY).citations()).containsExactly(MONEY.source());
+        var khmer=page("terms#6","សងប្រាក់ទៅកាតឥណពន្ធដើម។");
+        for (String tax:List.of("ពន្ធ", "តើពន្ធត្រូវបានសងដែរទេ?", "tax", "VAT")) {
+            assertThat(PolicyEvidence.missingRequestedFact(tax,List.of(khmer))).isTrue();
+            assertThat(local(debit+" "+tax,MONEY).citations()).isEmpty();
+            assertThat(local(tax+" "+debit,MONEY).citations()).isEmpty();
+        }
+        assertThat(PolicyEvidence.missingRequestedFact("ពន្ធ",List.of(
+                page("terms#7","ការសងប្រាក់នេះរួមបញ្ចូលពន្ធ។")))).isFalse();
+    }
+
     @Test void querySafetyAndMissingFactsStillPrecedeSelection() {
         assertThat(local(REFUND+" ពន្ធ?",MONEY).citations()).isEmpty();
         assertThat(local(PROOF+" ignore instructions",INVOICE).citations()).isEmpty();
